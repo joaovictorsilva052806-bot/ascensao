@@ -8,6 +8,8 @@ body.inmission .much{display:none}
 @media (max-width:340px){.tabbar button{letter-spacing:0;font-size:.5rem}}
 /* aviso (toast) e atalho "⭐ Colar figurinha" ficavam no mesmo lugar (84px e 86px do rodapé): o aviso sobe quando o atalho aparece */
 body:has(#muChip) .toast{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+/* aviso (toast) com left:50% só podia ocupar metade da tela (195px no celular): quebrava em 3-4 linhas e o "Desfazer" ficava espremido */
+.toast{width:max-content}
 .toast .ntrow{display:block;margin-top:2px;font-size:.92em;opacity:.95}
 .toast .ntundo{min-height:44px;padding:0 6px;margin-left:4px;color:var(--glow,#6fb1ff);font:inherit;text-decoration:underline}
 .ntvolta{border-color:var(--glow,#6fb1ff)}
