@@ -377,7 +377,7 @@ body.enter .quest{animation:qIn .35s ease-out backwards}
 #betaPanel label.chk{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:.86rem}
 #betaRate button{font-size:1.3rem;padding:6px 10px}
 .dun{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0 8px}
-.dun>div{min-width:0;overflow:hidden;aspect-ratio:1;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.66rem;color:var(--muted);gap:2px}
+.dun>div{min-width:0;overflow:hidden;aspect-ratio:1;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.75rem;color:var(--muted);gap:2px}
 .dun>div b{font-size:1rem}
 .dun>.ok{border-color:var(--good,#35d49a);color:var(--good,#35d49a);background:rgba(53,212,154,.08)}
 .dun>.miss{opacity:.45}
@@ -1347,7 +1347,7 @@ body.insm .sysmodal:not([hidden]),body.insm .levelup:not([hidden]){z-index:90}
 .fzrate,.fzstat{display:flex;gap:8px;flex-wrap:wrap}.fzrate button{flex:1;min-height:52px}.fzstat button{flex:1 1 calc(50% - 4px);min-height:44px}
 .fzrate button.on,.fzstat button.on{border-color:var(--accent);color:var(--accent);box-shadow:0 0 12px rgba(124,244,255,.25)}
 .fzgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:6px 0}
-.fzdl{font-family:var(--f-mono,monospace);font-size:.66rem;text-align:center;color:var(--muted)}
+.fzdl{font-family:var(--f-mono,monospace);font-size:.75rem;white-space:nowrap;text-align:center;color:var(--muted)}
 .fzc{display:block;aspect-ratio:1;border-radius:4px;background:rgba(124,244,255,.06);border:1px solid rgba(124,244,255,.12)}
 .fzc.l1{background:rgba(124,244,255,.22)}.fzc.l2{background:rgba(124,244,255,.42)}.fzc.l3{background:rgba(124,244,255,.65)}.fzc.l4{background:var(--accent);box-shadow:0 0 8px rgba(124,244,255,.5)}
 .fzc.lx{opacity:.25}.fzc.tdy{outline:2px solid var(--gold);outline-offset:1px}
@@ -6577,7 +6577,7 @@ function fzHeat(){const p=$("focusPanel");if(!p)return;let w=$("fzHeat");
   if(!w){w=fzEl("section","panel fzheat");w.id="fzHeat";w.dataset.tab="foco";w.dataset.sf="1";p.after(w);}
   w.textContent="";const h=fzEl("div","qhead");h.append(fzEl("h2",null,"🔥 Mapa de foco"));w.append(h);
   const d=new Date();const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow-21);let week=0,best=0,cur=0;const tk=todayKey();
-  const g=fzEl("div","fzgrid");g.setAttribute("role","img");for(const l of ["S","T","Q","Q","S","S","D"])g.append(fzEl("span","fzdl",l));
+  const g=fzEl("div","fzgrid");g.setAttribute("role","img");for(const l of ["seg","ter","qua","qui","sex","sáb","dom"])g.append(fzEl("span","fzdl",l));
   const ws=new Date();ws.setDate(ws.getDate()-dow);const wsk=dkey(ws);let lab=[];
   for(let i=0;i<28;i++){const k=dkey(d),m=fzMinutes(k),fut=k>tk;const c=fzEl("i","fzc l"+(fut?"x":m>=75?4:m>=50?3:m>=25?2:m>0?1:0));c.title=k+": "+m+" min";if(k===tk)c.classList.add("tdy");g.append(c);
     if(!fut){if(k>=wsk)week+=m;if(m>0){cur++;best=Math.max(best,cur);}else if(k!==tk)cur=0;}d.setDate(d.getDate()+1);}

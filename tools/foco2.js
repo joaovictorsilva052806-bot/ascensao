@@ -64,7 +64,7 @@ function fzHeat(){const p=$("focusPanel");if(!p)return;let w=$("fzHeat");
   if(!w){w=fzEl("section","panel fzheat");w.id="fzHeat";w.dataset.tab="foco";w.dataset.sf="1";p.after(w);}
   w.textContent="";const h=fzEl("div","qhead");h.append(fzEl("h2",null,"🔥 Mapa de foco"));w.append(h);
   const d=new Date();const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow-21);let week=0,best=0,cur=0;const tk=todayKey();
-  const g=fzEl("div","fzgrid");g.setAttribute("role","img");for(const l of ["S","T","Q","Q","S","S","D"])g.append(fzEl("span","fzdl",l));
+  const g=fzEl("div","fzgrid");g.setAttribute("role","img");for(const l of ["seg","ter","qua","qui","sex","sáb","dom"])g.append(fzEl("span","fzdl",l));
   const ws=new Date();ws.setDate(ws.getDate()-dow);const wsk=dkey(ws);let lab=[];
   for(let i=0;i<28;i++){const k=dkey(d),m=fzMinutes(k),fut=k>tk;const c=fzEl("i","fzc l"+(fut?"x":m>=75?4:m>=50?3:m>=25?2:m>0?1:0));c.title=k+": "+m+" min";if(k===tk)c.classList.add("tdy");g.append(c);
     if(!fut){if(k>=wsk)week+=m;if(m>0){cur++;best=Math.max(best,cur);}else if(k!==tk)cur=0;}d.setDate(d.getDate()+1);}
