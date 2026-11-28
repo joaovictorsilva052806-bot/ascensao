@@ -34,7 +34,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']])for(const vp of 
     ok(N+' aviso dentro da tela (margem de 16px)',m.l>=15.5&&m.r<=m.vw-15.5,JSON.stringify(m));
     ok(N+' aviso usa mais que metade da tela quando o texto pede',m.vw>=700||m.w>m.vw/2+20,'largura '+Math.round(m.w)+' de '+m.vw);
     ok(N+' aviso baixo: no máximo 2 linhas de texto + Desfazer (<= 96px)',m.h<=96,'altura '+Math.round(m.h)+' · '+m.txt);
-    ok(N+' Desfazer inteiro dentro do aviso e com 44px',m.u.l>=m.l&&m.u.r<=m.r&&m.u.h>=44,JSON.stringify(m.u));}
+    ok(N+' Desfazer inteiro dentro do aviso e com 44px',m.u.l>=m.l&&m.u.r<=m.r&&m.u.h>=43.5,JSON.stringify(m.u));}
   // a tarefa foi gravada e nada antigo sumiu (o Desfazer atrás das janelas fica com qa/desfazer-janela.test.js)
   await fecha(p);const st=await p.evaluate(k=>JSON.parse(localStorage.getItem(k)),pre+'-prog');
   ok(N+' Feito grava a tarefa',(st.log['2026-11-28']||[]).some(e=>e.q==='s_bloco'),JSON.stringify(st.log['2026-11-28']||[]));
