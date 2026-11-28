@@ -15,7 +15,7 @@
 .fzrate,.fzstat{display:flex;gap:8px;flex-wrap:wrap}.fzrate button{flex:1;min-height:52px}.fzstat button{flex:1 1 calc(50% - 4px);min-height:44px}
 .fzrate button.on,.fzstat button.on{border-color:var(--accent);color:var(--accent);box-shadow:0 0 12px rgba(124,244,255,.25)}
 .fzgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:6px 0}
-.fzdl{font-family:var(--f-mono,monospace);font-size:.66rem;text-align:center;color:var(--muted)}
+.fzdl{font-family:var(--f-mono,monospace);font-size:.75rem;white-space:nowrap;text-align:center;color:var(--muted)}
 .fzc{display:block;aspect-ratio:1;border-radius:4px;background:rgba(124,244,255,.06);border:1px solid rgba(124,244,255,.12)}
 .fzc.l1{background:rgba(124,244,255,.22)}.fzc.l2{background:rgba(124,244,255,.42)}.fzc.l3{background:rgba(124,244,255,.65)}.fzc.l4{background:var(--accent);box-shadow:0 0 8px rgba(124,244,255,.5)}
 .fzc.lx{opacity:.25}.fzc.tdy{outline:2px solid var(--gold);outline-offset:1px}
