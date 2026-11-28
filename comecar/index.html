@@ -7685,7 +7685,7 @@ function orGive(key,v,why){const x=orX();if(x.got[key])return 0;const tk=todayKe
   save();orFx(g,why);return g;}
 function orSpend(id,cost,why){const x=orX();if(orBal()<cost)return false;prog.ouro=orBal()-cost;if(OR_SHOP.some(it=>it.id===id))x.buy[id]=todayKey();x.h.unshift({d:todayKey(),v:-cost,w:String(why||"").slice(0,40)});x.h=x.h.slice(0,30);save();return true;}
 // moedinha que sobe da pílula (sem movimento com reduce-motion: só o texto)
-function orFx(g,why){orPill();const p=$("ouroPill");try{haptic([10,30,10]);}catch(e){}
+function orFx(g,why){orPill();orPanelSync();const p=$("ouroPill");try{haptic([10,30,10]);}catch(e){}
   let f=$("orFx");if(!f){f=orEl("div","orfx");f.id="orFx";f.setAttribute("role","status");f.setAttribute("aria-live","polite");document.body.append(f);}
   f.textContent="+"+g+" 🪙 Ouro"+(why?" · "+why:"");f.classList.remove("on");void f.offsetWidth;f.classList.add("on");clearTimeout(orFx._t);orFx._t=setTimeout(()=>f.classList.remove("on"),2600);
   if(p&&orMotion()){p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump");}}
@@ -7767,6 +7767,9 @@ function orPanel(){let p=$("orPanel");const anchor=$("bxCol")||document.querySel
   (typeof bxHead==="function"?bxHead:(p,t,m)=>{p.textContent="";const hd=orEl("div","qhead");hd.append(orEl("h2",null,t),orEl("span","sm mono",m));p.append(hd);})(p,"🪙 Ouro e Loja",orBal()+" de Ouro");
   p.append(orEl("div","sm muted","Dia completo +"+OR_G.dia+" · semana sem quebrar +"+OR_G.sem+" · chefão +"+OR_G.tb+". Teto de "+OR_CAP+" por dia."));
   p.append(orBtn("go","Abrir a loja",orOpen,"orOpenP"));p.append(orEl("div","sm muted orlaw",OR_LAW));}
+// saldo mudou fora do render (Ouro do dia, moedas do Baú viradas em Ouro): o painel acompanha a pílula na hora
+// (QA 28/11 19h23: pílula "🪙 1" e painel "0 de Ouro" até recarregar)
+function orPanelSync(){try{if($("orPanel"))orPanel();}catch(e){}}
 // ---------- Desafio Forja 30 ----------
 function f30St(){let f=prog.f30;if(!f||typeof f!=="object"||Array.isArray(f))f=prog.f30={};f.d=orObj(f.d);if(!Array.isArray(f.res))f.res=[];if(!Array.isArray(f.hall))f.hall=[];return f;}
 function f30Kid(){try{return typeof muKid==="function"&&muKid();}catch(e){return false;}}
@@ -7901,7 +7904,7 @@ const OR_BK="asc-u-prog-preouro";
 function orMerged(){const m=orX().mig;return !!(m&&typeof m==="object"&&!m.off);}
 function orMerge(){if(!orReady())return;const x=orX();if(x.mig)return;let c=0;try{c=Math.max(0,coinsEarned()-rpgState().spent);}catch(e){return;}
   try{localStorage.setItem(OR_BK,JSON.stringify(prog));if(!localStorage.getItem(OR_BK))return;}catch(e){return;}
-  x.mig={d:todayKey(),c};if(c>0){prog.ouro=orBal()+c;x.h.unshift({d:todayKey(),v:c,w:"Moedas do Baú viraram Ouro"});x.h=x.h.slice(0,30);}save();orChest();orPill();
+  x.mig={d:todayKey(),c};if(c>0){prog.ouro=orBal()+c;x.h.unshift({d:todayKey(),v:c,w:"Moedas do Baú viraram Ouro"});x.h=x.h.slice(0,30);}save();orChest();orPill();orPanelSync();
   // como a tela de Novidades (tools/versao.js): não abre em navegador automatizado, para não travar os testes da qa/
   // perfil novo (criado hoje ou ontem) nunca viu moedas: migra calado (QA 60 s, 28/11: "Suas 1 moedas…" no 1º minuto)
   let novo=false;try{const sd=cfg&&cfg.startDate;novo=!sd||(new Date(todayKey()+"T12:00")-new Date(sd+"T12:00"))/864e5<=1;}catch(e){}
