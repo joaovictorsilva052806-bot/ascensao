@@ -35,6 +35,11 @@ const TP_L=[
   s:["Abrir \"Convide e ganhe\" no app e ler quanto paga, a regra e o prazo.",
      "Listar até 3 pessoas que vendem e precisam de maquininha (comércio, autônomo, personal).",
      "Mandar o link no WhatsApp, uma pessoa por vez, explicando o benefício dela."]},
+ {id:"pinion",tier:"c",t:"🛒 Missões no mercado e pesquisas (PiniOn)",pay:"Valor de cada missão aparece no app antes de aceitar: pesquisa, foto de gôndola ou preço, cliente oculto.",when:"⏳ Cai no saldo do app depois que a resposta é aprovada; saque por Pix a partir do mínimo do app.",
+  warn:TP_WJOB+" Foto só da gôndola e do preço: sem rosto de ninguém. Missão na rua, só em lugar movimentado e de dia.",links:[["PiniOn","https://pinion.app/"]],
+  s:["Baixar o PiniOn pela loja oficial e completar o perfil.",
+     "Fazer 1 pesquisa no app e 1 missão perto de você (mercado ou farmácia), se aparecer.",
+     "Resposta aprovada: ver o saldo e sacar por Pix quando chegar no mínimo."]},
  {id:"prolific",ja:"Já tem conta? Ative as notificações de estudo: as vagas somem em minutos.",tier:"r",t:"🔬 Pesquisas acadêmicas (Prolific)",pay:"Estudos pagos em libra ou dólar. Saque a partir de £6 / US$ 6.",when:"⏳ Depois de aprovado, saque no PayPal no mesmo dia (os 4 primeiros têm 72 h de espera). Pode ter fila para entrar.",
   warn:"Precisa de PayPal e de verificação de identidade. Responda com atenção: resposta apressada é rejeitada e não paga.",links:[["Prolific","https://www.prolific.com/"]],
   s:["Criar a conta de participante e fazer a verificação de identidade.",
@@ -109,7 +114,17 @@ const TP_L=[
   warn:"Só envie o que é seu, sem rosto de outra pessoa sem autorização e sem marca famosa. Conteúdo de IA sempre rotulado.",links:[["Adobe Stock","https://contributor.stock.adobe.com/"],["Shutterstock","https://submit.shutterstock.com/"]],
   s:["Criar a conta de colaborador.",
      "Enviar 10 fotos ou vídeos seus, com título e palavras-chave em inglês.",
-     "Aprovados: acompanhar as vendas no painel."]}];
+     "Aprovados: acompanhar as vendas no painel."]},
+ {id:"pet",tier:"r",t:"🐶 Passear ou hospedar pets (DogHero)",pay:"Você define o preço do passeio ou da diária. A plataforma cuida da cobrança do tutor.",when:"⏳ Depois do serviço concluído, pelo app. Aprovação do perfil leva até 7 dias.",
+  warn:TP_WJOB+" Só aceite pet que você dá conta. Passeio de dia e em lugar movimentado.",links:[["DogHero","https://www.doghero.com.br/seja-heroi-doghero"]],
+  s:["Criar o perfil de herói com fotos suas e do espaço, e fazer o teste.",
+     "Aprovado: abrir 2 horários de passeio na semana.",
+     "Fazer o 1º passeio, pedir avaliação ao tutor e ver o pagamento no app."]},
+ {id:"aula",tier:"l",t:"📚 Dar aula particular (Superprof)",pay:"Você define o preço da hora/aula. O site diz que não cobra comissão sobre o que o aluno paga.",when:"💸 O aluno paga você pela aula, do jeito que vocês combinarem.",
+  warn:TP_WJOB+" 1ª aula em lugar público ou online. Plano pago do site é opcional: não precisa para começar.",links:[["Superprof","https://www.superprof.com.br/dar-aulas-particulares/"]],
+  s:["Criar o anúncio grátis com 1 matéria que você domina (escola, idioma, música, programa).",
+     "Pôr preço, foto e um texto curto de como é a sua aula.",
+     "Responder os alunos rápido, dar a 1ª aula e receber."]}];
 // ---- missões de parceiros (JSON) ----
 const TP_PK=(location.pathname.indexOf("/comecar/")>=0?"asc-u":"ascensao")+"-lend-cfg";
 let TP_PL=null,tpPTry=0;

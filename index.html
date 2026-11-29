@@ -1344,6 +1344,7 @@ body.insm{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.smsheet{backdrop-filter:none}}
 /* recompensa (atributo, nível, conquista) sempre por cima do Sistema: o jogador vê o prêmio, toca em Aceitar e volta para a missão */
 body.insm .sysmodal:not([hidden]),body.insm .levelup:not([hidden]){z-index:90}
+.sminv{min-height:48px;width:100%;margin-top:8px}
 /* ---- Foco com mais utilidade (tools/foco2.js) ---- */
 .fzbox{display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
 .fzmis{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:60px;padding:10px 14px;text-align:left;width:100%}
@@ -6621,7 +6622,10 @@ function smShow(){clearInterval(smIv);const s=smSt();
     const no=smEl("button","link","Agora não");no.type="button";no.onclick=()=>{s.recArm="";save();smMission(q);};c.append(no);go.focus();return;}
   if(!q){const c=smShell("MISSÕES");const left=todaysQuests().filter(x=>!smDone(x));
     c.append(smEl("h3","smh",left.length?"Nada liberado agora.":"Tudo feito hoje."),smEl("p","sm",left.length?"As que faltam liberam mais tarde ou estão adiadas. Descanse sem culpa.":"O Sistema reconhece. Amanhã tem mais."));
-    const ok=smEl("button","go smgo","Ver a lista");ok.type="button";ok.onclick=smClose;c.append(ok);ok.focus();return;}
+    const ok=smEl("button","go smgo","Ver a lista");ok.type="button";ok.onclick=smClose;c.append(ok);
+    // dia completo = melhor hora para trazer alguém (nunca envia sozinho: abre o compartilhar do celular, tools/card.js)
+    if(!left.length&&smInvOk()){const iv=smEl("button","ghost sminv","📨 Chamar 1 amigo para jogar junto");iv.type="button";iv.onclick=()=>{smClose();try{cdInvite();}catch(e){}};c.append(iv);}
+    ok.focus();return;}
   smMission(q);}
 function smMission(q,rec){const c=smShell(rec?"MISSÃO DE RECUPERAÇÃO":q.main?"MISSÃO PRINCIPAL":"MISSÃO");const e=smEnergy();
   c.append(smEl("h3","smh",smName(q)));
@@ -6671,12 +6675,14 @@ function smEmb(q,s,tk){
   if(q&&!e&&(prog.log[tk]||[]).some(x=>x.q==="smb:"+q.id)){prog.log[tk]=(prog.log[tk]||[]).filter(x=>x.q!=="smb:"+q.id);save();render();}
   // recuperação armada: o 1º mínimo/feito do dia salva a sequência
   if(e&&s.recArm===tk&&!smRecDone()){s.recArm="";smRecClaim();}}catch(err){}return r;};}
+function smInvOk(){return typeof cdInvite==="function"&&!(typeof tmKid==="function"&&tmKid());}
+function smAllDone(){try{const t=todaysQuests();return t.length>0&&t.every(x=>smDone(x));}catch(e){return false;}}
 // ---- barra fixa em Hoje: a próxima missão sempre a 1 toque ----
 function smBar(){const qs=$("quests");if(!qs||!cfg||cfg.blank)return;const sec=qs.closest("section");if(!sec)return;let b=$("smBar");
   if(!b){b=smEl("button","smbar");b.id="smBar";b.type="button";b.onclick=()=>{smIdx=0;smShow();};sec.parentNode.insertBefore(b,sec);}
   const q=smPick();b.textContent="";b.append(smEl("span","smbt","[ SISTEMA ]"));
   if(smRecNeeded()&&!smRecDone())b.append(smEl("span","smbn","🔥 Salve sua sequência: 1 mínimo hoje"));
-  else b.append(smEl("span","smbn",q?"Próxima: "+smName(q):"Nada liberado agora"));
+  else b.append(smEl("span","smbn",q?"Próxima: "+smName(q):smAllDone()?"Tudo feito hoje ✓":"Nada liberado agora"));
   b.append(smEl("span","smbg",q?"ACEITAR ›":"›"));}
 {const _r=render;render=function(){_r.apply(this,arguments);try{smBar();}catch(e){}};}
 // ---- abre sozinho ao abrir o app (no máx. a cada 3 h, nunca por cima de outra tela) ----
@@ -8279,6 +8285,11 @@ const TP_L=[
   s:["Abrir \"Convide e ganhe\" no app e ler quanto paga, a regra e o prazo.",
      "Listar até 3 pessoas que vendem e precisam de maquininha (comércio, autônomo, personal).",
      "Mandar o link no WhatsApp, uma pessoa por vez, explicando o benefício dela."]},
+ {id:"pinion",tier:"c",t:"🛒 Missões no mercado e pesquisas (PiniOn)",pay:"Valor de cada missão aparece no app antes de aceitar: pesquisa, foto de gôndola ou preço, cliente oculto.",when:"⏳ Cai no saldo do app depois que a resposta é aprovada; saque por Pix a partir do mínimo do app.",
+  warn:TP_WJOB+" Foto só da gôndola e do preço: sem rosto de ninguém. Missão na rua, só em lugar movimentado e de dia.",links:[["PiniOn","https://pinion.app/"]],
+  s:["Baixar o PiniOn pela loja oficial e completar o perfil.",
+     "Fazer 1 pesquisa no app e 1 missão perto de você (mercado ou farmácia), se aparecer.",
+     "Resposta aprovada: ver o saldo e sacar por Pix quando chegar no mínimo."]},
  {id:"prolific",ja:"Já tem conta? Ative as notificações de estudo: as vagas somem em minutos.",tier:"r",t:"🔬 Pesquisas acadêmicas (Prolific)",pay:"Estudos pagos em libra ou dólar. Saque a partir de £6 / US$ 6.",when:"⏳ Depois de aprovado, saque no PayPal no mesmo dia (os 4 primeiros têm 72 h de espera). Pode ter fila para entrar.",
   warn:"Precisa de PayPal e de verificação de identidade. Responda com atenção: resposta apressada é rejeitada e não paga.",links:[["Prolific","https://www.prolific.com/"]],
   s:["Criar a conta de participante e fazer a verificação de identidade.",
@@ -8353,7 +8364,17 @@ const TP_L=[
   warn:"Só envie o que é seu, sem rosto de outra pessoa sem autorização e sem marca famosa. Conteúdo de IA sempre rotulado.",links:[["Adobe Stock","https://contributor.stock.adobe.com/"],["Shutterstock","https://submit.shutterstock.com/"]],
   s:["Criar a conta de colaborador.",
      "Enviar 10 fotos ou vídeos seus, com título e palavras-chave em inglês.",
-     "Aprovados: acompanhar as vendas no painel."]}];
+     "Aprovados: acompanhar as vendas no painel."]},
+ {id:"pet",tier:"r",t:"🐶 Passear ou hospedar pets (DogHero)",pay:"Você define o preço do passeio ou da diária. A plataforma cuida da cobrança do tutor.",when:"⏳ Depois do serviço concluído, pelo app. Aprovação do perfil leva até 7 dias.",
+  warn:TP_WJOB+" Só aceite pet que você dá conta. Passeio de dia e em lugar movimentado.",links:[["DogHero","https://www.doghero.com.br/seja-heroi-doghero"]],
+  s:["Criar o perfil de herói com fotos suas e do espaço, e fazer o teste.",
+     "Aprovado: abrir 2 horários de passeio na semana.",
+     "Fazer o 1º passeio, pedir avaliação ao tutor e ver o pagamento no app."]},
+ {id:"aula",tier:"l",t:"📚 Dar aula particular (Superprof)",pay:"Você define o preço da hora/aula. O site diz que não cobra comissão sobre o que o aluno paga.",when:"💸 O aluno paga você pela aula, do jeito que vocês combinarem.",
+  warn:TP_WJOB+" 1ª aula em lugar público ou online. Plano pago do site é opcional: não precisa para começar.",links:[["Superprof","https://www.superprof.com.br/dar-aulas-particulares/"]],
+  s:["Criar o anúncio grátis com 1 matéria que você domina (escola, idioma, música, programa).",
+     "Pôr preço, foto e um texto curto de como é a sua aula.",
+     "Responder os alunos rápido, dar a 1ª aula e receber."]}];
 // ---- missões de parceiros (JSON) ----
 const TP_PK=(location.pathname.indexOf("/comecar/")>=0?"asc-u":"ascensao")+"-lend-cfg";
 let TP_PL=null,tpPTry=0;
