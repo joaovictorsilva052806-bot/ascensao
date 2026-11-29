@@ -25,7 +25,9 @@ const pop=shut;
 for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route?'/comecar/':'/';
   for(const [nm,age,o] of [['até 13','kid',{}],['14-17','teen',{}],['18+ com parent','young',{tele:{parent:1}}]].concat(route?[['sem idade (/comecar/)',null,{}]]:[])){
     let {ctx,p}=await open(route,pre,CFG(age),P(),o);
-    ok(tag+' '+nm+': sem aba, sem painel e sem linha em Hoje',!(await tabOn(p))&&!(await vis(p))&&!(await p.locator('text=Tasks Lendárias').count())&&!(await p.evaluate(()=>{const l=document.getElementById('tpLine');return !!l&&!l.hidden;})));await ctx.close();}
+    // 1.2: 14-17 (e 18+ com responsável) vê a aba só com as Provas Lendárias (tools/provas.js), nunca as tasks que pagam
+    const teen=age==='teen'||!!o.tele;
+    ok(tag+' '+nm+(teen?': só as Provas, nada que paga, sem linha em Hoje':': sem aba, sem painel e sem linha em Hoje'),(teen?(await tabOn(p))&&!!(await p.locator('#tpPanel.pvsolo').count())&&!(await p.locator('#tpPanel .tpm,#tpPanel .tpwallet,#tpPanel a').count()):!(await tabOn(p))&&!(await vis(p)))&&!(await p.locator('text=Tasks Lendárias').count())&&!(await p.evaluate(()=>{const l=document.getElementById('tpLine');return !!l&&!l.hidden;})));await ctx.close();}
   // 18+ sem nenhuma missão: aba trancada, com mistério
   let {ctx,p,errs}=await open(route,pre,CFG('adult'),P({log:{}}),{tab:false});
   await p.evaluate(()=>document.querySelector('#tabbar [data-go="hoje"]').click());await p.waitForTimeout(250);

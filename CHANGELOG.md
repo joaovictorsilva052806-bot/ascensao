@@ -3,6 +3,15 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## 1.2.0: Provas Lendárias (29/11/2026, esperando o "pode publicar" do JV)
+
+### Adicionado
+- 15 Provas Lendárias na aba Lendárias, em 3 trilhas: Traço (desenho, conteúdo do ORION), Saber (estudo, do ATLAS) e Corpo (físico e hábito, do ARES). Custo zero; a prova nunca mostra rosto, corpo, documento ou endereço; o app não recebe foto nem arquivo, só marca o check.
+- 14 a 17 anos passam a ver a aba Lendárias, mas só com as Provas: nada de tasks que pagam, Carteira, Pix, saque ou link. Até 13 anos e "sem idade" no /comecar/ continuam sem a aba. 18+ vê as Provas dentro das Tasks Lendárias, que não mudaram.
+- Ouro 1 vez por prova, pelo nível (1/5 = 30, 2/5 = 50, 3/5 = 80, 4/5 = 100, 5/5 = 150), igual nas 3 trilhas (410 por trilha). Se o teto de 200 do dia não comporta o valor, a prova fica concluída e o Ouro entra inteiro no dia seguinte.
+- Desenho abre em ordem, 1 por dia. Provas por dias: 1 check-in por dia, "Desfazer hoje", e a rodada que vence recomeça sem culpa no próximo toque. Corrente Inquebrável: 5 dias de ação em cada uma das 3 semanas (2 folgas por semana). "Senti dor, parei" conta o dia e manda procurar um profissional de saúde se a dor continuar. Aviso fixo de água e lugar movimentado. Sem ranking e sem dado de saúde.
+- Só adiciona `prog.pv`. Tela de novidades da 1.2 sem nada de dinheiro. Caches `ascensao-v236` / `ascensao-u-v248`.
+
 ## Cache novo para quem pegou a versão do "+XP" (27/11/2026, dentro da 1.0)
 
 ### Corrigido

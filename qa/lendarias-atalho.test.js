@@ -1,6 +1,6 @@
 // Atalho até o que paga: quem chega pelo "missões que pagam" (18+) vê no cofre trancado das Lendárias
 // que 1 desafio relâmpago já abre, toca "⚡ Abrir agora", conclui o desafio e as Lendárias abrem com aviso.
-// 14-17 não vê Lendárias. Rode com: python3 -m http.server 8000 & node qa/lendarias-atalho.test.js
+// 14-17 não vê as Tasks que pagam (só as Provas Lendárias, 1.2). Rode com: python3 -m http.server 8000 & node qa/lendarias-atalho.test.js
 const {chromium}=require('playwright');const U='http://localhost:8000/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 async function close(p){for(let i=0;i<6;i++){const n=await p.evaluate(()=>{let c=0;for(const m of document.querySelectorAll('.sysmodal,#levelup')){if(m.hidden||!m.getClientRects().length)continue;const bs=[...m.querySelectorAll('button')].filter(b=>b.getClientRects().length);const b=bs.find(b=>/^(Agora não|Depois|Fechar|Continuar|Entendi|OK|Pular|Não, obrigado)$/.test(b.textContent.trim()))||bs[bs.length-1];if(b){b.click();c++;}}return c;});if(!n)break;await p.clock.runFor(400);}}
@@ -15,7 +15,7 @@ await p.click(`#q_age button:nth-child(${age})`);await p.clock.runFor(300);
 if(await p.locator('#q_occ button').count())await p.click('#q_occ button:nth-child(3)');await p.clock.runFor(300);
 for(let i=0;i<6&&!(await p.locator('#q_done:visible').count());i++){const s=p.locator('button:visible',{hasText:/Pular|Continuar|Sim/});if(await s.count())await s.first().click();await p.clock.runFor(300);}
 await p.click('#q_done');await p.clock.runFor(1500);await close(p);
-if(tag==='14-17'){const v=await p.evaluate(()=>{const l=document.getElementById('tpLine');const t=document.getElementById('tpPanel');return !!(l&&!l.hidden)||!!(t&&!t.hidden);});ok(tag+': sem Lendárias',!v);ok(tag+': sem erro de JS',!errs.length,errs.join(' | '));await ctx.close();continue;}
+if(tag==='14-17'){const v=await p.evaluate(()=>{const l=document.getElementById('tpLine');const t=document.getElementById('tpPanel');return !!(l&&!l.hidden)||!!(t&&!t.hidden&&(!t.classList.contains('pvsolo')||t.querySelector('.tpm,.tpwallet,a,.tpzap')||/pagam|R\$|Pix/.test(t.textContent)));});ok(tag+': sem Tasks que pagam (só as Provas 14+)',!v);ok(tag+': sem erro de JS',!errs.length,errs.join(' | '));await ctx.close();continue;}
 const line=await p.evaluate(()=>{const l=document.getElementById('tpLine');return l&&!l.hidden?l.textContent:'';});
 ok(tag+': linha trancada em Hoje diz que 1 desafio relâmpago já vale',/Um desafio relâmpago já vale/.test(line),line);
 await p.locator('#tpLine button').click();await p.clock.runFor(400);

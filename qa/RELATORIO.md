@@ -1,5 +1,12 @@
 # Relatório de QA (ATENA)
 
+## 29/11/2026 · Versão 1.2: 15 Provas Lendárias (desenho, estudo, corpo) · PR rascunho
+
+- Pedido da EVA (#22, 7257764084 e 7257768104): 15 tasks dos agentes, 14+, custo zero, prova sem rosto nem documento. Entraram como "Provas Lendárias" (tools/provas.*), em 3 trilhas, dentro da aba Lendárias.
+- Idade: 14-17 (e 18+ com responsável ou na espera de 7 dias) vê a aba só com as Provas, sem dinheiro, Carteira, Pix, link ou linha em Hoje. Até 13, "sem idade" no /comecar/ e faixa desconhecida: sem aba. 18+: Provas abaixo das Tasks Lendárias, que não mudaram.
+- Ouro calibrado por nível (30/50/80/100/150), igual nas 3 trilhas; nunca cortado pelo teto do dia (espera o dia seguinte inteiro). Só adiciona `prog.pv`.
+- `qa/provas.test.js` novo (64 checagens, raiz e /comecar/); `qa/tasks.test.js` e `qa/lendarias-atalho.test.js` ajustados à regra nova (14-17 vê só as Provas); `qa/novidades.test.js` espera 1.2.0. Caches `ascensao-v236` / `ascensao-u-v248`.
+
 ## 28/11/2026 · Missões de parceiros dentro das Tasks Lendárias (fim da duplicação do #189 com o #191)
 
 - Pedido da EVA (#22, 7230140007): a lista do `missoes-lendarias.json` entra no `TP_L` de `tools/tasks.js` (mesmo cartão, trava `ad18()`, cofre e "Cashback não dá Ouro"). Sai `tools/lendaria.*` e a 2ª chamada em Hoje. Sem o JSON, fica a lista fixa.

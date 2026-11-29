@@ -210,7 +210,9 @@ rep('</style></head>',R('renda.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('idade.js')+R('renda.js')+'\nlet saveTimer=null, SYNC="";')
 # Tasks que pagam 18+ na aba Foco (tools/tasks.*): só adiciona prog.tp; Carteira real fica fora do prog, só no aparelho
 rep('</style></head>',R('tasks.css')+'</style></head>')
-rep('\nlet saveTimer=null, SYNC="";','\n'+R('tasks.js')+'\nlet saveTimer=null, SYNC="";')
+rep('</style></head>',R('provas.css')+'</style></head>')
+# Provas Lendárias 14+ (tools/provas.*, versão 1.2): 15 provas de desenho, estudo e corpo, Ouro 1x; só adiciona prog.pv
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('tasks.js')+R('provas.js')+'\nlet saveTimer=null, SYNC="";')
 # código curto da Guilda: "Entrar numa Guilda" com 8 letras, sem mandar o código para a planilha (tools/codigo.*)
 rep('</style></head>',R('codigo.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('codigo.js')+'\nlet saveTimer=null, SYNC="";')
