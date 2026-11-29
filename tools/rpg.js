@@ -53,9 +53,13 @@ function rpgTip(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYea
 let sysQ=[];function sysPop(tag,title,text,cb,lbl){sysQ.push([tag,title,text,cb,lbl]);if(sysQ.length===1)sysNext();}
 let sysShown=null;function sysNext(){if(!sysQ.length||(sysShown&&sysShown.isConnected))return;
   // uma janela por vez: espera o criador de avatar fechar (ele abre sozinho no 1º acesso)
-  if(document.querySelector(".avmk")||(()=>{const r=document.getElementById("fzRef");return r&&!r.hidden&&r.getClientRects().length;})()){clearTimeout(sysNext._t);sysNext._t=setTimeout(sysNext,1000);return;}const [tag,title,text,cb,lbl]=sysQ[0];const m=document.createElement("div");m.className="sysmodal";m.setAttribute("role","dialog");sysShown=m;
+  if(document.querySelector(".avmk")||(()=>{const r=document.getElementById("fzRef");return r&&!r.hidden&&r.getClientRects().length;})()){clearTimeout(sysNext._t);sysNext._t=setTimeout(sysNext,1000);return;}// uma janela por vez também com o LEVEL UP: a mensagem do Sistema (a causa: "Tempo cumprido", "Masmorra vencida")
+  // vem primeiro e o LEVEL UP (a comemoração) volta logo depois. Antes as duas abriam uma por cima da outra (2 "Continuar")
+  // e a do Sistema roubava o toque do Continuar do LEVEL UP.
+  const lu=document.getElementById("levelup");if(lu&&!lu.hidden){lu.hidden=true;sysNext._lu=1;}
+  const [tag,title,text,cb,lbl]=sysQ[0];const m=document.createElement("div");m.className="sysmodal";m.setAttribute("role","dialog");sysShown=m;
   const c=document.createElement("div");c.className="card";const a=document.createElement("div");a.className="tag";a.textContent="[ SISTEMA ] "+tag;const h=document.createElement("h3");h.textContent=title;const p=document.createElement("p");p.className="sm";p.textContent=text;p.id="sysP"+(sysNext._n=(sysNext._n||0)+1);m.setAttribute("aria-describedby",p.id);
-  const b=document.createElement("button");b.className="go";b.type="button";b.textContent=lbl||"Aceitar";b.addEventListener("click",()=>{if(!m.isConnected)return;m.remove();sysQ.shift();if(cb)try{cb();}catch(e){}if(sysQ.length)sysNext();else setTimeout(render,50);});c.append(a,h,p,b);m.append(c);
+  const b=document.createElement("button");b.className="go";b.type="button";b.textContent=lbl||"Aceitar";b.addEventListener("click",()=>{if(!m.isConnected)return;m.remove();sysQ.shift();if(cb)try{cb();}catch(e){}if(sysQ.length)sysNext();else{if(sysNext._lu){sysNext._lu=0;const l=document.getElementById("levelup");if(l)l.hidden=false;}setTimeout(render,50);}});c.append(a,h,p,b);m.append(c);
   // Esc faz o mesmo que o botão (é a única saída da janela); o foco já está dentro dela (tools/dialogo.js)
   m.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.repeat){e.preventDefault();e.stopPropagation();b.click();}});
   document.body.append(m);try{const ua=navigator.userActivation;if(navigator.vibrate&&(!ua||ua.hasBeenActive))navigator.vibrate([10,30,10]);}catch(e){}}

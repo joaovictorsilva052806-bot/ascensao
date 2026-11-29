@@ -41,7 +41,8 @@ for(const [nome,dev] of [['iPhone',devices['iPhone 13']],['Android',devices['Pix
   // fim do bloco: relatório
   await p.clock.runFor(21*60000);await p.waitForTimeout(1500);await p.clock.runFor(2000);await p.waitForTimeout(300);
   // avisos do fim do bloco (tempo cumprido, atributo, marco) vêm antes; o usuário aceita cada um e só então chega o relatório
-  let avisos=0;for(let i=0;i<8;i++){const ix=await p.evaluate(()=>[...document.querySelectorAll('.sysmodal:not([hidden]) button.go,.levelup:not([hidden]) button')].findIndex(b=>{if(!b.getClientRects().length)return false;const r=b.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return h&&(h===b||b.contains(h));}));
+  // (desde 29/11 o LEVEL UP também entra na fila, uma janela por vez: cada janela nova gasta 1 volta com a entrada animada, daí 16)
+  let avisos=0;for(let i=0;i<16;i++){const ix=await p.evaluate(()=>[...document.querySelectorAll('.sysmodal:not([hidden]) button.go,.levelup:not([hidden]) button')].findIndex(b=>{if(!b.getClientRects().length)return false;const r=b.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return h&&(h===b||b.contains(h));}));
     if(ix<0){if(await p.isVisible('#fzRef'))break;await p.clock.runFor(700);await p.waitForTimeout(120);continue;}
     ok(nome+': relatório espera o aviso '+(avisos+1),!(await p.isVisible('#fzRef')));avisos++;
     await p.locator('.sysmodal:not([hidden]) button.go,.levelup:not([hidden]) button').nth(ix).click();await p.clock.runFor(700);await p.waitForTimeout(120);}
