@@ -211,6 +211,8 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('idade.js')+R('renda.js')+'\nlet sav
 # Tasks que pagam 18+ na aba Foco (tools/tasks.*): só adiciona prog.tp; Carteira real fica fora do prog, só no aparelho
 rep('</style></head>',R('tasks.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('tasks.js')+'\nlet saveTimer=null, SYNC="";')
+# Lendárias: foco e lugar na tela preservados quando a aba se redesenha (tools/tpfoco.js): só tela
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('tpfoco.js')+'\nlet saveTimer=null, SYNC="";')
 # código curto da Guilda: "Entrar numa Guilda" com 8 letras, sem mandar o código para a planilha (tools/codigo.*)
 rep('</style></head>',R('codigo.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('codigo.js')+'\nlet saveTimer=null, SYNC="";')
