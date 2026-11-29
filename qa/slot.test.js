@@ -69,7 +69,7 @@ for(const [nome,dev,rm] of [['iPhone',devices['iPhone 13'],false],['Android',dev
   ok(nome+' acorda 10h: sem erro de console',!errs.length,errs.join(' | '));await c.close();}
  // editar: escolher o período grava `slot` sem apagar nada; "Automático" tira o campo
  {let {c,p,errs}=await abre(b,dev,rm,'/comecar/','asc-u','07:10');
-  const maisEd=()=>p.evaluate(()=>{document.querySelector('nav button[data-go="mais"]').click();const h=document.querySelector('#edPanel .fhd');if(h&&h.getAttribute('aria-expanded')==='false')h.click();});
+  const maisEd=()=>p.evaluate(()=>{document.querySelector('nav button[data-go="mais"]').click();const h=document.querySelector('#edPanel .fhd');/* desde 29/11 o aria-expanded fica no h2 (o cabeçalho tem o + Nova dentro): olha o painel */if(h&&!document.getElementById('edPanel').classList.contains('open'))h.click();});
   await maisEd();await p.waitForTimeout(250);
   const it=p.locator('#edList button',{hasText:'Tarefa antiga sem gatilho'}).first();await it.scrollIntoViewIfNeeded();await it.click();
   const bt=await p.evaluate(()=>[...document.querySelectorAll('#edSlot button')].map(b=>[b.textContent,b.getAttribute('aria-pressed'),Math.round(b.getBoundingClientRect().height)]));
