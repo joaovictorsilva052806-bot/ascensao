@@ -59,6 +59,10 @@ body:not([data-tab=lenda]) .wrap>section[data-tab=lenda]{display:none}
 .tpvault .tpq{font-weight:700;margin:0}
 .tpreq{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px;text-align:left}
 .tpreq .ok{color:var(--good,#5be38f)}
+.tpreq li{display:flex;align-items:baseline;gap:8px}
+.tpreq .tpmk{flex:none;width:1em;text-align:center;font-weight:700}
+.tpreq .tpfalta .tpmk{width:.7em;height:.7em;border:2px solid currentColor;border-radius:50%;opacity:.8;align-self:center}
+.tpreq .tpsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .tpvault .go{min-height:44px;padding:0 18px}
 .tpwlock{color:var(--muted)}
 .tpline{border-color:color-mix(in srgb,#f5c542 50%,var(--line))}
