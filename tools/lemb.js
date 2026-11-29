@@ -68,6 +68,9 @@
     const ds=Object.keys(log).filter(k=>k<=tk&&(log[k]||[]).some(e=>real(k,e))).sort();
     return ds[ds.length-1]===tk?ds.length:0;}
   const busy=()=>{let q=0;try{q=sysQ.length;}catch(e){}const b=document.body.classList;if(q>0||b.contains("inmission")||b.contains("inroom")||b.contains("infz")||document.getElementById("lembOffer"))return true;
+    // "Desfazer" no aviso (tools/noite.js, 5 s depois de concluir): a oferta espera ele acabar. Antes abria por cima e o toque
+    // de quem ia desfazer caía no fundo da oferta, que conta como "Agora não" (revisão horária 28/11 20h23).
+    const tt=document.getElementById("toast");if(tt&&!tt.hidden&&tt.querySelector(".ntundo"))return true;
     // qualquer janela aberta (Sistema, level-up, relatório do foco, folhas): espera
     return [...document.querySelectorAll(".sysmodal:not([hidden]),#levelup:not([hidden]),[aria-modal='true']:not([hidden]),#fzRef:not([hidden])")].some(m=>m.getClientRects().length);};
   let tries=0,tmr=0,calm=0; // calm: a tela precisa ficar livre por 2 checagens seguidas (o baú do dia abre logo depois da fila do Sistema)
