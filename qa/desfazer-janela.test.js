@@ -20,8 +20,10 @@ async function joga(b,rm){const tag=rm?'reduce-motion':'390px';
   await p.click('#q_done');await p.waitForTimeout(1500);
   const sug=p.locator('#clsSug');if(await sug.count())await sug.click();await p.waitForTimeout(500);
   for(let i=0;i<6;i++){const g=p.locator('.sysmodal button.go:visible');if(!(await g.count()))break;await g.first().dispatchEvent('click');await p.waitForTimeout(400);}
-  await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('asc-u-prog'));s.campoVelho='fica';localStorage.setItem('asc-u-prog',JSON.stringify(s));});
-  await p.reload();await p.waitForTimeout(1200);await fecha(p);
+  // com o app aberto, um save pendente pode regravar o progresso sem o campo: grava, recarrega e confere (até 4x)
+  for(let i=0;i<4;i++){await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('asc-u-prog'));s.campoVelho='fica';localStorage.setItem('asc-u-prog',JSON.stringify(s));});
+    await p.reload();await p.waitForTimeout(1200);await fecha(p);
+    if(await p.evaluate(()=>JSON.parse(localStorage.getItem('asc-u-prog')).campoVelho==='fica'))break;}
   const qid=await p.locator('#quests .msgo:not([disabled])').first().evaluate(e=>e.closest('.quest[data-q]').dataset.q);
   await p.locator('#quests .msgo:not([disabled])').first().click();await p.waitForTimeout(400);
   await p.locator('#msSheet .msend button.go').first().click();
