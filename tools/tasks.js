@@ -142,6 +142,10 @@ function tpDone(){const r=tpSt();return TP_L.filter(T=>r[T.id].f).length;}
 // a aba abre na 1ª missão concluída (qualquer dia); conquistas automáticas e check-in não contam
 function tpMission(){try{for(const k in prog.log)if((prog.log[k]||[]).some(e=>e&&!/^(ach|checkin):/.test(String(e.q))&&e.kind!=="checkin"))return true;}catch(e){}return false;}
 function tpOpenTab(){return tpOn()&&tpMission();}
+// desafio relâmpago de hoje ainda não feito (o mais rápido que abre as Lendárias)
+function tpZap(){try{if(typeof zapToday!=="function")return null;const w=z=>z.s||(z.n===1?20:z.n*(/página/.test(z.u||"")?60:4));return zapToday().filter(z=>!zapDone(z.id)).sort((a,b)=>w(a)-w(b))[0]||null;}catch(e){return null;}}
+// o momento em que as Lendárias abrem: avisa uma vez (só quando muda na hora, não ao abrir o app)
+let tpWasOpen;function tpUnlockCheck(){const o=tpOpenTab();if(tpWasOpen===false&&o)setTimeout(()=>toast("⚜️ Tasks Lendárias abertas. Veja o que paga na aba Lendárias."),900);tpWasOpen=o;}
 function tpWal(){return !!prog.tpwal;}
 function tpVis(){return Math.min(TP_L.length,TP_SHOW+tpDone());}
 // Carteira real: só no aparelho, fora do prog
@@ -235,8 +239,10 @@ function tpRender(keepW){try{tpTab();}catch(e){}let p=$("tpPanel");if(!tpOn()){i
   if(!tpOpenTab()){p.classList.add("tplock");
     hd.append(tpEl("h2",null,"⚜️ Tasks Lendárias"),tpEl("span","sm mono","🔒"));
     const v=tpEl("div","tpvault");v.append(tpEl("div","tpsig","🔒"),tpEl("p","tpq","O Sistema guarda tarefas que pagam de verdade."),tpEl("p","sm muted","Só se revelam para quem já provou constância."));
-    const ul=tpEl("ul","tpreq");ul.append(tpEl("li","ok","✓ 18+ confirmado"),tpEl("li",null,"○ Conclua 1 missão de hoje"));v.append(ul);
-    const go=tpEl("button","go","Ir para as missões de hoje");go.type="button";go.addEventListener("click",()=>goTab("hoje"));v.append(go);p.append(v);return;}
+    const ul=tpEl("ul","tpreq");ul.append(tpEl("li","ok","✓ 18+ confirmado"),tpEl("li",null,"○ Conclua 1 missão de hoje (um desafio relâmpago já vale)"));v.append(ul);
+    // caminho mais curto até o que paga: 1 desafio relâmpago (tools/zap.js) já conta como missão (tpMission)
+    const z=tpZap();if(z){const q=tpEl("button","go tpzap","⚡ Abrir agora: "+z.t);q.type="button";q.addEventListener("click",()=>{goTab("hoje");zapOpen(z);});v.append(q);}
+    const go=tpEl("button",z?"ghost":"go","Ir para as missões de hoje");go.type="button";go.addEventListener("click",()=>goTab("hoje"));v.append(go);p.append(v);return;}
   p.classList.remove("tplock");
   const dn=tpDone(),vis=tpVis();
   hd.append(tpEl("h2",null,"⚜️ Tasks Lendárias"),tpEl("span","sm mono",dn+" concluídas · "+vis+"/"+TP_L.length+" reveladas"));
@@ -263,7 +269,7 @@ function tpLine(){let l=$("tpLine");if(!tpOn()){if(l)l.hidden=true;return;}
   if(!l){const q=$("quests")&&$("quests").closest("section");if(!q)return;l=tpEl("section","panel tpline");l.id="tpLine";l.dataset.tab="hoje";
     q.after(l);} // logo abaixo das missões (tools/heroi.js HR_AFTER mantém aqui)
   l.hidden=false;l.textContent="";l.classList.toggle("tplock",!open);const b=tpEl("button","tplbtn");b.type="button";
-  if(!open){b.append(tpEl("span","tplk","⚜️ TASKS LENDÁRIAS · ???"),tpEl("span","tplx","Falta 1 missão para abrir. Tarefas que pagam de verdade."),tpEl("span","tplgo","🔒 1"));
+  if(!open){b.append(tpEl("span","tplk","⚜️ TASKS LENDÁRIAS · ???"),tpEl("span","tplx","Falta 1 missão para abrir. Um desafio relâmpago já vale."),tpEl("span","tplgo","🔒 1"));
     b.setAttribute("aria-label","Tasks Lendárias, trancadas: falta 1 missão para abrir");b.addEventListener("click",()=>tpGo(null));}
   else{b.append(tpEl("span","tplk","⚜️ Task "+TP_TIER[nx.T.tier][0]+" · "+tpName(nx.T)+" · passo "+(nx.i+1)+" de "+nx.T.s.length),tpEl("span","tplx",nx.T.s[nx.i]),tpEl("span","tplgo","Abrir ›"));
     b.setAttribute("aria-label","Abrir a task "+tpName(nx.T)+": passo "+(nx.i+1)+" de "+nx.T.s.length);b.addEventListener("click",()=>tpGo(nx.T.id));}
@@ -272,5 +278,5 @@ function tpLine(){let l=$("tpLine");if(!tpOn()){if(l)l.hidden=true;return;}
 function tpFresh(){try{const f=!!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length)&&!tpMission();document.body.classList.toggle("asc-fresh",f);
   // 1ª tela enxuta no dia 1 (tools/tasks.css): mesma regra do "dia 1 calmo" (tools/rpg.js)
   const d1=f&&typeof ascQuietD1==="function"&&ascQuietD1();document.body.classList.toggle("asc-d1",d1);document.body.classList.toggle("asc-d1nc",d1&&!rpgState().cls);}catch(e){}}
-{const _r=render;render=function(){_r.apply(this,arguments);try{tpRender();}catch(e){}try{tpLine();}catch(e){}tpFresh();};}
+{const _r=render;render=function(){_r.apply(this,arguments);try{tpRender();}catch(e){}try{tpLine();}catch(e){}try{tpUnlockCheck();}catch(e){}tpFresh();};}
 setTimeout(()=>{try{tpRender();}catch(e){}try{tpLine();}catch(e){}},70);
