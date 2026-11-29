@@ -29,3 +29,7 @@
 body[data-tab=foco] #focusPanel.panel{margin-top:0}
 /* aviso que chegar com o relatório aberto fica por cima dele */
 body.infz .sysmodal:not([hidden]),body.infz .levelup:not([hidden]){z-index:90}
+/* 29/11: campo de anotar distração nunca corta o exemplo nem fica espremido no celular estreito: abaixo de ~220px o botão desce para a linha de baixo e ocupa a largura toda */
+.fzpf,.fzpark .add{flex-wrap:wrap}
+.fzpf input,.fzpark .add input{flex:999 1 220px;box-sizing:border-box}
+.fzpf button,.fzpark .add button{flex:1 0 auto;min-height:44px}

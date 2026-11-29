@@ -1367,6 +1367,10 @@ body.insm .sysmodal:not([hidden]),body.insm .levelup:not([hidden]){z-index:90}
 body[data-tab=foco] #focusPanel.panel{margin-top:0}
 /* aviso que chegar com o relatório aberto fica por cima dele */
 body.infz .sysmodal:not([hidden]),body.infz .levelup:not([hidden]){z-index:90}
+/* 29/11: campo de anotar distração nunca corta o exemplo nem fica espremido no celular estreito: abaixo de ~220px o botão desce para a linha de baixo e ocupa a largura toda */
+.fzpf,.fzpark .add{flex-wrap:wrap}
+.fzpf input,.fzpark .add input{flex:999 1 220px;box-sizing:border-box}
+.fzpf button,.fzpark .add button{flex:1 0 auto;min-height:44px}
 /* ---- Forja: treino em casa (tools/forja.*) ---- */
 .fjhome{border-color:var(--gold)}
 .fjhome .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -6670,7 +6674,7 @@ function fzRoom(){const fr=$("froom");if(!fr)return;let bar=$("fzBar");
   if(!bar){bar=fzEl("div","fzbar");bar.id="fzBar";bar.setAttribute("aria-hidden","true");bar.append(fzEl("i"));const t=$("froomT");t.after(bar);
     const pk=fzEl("button","ghost fzpk","💭 Anotar distração");pk.type="button";pk.id="fzPk";pk.onclick=()=>fzParkOpen(true);
     const row=fr.querySelector(".froom-row");if(row)row.after(pk);else fr.querySelector(".froom-in").append(pk);
-    const f=fzEl("form","fzpf");f.id="fzPf";f.hidden=true;const i=fzEl("input");i.id="fzPi";i.maxLength=120;i.autocomplete="off";i.placeholder="Ex.: responder o Lucas, pesquisar tênis";i.setAttribute("aria-label","Distração para depois");
+    const f=fzEl("form","fzpf");f.id="fzPf";f.hidden=true;const i=fzEl("input");i.id="fzPi";i.maxLength=120;i.autocomplete="off";i.placeholder="Ex.: responder o Lucas";i.setAttribute("aria-label","Distração para depois");
     const ok=fzEl("button","go","Guardar");ok.type="submit";f.append(i,ok);f.onsubmit=ev=>{ev.preventDefault();fzPark(i.value);i.value="";fzParkOpen(false);};pk.after(f);}
   const f=prog.focus;if(!(f&&f.end))return;const tot=(f.min||25)*60000,pc=Math.max(0,Math.min(100,100-(f.end-Date.now())/tot*100));bar.firstChild.style.width=pc+"%";}
 function fzParkOpen(o){const f=$("fzPf");if(!f)return;f.hidden=!o;$("fzPk").hidden=o;if(o)setTimeout(()=>$("fzPi").focus(),30);}
@@ -6679,7 +6683,7 @@ function fzPark(t){t=String(t||"").trim().slice(0,120);if(!t)return;const s=fzSt
 function fzParkUI(){const p=$("focusPanel");if(!p)return;let w=$("fzPark");
   if(!w){w=fzEl("section","panel fzpark");w.id="fzPark";w.dataset.tab="foco";w.dataset.sf="1";($("fzHeat")||p).after(w);
     const h=fzEl("div","qhead");h.append(fzEl("h2",null,"💭 Estacionamento"),fzEl("span","sm muted","pensou? anota e volta"));w.append(h);
-    const f=fzEl("form","add");const i=fzEl("input");i.id="fzIn";i.maxLength=120;i.autocomplete="off";i.placeholder="Algo que apareceu na cabeça";i.setAttribute("aria-label","Anotar distração");
+    const f=fzEl("form","add");const i=fzEl("input");i.id="fzIn";i.maxLength=120;i.autocomplete="off";i.placeholder="O que te distraiu?";i.setAttribute("aria-label","Anotar distração");
     const b=fzEl("button","go","Anotar");b.type="submit";f.append(i,b);f.onsubmit=ev=>{ev.preventDefault();fzPark(i.value);i.value="";};w.append(f);
     const ul=fzEl("ul","fzpl");ul.id="fzPl";w.append(ul);}
   const ul=$("fzPl");ul.textContent="";const s=fzSt();
