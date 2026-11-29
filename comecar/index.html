@@ -4124,7 +4124,7 @@ function sqUI(){let p=$("sqPanel");const rp=$("rankPanel");if(!rp)return;
   boss.append(sqEl("div","sqtag","ESQUADRÃO "+s.n.toUpperCase()+" · SEMANA"),top,bar,sqEl("div","sm muted",st.left?"Dano do esquadrão: "+st.dmg+" de "+st.hp+". Cada XP de vocês conta.":"Anomalia derrotada. Nova ameaça na segunda."));
   p.append(boss);
   const ol=sqEl("ol","sqm");const mx=Math.max(1,...st.rows.map(r=>r.xp));
-  for(const r of st.rows){const li=sqEl("li",r.me?"me":"");const nm=sqEl("span","n",r.n+(r.me?" (você)":""));const xb=sqEl("span","x",r.off?"fora do ranking":r.xp+" XP");
+  for(const r of st.rows){const li=sqEl("li",r.me?"me":"");const nm=sqEl("span","n",r.n+(r.me&&r.n!=="Você"?" (você)":""));const xb=sqEl("span","x",r.off?"fora do ranking":r.xp+" XP");
     const g=sqEl("div","g");const gi=sqEl("i");gi.style.width=Math.round(r.xp/mx*100)+"%";g.append(gi);li.append(nm,xb,g);
     if(!r.me){const x=sqEl("button","link","✕");x.type="button";x.title="Remover";x.addEventListener("click",()=>{s.m=s.m.filter(n=>n!==r.n);save();sqUI();});li.append(x);}
     ol.append(li);}
@@ -5050,7 +5050,7 @@ function frAsk(n){const f=frSt();const m=frEl("div","sysmodal");m.id="frModal";m
 // comparação lado a lado
 function frCompare(n){const a=frMe(),b=frRow(n);const m=frEl("div","sysmodal");m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");const c=frEl("div","card frcmp");
   c.append(frEl("div","tag","[ SISTEMA ] COMPARAÇÃO"));
-  const hd=frEl("div","frvs");const side=(p)=>{const d=frEl("div","frside");const v=frEl("div");v.innerHTML=frAv(p.av,72);d.append(v,frEl("b",null,p.n+(p.me?" (você)":"")));return d;};
+  const hd=frEl("div","frvs");const side=(p)=>{const d=frEl("div","frside");const v=frEl("div");v.innerHTML=frAv(p.av,72);d.append(v,frEl("b",null,p.n+(p.me&&p.n!=="Você"?" (você)":"")));return d;};
   hd.append(side(a),frEl("span","frvsx","VS"),side(b));c.append(hd);
   const rows=[["XP da semana","xp"],["Nível","lv"],["Sequência (dias)","seq"],["Desafios na semana","dz"]];
   const tb=frEl("div","frstats");for(const [l,k] of rows){const x=a[k]==null?0:+a[k],y=b[k]==null?0:+b[k];const r=frEl("div","frst");
@@ -5066,7 +5066,7 @@ function frUI(){let p=$("frPanel");const anchor=$("sqPanel")||$("rankPanel");if(
   if(!(prog.rank&&prog.rank.on)){p.append(frEl("div","sqsys","[SISTEMA] Entre no ranking acima para adicionar amigos e se comparar com eles."));return;}
   const list=[frMe(),...f.l.map(frRow)].sort((x,y)=>(y.xp||0)-(x.xp||0));
   const ol=frEl("ol","frlist");list.forEach((r,i)=>{const li=frEl("li",r.me?"me":"");const av=frEl("span","frav");av.innerHTML=frAv(r.av,40);
-    const tx=frEl("div","frtx");tx.append(frEl("b",null,(i+1)+". "+r.n+(r.me?" (você)":"")),frEl("span","sm muted",(r.lv?"nv "+r.lv+" · ":"")+(r.xp==null?"sem XP na semana":r.xp+" XP")+(r.seq?" · 🔥 "+r.seq:"")+(r.dz?" · ⚡ "+r.dz:"")));
+    const tx=frEl("div","frtx");tx.append(frEl("b",null,(i+1)+". "+r.n+(r.me&&r.n!=="Você"?" (você)":"")),frEl("span","sm muted",(r.lv?"nv "+r.lv+" · ":"")+(r.xp==null?"sem XP na semana":r.xp+" XP")+(r.seq?" · 🔥 "+r.seq:"")+(r.dz?" · ⚡ "+r.dz:"")));
     li.append(av,tx);if(!r.me){const b=frEl("button","ghost frcmpb","Comparar");b.type="button";b.addEventListener("click",()=>frCompare(r.n));li.append(b);
       const x=frEl("button","link","✕");x.type="button";x.setAttribute("aria-label","Remover "+r.n);x.addEventListener("click",()=>{if(!confirm("Remover "+r.n+" dos amigos?"))return;f.l=f.l.filter(n=>n!==r.n);save();frUI();});li.append(x);}
     ol.append(li);});p.append(ol);
@@ -5313,7 +5313,7 @@ function tmUI(){const p=tmPlace();if(!p)return;if(tmKid()||!cfg||cfg.blank){p.hi
   if(!rankRows){const w=tmEl("div","sm muted",(typeof rankErr!=="undefined"&&rankErr)?"Sem conexão com o ranking. Toque aqui para tentar de novo.":"Carregando a guilda…");if(typeof rankErr!=="undefined"&&rankErr){w.style.cursor="pointer";w.addEventListener("click",()=>{rankErr=false;try{tmUI();}catch(e){}loadRank();});}p.append(w);}
   const ol=tmEl("ol","tmlist");L.slice(0,300).forEach((r,i)=>{const li=tmEl("li",(r.me?"me ":"")+(i<3&&L.length>=2?"up":""));
     li.append(tmEl("span","tmpos",i<3?["🥇","🥈","🥉"][i]:String(i+1)));const av=tmEl("span","tmav");av.innerHTML=tmAv(r.av,44);li.append(av);
-    const tx=tmEl("div","tmtx");const cls=tmCls(r.av);tx.append(tmEl("b",null,r.n+(r.me?" (você)":"")),tmEl("span","tmmeta",(r.lv?"Nv "+r.lv:"")+(cls?" · "+cls:"")+(r.seq?" · 🔥 "+r.seq:"")+(!r.me&&r.on===false&&s.view==="turma"?" · ainda não pontuou na semana":"")));li.append(tx);
+    const tx=tmEl("div","tmtx");const cls=tmCls(r.av);tx.append(tmEl("b",null,r.n+(r.me&&r.n!=="Você"?" (você)":"")),tmEl("span","tmmeta",(r.lv?"Nv "+r.lv:"")+(cls?" · "+cls:"")+(r.seq?" · 🔥 "+r.seq:"")+(!r.me&&r.on===false&&s.view==="turma"?" · ainda não pontuou na semana":"")));li.append(tx);
     li.append(tmEl("span","tmxp",s.view==="hoje"?"+"+(r.xp||0)+" hoje":(r.xp||0)+" XP"));
     if(!r.me){const fz=fr.some(f=>tmN(f.n)===tmN(r.n));const act=tmEl("div","tmact");
       if(fz){for(const k of ["p","c"]){const t=TM_K[k];const done=s.sent[k+":"+tmN(r.n)+":"+todayKey()];const b=tmEl("button","tmbtn"+(done?" done":""),t[0]);b.type="button";b.title=(k==="p"?"Dar parabéns para ":"Cutucar ")+r.n;b.setAttribute("aria-label",b.title);b.addEventListener("click",ev=>{ev.stopPropagation();tmSend(r.n,k);});act.append(b);}
@@ -5353,7 +5353,7 @@ function tmCard(n){const me=!n||tmN(n)===tmN(rankName());const d=me?cdMine():cdO
   const close=()=>m.remove();m.addEventListener("click",e=>{if(e.target===m)close();});
   const top=cdEl("div","cdtop");top.append(cdEl("span","cdrk",cdRank(d.lv)),cdEl("span","cdtag",me?"SEU CARD":"CARD DE JOGADOR"),cdEl("span","cdlv","NV "+(d.lv||"–")));c.append(top);
   const art=cdEl("div","cdart");art.innerHTML=tmAv(d.av,150);c.append(art);
-  c.append(cdEl("h3","cdname",d.n+(me?" (você)":"")),cdEl("div","cdcls",d.cls||"Classe ainda não escolhida"));
+  c.append(cdEl("h3","cdname",d.n+(me&&d.n!=="Você"?" (você)":"")),cdEl("div","cdcls",d.cls||"Classe ainda não escolhida"));
   const ps=cdPos(d.n);const kp=cdEl("div","cdkpi");
   const k=(v,l)=>{const x=cdEl("div");x.append(cdEl("b",null,v),cdEl("span",null,l));return x;};
   kp.append(k(ps.t?ps.t+"º":ps.g?ps.g+"º":"–",ps.t?"na guilda":"no geral"),k(String(d.xp||0),"XP semana"),k("🔥 "+(d.seq||0),"sequência"),k("⚡ "+(d.dz||0),"desafios"));c.append(kp);
@@ -5514,7 +5514,7 @@ function gtBar(){const g=gtSt();const bar=gtEl("div","gtbar");bar.setAttribute("
 // pódio: os 3 primeiros em destaque, com avatar grande
 function gtPodium(L,view){const top=L.slice(0,3);if(top.length<2)return null;const w=gtEl("div","gtpod");w.setAttribute("aria-label","Pódio da semana");
   const ord=top.length===3?[1,0,2]:[1,0];for(const i of ord){const r=top[i];if(!r)continue;const d=gtEl("div","gtp gtp"+(i+1)+(r.me?" me":""));
-    const av=gtEl("div","gtpav");av.innerHTML=tmAv(r.av,i===0?72:56);d.append(gtEl("span","gtpm",["🥇","🥈","🥉"][i]),av,gtEl("b",null,r.n+(r.me?" (você)":"")),gtEl("span","gtpx",(view==="hoje"?"+":"")+(r.xp||0)+" XP"),gtEl("i","gtpb"));w.append(d);}
+    const av=gtEl("div","gtpav");av.innerHTML=tmAv(r.av,i===0?72:56);d.append(gtEl("span","gtpm",["🥇","🥈","🥉"][i]),av,gtEl("b",null,r.n+(r.me&&r.n!=="Você"?" (você)":"")),gtEl("span","gtpx",(view==="hoje"?"+":"")+(r.xp||0)+" XP"),gtEl("i","gtpb"));w.append(d);}
   return w;}
 {const _tu=tmUI;tmUI=function(){_tu.apply(this,arguments);try{const p=$("tmPanel");if(!p||p.hidden||!tmOn())return;const s=tmSt();
   const hd=p.querySelector(".tmhd");if(hd&&!p.querySelector(".gtbar"))hd.after(gtBar());
@@ -5545,8 +5545,8 @@ function gtHero(){let h=$("gtHero");const st=$("dayPill");const host=st&&st.clos
   let t=gtCur();let L=tmBoard("turma");let where="em "+t.e+" "+t.n;if(L.length<2){L=tmBoard("geral");where="no geral";}
   const i=L.findIndex(r=>r.me);
   const me=gtEl("div","gtme");me.append(gtEl("b","gtpos",i>=0?(i+1)+"º":"–"),gtEl("span",null,"de "+L.length+" "+where+(tier?" · "+tier:"")));h.append(me);
-  const top=gtEl("ol","gttop");L.slice(0,3).forEach((r,k)=>{const li=gtEl("li",r.me?"me":"");const av=gtEl("span","gtav");av.innerHTML=tmAv(r.av,30);li.append(gtEl("span","gtm",["🥇","🥈","🥉"][k]),av,gtEl("span","gtnm",r.n+(r.me?" (você)":"")),gtEl("span","gtx",(r.xp||0)+" XP"));top.append(li);});
-  if(i>2){const li=gtEl("li","me gtgap");const av=gtEl("span","gtav");av.innerHTML=tmAv(L[i].av,30);li.append(gtEl("span","gtm",(i+1)+"º"),av,gtEl("span","gtnm",L[i].n+" (você)"),gtEl("span","gtx",(L[i].xp||0)+" XP"));top.append(li);}
+  const top=gtEl("ol","gttop");L.slice(0,3).forEach((r,k)=>{const li=gtEl("li",r.me?"me":"");const av=gtEl("span","gtav");av.innerHTML=tmAv(r.av,30);li.append(gtEl("span","gtm",["🥇","🥈","🥉"][k]),av,gtEl("span","gtnm",r.n+(r.me&&r.n!=="Você"?" (você)":"")),gtEl("span","gtx",(r.xp||0)+" XP"));top.append(li);});
+  if(i>2){const li=gtEl("li","me gtgap");const av=gtEl("span","gtav");av.innerHTML=tmAv(L[i].av,30);li.append(gtEl("span","gtm",(i+1)+"º"),av,gtEl("span","gtnm",L[i].n+(L[i].n!=="Você"?" (você)":"")),gtEl("span","gtx",(L[i].xp||0)+" XP"));top.append(li);}
   h.append(top);
   let tip="";if(i>0){const a=L[i-1];const d=(a.xp||0)-(L[i].xp||0)+1;tip="Faltam "+d+" XP para passar "+a.n+(d<=20?": 1 tarefa resolve.":".");}else if(L.length>1)tip="Você lidera. Segura até domingo.";
   if(tip)h.append(gtEl("p","gtlead",tip));
@@ -5725,7 +5725,7 @@ function tbUI(){const p=tbPlace();if(!p)return;if(!tbOn()){p.hidden=true;tbStrip
   p.append(tbEl("div","sm muted tbrule",dead?"Recompensa coletada por quem estava na guilda. Novo chefão na segunda.":(tbSocial()?"Cada tarefa feita por alguém da guilda tira vida dele (1 XP = 1 de dano). Derrotem até domingo: +"+TB_PRIZE+" XP e título raro para cada um.":"Cada tarefa sua tira vida dele (1 XP = 1 de dano). Derrote até domingo: +"+TB_PRIZE+" XP e um título raro.")));
   // quem bateu mais
   const ol=tbEl("ol","tbm");const mx=Math.max(1,...st.rows.map(r=>r.xp));st.rows.slice(0,8).forEach((r,i)=>{const li=tbEl("li",r.me?"me":"");
-    li.append(tbEl("span","tbmn",(i===0&&r.xp>0?"👑 ":"")+r.n+(r.me?" (você)":"")),tbEl("span","tbmx",r.xp+" de dano"));
+    li.append(tbEl("span","tbmn",(i===0&&r.xp>0?"👑 ":"")+r.n+(r.me&&r.n!=="Você"?" (você)":"")),tbEl("span","tbmx",r.xp+" de dano"));
     const g=tbEl("div","tbmg");const gi=tbEl("i");gi.style.width=Math.round(r.xp/mx*100)+"%";g.append(gi);li.append(g);ol.append(li);});
   p.append(ol);
   if(st.rows.length===1&&tbSocial()){const e=tbEl("div","tbsolo");e.append(tbEl("span",null,"Sozinho a vida dele é "+TB_HP+". Cada amigo soma "+TB_HP+" de vida e o dano dele também."));

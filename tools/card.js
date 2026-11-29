@@ -18,7 +18,7 @@ function tmCard(n){const me=!n||tmN(n)===tmN(rankName());const d=me?cdMine():cdO
   const close=()=>m.remove();m.addEventListener("click",e=>{if(e.target===m)close();});
   const top=cdEl("div","cdtop");top.append(cdEl("span","cdrk",cdRank(d.lv)),cdEl("span","cdtag",me?"SEU CARD":"CARD DE JOGADOR"),cdEl("span","cdlv","NV "+(d.lv||"–")));c.append(top);
   const art=cdEl("div","cdart");art.innerHTML=tmAv(d.av,150);c.append(art);
-  c.append(cdEl("h3","cdname",d.n+(me?" (você)":"")),cdEl("div","cdcls",d.cls||"Classe ainda não escolhida"));
+  c.append(cdEl("h3","cdname",d.n+(me&&d.n!=="Você"?" (você)":"")),cdEl("div","cdcls",d.cls||"Classe ainda não escolhida"));
   const ps=cdPos(d.n);const kp=cdEl("div","cdkpi");
   const k=(v,l)=>{const x=cdEl("div");x.append(cdEl("b",null,v),cdEl("span",null,l));return x;};
   kp.append(k(ps.t?ps.t+"º":ps.g?ps.g+"º":"–",ps.t?"na guilda":"no geral"),k(String(d.xp||0),"XP semana"),k("🔥 "+(d.seq||0),"sequência"),k("⚡ "+(d.dz||0),"desafios"));c.append(kp);

@@ -92,7 +92,7 @@ function tbUI(){const p=tbPlace();if(!p)return;if(!tbOn()){p.hidden=true;tbStrip
   p.append(tbEl("div","sm muted tbrule",dead?"Recompensa coletada por quem estava na guilda. Novo chefão na segunda.":(tbSocial()?"Cada tarefa feita por alguém da guilda tira vida dele (1 XP = 1 de dano). Derrotem até domingo: +"+TB_PRIZE+" XP e título raro para cada um.":"Cada tarefa sua tira vida dele (1 XP = 1 de dano). Derrote até domingo: +"+TB_PRIZE+" XP e um título raro.")));
   // quem bateu mais
   const ol=tbEl("ol","tbm");const mx=Math.max(1,...st.rows.map(r=>r.xp));st.rows.slice(0,8).forEach((r,i)=>{const li=tbEl("li",r.me?"me":"");
-    li.append(tbEl("span","tbmn",(i===0&&r.xp>0?"👑 ":"")+r.n+(r.me?" (você)":"")),tbEl("span","tbmx",r.xp+" de dano"));
+    li.append(tbEl("span","tbmn",(i===0&&r.xp>0?"👑 ":"")+r.n+(r.me&&r.n!=="Você"?" (você)":"")),tbEl("span","tbmx",r.xp+" de dano"));
     const g=tbEl("div","tbmg");const gi=tbEl("i");gi.style.width=Math.round(r.xp/mx*100)+"%";g.append(gi);li.append(g);ol.append(li);});
   p.append(ol);
   if(st.rows.length===1&&tbSocial()){const e=tbEl("div","tbsolo");e.append(tbEl("span",null,"Sozinho a vida dele é "+TB_HP+". Cada amigo soma "+TB_HP+" de vida e o dano dele também."));

@@ -36,7 +36,7 @@ function sqUI(){let p=$("sqPanel");const rp=$("rankPanel");if(!rp)return;
   boss.append(sqEl("div","sqtag","ESQUADRÃO "+s.n.toUpperCase()+" · SEMANA"),top,bar,sqEl("div","sm muted",st.left?"Dano do esquadrão: "+st.dmg+" de "+st.hp+". Cada XP de vocês conta.":"Anomalia derrotada. Nova ameaça na segunda."));
   p.append(boss);
   const ol=sqEl("ol","sqm");const mx=Math.max(1,...st.rows.map(r=>r.xp));
-  for(const r of st.rows){const li=sqEl("li",r.me?"me":"");const nm=sqEl("span","n",r.n+(r.me?" (você)":""));const xb=sqEl("span","x",r.off?"fora do ranking":r.xp+" XP");
+  for(const r of st.rows){const li=sqEl("li",r.me?"me":"");const nm=sqEl("span","n",r.n+(r.me&&r.n!=="Você"?" (você)":""));const xb=sqEl("span","x",r.off?"fora do ranking":r.xp+" XP");
     const g=sqEl("div","g");const gi=sqEl("i");gi.style.width=Math.round(r.xp/mx*100)+"%";g.append(gi);li.append(nm,xb,g);
     if(!r.me){const x=sqEl("button","link","✕");x.type="button";x.title="Remover";x.addEventListener("click",()=>{s.m=s.m.filter(n=>n!==r.n);save();sqUI();});li.append(x);}
     ol.append(li);}

@@ -85,7 +85,7 @@ function gtBar(){const g=gtSt();const bar=gtEl("div","gtbar");bar.setAttribute("
 // pódio: os 3 primeiros em destaque, com avatar grande
 function gtPodium(L,view){const top=L.slice(0,3);if(top.length<2)return null;const w=gtEl("div","gtpod");w.setAttribute("aria-label","Pódio da semana");
   const ord=top.length===3?[1,0,2]:[1,0];for(const i of ord){const r=top[i];if(!r)continue;const d=gtEl("div","gtp gtp"+(i+1)+(r.me?" me":""));
-    const av=gtEl("div","gtpav");av.innerHTML=tmAv(r.av,i===0?72:56);d.append(gtEl("span","gtpm",["🥇","🥈","🥉"][i]),av,gtEl("b",null,r.n+(r.me?" (você)":"")),gtEl("span","gtpx",(view==="hoje"?"+":"")+(r.xp||0)+" XP"),gtEl("i","gtpb"));w.append(d);}
+    const av=gtEl("div","gtpav");av.innerHTML=tmAv(r.av,i===0?72:56);d.append(gtEl("span","gtpm",["🥇","🥈","🥉"][i]),av,gtEl("b",null,r.n+(r.me&&r.n!=="Você"?" (você)":"")),gtEl("span","gtpx",(view==="hoje"?"+":"")+(r.xp||0)+" XP"),gtEl("i","gtpb"));w.append(d);}
   return w;}
 {const _tu=tmUI;tmUI=function(){_tu.apply(this,arguments);try{const p=$("tmPanel");if(!p||p.hidden||!tmOn())return;const s=tmSt();
   const hd=p.querySelector(".tmhd");if(hd&&!p.querySelector(".gtbar"))hd.after(gtBar());
@@ -116,8 +116,8 @@ function gtHero(){let h=$("gtHero");const st=$("dayPill");const host=st&&st.clos
   let t=gtCur();let L=tmBoard("turma");let where="em "+t.e+" "+t.n;if(L.length<2){L=tmBoard("geral");where="no geral";}
   const i=L.findIndex(r=>r.me);
   const me=gtEl("div","gtme");me.append(gtEl("b","gtpos",i>=0?(i+1)+"º":"–"),gtEl("span",null,"de "+L.length+" "+where+(tier?" · "+tier:"")));h.append(me);
-  const top=gtEl("ol","gttop");L.slice(0,3).forEach((r,k)=>{const li=gtEl("li",r.me?"me":"");const av=gtEl("span","gtav");av.innerHTML=tmAv(r.av,30);li.append(gtEl("span","gtm",["🥇","🥈","🥉"][k]),av,gtEl("span","gtnm",r.n+(r.me?" (você)":"")),gtEl("span","gtx",(r.xp||0)+" XP"));top.append(li);});
-  if(i>2){const li=gtEl("li","me gtgap");const av=gtEl("span","gtav");av.innerHTML=tmAv(L[i].av,30);li.append(gtEl("span","gtm",(i+1)+"º"),av,gtEl("span","gtnm",L[i].n+" (você)"),gtEl("span","gtx",(L[i].xp||0)+" XP"));top.append(li);}
+  const top=gtEl("ol","gttop");L.slice(0,3).forEach((r,k)=>{const li=gtEl("li",r.me?"me":"");const av=gtEl("span","gtav");av.innerHTML=tmAv(r.av,30);li.append(gtEl("span","gtm",["🥇","🥈","🥉"][k]),av,gtEl("span","gtnm",r.n+(r.me&&r.n!=="Você"?" (você)":"")),gtEl("span","gtx",(r.xp||0)+" XP"));top.append(li);});
+  if(i>2){const li=gtEl("li","me gtgap");const av=gtEl("span","gtav");av.innerHTML=tmAv(L[i].av,30);li.append(gtEl("span","gtm",(i+1)+"º"),av,gtEl("span","gtnm",L[i].n+(L[i].n!=="Você"?" (você)":"")),gtEl("span","gtx",(L[i].xp||0)+" XP"));top.append(li);}
   h.append(top);
   let tip="";if(i>0){const a=L[i-1];const d=(a.xp||0)-(L[i].xp||0)+1;tip="Faltam "+d+" XP para passar "+a.n+(d<=20?": 1 tarefa resolve.":".");}else if(L.length>1)tip="Você lidera. Segura até domingo.";
   if(tip)h.append(gtEl("p","gtlead",tip));
