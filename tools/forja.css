@@ -27,6 +27,8 @@
 .fjbig{min-height:50px;font-size:1rem;width:100%}
 .fjrest{font-family:var(--f-mono);font-size:.9rem;color:var(--muted);min-height:1.3em;text-align:center}
 .fjrest.on{color:var(--glow)}
+.fjrestok.on{font-weight:700}
+.fjrest[hidden]{display:none}
 .fjnav{justify-content:space-between}
 .fjstop summary{cursor:pointer;color:var(--gold);min-height:44px;box-sizing:border-box;padding:12px 0;font-size:.85rem}
 .fjstop p{margin:6px 0 0}
