@@ -33,7 +33,7 @@ function frAsk(n){const f=frSt();const m=frEl("div","sysmodal");m.id="frModal";m
 // comparação lado a lado
 function frCompare(n){const a=frMe(),b=frRow(n);const m=frEl("div","sysmodal");m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");const c=frEl("div","card frcmp");
   c.append(frEl("div","tag","[ SISTEMA ] COMPARAÇÃO"));
-  const hd=frEl("div","frvs");const side=(p)=>{const d=frEl("div","frside");const v=frEl("div");v.innerHTML=frAv(p.av,72);d.append(v,frEl("b",null,p.n+(p.me?" (você)":"")));return d;};
+  const hd=frEl("div","frvs");const side=(p)=>{const d=frEl("div","frside");const v=frEl("div");v.innerHTML=frAv(p.av,72);d.append(v,frEl("b",null,p.n+(p.me&&p.n!=="Você"?" (você)":"")));return d;};
   hd.append(side(a),frEl("span","frvsx","VS"),side(b));c.append(hd);
   const rows=[["XP da semana","xp"],["Nível","lv"],["Sequência (dias)","seq"],["Desafios na semana","dz"]];
   const tb=frEl("div","frstats");for(const [l,k] of rows){const x=a[k]==null?0:+a[k],y=b[k]==null?0:+b[k];const r=frEl("div","frst");
@@ -49,7 +49,7 @@ function frUI(){let p=$("frPanel");const anchor=$("sqPanel")||$("rankPanel");if(
   if(!(prog.rank&&prog.rank.on)){p.append(frEl("div","sqsys","[SISTEMA] Entre no ranking acima para adicionar amigos e se comparar com eles."));return;}
   const list=[frMe(),...f.l.map(frRow)].sort((x,y)=>(y.xp||0)-(x.xp||0));
   const ol=frEl("ol","frlist");list.forEach((r,i)=>{const li=frEl("li",r.me?"me":"");const av=frEl("span","frav");av.innerHTML=frAv(r.av,40);
-    const tx=frEl("div","frtx");tx.append(frEl("b",null,(i+1)+". "+r.n+(r.me?" (você)":"")),frEl("span","sm muted",(r.lv?"nv "+r.lv+" · ":"")+(r.xp==null?"sem XP na semana":r.xp+" XP")+(r.seq?" · 🔥 "+r.seq:"")+(r.dz?" · ⚡ "+r.dz:"")));
+    const tx=frEl("div","frtx");tx.append(frEl("b",null,(i+1)+". "+r.n+(r.me&&r.n!=="Você"?" (você)":"")),frEl("span","sm muted",(r.lv?"nv "+r.lv+" · ":"")+(r.xp==null?"sem XP na semana":r.xp+" XP")+(r.seq?" · 🔥 "+r.seq:"")+(r.dz?" · ⚡ "+r.dz:"")));
     li.append(av,tx);if(!r.me){const b=frEl("button","ghost frcmpb","Comparar");b.type="button";b.addEventListener("click",()=>frCompare(r.n));li.append(b);
       const x=frEl("button","link","✕");x.type="button";x.setAttribute("aria-label","Remover "+r.n);x.addEventListener("click",()=>{if(!confirm("Remover "+r.n+" dos amigos?"))return;f.l=f.l.filter(n=>n!==r.n);save();frUI();});li.append(x);}
     ol.append(li);});p.append(ol);
