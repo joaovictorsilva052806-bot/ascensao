@@ -20,8 +20,12 @@ body.insm{overflow:hidden}
 .smx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--fg);font-size:1.1rem}
 .smbar{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;margin:0 0 12px;padding:10px 14px;border:1px solid var(--accent);border-radius:12px;background:rgba(124,244,255,.06);color:var(--fg);text-align:left;cursor:pointer}
 .smbar .smbt{font-family:var(--f-mono,monospace);font-size:.66rem;color:var(--accent);letter-spacing:.08em;flex:none}
-.smbar .smbn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.95rem}
+/* o nome da próxima missão aparece inteiro (29/11): em 1 linha com reticências virava "Próxima: Mexer o co…" no celular.
+   Agora quebra em até 2 linhas; só um nome enorme ganha reticências na 2ª. */
+.smbar .smbn{flex:1;min-width:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;font-size:.95rem}
 .smbar .smbg{flex:none;font-weight:700;color:var(--accent);font-size:.85rem}
+/* tela estreita (≤ 359px): o selo [ SISTEMA ] vai para cima e o nome usa a largura toda */
+@media (max-width:359px){.smbar{flex-wrap:wrap;row-gap:2px}.smbar .smbt{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){.smsheet{backdrop-filter:none}}
 /* recompensa (atributo, nível, conquista) sempre por cima do Sistema: o jogador vê o prêmio, toca em Aceitar e volta para a missão */
 body.insm .sysmodal:not([hidden]),body.insm .levelup:not([hidden]){z-index:90}
