@@ -1396,6 +1396,8 @@ body.infz .sysmodal:not([hidden]),body.infz .levelup:not([hidden]){z-index:90}
 .fjbig{min-height:50px;font-size:1rem;width:100%}
 .fjrest{font-family:var(--f-mono);font-size:.9rem;color:var(--muted);min-height:1.3em;text-align:center}
 .fjrest.on{color:var(--glow)}
+.fjrestok.on{font-weight:700}
+.fjrest[hidden]{display:none}
 .fjnav{justify-content:space-between}
 .fjstop summary{cursor:pointer;color:var(--gold);min-height:44px;box-sizing:border-box;padding:12px 0;font-size:.85rem}
 .fjstop p{margin:6px 0 0}
@@ -6738,7 +6740,7 @@ const FJ_WALK=20,FJ_WALK_MIN=10; // caminhada: meta 20 min, conta a partir de 10
 const FJ_TALK="Ritmo em que dá para conversar, mas não para cantar. Tênis confortável, água e lugar seguro.";
 const FJ_DOR="Parou certo. Dor é sinal para parar, não para insistir. Descanse hoje. Se for dor no peito, falta de ar, tontura ou se não passar, procure atendimento.";
 const FJ_RIR="Pare quando ainda daria para fazer mais 2 ou 3. Nada de série até a falha.";
-let fjPrev=null,fjView=null,fjTick=null,fjOffers=[],fjRes=null,fjSetup={},fjWant=false,fjUp="";
+let fjPrev=null,fjView=null,fjTick=null,fjRestOk=false,fjOffers=[],fjRes=null,fjSetup={},fjWant=false,fjUp="";
 function fjEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function fjBtn(cls,txt,fn,id){const b=fjEl("button",cls,txt);b.type="button";if(id)b.id=id;b.addEventListener("click",fn);return b;}
 // Lê prog.forja com valores padrão sem estragar dado antigo (perfil sem prog.forja continua valendo).
@@ -6788,7 +6790,7 @@ async function fjWake(on){try{if(on){if(fjWL||fjWLp||!navigator.wakeLock||docume
   else if(fjWL){const w=fjWL;fjWL=null;await w.release();}}catch(e){fjWLp=false;}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;const m=$("fjSheet");if(m&&!m.hidden&&(fjView==="run"||fjView==="walk"))fjWake(true);});
 function fjStart(ruim){const f=fjS();fjWant=false;
-  f.cur={d:todayKey(),tipo:fjNext(f),ruim:ruim?1:0,i:0,sets:{},t0:Date.now(),rest:0,v:null};save();fjView="run";fjRender();fjUI();}
+  f.cur={d:todayKey(),tipo:fjNext(f),ruim:ruim?1:0,i:0,sets:{},t0:Date.now(),rest:0,v:null};fjRestOk=false;save();fjView="run";fjRender();fjUI();}
 function fjRender(){const m=$("fjSheet");if(!m||m.hidden)return;const ae0=document.activeElement;const keep=ae0&&m.contains(ae0)&&ae0.id?ae0.id:"";m.textContent="";const f=fjS();
   const c=fjEl("div","fjcard");const top=fjEl("div","fjtop");
   top.append(fjEl("span","fjtag","[ SISTEMA ] FORJA"+(fjView==="walk"?" · CAMINHADA":f.cur?" · TREINO "+f.cur.tipo+(f.cur.ruim?(fjS().ses.length?" · DIA RUIM":" · 1º TREINO, 10 MIN"):""):"")),fjBtn("link","Minimizar ⌄",fjClose,"fjMin"));c.append(top);
@@ -6832,6 +6834,7 @@ function fjRunV(c,f){const cu=f.cur,ex=FJ_TR[cu.tipo],m=ex[cu.i],M=FJ_MOV[m],lv=
   ctr.append(mi,val,fjEl("span","sm muted",fjUnit(m)),pl);c.append(ctr);
   c.append(fjBtn("go fjbig","✓ Série "+(done.length+1)+": "+cu.v+" "+fjUnit(m),()=>fjLog(),"fjSet"));
   const rs=fjEl("div","fjrest");rs.id="fjRest";c.append(rs);
+  const ro=fjEl("div","fjrest fjrestok");ro.id="fjRestOk";ro.setAttribute("role","status");c.append(ro);
   const nav=fjEl("div","row fjnav");
   if(cu.i<ex.length-1)nav.append(fjBtn("link","Pular exercício",()=>{cu.i++;cu.v=null;save();fjRender();},"fjSkip"));
   if(Object.values(cu.sets).some(a=>a&&a.length))nav.append(fjBtn("link","Terminar agora",()=>fjFinish(),"fjEnd"));
@@ -6858,13 +6861,16 @@ function fjDayXP(tk,xp,kind){const L=prog.log[tk]=prog.log[tk]||[];const iso=new
   if((had.xp||0)<xp){const d=xp-(had.xp||0);had.xp=xp;had.kind=kind;save();render();return d;}
   save();render();return 0;}
 function fjLog(){const f=fjS(),cu=f.cur;if(!cu)return;const ex=FJ_TR[cu.tipo],m=ex[cu.i],n=fjNSets(cu);
-  const a=cu.sets[m]=(cu.sets[m]||[]);a.push(Math.max(0,Math.round(+cu.v||0)));cu.v=null;try{haptic(12);}catch(e){}
+  const a=cu.sets[m]=(cu.sets[m]||[]);a.push(Math.max(0,Math.round(+cu.v||0)));cu.v=null;fjRestOk=false;try{haptic(12);}catch(e){}
   if(a.length>=n){if(cu.i>=ex.length-1){save();fjFinish();return;}cu.i++;}
   cu.rest=Date.now()+(fjSec(m)?FJ_REST_CORE:FJ_REST)*1000;save();fjRender();}
 // descanso automático: conta sozinho; dá para registrar a próxima série a qualquer hora
-function fjRestUI(){const el=$("fjRest");const cu=prog.forja&&prog.forja.cur;if(!el||!cu)return;const left=(cu.rest||0)-Date.now();
-  if(left>0){el.textContent="Descanso "+fmt(left)+" · respira e bebe água";el.className="fjrest on";if(!fjTick)fjTick=setInterval(fjRestUI,1000);}
-  else{if(cu.rest){cu.rest=0;try{haptic([20,60,20]);}catch(e){}}el.textContent="";el.className="fjrest";clearInterval(fjTick);fjTick=null;}}
+// fim do descanso (29/11): o aviso fica na tela (o iPhone não vibra) e o leitor de tela anuncia uma vez, até a próxima série
+function fjRestUI(){const el=$("fjRest"),ok=$("fjRestOk");const cu=prog.forja&&prog.forja.cur;if(!el||!cu)return;const left=(cu.rest||0)-Date.now();
+  if(left>0){el.textContent="Descanso "+fmt(left)+" · respira e bebe água";el.className="fjrest on";el.hidden=false;if(ok){ok.textContent="";ok.hidden=true;}if(!fjTick)fjTick=setInterval(fjRestUI,1000);}
+  else{if(cu.rest){cu.rest=0;fjRestOk=true;try{haptic([20,60,20]);}catch(e){}}el.textContent="";el.className="fjrest";clearInterval(fjTick);fjTick=null;
+    if(ok){const m=FJ_TR[cu.tipo]&&FJ_TR[cu.tipo][cu.i],n=m?(cu.sets[m]||[]).length+1:0;const msg=fjRestOk&&n?"✓ Descanso feito · bora a série "+n:"";
+      el.hidden=!!msg;ok.hidden=!msg;if(ok.textContent!==msg)ok.textContent=msg;ok.className="fjrest fjrestok"+(msg?" on":"");}}}
 function fjFinish(){const f=fjS(),cu=f.cur;if(!cu)return;const tk=todayKey();const ex=FJ_TR[cu.tipo];
   const any=ex.some(m=>(cu.sets[m]||[]).length);if(!any&&!cu.dor){f.cur=null;save();fjClose();return;}
   const full=!cu.ruim&&!cu.dor&&ex.every(m=>(cu.sets[m]||[]).length>=FJ_SETS);
