@@ -1,0 +1,33 @@
+/* ---- Provas Lendárias 14+ (tools/provas.*) ---- */
+.pvsec{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.pvsolo .pvsec{border-top:0;padding-top:0;margin-top:0}
+.pvhd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pvh{font-family:var(--f-hud,inherit);font-weight:700;letter-spacing:.04em;color:#f5c542}
+.pvintro,.pvwhy,.pvnote,.pvwarn,.pvproof,.pvhow,.pvround{margin:0;line-height:1.45}
+.pvnote{color:var(--muted);border-left:3px solid var(--line);padding-left:8px}
+.pvwarn{border-left:3px solid var(--warn,#ffb020);padding-left:8px}
+.pvproof{color:var(--muted)}
+.pvhow{margin:6px 0 2px;font-weight:600}
+.pvtabs{display:flex;flex-wrap:wrap;gap:6px}
+.pvchip{min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:.85rem;cursor:pointer;flex:1 1 auto}
+.pvchip.on{border-color:#f5c542;background:color-mix(in srgb,#f5c542 18%,transparent);font-weight:700}
+.pvchip:focus-visible,.pvbtn:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.pvm{border:1px solid var(--line);border-left:3px solid #f5c542;border-radius:10px;background:#0a1222;padding:0 12px}
+.pvm[open]{border-color:#f5c542;padding-bottom:10px;display:grid;gap:8px}
+.pvm.ok{opacity:.85}
+.pvt{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}
+.pvnm{display:grid;gap:2px}
+.pvd{font-size:.68rem;letter-spacing:.06em;color:#f5c542;font-weight:600}
+.pvsteps{margin:0;padding-left:20px;display:grid;gap:6px}
+.pvbtn{min-height:44px;width:100%;text-align:left;white-space:normal;line-height:1.35;padding:8px 10px}
+.pvdots{display:flex;flex-wrap:wrap;gap:5px}
+.pvdots i{width:14px;height:14px;border-radius:4px;border:1px solid color-mix(in srgb,#f5c542 60%,var(--line))}
+.pvdots i.on{background:#f5c542;box-shadow:0 0 8px -2px #f5c542}
+.pvrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pvgo,.pvdor,.pvundo{min-height:44px;padding:0 14px}
+.pvgo{flex:1 1 160px}
+.pvdor{white-space:nowrap;flex:0 0 auto}
+.pvok{flex:1 1 160px}
+.pvseal{display:grid;gap:2px;justify-items:start;padding:10px 12px;border-style:dashed;opacity:.8}
+.pvseal .pvq{font-family:var(--f-hud,inherit);letter-spacing:.25em;color:#f5c542}
+@media (prefers-reduced-motion:no-preference){.pvdots i.on{transition:background .25s}}

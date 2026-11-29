@@ -227,13 +227,14 @@ function tpWallet(){const a=tpW(),rec=a.filter(x=>x.st!=="p"),pen=a.filter(x=>x.
     const clr=tpEl("button","ghost tpwclr","Apagar a carteira");clr.type="button";clr.addEventListener("click",()=>{if(clr.dataset.c){tpWSave([]);try{localStorage.removeItem(TP_WK);}catch(e){}toast("Carteira apagada.");tpRender(true);}else{clr.dataset.c="1";clr.textContent="Toque de novo para apagar tudo";}});d.append(clr);}
   d.append(tpEl("p","sm muted","É só o seu placar: o app não guarda, não recebe e não vê dinheiro. Fica só neste aparelho, fora da planilha e de qualquer ranking. Ganho fora do app pode ter imposto: veja \"Recebi sem CNPJ\" na Primeira Renda."));
   return d;}
-// aba própria: botão na barra, só para 18+
+// aba própria: botão na barra. 18+ vê tudo; 14 a 17 vê só as Provas Lendárias, sem dinheiro (tools/provas.js)
+function tpTabOn(){try{return tpOn()||(typeof pvOn==="function"&&pvOn());}catch(e){return false;}}
 const TP_ICON='<svg viewBox="0 0 24 24"><path d="M12 3l3 5 5 1-3.5 4 1 5.5L12 16l-5.5 2.5 1-5.5L4 9l5-1z"/></svg>';
 function tpTab(){const bar=$("tabbar");if(!bar)return;let b=bar.querySelector('[data-go="lenda"]');
   if(!b){b=document.createElement("button");b.type="button";b.dataset.go="lenda";b.className="tplbar";b.innerHTML=TP_ICON+"Lendárias";
     b.addEventListener("click",()=>{goTab("lenda");tpRender();});const mais=bar.querySelector('[data-go="mais"]');bar.insertBefore(b,mais||null);
-    try{if(sessionStorage.getItem("asc-tab")==="lenda")setTimeout(()=>{if(tpOn())goTab("lenda");},0);}catch(e){}}
-  b.hidden=!tpOn();b.classList.toggle("lock",!tpOpenTab());if(b.hidden&&document.body.dataset.tab==="lenda")goTab("hoje");}
+    try{if(sessionStorage.getItem("asc-tab")==="lenda")setTimeout(()=>{if(tpTabOn())goTab("lenda");},0);}catch(e){}}
+  b.hidden=!tpTabOn();b.classList.toggle("lock",!(tpTabOn()&&tpMission()));if(b.hidden&&document.body.dataset.tab==="lenda")goTab("hoje");}
 function tpRender(keepW){try{tpTab();}catch(e){}let p=$("tpPanel");if(!tpOn()){if(p)p.hidden=true;return;}
   if(!p){const w=document.querySelector(".wrap");if(!w)return;p=tpEl("section","panel tppanel");p.id="tpPanel";p.dataset.tab="lenda";w.append(p);}
   const wo=keepW||((p.querySelector(".tpwreg")||{}).open);p.hidden=false;p.textContent="";
