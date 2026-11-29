@@ -58,7 +58,8 @@ function bxOpen(){if($("bxModal"))return;const c=bxSt();const tk=todayKey();if(c
   if(!c.roll[tk]){c.roll[tk]=bxRoll();for(const k in c.roll)if(k<tk)delete c.roll[k];save();}
   const rw=c.roll[tk];const tier=rw.tier||0;
   const m=bxEl("div","sysmodal bxmodal");m.id="bxModal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Baú do dia");
-  const card=bxEl("div","card bxcard");card.append(bxEl("div","tag","[ SISTEMA ] BAÚ DO DIA"),bxEl("h3",null,BX_TIER[tier][0]+" aberto"));
+  const card=bxEl("div","card bxcard");// título diz "Baú de madeira" enquanto está fechado e só vira "… aberto" depois dos toques (antes dizia "aberto" junto de "Toque 3 vezes para abrir")
+  const ttl=bxEl("h3",null,BX_TIER[tier][0]);card.append(bxEl("div","tag","[ SISTEMA ] BAÚ DO DIA"),ttl);
   const hint=bxEl("p","sm muted bxhint",tier<2?"Sequência de "+(tier?7:3)+" dias melhora o baú.":"Sequência de 7+ dias: chance maior de item lendário.");
   const btn=bxEl("button","bxbtn t"+tier);btn.type="button";btn.innerHTML=bxArt(tier);btn.setAttribute("aria-label","Abrir o baú");
   const tap=bxEl("div","bxtap",bxMotion()?"Toque 3 vezes para abrir":"Toque para abrir");
@@ -68,7 +69,7 @@ function bxOpen(){if($("bxModal"))return;const c=bxSt();const tk=todayKey();if(c
   let taps=0;const need=bxMotion()?3:1;
   btn.addEventListener("click",()=>{if(btn.dataset.open)return;taps++;try{haptic(taps<need?[10]:[20,40,30]);}catch(e){}
     if(taps<need){btn.classList.remove("shake");void btn.offsetWidth;btn.classList.add("shake");tap.textContent=need-taps===1?"Mais uma vez!":"Mais "+(need-taps)+"…";return;}
-    btn.dataset.open="1";btn.classList.add("open");tap.hidden=true;hint.hidden=true;setTimeout(reveal,bxMotion()?650:0);});
+    btn.dataset.open="1";btn.classList.add("open");tap.hidden=true;hint.hidden=true;ttl.textContent=BX_TIER[tier][0]+" aberto";setTimeout(reveal,bxMotion()?650:0);});
   function reveal(){if(c.got[tk])return;c.got[tk]=1;for(const k in c.got)if(k<dkeyBack(30))delete c.got[k];
     if(!c.paid||c.paid.d!==tk){c.paid={d:tk};if(rw.k==="s"){try{clsGrantScroll(1,"baú");}catch(e){}c.dry=0;}else if(rw.k==="f"){if(!c.frames.includes(rw.id))c.frames.push(rw.id);c.dry=0;}else if(rw.k==="t"){bxGiveTitle(rw.id,rw.n,"baú");c.dry=0;}else c.dry++;
     }save();
