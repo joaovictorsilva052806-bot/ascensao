@@ -43,6 +43,7 @@ footer a{color:var(--muted);margin-right:14px;display:inline-flex;align-items:ce
 .btn.g{border:1px solid var(--line);color:var(--fg);background:var(--panel)}
 .small{font-size:13px;color:var(--muted)}
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 14px;margin:22px -16px 0;padding-left:16px}
+.gal:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:8px}
 .gal img{width:min(62vw,240px);height:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:center;flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -61,7 +62,7 @@ summary{cursor:pointer;font-weight:600;color:#fff;min-height:28px}
 <p class="small">Grátis · sem conta · funciona no iPhone e no Android · seus dados ficam no seu celular</p>
 </section>
 
-<div class="gal" aria-label="Telas do app">
+<div class="gal" tabindex="0" role="region" aria-label="Telas do app (deslize para o lado)">
 <img src="img/1-hoje.jpg" alt="Tela Hoje: nível, rank, sequência de dias e o chefe da semana" loading="lazy">
 <img src="img/2-quests.jpg" alt="Missões do dia com XP e desafios relâmpago" loading="lazy">
 <img src="img/3-foco.jpg" alt="Modo Foco com timer de 25 minutos" loading="lazy">
