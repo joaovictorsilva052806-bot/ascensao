@@ -1344,6 +1344,7 @@ body.insm{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.smsheet{backdrop-filter:none}}
 /* recompensa (atributo, nível, conquista) sempre por cima do Sistema: o jogador vê o prêmio, toca em Aceitar e volta para a missão */
 body.insm .sysmodal:not([hidden]),body.insm .levelup:not([hidden]){z-index:90}
+.sminv{min-height:48px;width:100%;margin-top:8px}
 /* ---- Foco com mais utilidade (tools/foco2.js) ---- */
 .fzbox{display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
 .fzmis{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:60px;padding:10px 14px;text-align:left;width:100%}
@@ -6621,7 +6622,10 @@ function smShow(){clearInterval(smIv);const s=smSt();
     const no=smEl("button","link","Agora não");no.type="button";no.onclick=()=>{s.recArm="";save();smMission(q);};c.append(no);go.focus();return;}
   if(!q){const c=smShell("MISSÕES");const left=todaysQuests().filter(x=>!smDone(x));
     c.append(smEl("h3","smh",left.length?"Nada liberado agora.":"Tudo feito hoje."),smEl("p","sm",left.length?"As que faltam liberam mais tarde ou estão adiadas. Descanse sem culpa.":"O Sistema reconhece. Amanhã tem mais."));
-    const ok=smEl("button","go smgo","Ver a lista");ok.type="button";ok.onclick=smClose;c.append(ok);ok.focus();return;}
+    const ok=smEl("button","go smgo","Ver a lista");ok.type="button";ok.onclick=smClose;c.append(ok);
+    // dia completo = melhor hora para trazer alguém (nunca envia sozinho: abre o compartilhar do celular, tools/card.js)
+    if(!left.length&&smInvOk()){const iv=smEl("button","ghost sminv","📨 Chamar 1 amigo para jogar junto");iv.type="button";iv.onclick=()=>{smClose();try{cdInvite();}catch(e){}};c.append(iv);}
+    ok.focus();return;}
   smMission(q);}
 function smMission(q,rec){const c=smShell(rec?"MISSÃO DE RECUPERAÇÃO":q.main?"MISSÃO PRINCIPAL":"MISSÃO");const e=smEnergy();
   c.append(smEl("h3","smh",smName(q)));
@@ -6671,12 +6675,14 @@ function smEmb(q,s,tk){
   if(q&&!e&&(prog.log[tk]||[]).some(x=>x.q==="smb:"+q.id)){prog.log[tk]=(prog.log[tk]||[]).filter(x=>x.q!=="smb:"+q.id);save();render();}
   // recuperação armada: o 1º mínimo/feito do dia salva a sequência
   if(e&&s.recArm===tk&&!smRecDone()){s.recArm="";smRecClaim();}}catch(err){}return r;};}
+function smInvOk(){return typeof cdInvite==="function"&&!(typeof tmKid==="function"&&tmKid());}
+function smAllDone(){try{const t=todaysQuests();return t.length>0&&t.every(x=>smDone(x));}catch(e){return false;}}
 // ---- barra fixa em Hoje: a próxima missão sempre a 1 toque ----
 function smBar(){const qs=$("quests");if(!qs||!cfg||cfg.blank)return;const sec=qs.closest("section");if(!sec)return;let b=$("smBar");
   if(!b){b=smEl("button","smbar");b.id="smBar";b.type="button";b.onclick=()=>{smIdx=0;smShow();};sec.parentNode.insertBefore(b,sec);}
   const q=smPick();b.textContent="";b.append(smEl("span","smbt","[ SISTEMA ]"));
   if(smRecNeeded()&&!smRecDone())b.append(smEl("span","smbn","🔥 Salve sua sequência: 1 mínimo hoje"));
-  else b.append(smEl("span","smbn",q?"Próxima: "+smName(q):"Nada liberado agora"));
+  else b.append(smEl("span","smbn",q?"Próxima: "+smName(q):smAllDone()?"Tudo feito hoje ✓":"Nada liberado agora"));
   b.append(smEl("span","smbg",q?"ACEITAR ›":"›"));}
 {const _r=render;render=function(){_r.apply(this,arguments);try{smBar();}catch(e){}};}
 // ---- abre sozinho ao abrir o app (no máx. a cada 3 h, nunca por cima de outra tela) ----

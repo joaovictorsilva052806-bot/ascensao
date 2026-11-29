@@ -29,3 +29,4 @@ body.insm{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.smsheet{backdrop-filter:none}}
 /* recompensa (atributo, nível, conquista) sempre por cima do Sistema: o jogador vê o prêmio, toca em Aceitar e volta para a missão */
 body.insm .sysmodal:not([hidden]),body.insm .levelup:not([hidden]){z-index:90}
+.sminv{min-height:48px;width:100%;margin-top:8px}
