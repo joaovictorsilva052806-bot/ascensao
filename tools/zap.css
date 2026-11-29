@@ -14,6 +14,12 @@
 .zapsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.zaptap:active{transform:none}}
 .zapmo{justify-self:center;min-height:44px;padding:0 14px}
+/* Concluir antes da hora: apagado de verdade (não brilha como o botão ativo) e a dica do que falta fica à vista */
+#zapSheet .msend button.go[aria-disabled="true"]{background:rgba(138,155,189,.08);border-color:rgba(138,155,189,.45);color:var(--muted);box-shadow:none;text-shadow:none;cursor:not-allowed}
+.zaphint{color:var(--muted);text-align:center}
+.zaphint.nudge{color:var(--gold);font-weight:700;animation:zapNudge .4s var(--ease)}
+@keyframes zapNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.zaphint.nudge{animation:none}}
 .zapmo.on{border-color:var(--good);color:var(--good)}
 /* ---- Desafio em dupla (tools/duo.js) ---- */
 .duobox{display:grid;gap:6px;padding:10px;border:1px dashed rgba(242,193,78,.4);border-radius:10px}

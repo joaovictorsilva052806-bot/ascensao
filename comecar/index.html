@@ -140,6 +140,8 @@ h2::before{content:"▸ ";color:var(--accent)}
 button{border-radius:3px;letter-spacing:.04em}
 button.go{background:rgba(0,212,255,.16);border:1px solid var(--accent);color:#e9feff;text-shadow:0 0 6px rgba(0,212,255,.6);box-shadow:0 0 12px rgba(0,212,255,.25),inset 0 0 10px rgba(0,212,255,.15)}
 button.go:active{background:rgba(0,212,255,.35)}
+/* botão principal desligado não pode brilhar como o ligado: o toque "morto" parecia defeito */
+button.go:disabled{background:rgba(138,155,189,.08);border-color:rgba(138,155,189,.45);color:var(--muted);box-shadow:none;text-shadow:none;cursor:not-allowed}
 button.ghost{border-color:var(--line);color:var(--fg)}
 button.link{background:none;border:0;padding:4px 0;color:var(--muted);font-weight:500;text-decoration:underline;text-underline-offset:3px;flex:0 1 auto!important}
 .seg button.on{background:rgba(0,212,255,.25);border-color:var(--accent);color:#fff;box-shadow:0 0 10px rgba(0,212,255,.35)}
@@ -560,6 +562,12 @@ body.inmission{overflow:hidden}
 .zapsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.zaptap:active{transform:none}}
 .zapmo{justify-self:center;min-height:44px;padding:0 14px}
+/* Concluir antes da hora: apagado de verdade (não brilha como o botão ativo) e a dica do que falta fica à vista */
+#zapSheet .msend button.go[aria-disabled="true"]{background:rgba(138,155,189,.08);border-color:rgba(138,155,189,.45);color:var(--muted);box-shadow:none;text-shadow:none;cursor:not-allowed}
+.zaphint{color:var(--muted);text-align:center}
+.zaphint.nudge{color:var(--gold);font-weight:700;animation:zapNudge .4s var(--ease)}
+@keyframes zapNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.zaphint.nudge{animation:none}}
 .zapmo.on{border-color:var(--good);color:var(--good)}
 /* ---- Desafio em dupla (tools/duo.js) ---- */
 .duobox{display:grid;gap:6px;padding:10px;border:1px dashed rgba(242,193,78,.4);border-radius:10px}
@@ -4280,10 +4288,21 @@ function zapDraw(){const z=zapCur,m=$("zapSheet");if(!z||!m)return;const ae=docu
   c.append(pr);
   if(typeof duoSlot==="function"){const dd=duoSlot(z);if(dd)c.append(dd);}
   const row=zapEl("div","row msend");const fin=zapEl("button","go",zapDone(z.id)?"Concluído ✓":"✓ Concluir +"+ZAP_XP+" XP");fin.type="button";
-  const ready=(z.n&&z.n>1)||z.s?ok():true;fin.disabled=zapDone(z.id)||!ready;if(!ready&&!zapDone(z.id))fin.title="Complete primeiro";
-  fin.addEventListener("click",()=>zapFinish(z));row.append(fin);c.append(row);m.append(c);
+  const ready=(z.n&&z.n>1)||z.s?ok():true;fin.disabled=zapDone(z.id);
+  // antes de cumprir, o Concluir fica apagado (aria-disabled) mas ainda responde ao toque: diz o que falta e aponta o próximo passo
+  // (antes era disabled com o mesmo brilho do botão ativo: o toque não fazia nada e a dica só existia no title, que o celular não mostra)
+  let hint=null;if(!ready&&!zapDone(z.id)){fin.setAttribute("aria-disabled","true");hint=zapEl("div","sm zaphint",zapHint(z));hint.id="zapHint";fin.setAttribute("aria-describedby","zapHint");}
+  fin.addEventListener("click",()=>{if(fin.getAttribute("aria-disabled")==="true"){zapNudge(z);return;}zapFinish(z);});row.append(fin);c.append(row);if(hint)c.append(hint);m.append(c);
   if(had==="zapmo")had=".zapmo";
   if(had){const t=m.querySelector(had+":not(:disabled)")||m.querySelector(".mscard .go:not(:disabled)")||x;t.focus();}}
+// o que falta para o Concluir acender (texto curto, sem culpa)
+function zapHint(z){if(z.n&&z.n>1)return "Toque no círculo a cada repetição: o Concluir acende em "+z.n+" de "+z.n+".";
+  return zapEnd?"O Concluir acende quando o tempo acabar.":"Toque em ▶ Começar: o Concluir acende no fim do tempo.";}
+// toque no Concluir antes da hora: feedback na hora (texto em destaque, vibração curta, leitor de tela) e o foco vai para o próximo passo
+function zapNudge(z){const m=$("zapSheet");if(!m)return;const h=$("zapHint");const t=zapHint(z);
+  if(h){h.textContent=t;h.classList.remove("nudge");void h.offsetWidth;h.classList.add("nudge");}
+  try{haptic(30);}catch(e){}zapSay(t);
+  const nx=m.querySelector(".zaptap")||[...m.querySelectorAll(".mscard .go")].find(b=>/Começar/.test(b.textContent));if(nx)nx.focus();}
 function zapFinish(z){if(zapDone(z.id))return;const tk=todayKey();prog.zap=prog.zap||{};for(const d in prog.zap)if(d<tk&&Object.keys(prog.zap).length>14)delete prog.zap[d];
   (prog.zap[tk]=prog.zap[tk]||{})[z.id]=1;const photo=!!zapPhotos().p[z.id];const xp=ZAP_XP+(photo?ZAP_PHOTO:0);
   const before=zapRankLine();
