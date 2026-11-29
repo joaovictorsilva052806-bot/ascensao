@@ -40,8 +40,10 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']])for(const rm of 
     await p.evaluate(()=>{const t=document.getElementById('hrTog');window.scrollTo(0,0);const r=t.getBoundingClientRect();window.scrollTo(0,Math.max(0,scrollY+r.top-innerHeight+60));});
     await p.waitForTimeout(300);
     const r=await p.evaluate(async()=>{let n=0;const y0=scrollY;const on=()=>n++;addEventListener('scroll',on);document.getElementById('hrTog').click();await new Promise(r=>setTimeout(r,1200));removeEventListener('scroll',on);
-      const b=document.getElementById('hrBox').getBoundingClientRect();return {n,dy:Math.round(scrollY-y0),ini:Math.round(b.top),fim:Math.round(b.bottom),h:innerHeight};});
-    ok(tag+'ficha abre e sobe para a tela (topo '+r.ini+', fim '+r.fim+')',r.ini>=0&&r.ini<r.h*0.6&&r.fim<=r.h+24,JSON.stringify(r));
+      const b=document.getElementById('hrBox').getBoundingClientRect();return {n,dy:Math.round(scrollY-y0),ini:Math.round(b.top),fim:Math.round(b.bottom),h:innerHeight,hd:Math.round(document.querySelector('.hudtop').getBoundingClientRect().bottom),sp:parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0};});
+    ok(tag+'ficha abre e sobe para a tela (topo '+r.ini+', fim '+r.fim+')',r.ini>=0&&r.ini<r.h*0.6&&(r.fim<=r.h+24||Math.abs(r.ini-r.sp)<=4),JSON.stringify(r));
+    // ficha maior que a área livre: com o scroll-padding (#foco-visivel) ela começa logo abaixo do topo fixo, em vez de por baixo dele
+    ok(tag+'ficha: começo não fica por baixo do topo fixo',r.ini>=r.hd-2,JSON.stringify(r));
     if(red)ok(tag+'ficha: rolagem em salto, sem deslizar ('+r.n+' evento)',r.dy>0&&r.n<=1,JSON.stringify(r));
     else ok(tag+'ficha: rolagem suave mantida',r.dy>0&&r.n>=3,JSON.stringify(r));
     await p.locator('#hrTog').click();
