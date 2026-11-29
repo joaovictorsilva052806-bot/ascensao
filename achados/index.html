@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achados da Obra · Bellardi</title>
+<meta name="description" content="Ferramentas, medição e utilidades de casa escolhidas por um estudante de Engenharia Civil. Links diretos para a loja.">
+<meta property="og:title" content="Achados da Obra · Bellardi">
+<meta property="og:description" content="Ferramentas e utilidades de casa com bom custo-benefício, escolhidas a dedo.">
+<style>
+:root{--bg:#0f1420;--card:#171e2d;--card2:#1d2638;--ink:#eef1f6;--muted:#9aa5b8;--gold:#d4a72c;--gold2:#f0c75e;--line:#2a3348;--ok:#3ccf91}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f4ee;--card:#fff;--card2:#faf8f2;--ink:#14213d;--muted:#5b6475;--gold:#b8860b;--gold2:#c8961e;--line:#e4e0d4;--ok:#16935f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:var(--gold)}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--gold);color:#14213d;display:grid;place-items:center;font-style:normal;font-size:15px;letter-spacing:0}
+h1{margin:12px 0 6px;font-size:clamp(26px,6vw,38px);line-height:1.1}
+.lead{color:var(--muted);margin:0 0 4px;max-width:560px}
+.bf{margin:18px 0 6px;background:linear-gradient(120deg,#1b1404,#3a2a06);color:#fff3cf;border:1px solid #5a4410;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.bf b{color:var(--gold2)}
+.bf .dot{width:10px;height:10px;border-radius:50%;background:#ffcc33;box-shadow:0 0 0 5px #ffcc3333;flex:none}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.search{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit;font-size:16px;margin-bottom:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chips button.on{background:var(--gold);color:#14213d;border-color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;padding:16px 0 8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;gap:12px;align-items:flex-start}
+.ico{width:46px;height:46px;flex:none;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:24px}
+.item h2{font-size:16.5px;line-height:1.3;margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 7px;background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.tag.bf{background:#3a2a06;color:#ffd970;border-color:#5a4410;padding:2px 7px;margin:0;display:inline}
+.why{color:var(--muted);margin:0;font-size:14.5px}
+.proof{font-size:13px;color:var(--ok)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.btns a{flex:1;min-width:120px;text-align:center;text-decoration:none;border-radius:11px;padding:11px 10px;font-weight:700;font-size:14px;border:1px solid var(--line)}
+.btns a.amz{background:var(--gold);border-color:var(--gold);color:#14213d}
+.empty{color:var(--muted);text-align:center;padding:30px 0;display:none}
+.cta{margin:22px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cta h3{margin:0 0 4px;font-size:18px}
+.cta p{margin:0 0 12px;color:var(--muted)}
+.cta a{display:inline-block;text-decoration:none;background:var(--ok);color:#06231a;font-weight:800;border-radius:11px;padding:11px 16px}
+footer{border-top:1px solid var(--line);padding:16px 0 40px;font-size:13px;color:var(--muted)}
+footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><i>B</i>Bellardi · Achados da obra</div>
+  <h1>Ferramenta boa, preço justo, sem enrolação</h1>
+  <p class="lead">Medição, ferramentas e utilidades de casa escolhidas por um estudante de Engenharia Civil. Só marca conhecida e produto bem avaliado. O preço você confere direto na loja.</p>
+  <div class="bf" id="bf" hidden><span class="dot"></span><div><b>Black Friday:</b> os itens com selo 🔥 estavam com desconto quando conferi. Promoção acaba rápido, confira o preço antes de fechar.</div></div>
+</header>
+
+<div class="bar">
+  <input class="search" id="q" type="search" placeholder="Buscar: trena, furadeira, panela..." aria-label="Buscar produto">
+  <div class="chips" id="f"></div>
+</div>
+
+<main class="grid" id="g"></main>
+<p class="empty" id="empty">Nada com esse nome por aqui. Tenta outra palavra.</p>
+
+<section class="cta">
+  <h3>Vai construir, reformar ou regularizar?</h3>
+  <p>A Bellardi faz desenho técnico (planta, as built) e organiza a papelada do imóvel em Divinópolis e região.</p>
+  <a href="https://wa.me/5537991972904?text=Oi%2C%20vim%20pela%20p%C3%A1gina%20de%20achados" rel="noopener" target="_blank">Falar no WhatsApp</a>
+</section>
+
+<footer>
+  <p><b>Aviso:</b> os links desta página são de afiliado. Se você comprar por eles, eu ganho uma pequena comissão e você não paga nada a mais. Como associado da Amazon, recebo por compras qualificadas.</p>
+  <p>Preço, frete e estoque são definidos pela loja e mudam a qualquer momento. Quem vende, entrega e dá a garantia é a loja. Esta página não vende nada e não recebe pagamento.</p>
+  <p>Lista revisada em <span id="rev"></span> · @jvbellardi</p>
+</footer>
+</div>
+
+<script>
+/* ============================================================
+   TROCAR AQUI (só isto) quando abrir as contas de afiliado:
+   1) Amazon: edite o arquivo afiliados.json (raiz do repositório) e ponha seu ID
+      em "amazon" (ex.: "jvbellardi-20"). Liga a loja E a vitrine do app de uma vez.
+      Enquanto estiver vazio, os links abrem a Amazon normal, sem comissão.
+   2) Mercado Livre / Magalu / Shopee: cole o link de afiliado gerado
+      no campo ml / mg / sh do produto. Campo vazio = botão escondido.
+   ============================================================ */
+let AMAZON_TAG = "SEU-ID-20"; // reserva: o que manda é o afiliados.json na raiz do site (o mesmo do app)
+const REVISADO_EM = "29/11/2026";
+const BLACK_FRIDAY_ATE = "2026-12-01"; // depois desta data o selo 🔥 some sozinho
+
+const itens = [
+ // c = categoria · i = ícone · n = nome · w = por que vale · a = código ASIN da Amazon · bf = estava em promoção · ml/mg/sh = links de afiliado
+ {c:"Medição",i:"📏",n:"Trena laser Bosch GLM 40 (40 m)",w:"Mede um cômodo inteiro sozinho em segundos, Também calcula área e volume.",p:"4,9★ · 12 mil avaliações",a:"B00R0Z7TFM",bf:1,t:"Profissional"},
+ {c:"Medição",i:"📏",n:"Trena de aço Stanley Global Plus 5 m",w:"Para o que o laser não pega: vão de porta, peitoril, espessura de parede.",p:"4,8★ · 600+ avaliações",a:"B00VS8P2GK",t:"Básico"},
+ {c:"Medição",i:"📐",n:"Nível de alumínio MTX 60 cm, 3 bolhas",w:"Prumo e nível de prateleira, piso e porta. Barato e resolve 90% dos casos.",p:"4,6★ · 800+ avaliações",a:"B07TLCX55W",bf:1,t:"Custo-benefício"},
+ {c:"Medição",i:"🟢",n:"Nível a laser Bosch GCL 2-15 G (linhas verdes)",w:"Projeta linha de nível e prumo na parede. Para azulejo, drywall e quadro sem ajudante.",p:"4,8★ · 3 mil avaliações",a:"B01LP4H21E",bf:1,t:"Profissional"},
+ {c:"Ferramentas",i:"🔩",n:"Parafusadeira Bosch GSR 1000 Smart 12 V",w:"Leve, com bateria de lítio e maleta. Monta móvel, fura madeira e aperta parafuso o dia todo.",p:"4,8★ · 9 mil avaliações",a:"B08XQWLDKP",bf:1,t:"Marca top"},
+ {c:"Ferramentas",i:"🔩",n:"Parafusadeira WAP BPF-12K3 12 V + 13 acessórios",w:"A opção mais barata com boa avaliação. Para uso de casa, sobra.",p:"4,8★ · 23 mil avaliações",a:"B09V1SM8QB",bf:1,t:"Custo-benefício"},
+ {c:"Ferramentas",i:"🧰",n:"Maleta Sparta com 129 peças",w:"Chave, alicate, soquete e bits numa maleta só. Presente certo para quem acabou de mudar.",p:"4,7★ · 18 mil avaliações",a:"B076N2S8FV",bf:1,t:"Kit completo"},
+ {c:"Ferramentas",i:"🪛",n:"Jogo de chaves Tramontina com pontas trocáveis",w:"Fenda e Phillips num cabo só. Fica na gaveta da cozinha e salva o dia.",p:"4,8★ · 9 mil avaliações",a:"B076MJZF3S",t:"Básico"},
+ {c:"Ferramentas",i:"⚙️",n:"Kit Bosch de pontas e soquetes, 46 peças",w:"Completa qualquer parafusadeira. Pontas de aço que não espanam fácil.",p:"4,7★ · 2 mil avaliações",a:"B07CTM3BZ3",bf:1,t:"Acessório"},
+ {c:"Elétrica",i:"⚡",n:"Detector de tensão sem contato Vonder DTV 1210",w:"Encosta perto do fio e apita se tiver energia. Segurança antes de trocar tomada ou chuveiro.",p:"4,6★ · 500+ avaliações",a:"B07RRDJHT4",bf:1,t:"Segurança"},
+ {c:"Elétrica",i:"🔌",n:"Filtro de linha Intelbras EPE 205, 5 tomadas",w:"Protege TV, PC e roteador de pico de energia..",p:"4,8★ · 24 mil avaliações",a:"B08BKZCHGM",t:"Básico"},
+ {c:"Casa",i:"🔐",n:"Fechadura digital Intelbras FR 101",w:"Abre por senha, de sobrepor, instala sem trocar a porta. Fim da chave perdida.",p:"4,9★ · 14 mil avaliações",a:"B076HWLP7P",bf:1,t:"Casa inteligente"},
+ {c:"Casa",i:"🪜",n:"Escada de alumínio Mor, 5 degraus",w:"Leve, dobra e cabe atrás da porta. Para lâmpada, cortina e armário alto.",p:"4,8★ · 17 mil avaliações",a:"B075XL99CC",t:"Básico"},
+ {c:"Casa",i:"💡",n:"Lâmpada smart Tramontina Wi-Fi 10 W",w:"Liga pelo celular ou pela Alexa e muda de cor. Bom primeiro passo de casa inteligente.",p:"4,7★ · 8 mil avaliações",a:"B09HXWRWB4",bf:1,t:"Casa inteligente"},
+ {c:"Cozinha",i:"🍟",n:"Air fryer Mondial 4 L (110 V)",w:"Tamanho certo para 2 a 3 pessoas. Confira a voltagem da sua casa antes de comprar.",p:"4,8★ · 15 mil avaliações",a:"B0BBQ3GBX1",bf:1,t:"Mais vendido"},
+ {c:"Cozinha",i:"🍳",n:"Jogo de panelas Tramontina Paris, 10 peças",w:"Antiaderente, marca nacional e garantia fácil. Montou a cozinha de uma vez.",p:"4,9★ · 800+ avaliações",a:"B0BBSDS4BT",bf:1,t:"Kit completo"},
+ {c:"Estudo",i:"🧮",n:"Calculadora científica Casio fx-991ES Plus",w:"A queridinha de engenharia: resolve sistema, integral e matriz. Aceita na maioria das provas.",p:"4,8★ · 600+ avaliações",a:"B0CJ3Z9N6H",bf:1,t:"Faculdade"},
+ {c:"Estudo",i:"📐",n:"Escalímetro triangular 30 cm nº 1, com estojo",w:"Lê planta impressa em 1:50 e 1:100 sem errar conta.",p:"4,8★ · 300 avaliações",a:"B0BR632VQM",t:"Faculdade"}
+];
+
+const bfOn = new Date() < new Date(BLACK_FRIDAY_ATE + "T00:00:00-03:00");
+const amz = a => "https://www.amazon.com.br/dp/" + a + (AMAZON_TAG && AMAZON_TAG !== "SEU-ID-20" ? "?tag=" + encodeURIComponent(AMAZON_TAG) : "");
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const cats = ["Tudo", ...(bfOn ? ["🔥 Black Friday"] : []), ...new Set(itens.map(i => i.c))];
+let cur = "Tudo", termo = "";
+const $ = id => document.getElementById(id);
+$("rev").textContent = REVISADO_EM;
+$("bf").hidden = !bfOn;
+
+function btn(href, cls, label){ return href ? `<a class="${cls}" href="${esc(href)}" rel="sponsored noopener" target="_blank">${label}</a>` : ""; }
+function draw(){
+  $("f").innerHTML = cats.map(c => `<button class="${c===cur?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  const lista = itens.filter(i =>
+    (cur === "Tudo" || i.c === cur || (cur === "🔥 Black Friday" && i.bf)) &&
+    (!termo || norm(i.n + " " + i.w + " " + i.c).includes(norm(termo))));
+  $("g").innerHTML = lista.map(i => `
+   <article class="item">
+     <div class="top"><div class="ico" aria-hidden="true">${i.i}</div>
+       <div><h2>${esc(i.n)}</h2>
+       <div class="tags"><span class="tag">${esc(i.c)}</span><span class="tag">${esc(i.t)}</span>${bfOn && i.bf ? '<span class="tag bf">🔥 Promo</span>' : ""}</div></div>
+     </div>
+     <p class="why">${esc(i.w)}</p>
+     <div class="proof">${esc(i.p)} na Amazon</div>
+     <div class="btns">${btn(amz(i.a),"amz","Ver preço na Amazon")}${btn(i.ml,"","Mercado Livre")}${btn(i.mg,"","Magalu")}${btn(i.sh,"","Shopee")}</div>
+   </article>`).join("");
+  $("empty").style.display = lista.length ? "none" : "block";
+}
+$("f").addEventListener("click", e => { const c = e.target.dataset.c; if (c) { cur = c; draw(); } });
+$("q").addEventListener("input", e => { termo = e.target.value.trim(); draw(); });
+draw();
+fetch("../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(j && typeof j.amazon==="string" && /^[\w-]{3,40}$/.test(j.amazon.trim())){AMAZON_TAG=j.amazon.trim();draw();}
+}).catch(()=>{});
+</script>
+</body>
+</html>
