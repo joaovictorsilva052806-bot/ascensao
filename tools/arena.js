@@ -34,7 +34,7 @@ function arUI(){let p=$("arPanel");const anchor=$("atPanel")||$("avPanel");
   p.append(st);
   const nx=arEl("div","arnext");const ic=arEl("span","arico");try{ic.innerHTML=tbArt(foe.b,100,false);}catch(e){}
   const tx=arEl("div","artx");tx.append(arEl("b",null,foe.name),arEl("small",null,"Vida "+foe.hp+" · Defesa "+foe.ac+(foe.boss?" · prêmio dobrado":"")));nx.append(ic,tx);p.append(nx);
-  const fo=arEl("div","arfol");fo.append(arEl("span","sm","Fôlego hoje "));const dots=arEl("span","ardots");dots.setAttribute("aria-label",f.left+" de "+f.tot+" lutas");
+  const fo=arEl("div","arfol");fo.append(arEl("span","sm","Fôlego hoje "));const dots=arEl("span","ardots");dots.setAttribute("role","img");dots.setAttribute("aria-label",f.left+" de "+f.tot+" lutas");
   for(let i=0;i<AR_MAX;i++)dots.append(arEl("i",i<f.left?"on":i<f.tot?"used":""));fo.append(dots);p.append(fo);
   const go=arEl("button","go arGo",f.left?"Lutar no andar "+a.fl:"Sem fôlego: faça uma tarefa");go.type="button";go.id="arGo";go.disabled=!f.left;go.onclick=arStart;p.append(go);
   if(!f.left)p.append(arEl("div","sm muted","Cada tarefa feita hoje dá +1 luta (até "+AR_MAX+")."));

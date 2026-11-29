@@ -16,10 +16,10 @@
     if(tab==="hoje"&&sec.querySelector("#quests"))continue;
     const key=sec.id||(tab+":"+(hd.textContent||"").trim().slice(0,40));
     sec.classList.add("fold");sec._fkey=key;
-    const set=(o)=>{sec.classList.toggle("open",o);const h=sec.firstElementChild;if(h)h.setAttribute("aria-expanded",o?"true":"false");};
+    const set=(o)=>{sec.classList.toggle("open",o);const h=tgl(sec);if(h)h.setAttribute("aria-expanded",o?"true":"false");};
     sec._fset=set;markHd(sec);set(!!opened[key]);
     const flip=()=>{const o=!sec.classList.contains("open");
-      if(o)for(const other of document.querySelectorAll('.panel.fold.open[data-tab="'+tab+'"]'))if(other!==sec){other.classList.remove("open");if(other.firstElementChild)other.firstElementChild.setAttribute("aria-expanded","false");for(const k in opened)if(opened[k]===tab)delete opened[k];}
+      if(o)for(const other of document.querySelectorAll('.panel.fold.open[data-tab="'+tab+'"]'))if(other!==sec){other.classList.remove("open");const ot=tgl(other);if(ot)ot.setAttribute("aria-expanded","false");for(const k in opened)if(opened[k]===tab)delete opened[k];}
       set(o);if(o)opened[key]=tab;else delete opened[key];saveOpen();
       if(o){const r=sec.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)sec.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}};
     // delegado na seção: o cabeçalho pode ser recriado (Amigos, Esquadrão, Álbum) e continua abrindo
@@ -28,10 +28,15 @@
     // botão dentro do cabeçalho (ex.: "+ Nova" em Minhas tarefas): abre o painel ANTES do clique dele, senão o que ele mostra fica escondido
     sec.addEventListener("click",e=>{if(!onHd(e))return;const b=e.target.closest("button");if(b&&b!==sec.firstElementChild&&!sec.classList.contains("open"))flip();},true);
     // Enter/Espaço só dobram quando o foco está no próprio cabeçalho; num botão de dentro, o botão faz o trabalho dele
-    sec.addEventListener("keydown",e=>{if(!onHd(e)||e.target!==sec.firstElementChild)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+    sec.addEventListener("keydown",e=>{if(!onHd(e)||e.target!==tgl(sec))return;if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
     }}
+  // quem dobra para o teclado e o leitor de tela: o próprio cabeçalho; se ele tem botão dentro (ex.: "+ Nova"), o título h2
+  // (botão dentro de botão: o leitor de tela não chega no de dentro). O toque continua valendo no cabeçalho inteiro.
+  function tgl(sec){const h=sec.firstElementChild;if(!h)return null;return h.querySelector(":scope>.fhdt")||h;}
   function markHd(sec){const h=sec.firstElementChild;if(!h||h.classList.contains("fhd"))return;if(!h.matches(HD))return;
-    h.classList.add("fhd");h.setAttribute("role","button");h.tabIndex=0;h.setAttribute("aria-expanded",sec.classList.contains("open")?"true":"false");}
+    h.classList.add("fhd");const ttl=h.querySelector(":scope>h2,:scope>h3");
+    const t=(ttl&&h.querySelector("button,a[href],input,select,textarea"))?ttl:h;if(t!==h)t.classList.add("fhdt");
+    t.setAttribute("role","button");t.tabIndex=0;t.setAttribute("aria-expanded",sec.classList.contains("open")?"true":"false");}
   let rq=0;const refold=()=>{if(rq)return;rq=1;Promise.resolve().then(()=>{rq=0;foldAll();for(const sec of document.querySelectorAll(".wrap>section.panel.fold"))markHd(sec);});};
   foldAll();const w=document.querySelector(".wrap");if(w&&window.MutationObserver)new MutationObserver(refold).observe(w,{childList:true,subtree:true});
   // Foco: explicação longa vira uma linha
