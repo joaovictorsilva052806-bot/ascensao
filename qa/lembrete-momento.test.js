@@ -28,7 +28,9 @@ async function abre(b,route,pre,prog,lemb){
   await p.waitForTimeout(2200);await drain(p);
   return [ctx,p];}
 const aberta=p=>p.evaluate(()=>{const m=document.getElementById('lembOffer');return !!m&&!!m.getClientRects().length;});
-async function faz(p,id){await p.locator('.quest[data-q="'+id+'"] button.go').first().dispatchEvent('click');await p.waitForTimeout(1300);await drain(p);await p.waitForTimeout(800);await drain(p);await p.waitForTimeout(4500);}
+async function faz(p,id){await p.locator('.quest[data-q="'+id+'"] button.go').first().dispatchEvent('click');await p.waitForTimeout(1300);await drain(p);await p.waitForTimeout(800);await drain(p);
+  // a oferta espera o "Desfazer" de 5 s acabar (qa/lembrete-desfazer.test.js): até 11 s
+  for(let i=0;i<22&&!(await aberta(p));i++)await p.waitForTimeout(500);await drain(p);}
 const st=(p,pre)=>p.evaluate(pre=>({l:JSON.parse(localStorage.getItem(pre+'-lemb')||'{}'),t:localStorage.getItem(pre+'-systip'),pr:JSON.parse(localStorage.getItem(pre+'-prog')||'{}')}),pre);
 (async()=>{const b=await chromium.launch();
 for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const r0=(route||'/')+' ';
