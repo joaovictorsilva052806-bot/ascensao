@@ -157,6 +157,8 @@ summary{color:var(--glow)}
 .tabbar button.on svg{filter:drop-shadow(0 0 5px var(--accent))}
 body[data-tab=hoje] .wrap>section[data-tab]:not([data-tab=hoje]),body[data-tab=foco] .wrap>section[data-tab]:not([data-tab=foco]),body[data-tab=prog] .wrap>section[data-tab]:not([data-tab=prog]),body[data-tab=mais] .wrap>section[data-tab]:not([data-tab=mais]){display:none}
 .onboarding .tabbar{display:none}
+/* foco pelo teclado não some atrás do topo fixo nem da barra de abas (WCAG 2.4.11) */
+html{scroll-padding-top:calc(40px + env(safe-area-inset-top,0px));scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){.panel,.rank::after,.hudtop span:first-child::before{animation:none}}
 .rank{width:72px;height:72px;font-size:1.7rem}
 /* ===== Polimento premium ===== */
