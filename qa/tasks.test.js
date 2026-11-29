@@ -64,7 +64,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(300);
   const pp=await pop(p);
   st=await LS(p,pre+'-prog');ok(tag+' 3/3: +50 Ouro (Lendária) e task concluída',st.ouro===50&&!!st.tp.desapega.f,JSON.stringify({o:st.ouro,tp:st.tp}));
-  ok(tag+' 1ª task concluída: aviso de Carteira desbloqueada e nova task revelada',/CARTEIRA DESBLOQUEADA/.test(pp)&&/nova task se revelou/.test(pp)&&!!st.tpwal&&(await p.locator('#tpPanel .tpm[data-tp]').count())===4&&!!(await p.locator('#tpPanel .tpm[data-tp="prolific"]').count()),pp);
+  ok(tag+' 1ª task concluída: aviso de Carteira desbloqueada e nova task revelada',/CARTEIRA DESBLOQUEADA/.test(pp)&&/nova task se revelou/.test(pp)&&!!st.tpwal&&(await p.locator('#tpPanel .tpm[data-tp]').count())===4&&!!(await p.locator('#tpPanel .tpm[data-tp="pinion"]').count()),pp);
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(150);
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(300);await pop(p);
   st=await LS(p,pre+'-prog');ok(tag+' desmarcar e marcar de novo não paga de novo',st.ouro===50,String(st.ouro));
