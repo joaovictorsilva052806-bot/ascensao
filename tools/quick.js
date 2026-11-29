@@ -17,8 +17,9 @@ function qHead(){const n=qData.name?qData.name.split(" ")[0]:"";$("q_h1").textCo
 // Despertar: a 1ª tela do app. Um toque aceita a única permissão que o app usa e já começa.
 function qAwake(){const box=$("qType"),L=["Suba de nível na vida real.","Desbloqueie tarefas que pagam (18+).","Pronto para despertar?"];box.textContent="";$("qWake").classList.remove("on");
   if(Q_RM){box.innerHTML=L.map(x=>"<p>"+x+"</p>").join("");$("qWake").classList.add("on");return;}
-  let i=0;(function line(){if(i>=L.length||$("qPerm").hidden){$("qWake").classList.add("on");return;}const p=document.createElement("p");p.className="cur";box.append(p);let n=0;
-    const t=setInterval(()=>{n++;p.textContent=L[i].slice(0,n);if(n>=L[i].length){clearInterval(t);p.className="";i++;setTimeout(line,320);}},38);})();}
+  // o botão Despertar aparece logo depois da 1ª linha (quem veio pelo link não espera 4 s); a digitação segue
+  let i=0;(function line(){if(i>=1)$("qWake").classList.add("on");if(i>=L.length||$("qPerm").hidden){$("qWake").classList.add("on");return;}const p=document.createElement("p");p.className="cur";box.append(p);let n=0;
+    const t=setInterval(()=>{n++;p.textContent=L[i].slice(0,n);if(n>=L[i].length){clearInterval(t);p.className="";i++;setTimeout(line,200);}},26);})();}
 function openQuick(){qData={};$("q_name").value="";$("q_goal").value="";$("quick").hidden=false;$("onb").hidden=true;$("intro").hidden=true;document.body.classList.add("onboarding");
   if(qPermSeen()){$("qPerm").hidden=true;$("quick").classList.remove("waking");qGo(0);return;}
   for(const s of document.querySelectorAll("#quick .qstep"))s.hidden=s.id!=="qPerm";$("quick").classList.add("waking");$("q_full").hidden=true;qAwake();}
