@@ -140,6 +140,8 @@ h2::before{content:"▸ ";color:var(--accent)}
 button{border-radius:3px;letter-spacing:.04em}
 button.go{background:rgba(0,212,255,.16);border:1px solid var(--accent);color:#e9feff;text-shadow:0 0 6px rgba(0,212,255,.6);box-shadow:0 0 12px rgba(0,212,255,.25),inset 0 0 10px rgba(0,212,255,.15)}
 button.go:active{background:rgba(0,212,255,.35)}
+/* botão principal desligado não pode brilhar como o ligado: o toque "morto" parecia defeito */
+button.go:disabled{background:rgba(138,155,189,.08);border-color:rgba(138,155,189,.45);color:var(--muted);box-shadow:none;text-shadow:none;cursor:not-allowed}
 button.ghost{border-color:var(--line);color:var(--fg)}
 button.link{background:none;border:0;padding:4px 0;color:var(--muted);font-weight:500;text-decoration:underline;text-underline-offset:3px;flex:0 1 auto!important}
 .seg button.on{background:rgba(0,212,255,.25);border-color:var(--accent);color:#fff;box-shadow:0 0 10px rgba(0,212,255,.35)}

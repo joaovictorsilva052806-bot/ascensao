@@ -140,6 +140,8 @@ h2::before{content:"▸ ";color:var(--accent)}
 button{border-radius:3px;letter-spacing:.04em}
 button.go{background:rgba(0,212,255,.16);border:1px solid var(--accent);color:#e9feff;text-shadow:0 0 6px rgba(0,212,255,.6);box-shadow:0 0 12px rgba(0,212,255,.25),inset 0 0 10px rgba(0,212,255,.15)}
 button.go:active{background:rgba(0,212,255,.35)}
+/* botão principal desligado não pode brilhar como o ligado: o toque "morto" parecia defeito */
+button.go:disabled{background:rgba(138,155,189,.08);border-color:rgba(138,155,189,.45);color:var(--muted);box-shadow:none;text-shadow:none;cursor:not-allowed}
 button.ghost{border-color:var(--line);color:var(--fg)}
 button.link{background:none;border:0;padding:4px 0;color:var(--muted);font-weight:500;text-decoration:underline;text-underline-offset:3px;flex:0 1 auto!important}
 .seg button.on{background:rgba(0,212,255,.25);border-color:var(--accent);color:#fff;box-shadow:0 0 10px rgba(0,212,255,.35)}
@@ -560,6 +562,12 @@ body.inmission{overflow:hidden}
 .zapsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.zaptap:active{transform:none}}
 .zapmo{justify-self:center;min-height:44px;padding:0 14px}
+/* Concluir antes da hora: apagado de verdade (não brilha como o botão ativo) e a dica do que falta fica à vista */
+#zapSheet .msend button.go[aria-disabled="true"]{background:rgba(138,155,189,.08);border-color:rgba(138,155,189,.45);color:var(--muted);box-shadow:none;text-shadow:none;cursor:not-allowed}
+.zaphint{color:var(--muted);text-align:center}
+.zaphint.nudge{color:var(--gold);font-weight:700;animation:zapNudge .4s var(--ease)}
+@keyframes zapNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.zaphint.nudge{animation:none}}
 .zapmo.on{border-color:var(--good);color:var(--good)}
 /* ---- Desafio em dupla (tools/duo.js) ---- */
 .duobox{display:grid;gap:6px;padding:10px;border:1px dashed rgba(242,193,78,.4);border-radius:10px}
@@ -1697,6 +1705,10 @@ body:not([data-tab=lenda]) .wrap>section[data-tab=lenda]{display:none}
 .tpvault .tpq{font-weight:700;margin:0}
 .tpreq{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px;text-align:left}
 .tpreq .ok{color:var(--good,#5be38f)}
+.tpreq li{display:flex;align-items:baseline;gap:8px}
+.tpreq .tpmk{flex:none;width:1em;text-align:center;font-weight:700}
+.tpreq .tpfalta .tpmk{width:.7em;height:.7em;border:2px solid currentColor;border-radius:50%;opacity:.8;align-self:center}
+.tpreq .tpsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .tpvault .go{min-height:44px;padding:0 18px}
 .tpwlock{color:var(--muted)}
 .tpline{border-color:color-mix(in srgb,#f5c542 50%,var(--line))}
@@ -4428,10 +4440,22 @@ function zapDraw(){const z=zapCur,m=$("zapSheet");if(!z||!m)return;const ae=docu
   c.append(pr);
   if(typeof duoSlot==="function"){const dd=duoSlot(z);if(dd)c.append(dd);}
   const row=zapEl("div","row msend");const fin=zapEl("button","go",zapDone(z.id)?"Concluído ✓":"✓ Concluir +"+ZAP_XP+" XP");fin.type="button";
-  const ready=(z.n&&z.n>1)||z.s?ok():true;fin.disabled=zapDone(z.id)||!ready;if(!ready&&!zapDone(z.id))fin.title="Complete primeiro";
-  fin.addEventListener("click",()=>zapFinish(z));row.append(fin);c.append(row);m.append(c);
+  const ready=(z.n&&z.n>1)||z.s?ok():true;fin.disabled=zapDone(z.id);
+  // antes de cumprir, o Concluir fica apagado (aria-disabled) mas ainda responde ao toque: diz o que falta e aponta o próximo passo
+  // (antes era disabled com o mesmo brilho do botão ativo: o toque não fazia nada e a dica só existia no title, que o celular não mostra)
+  let hint=null;if(!ready&&!zapDone(z.id)){fin.setAttribute("aria-disabled","true");hint=zapEl("div","sm zaphint",zapHint(z));hint.id="zapHint";fin.setAttribute("aria-describedby","zapHint");}
+  fin.addEventListener("click",()=>{if(fin.getAttribute("aria-disabled")==="true"){zapNudge(z);return;}zapFinish(z);});row.append(fin);c.append(row);if(hint)c.append(hint);m.append(c);
   if(had==="zapmo")had=".zapmo";
   if(had){const t=m.querySelector(had+":not(:disabled)")||m.querySelector(".mscard .go:not(:disabled)")||x;t.focus();}}
+// o que falta para o Concluir acender (texto curto, sem culpa). Na contagem, a linha à vista não repete o
+// "Toque no círculo a cada repetição." que já está logo abaixo do círculo; o leitor de tela (fala) ouve a frase inteira.
+function zapHint(z,fala){if(z.n&&z.n>1)return (fala?"Toque no círculo: o":"O")+" Concluir acende em "+z.n+" de "+z.n+".";
+  return zapEnd?"O Concluir acende quando o tempo acabar.":"Toque em ▶ Começar: o Concluir acende no fim do tempo.";}
+// toque no Concluir antes da hora: feedback na hora (texto em destaque, vibração curta, leitor de tela) e o foco vai para o próximo passo
+function zapNudge(z){const m=$("zapSheet");if(!m)return;const h=$("zapHint");const t=zapHint(z);
+  if(h){h.textContent=t;h.classList.remove("nudge");void h.offsetWidth;h.classList.add("nudge");}
+  try{haptic(30);}catch(e){}zapSay(zapHint(z,1));
+  const nx=m.querySelector(".zaptap")||[...m.querySelectorAll(".mscard .go")].find(b=>/Começar/.test(b.textContent));if(nx)nx.focus();}
 function zapFinish(z){if(zapDone(z.id))return;const tk=todayKey();prog.zap=prog.zap||{};for(const d in prog.zap)if(d<tk&&Object.keys(prog.zap).length>14)delete prog.zap[d];
   (prog.zap[tk]=prog.zap[tk]||{})[z.id]=1;const photo=!!zapPhotos().p[z.id];const xp=ZAP_XP+(photo?ZAP_PHOTO:0);
   const before=zapRankLine();
@@ -4539,10 +4563,12 @@ addEventListener("popstate",()=>{if(ntSkip){ntSkip=false;return;}if(!document.bo
 // 4) Marcou sem querer? "Desfazer" no aviso por 5 s depois de concluir uma tarefa (antes: abrir "Concluídas" e achar o botão).
 //    Desfazer = o mesmo que desmarcar pela lista (toggle de novo). Nada novo é salvo.
 let ntPend=null,ntTgAt=0;
+function ntCut(t,n){if(t.length<=n)return t;const c=t.slice(0,n-1),w=c.replace(/[\s,.;:·-]+\S*$/,"");return (w.length>=n/2?w:c).replace(/[\s,.;:·-]+$/,"")+"…";}
 function ntAttach(){const t=$("toast");if(!t||!ntPend||Date.now()>ntPend.until||t.querySelector(".ntundo"))return;const {q,kind}=ntPend;
   // linha própria com o nome da tarefa: junto de "Check-in feito" o "Desfazer" parecia desfazer o check-in
-  const row=document.createElement("span");row.className="ntrow";row.textContent="✓ "+(((typeof qtShort==="function"&&qtShort(q))||q.title)+"").slice(0,32);
-  const u=document.createElement("button");u.type="button";u.className="link ntundo";u.textContent="Desfazer";row.append(" ",u);
+  const row=document.createElement("span");row.className="ntrow";const full=(((typeof qtShort==="function"&&qtShort(q))||q.title)+"").trim();row.textContent="✓ "+ntCut(full,32);
+  // nome cortado no meio da palavra ("trabalhos da s") virava enigma: corta na palavra e põe "…"; o leitor de tela ouve o nome inteiro
+  const u=document.createElement("button");u.type="button";u.className="link ntundo";u.textContent="Desfazer";u.setAttribute("aria-label","Desfazer: "+full);row.append(" ",u);
   u.addEventListener("click",()=>{ntPend=null;const on=(prog.log[todayKey()]||[]).find(e=>e.q===q.id&&e.kind===kind);if(on)toggle(q,kind);const c=$("muChip");if(c)c.remove();toast("Desfeito.");});
   t.append(row);clearTimeout(toast._t);toast._t=setTimeout(ntTick,Math.max(1500,ntPend.until-Date.now()));}
 // Janela do Sistema aberta (atributo, nível, baú) cobre o aviso: o "Desfazer" não some atrás dela.
@@ -5866,7 +5892,7 @@ function tbUI(){const p=tbPlace();if(!p)return;if(!tbOn()){p.hidden=true;tbStrip
   p.textContent="";
   const hd=tbEl("div","tbhd");hd.append(tbEl("span","tbtag",tbSocial()?"CHEFÃO DA GUILDA":"CHEFÃO DA SEMANA"),tbEl("span","tbclock",dead?"✔ derrotado":"⏳ até domingo · "+(typeof tmLeft==="function"?tmLeft():"")));p.append(hd);
   const stage=tbEl("div","tbstage"+(dead?" dead":""));stage.innerHTML=tbArt(b,st.pct,dead);if(dead)stage.append(tbEl("span","tbstamp","DERROTADO"));p.append(stage);
-  p.append(tbEl("h3","tbname",b[0]));
+  {const nm=tbEl("h3","tbname",b[0]);nm.setAttribute("aria-level","2");p.append(nm);}// nível 2 para o leitor: o painel não tem h2 e o título da aba é h1
   const hp=tbEl("div","tbhp");const fill=tbEl("i");fill.style.width=st.pct+"%";if(st.pct<20)fill.className="crit";else if(st.pct<50)fill.className="hurt";hp.append(fill);
   const lbl=tbEl("span","tbhpn",dead?"0 HP":st.left+" / "+st.hp+" HP");hp.append(lbl);p.append(hp);
   p.append(tbEl("p","tbsay",dead?"« Isso… não estava nos meus planos. »":"« "+b[5]+" »"));
@@ -8362,7 +8388,9 @@ function tpOpenTab(){return tpOn()&&tpMission();}
 // desafio relâmpago de hoje ainda não feito (o mais rápido que abre as Lendárias)
 function tpZap(){try{if(typeof zapToday!=="function")return null;const w=z=>z.s||(z.n===1?20:z.n*(/página/.test(z.u||"")?60:4));return zapToday().filter(z=>!zapDone(z.id)).sort((a,b)=>w(a)-w(b))[0]||null;}catch(e){return null;}}
 // o momento em que as Lendárias abrem: avisa uma vez (só quando muda na hora, não ao abrir o app)
-let tpWasOpen;function tpUnlockCheck(){const o=tpOpenTab();if(tpWasOpen===false&&o)setTimeout(()=>toast("⚜️ Tasks Lendárias abertas. Veja o que paga na aba Lendárias."),900);tpWasOpen=o;}
+// quem abriu pelo "⚡ Abrir agora" do cofre volta direto para a 1ª Lendária que paga (sem caçar a aba)
+let tpWasOpen,tpZapBack=null;function tpUnlockCheck(){const o=tpOpenTab();if(tpWasOpen===false&&o){const back=tpZapBack&&typeof zapDone==="function"&&zapDone(tpZapBack);tpZapBack=null;
+  setTimeout(()=>{if(back){const s=$("zapSheet");if(!s||s.hidden){const n=tpNext();tpGo(n&&n.T.id);toast("⚜️ Tasks Lendárias abertas. Comece por esta.");return;}}toast("⚜️ Tasks Lendárias abertas. Veja o que paga na aba Lendárias.");},900);}tpWasOpen=o;}
 function tpWal(){return !!prog.tpwal;}
 function tpVis(){return Math.min(TP_L.length,TP_SHOW+tpDone());}
 // Carteira real: só no aparelho, fora do prog
@@ -8457,9 +8485,11 @@ function tpRender(keepW){try{tpTab();}catch(e){}let p=$("tpPanel");if(!tpOn()){i
   if(!tpOpenTab()){p.classList.add("tplock");
     hd.append(tpEl("h2",null,"⚜️ Tasks Lendárias"),tpEl("span","sm mono","🔒"));
     const v=tpEl("div","tpvault");v.append(tpEl("div","tpsig","🔒"),tpEl("p","tpq","O Sistema guarda tarefas que pagam de verdade."),tpEl("p","sm muted","Só se revelam para quem já provou constância."));
-    const ul=tpEl("ul","tpreq");ul.append(tpEl("li","ok","✓ 18+ confirmado"),tpEl("li",null,"○ Conclua 1 missão de hoje (um desafio relâmpago já vale)"));v.append(ul);
+    // requisito com marca desenhada (o "○" virava a letra O na fonte) e status falado ao leitor de tela
+    const rq=(ok,t)=>{const li=tpEl("li",ok?"ok":"tpfalta");const mk=tpEl("span","tpmk",ok?"✓":"");mk.setAttribute("aria-hidden","true");li.append(mk,tpEl("span","tpsr",ok?"Feito: ":"Falta: "),t);return li;};
+    const ul=tpEl("ul","tpreq");ul.append(rq(1,"18+ confirmado"),rq(0,"Conclua 1 missão de hoje (um desafio relâmpago já vale)"));v.append(ul);
     // caminho mais curto até o que paga: 1 desafio relâmpago (tools/zap.js) já conta como missão (tpMission)
-    const z=tpZap();if(z){const q=tpEl("button","go tpzap","⚡ Abrir agora: "+z.t);q.type="button";q.addEventListener("click",()=>{goTab("hoje");zapOpen(z);});v.append(q);}
+    const z=tpZap();if(z){const q=tpEl("button","go tpzap","⚡ Abrir agora: "+z.t);q.type="button";q.addEventListener("click",()=>{tpZapBack=z.id;goTab("hoje");zapOpen(z);});v.append(q);}
     const go=tpEl("button",z?"ghost":"go","Ir para as missões de hoje");go.type="button";go.addEventListener("click",()=>goTab("hoje"));v.append(go);p.append(v);return;}
   p.classList.remove("tplock");
   const dn=tpDone(),vis=tpVis();
@@ -8628,6 +8658,27 @@ function pvMount(){const p=$("tpPanel");
 // redesenha só a seção (rápido); no painel 14-17 refaz o painel
 function pvRefresh(){try{if(typeof tpOn==="function"&&tpOn()){const o=$("pvSec");if(o){const s=pvSection();o.replaceWith(s);const c=pvOpenId&&s.querySelector('[data-pv="'+pvOpenId+'"]');if(c)try{(c.querySelector(".pvgo,.pvbtn.go,.pvundo")||c).focus({preventScroll:true});}catch(e){}return;}}pvMount();}catch(e){}}
 {const _tr=tpRender;tpRender=function(){_tr.apply(this,arguments);try{pvRetry();}catch(e){}try{pvMount();}catch(e){}};}
+
+// Lendárias: cada passo marcado, filtro ou "Caiu ✓" redesenha a aba inteira (tpRender). O controle tocado era
+// recriado, o foco caía no <body> (teclado e leitor de tela perdiam o lugar a cada passo) e, na 1ª task concluída,
+// a Carteira nascia ACIMA do card e empurrava o passo tocado ~380 px para baixo (o jogador perdia onde estava
+// no momento da recompensa). Aqui: antes de redesenhar, guarda qual controle foi tocado e onde ele estava na
+// tela; depois, devolve o foco a ele (sem rolar) e compensa a rolagem para ele ficar no mesmo lugar.
+// Só tela: nada salvo, XP, Ouro e regras iguais. Rolagem sempre instantânea (vale também com reduce-motion).
+{const _tpRender=tpRender;let tpTap=null;
+  const TPK=[".tpbtn",".tpchip","summary.tpt",".tpwok"];
+  function tpKey(el,p){if(!el||!p||!el.closest||!p.contains(el))return null;const k=TPK.find(s=>el.matches(s));if(!k)return null;
+    const c=el.closest("[data-tp]"),sc=c||p;return {tp:c?c.dataset.tp:"",k,n:[...sc.querySelectorAll(k)].indexOf(el),top:el.getBoundingClientRect().top};}
+  function tpFind(a,p){const sc=a.tp?[...p.querySelectorAll("[data-tp]")].find(e=>e.dataset.tp===a.tp):p;return sc&&a.n>=0?sc.querySelectorAll(a.k)[a.n]:null;}
+  // toque (no iPhone o botão não ganha foco ao toque): anota antes do tratador do botão, que redesenha na hora
+  document.addEventListener("click",e=>{const p=$("tpPanel");const el=e.target&&e.target.closest&&e.target.closest(TPK.join(","));
+    tpTap=tpKey(el,p);if(tpTap)setTimeout(()=>{tpTap=null;},0);},true);
+  tpRender=function(){const p=$("tpPanel");const a=tpTap||tpKey(document.activeElement,p);tpTap=null;
+    const r=_tpRender.apply(this,arguments);
+    try{const q=$("tpPanel");if(a&&q&&!q.hidden){const el=tpFind(a,q);if(el&&el.getClientRects().length){
+      const d=el.getBoundingClientRect().top-a.top;if(Math.abs(d)>1)window.scrollTo({top:window.scrollY+d,behavior:"instant"});
+      if(document.activeElement!==el)el.focus({preventScroll:true});}}}catch(e){}
+    return r;};}
 
 // ---------- Código curto da Guilda (28/11, dica do JV) ----------
 // Em vez do link inteiro, o dono da guilda passa um código de 8 letras (ex.: 7KQM-4XHT) e quem vai entrar digita em
@@ -9116,6 +9167,23 @@ function inRender(){let p=$("inPanel");if(!inOn()){if(p)p.hidden=true;return;}
   p.append(inEl("p","sm muted inlaw","Opcional. O app não guarda nem envia nada de quem você indicar. Os 10% valem só para contrato pago e são combinados direto com a Bellardi. Não dá Ouro nem XP."));}
 {const _r=render;render=function(){_r.apply(this,arguments);try{inRender();}catch(e){}};}
 setTimeout(()=>{try{inRender();}catch(e){}},95);
+
+// ---------- Marcos da página para leitor de tela: topo = banner, conteúdo = main, barra de abas já é nav. ----------
+// Cada aba sem o card do herói ganha um título h1 invisível com o nome da aba ("Lendárias", "Foco"…), para o leitor
+// de tela dizer onde a pessoa está (no onboarding a tela tem o próprio título) e "pular para o título/conteúdo" funcionar. Só tela: nada salvo, nada visual muda.
+(function(){
+const MK_NOMES={hoje:"Hoje",foco:"Foco",prog:"Progresso",amigos:"Amigos",lenda:"Lendárias",mais:"Mais",criador:"Criador"};
+function mkSetup(){const top=document.querySelector(".hudtop");if(top&&!top.getAttribute("role"))top.setAttribute("role","banner");
+  const w=document.querySelector(".wrap");if(!w)return null;if(!w.getAttribute("role"))w.setAttribute("role","main");if(!w.id)w.id="conteudo";
+  let h=document.getElementById("tabH1");if(!h){h=document.createElement("h1");h.id="tabH1";h.className="srlive";h.tabIndex=-1;w.prepend(h);}return h;}
+function mkTab(t){const h=mkSetup();if(!h)return;const hero=document.getElementById("titleName");
+  const heroVis=document.body.classList.contains("onboarding")||!!(hero&&t==="hoje"&&hero.closest('section[data-tab="hoje"]'));
+  const b=document.querySelector('#tabbar [data-go="'+t+'"]');const nome=MK_NOMES[t]||(b?b.textContent.trim():"")||"Ascension";
+  if(h.textContent!==nome)h.textContent=nome;if(h.hidden!==heroVis)h.hidden=heroVis;}
+const _g=typeof goTab==="function"?goTab:null;
+if(_g)goTab=function(t){const r=_g.apply(this,arguments);try{mkTab(t);}catch(e){}return r;};
+try{mkTab(document.body.dataset.tab||"hoje");}catch(e){}
+})();
 
 // ---------- Modo Criador (só no app do JV): jogadores, XP manual, esconder módulos, atalhos ----------
 const CR_HIDE="ascensao-hide",CR_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTyr0ZbAqlFWbOWEZXpjcRPXPE04u9EfktPhrq5Mf_vnQ2YjeVEARfhqGrrpqVXxkIVsvnE_x8DMdpr/pub?gid=1002&single=true&output=csv";

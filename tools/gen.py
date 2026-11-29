@@ -213,6 +213,8 @@ rep('</style></head>',R('tasks.css')+'</style></head>')
 rep('</style></head>',R('provas.css')+'</style></head>')
 # Provas Lendárias 14+ (tools/provas.*, versão 1.2): 15 provas de desenho, estudo e corpo, Ouro 1x; só adiciona prog.pv
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('tasks.js')+R('provas.js')+'\nlet saveTimer=null, SYNC="";')
+# Lendárias: foco e lugar na tela preservados quando a aba se redesenha (tools/tpfoco.js): só tela
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('tpfoco.js')+'\nlet saveTimer=null, SYNC="";')
 # código curto da Guilda: "Entrar numa Guilda" com 8 letras, sem mandar o código para a planilha (tools/codigo.*)
 rep('</style></head>',R('codigo.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('codigo.js')+'\nlet saveTimer=null, SYNC="";')
@@ -234,6 +236,8 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('arsenal.js')+'\nlet saveTimer=null,
 # Indique a Bellardi 18+ em Mais (tools/indique.*): INDIQUE_WA vazio = some; não grava nada e não envia dado do indicado
 rep('</style></head>',R('indique.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('indique.js')+'\nlet saveTimer=null, SYNC="";')
+# marcos para leitor de tela: banner, main e h1 invisível com o nome da aba (tools/marcos.js): só tela
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('marcos.js')+'\nlet saveTimer=null, SYNC="";')
 # acabamento visual (tools/visual.css): só CSS, por último para valer sobre os módulos
 rep('</style></head>',R('visual.css')+'</style></head>')
 if not ROOT: open('comecar/index.html','w').write(s)

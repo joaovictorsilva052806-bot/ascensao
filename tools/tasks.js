@@ -145,7 +145,9 @@ function tpOpenTab(){return tpOn()&&tpMission();}
 // desafio relâmpago de hoje ainda não feito (o mais rápido que abre as Lendárias)
 function tpZap(){try{if(typeof zapToday!=="function")return null;const w=z=>z.s||(z.n===1?20:z.n*(/página/.test(z.u||"")?60:4));return zapToday().filter(z=>!zapDone(z.id)).sort((a,b)=>w(a)-w(b))[0]||null;}catch(e){return null;}}
 // o momento em que as Lendárias abrem: avisa uma vez (só quando muda na hora, não ao abrir o app)
-let tpWasOpen;function tpUnlockCheck(){const o=tpOpenTab();if(tpWasOpen===false&&o)setTimeout(()=>toast("⚜️ Tasks Lendárias abertas. Veja o que paga na aba Lendárias."),900);tpWasOpen=o;}
+// quem abriu pelo "⚡ Abrir agora" do cofre volta direto para a 1ª Lendária que paga (sem caçar a aba)
+let tpWasOpen,tpZapBack=null;function tpUnlockCheck(){const o=tpOpenTab();if(tpWasOpen===false&&o){const back=tpZapBack&&typeof zapDone==="function"&&zapDone(tpZapBack);tpZapBack=null;
+  setTimeout(()=>{if(back){const s=$("zapSheet");if(!s||s.hidden){const n=tpNext();tpGo(n&&n.T.id);toast("⚜️ Tasks Lendárias abertas. Comece por esta.");return;}}toast("⚜️ Tasks Lendárias abertas. Veja o que paga na aba Lendárias.");},900);}tpWasOpen=o;}
 function tpWal(){return !!prog.tpwal;}
 function tpVis(){return Math.min(TP_L.length,TP_SHOW+tpDone());}
 // Carteira real: só no aparelho, fora do prog
@@ -240,9 +242,11 @@ function tpRender(keepW){try{tpTab();}catch(e){}let p=$("tpPanel");if(!tpOn()){i
   if(!tpOpenTab()){p.classList.add("tplock");
     hd.append(tpEl("h2",null,"⚜️ Tasks Lendárias"),tpEl("span","sm mono","🔒"));
     const v=tpEl("div","tpvault");v.append(tpEl("div","tpsig","🔒"),tpEl("p","tpq","O Sistema guarda tarefas que pagam de verdade."),tpEl("p","sm muted","Só se revelam para quem já provou constância."));
-    const ul=tpEl("ul","tpreq");ul.append(tpEl("li","ok","✓ 18+ confirmado"),tpEl("li",null,"○ Conclua 1 missão de hoje (um desafio relâmpago já vale)"));v.append(ul);
+    // requisito com marca desenhada (o "○" virava a letra O na fonte) e status falado ao leitor de tela
+    const rq=(ok,t)=>{const li=tpEl("li",ok?"ok":"tpfalta");const mk=tpEl("span","tpmk",ok?"✓":"");mk.setAttribute("aria-hidden","true");li.append(mk,tpEl("span","tpsr",ok?"Feito: ":"Falta: "),t);return li;};
+    const ul=tpEl("ul","tpreq");ul.append(rq(1,"18+ confirmado"),rq(0,"Conclua 1 missão de hoje (um desafio relâmpago já vale)"));v.append(ul);
     // caminho mais curto até o que paga: 1 desafio relâmpago (tools/zap.js) já conta como missão (tpMission)
-    const z=tpZap();if(z){const q=tpEl("button","go tpzap","⚡ Abrir agora: "+z.t);q.type="button";q.addEventListener("click",()=>{goTab("hoje");zapOpen(z);});v.append(q);}
+    const z=tpZap();if(z){const q=tpEl("button","go tpzap","⚡ Abrir agora: "+z.t);q.type="button";q.addEventListener("click",()=>{tpZapBack=z.id;goTab("hoje");zapOpen(z);});v.append(q);}
     const go=tpEl("button",z?"ghost":"go","Ir para as missões de hoje");go.type="button";go.addEventListener("click",()=>goTab("hoje"));v.append(go);p.append(v);return;}
   p.classList.remove("tplock");
   const dn=tpDone(),vis=tpVis();

@@ -30,10 +30,12 @@ addEventListener("popstate",()=>{if(ntSkip){ntSkip=false;return;}if(!document.bo
 // 4) Marcou sem querer? "Desfazer" no aviso por 5 s depois de concluir uma tarefa (antes: abrir "Concluídas" e achar o botão).
 //    Desfazer = o mesmo que desmarcar pela lista (toggle de novo). Nada novo é salvo.
 let ntPend=null,ntTgAt=0;
+function ntCut(t,n){if(t.length<=n)return t;const c=t.slice(0,n-1),w=c.replace(/[\s,.;:·-]+\S*$/,"");return (w.length>=n/2?w:c).replace(/[\s,.;:·-]+$/,"")+"…";}
 function ntAttach(){const t=$("toast");if(!t||!ntPend||Date.now()>ntPend.until||t.querySelector(".ntundo"))return;const {q,kind}=ntPend;
   // linha própria com o nome da tarefa: junto de "Check-in feito" o "Desfazer" parecia desfazer o check-in
-  const row=document.createElement("span");row.className="ntrow";row.textContent="✓ "+(((typeof qtShort==="function"&&qtShort(q))||q.title)+"").slice(0,32);
-  const u=document.createElement("button");u.type="button";u.className="link ntundo";u.textContent="Desfazer";row.append(" ",u);
+  const row=document.createElement("span");row.className="ntrow";const full=(((typeof qtShort==="function"&&qtShort(q))||q.title)+"").trim();row.textContent="✓ "+ntCut(full,32);
+  // nome cortado no meio da palavra ("trabalhos da s") virava enigma: corta na palavra e põe "…"; o leitor de tela ouve o nome inteiro
+  const u=document.createElement("button");u.type="button";u.className="link ntundo";u.textContent="Desfazer";u.setAttribute("aria-label","Desfazer: "+full);row.append(" ",u);
   u.addEventListener("click",()=>{ntPend=null;const on=(prog.log[todayKey()]||[]).find(e=>e.q===q.id&&e.kind===kind);if(on)toggle(q,kind);const c=$("muChip");if(c)c.remove();toast("Desfeito.");});
   t.append(row);clearTimeout(toast._t);toast._t=setTimeout(ntTick,Math.max(1500,ntPend.until-Date.now()));}
 // Janela do Sistema aberta (atributo, nível, baú) cobre o aviso: o "Desfazer" não some atrás dela.

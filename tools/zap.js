@@ -53,10 +53,22 @@ function zapDraw(){const z=zapCur,m=$("zapSheet");if(!z||!m)return;const ae=docu
   c.append(pr);
   if(typeof duoSlot==="function"){const dd=duoSlot(z);if(dd)c.append(dd);}
   const row=zapEl("div","row msend");const fin=zapEl("button","go",zapDone(z.id)?"Concluído ✓":"✓ Concluir +"+ZAP_XP+" XP");fin.type="button";
-  const ready=(z.n&&z.n>1)||z.s?ok():true;fin.disabled=zapDone(z.id)||!ready;if(!ready&&!zapDone(z.id))fin.title="Complete primeiro";
-  fin.addEventListener("click",()=>zapFinish(z));row.append(fin);c.append(row);m.append(c);
+  const ready=(z.n&&z.n>1)||z.s?ok():true;fin.disabled=zapDone(z.id);
+  // antes de cumprir, o Concluir fica apagado (aria-disabled) mas ainda responde ao toque: diz o que falta e aponta o próximo passo
+  // (antes era disabled com o mesmo brilho do botão ativo: o toque não fazia nada e a dica só existia no title, que o celular não mostra)
+  let hint=null;if(!ready&&!zapDone(z.id)){fin.setAttribute("aria-disabled","true");hint=zapEl("div","sm zaphint",zapHint(z));hint.id="zapHint";fin.setAttribute("aria-describedby","zapHint");}
+  fin.addEventListener("click",()=>{if(fin.getAttribute("aria-disabled")==="true"){zapNudge(z);return;}zapFinish(z);});row.append(fin);c.append(row);if(hint)c.append(hint);m.append(c);
   if(had==="zapmo")had=".zapmo";
   if(had){const t=m.querySelector(had+":not(:disabled)")||m.querySelector(".mscard .go:not(:disabled)")||x;t.focus();}}
+// o que falta para o Concluir acender (texto curto, sem culpa). Na contagem, a linha à vista não repete o
+// "Toque no círculo a cada repetição." que já está logo abaixo do círculo; o leitor de tela (fala) ouve a frase inteira.
+function zapHint(z,fala){if(z.n&&z.n>1)return (fala?"Toque no círculo: o":"O")+" Concluir acende em "+z.n+" de "+z.n+".";
+  return zapEnd?"O Concluir acende quando o tempo acabar.":"Toque em ▶ Começar: o Concluir acende no fim do tempo.";}
+// toque no Concluir antes da hora: feedback na hora (texto em destaque, vibração curta, leitor de tela) e o foco vai para o próximo passo
+function zapNudge(z){const m=$("zapSheet");if(!m)return;const h=$("zapHint");const t=zapHint(z);
+  if(h){h.textContent=t;h.classList.remove("nudge");void h.offsetWidth;h.classList.add("nudge");}
+  try{haptic(30);}catch(e){}zapSay(zapHint(z,1));
+  const nx=m.querySelector(".zaptap")||[...m.querySelectorAll(".mscard .go")].find(b=>/Começar/.test(b.textContent));if(nx)nx.focus();}
 function zapFinish(z){if(zapDone(z.id))return;const tk=todayKey();prog.zap=prog.zap||{};for(const d in prog.zap)if(d<tk&&Object.keys(prog.zap).length>14)delete prog.zap[d];
   (prog.zap[tk]=prog.zap[tk]||{})[z.id]=1;const photo=!!zapPhotos().p[z.id];const xp=ZAP_XP+(photo?ZAP_PHOTO:0);
   const before=zapRankLine();
