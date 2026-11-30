@@ -468,7 +468,7 @@ button.big{padding:16px;font-size:1.05rem}
 .panel.fold:not(.open)>.fhd>.muted:not(.mono){display:none}
 .panel.fold>.fhd::after{content:"";flex:none;margin-left:auto!important;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
 .panel.fold.open>.fhd::after{transform:rotate(-135deg);margin:4px 4px 0 0}
-.panel.fold>.fhd:focus-visible,.panel.fold>.fhd>.fhdt:focus-visible{outline:2px solid var(--glow);outline-offset:4px}
+.panel.fold>.fhd:focus-visible,.panel.fold>.fhd>.fhdt:focus-visible,.panel.fold>.fhd .fhdb:focus-visible{outline:2px solid var(--glow);outline-offset:4px}
 .panel.fold:not(.open)>:not(.fhd){display:none!important}
 .panel.fold.open{gap:14px}
 .panel.fold.open>.fhd{margin-bottom:-6px}
@@ -483,6 +483,7 @@ body[data-tab=foco] #focusNote{font-size:.8rem;color:var(--muted)}
 /* atalho repetido (fica em Mais › Sugerir melhoria) */
 #fbQuick{display:none}
 @media (prefers-reduced-motion:reduce){.panel.fold>.fhd::after{transition:none}}
+.fhdb{outline-offset:4px;border-radius:2px}
 /* ---- Missão ativa (tools/mission.*) ---- */
 .quest .btns .msgo{min-width:44px;min-height:40px;padding:0 12px;font-size:1rem;background:transparent;border:1px solid var(--glow);color:var(--glow);border-radius:8px;box-shadow:0 0 10px rgba(111,177,255,.25)}
 .quest.next .btns .msgo{position:relative;background:var(--accent);color:#02121a;border-color:var(--accent)}
@@ -3919,11 +3920,19 @@ setTimeout(secMount,0);
     }}
   // quem dobra para o teclado e o leitor de tela: o próprio cabeçalho; se ele tem botão dentro (ex.: "+ Nova"), o título h2
   // (botão dentro de botão: o leitor de tela não chega no de dentro). O toque continua valendo no cabeçalho inteiro.
-  function tgl(sec){const h=sec.firstElementChild;if(!h)return null;return h.querySelector(":scope>.fhdt")||h;}
-  function markHd(sec){const h=sec.firstElementChild;if(!h||h.classList.contains("fhd"))return;if(!h.matches(HD))return;
-    h.classList.add("fhd");const ttl=h.querySelector(":scope>h2,:scope>h3");
-    const t=(ttl&&h.querySelector("button,a[href],input,select,textarea"))?ttl:h;if(t!==h)t.classList.add("fhdt");
-    t.setAttribute("role","button");t.tabIndex=0;t.setAttribute("aria-expanded",sec.classList.contains("open")?"true":"false");}
+  // 30/11: o botão de dobrar fica DENTRO do título (span.fhdb), não no h2 nem no cabeçalho: role=button no h2 (ou num div com
+  // o h2 dentro) apagava o título para o leitor de tela, e a navegação por títulos não achava nenhum painel. Padrão sanfona:
+  // <h2><span role=button aria-expanded>Título</span></h2>. Cabeçalho sem título (raro) continua sendo o botão.
+  function hdT(h){return h.matches("h2,h3")?h:h.querySelector(":scope>h2,:scope>h3");}
+  function tgl(sec){const h=sec.firstElementChild;if(!h)return null;const t=hdT(h);return (t&&t.querySelector(":scope>.fhdb"))||(t?null:h);}
+  function markHd(sec){const h=sec.firstElementChild;if(!h)return;
+    if(!h.classList.contains("fhd")){if(!h.matches(HD))return;h.classList.add("fhd");}
+    const exp=sec.classList.contains("open")?"true":"false",ttl=hdT(h);
+    if(!ttl){if(h.getAttribute("role")!=="button"){h.setAttribute("role","button");h.tabIndex=0;h.setAttribute("aria-expanded",exp);}return;}
+    if(ttl.querySelector(":scope>.fhdb"))return; // já marcado (o título reescrito por outro módulo volta a ganhar o botão aqui)
+    if(ttl!==h&&h.querySelector("button,a[href],input,select,textarea"))ttl.classList.add("fhdt");
+    const b=document.createElement("span");b.className="fhdb";b.setAttribute("role","button");b.tabIndex=0;b.setAttribute("aria-expanded",exp);
+    while(ttl.firstChild)b.append(ttl.firstChild);ttl.append(b);}
   let rq=0;const refold=()=>{if(rq)return;rq=1;Promise.resolve().then(()=>{rq=0;foldAll();for(const sec of document.querySelectorAll(".wrap>section.panel.fold"))markHd(sec);});};
   foldAll();const w=document.querySelector(".wrap");if(w&&window.MutationObserver)new MutationObserver(refold).observe(w,{childList:true,subtree:true});
   // Foco: explicação longa vira uma linha
@@ -5910,7 +5919,7 @@ function bxPill(){let p=$("bxPill");const hoje=document.querySelector('.wrap>sec
   p.hidden=!on;if(on){p.textContent="";const i=bxEl("span","bxpi");i.innerHTML=bxArt(bxTier());p.append(i,bxEl("b",null,"🎁 Baú do dia pronto"),bxEl("span","sm","Toque para abrir"));}}
 // --- coleção (aba Progresso): molduras e títulos para equipar ---
 // mantém o cabeçalho (as telas enxutas transformam ele no botão de abrir/fechar) e troca só o resto
-function bxHead(p,t,meta){const h=p.firstElementChild;if(h&&h.classList.contains("qhead")){const h2=h.querySelector("h2"),sp=h.querySelector("span");if(h2)h2.textContent=t;if(sp)sp.textContent=meta;while(h.nextSibling)h.nextSibling.remove();return h;}
+function bxHead(p,t,meta){const h=p.firstElementChild;if(h&&h.classList.contains("qhead")){const h2=h.querySelector("h2"),sp=h.querySelector(":scope>span");if(h2)(h2.querySelector(":scope>.fhdb")||h2).textContent=t;if(sp)sp.textContent=meta;while(h.nextSibling)h.nextSibling.remove();return h;}
   p.textContent="";const hd=bxEl("div","qhead");hd.append(bxEl("h2",null,t),bxEl("span","sm mono",meta));p.append(hd);return hd;}
 function bxColUI(){let p=$("bxCol");const first=$("avPanel")||document.querySelector('.wrap>section[data-tab="prog"]');if(!first)return;
   if(!p){p=bxEl("section","panel bxcol");p.id="bxCol";p.dataset.tab="prog";first.after(p);}
@@ -7334,8 +7343,11 @@ function hrOrder(){const q=$("quests")&&$("quests").closest("section");const st=
 setTimeout(()=>{try{hrOrder();}catch(e){}},50);
 // "Comece por aqui": depois do 1º passo feito, vira uma linha só (o passo da vez); toque no título mostra os 3 de novo.
 function hrGuide(){const p=$("gdPanel");if(!p)return;const ok=p.querySelectorAll(".gdl li.ok").length;const mini=ok>0&&!p.dataset.full;p.classList.toggle("gdmini",mini);
-  const h=p.querySelector(".qhead");if(h&&!h.dataset.hr){h.dataset.hr="1";h.setAttribute("role","button");h.tabIndex=0;h.addEventListener("click",()=>{if(p.dataset.full)delete p.dataset.full;else p.dataset.full="1";hrGuide();});}
-  if(h)h.setAttribute("aria-expanded",mini?"false":"true");}
+  const h=p.querySelector(".qhead");if(h&&!h.dataset.hr){h.dataset.hr="1";h.addEventListener("click",()=>{if(p.dataset.full)delete p.dataset.full;else p.dataset.full="1";hrGuide();});}
+  // o botão fica dentro do h2 (30/11): role=button no .qhead escondia o título "Comece por aqui" do leitor de tela
+  const t=h&&(h.querySelector(":scope>h2")||h);let bt=t&&(t===h?h:t.querySelector(":scope>.fhdb"));
+  if(t&&!bt){bt=document.createElement("span");bt.className="fhdb";while(t.firstChild)bt.append(t.firstChild);t.append(bt);}
+  if(bt){bt.setAttribute("role","button");bt.tabIndex=0;bt.setAttribute("aria-expanded",mini?"false":"true");}}
 {const _r4=render;render=function(){_r4.apply(this,arguments);try{hrGuide();}catch(e){}};}
 setTimeout(()=>{try{hrGuide();}catch(e){}},80);
 // placeholder da quest rápida cortava em telas de 320-360px

@@ -22,7 +22,7 @@ for(const [nome,url,P] of [['comecar',BASE+'/comecar/','asc-u-'],['raiz',BASE+'/
   const dados=()=>p.evaluate(P=>{const o=JSON.parse(localStorage.getItem(P+'prog'));return JSON.stringify([o.log,o.rpg.cls,o.simple,JSON.parse(localStorage.getItem(P+'cfg')).quests]);},P);
   const st=()=>p.evaluate(()=>{const s=document.getElementById('edPanel'),f=document.getElementById('edForm'),l=document.getElementById('edList');
     const vis=x=>!!x&&!x.hidden&&x.getClientRects().length>0&&x.getBoundingClientRect().height>0;
-    return {fold:s.classList.contains('fold'),open:s.classList.contains('open'),exp:(s.querySelector(':scope>.fhd>.fhdt')||s.firstElementChild).getAttribute('aria-expanded'),form:vis(f),lista:vis(l),foco:document.activeElement&&document.activeElement.id};});
+    return {fold:s.classList.contains('fold'),open:s.classList.contains('open'),exp:s.querySelector(':scope>.fhd>.fhdt>.fhdb').getAttribute('aria-expanded'),form:vis(f),lista:vis(l),foco:document.activeElement&&document.activeElement.id};});
   await abreMais();const antes=await dados();
   let e=await st();ok(`${tag}: Minhas tarefas começa recolhido`,e.fold&&!e.open&&!e.form,JSON.stringify(e));
   // toque no "+ Nova"
@@ -47,8 +47,8 @@ for(const [nome,url,P] of [['comecar',BASE+'/comecar/','asc-u-'],['raiz',BASE+'/
   e=await st();ok(`${tag}: Espaço em "+ Nova" abre o painel e o formulário`,e.open&&e.form,JSON.stringify(e));
   await p.evaluate(()=>document.getElementById('edCancel').click());await p.waitForTimeout(300);
   // o cabeçalho continua dobrando com Enter
-  // (desde 29/11 o botão de dobrar é o título h2: o cabeçalho tem o "+ Nova" dentro e botão dentro de botão some no leitor de tela)
-  await p.evaluate(()=>document.querySelector('#edPanel>.fhd>.fhdt').focus());await p.keyboard.press('Enter');await p.waitForTimeout(400);
+  // (desde 30/11 o botão de dobrar fica dentro do título h2, que continua título: o cabeçalho tem o "+ Nova" dentro e botão dentro de botão some no leitor de tela)
+  await p.evaluate(()=>document.querySelector('#edPanel>.fhd>.fhdt>.fhdb').focus());await p.keyboard.press('Enter');await p.waitForTimeout(400);
   e=await st();ok(`${tag}: Enter no cabeçalho recolhe`,!e.open&&e.exp==='false',JSON.stringify(e));
   await p.keyboard.press('Enter');await p.waitForTimeout(400);
   e=await st();ok(`${tag}: Enter no cabeçalho abre de novo (lista visível)`,e.open&&e.lista&&!e.form,JSON.stringify(e));

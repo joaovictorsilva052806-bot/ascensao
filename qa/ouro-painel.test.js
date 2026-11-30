@@ -16,7 +16,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']])for(const rm of 
   await p.evaluate(([c,o,pre])=>{localStorage.setItem(pre+'-cfg',JSON.stringify(c));localStorage.setItem(pre+'-prog',JSON.stringify(o));localStorage.setItem(pre+'-season','2');localStorage.setItem(pre+'-tele',JSON.stringify({asked:1}));
     for(const k of ['asc-u-intro','asc-u-news','asc-u-perm','asc-u-tip','asc-u-guide'])localStorage.setItem(k,'1');localStorage.setItem('asc-sm-last',String(Date.now()));},[CFG,PROG(),pre]);
   await p.goto(U+route);await p.clock.runFor(3000);
-  const le=()=>p.evaluate(pre=>{const pl=document.getElementById('ouroPill');const pn=document.getElementById('orPanel');const sp=pn&&pn.querySelector('.qhead span');
+  const le=()=>p.evaluate(pre=>{const pl=document.getElementById('ouroPill');const pn=document.getElementById('orPanel');const sp=pn&&pn.querySelector('.qhead>span');
     const st=JSON.parse(localStorage.getItem(pre+'-prog')||'{}');return {pill:pl&&!pl.hidden?pl.textContent.replace(/\D/g,''):null,panel:sp?sp.textContent:'',ouro:st.ouro};},pre);
   let s=await le();
   ok(N+' ganhou Ouro ao abrir (dia completo)',s.ouro>0,JSON.stringify(s));

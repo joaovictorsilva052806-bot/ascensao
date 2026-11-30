@@ -97,7 +97,7 @@ function bxPill(){let p=$("bxPill");const hoje=document.querySelector('.wrap>sec
   p.hidden=!on;if(on){p.textContent="";const i=bxEl("span","bxpi");i.innerHTML=bxArt(bxTier());p.append(i,bxEl("b",null,"🎁 Baú do dia pronto"),bxEl("span","sm","Toque para abrir"));}}
 // --- coleção (aba Progresso): molduras e títulos para equipar ---
 // mantém o cabeçalho (as telas enxutas transformam ele no botão de abrir/fechar) e troca só o resto
-function bxHead(p,t,meta){const h=p.firstElementChild;if(h&&h.classList.contains("qhead")){const h2=h.querySelector("h2"),sp=h.querySelector("span");if(h2)h2.textContent=t;if(sp)sp.textContent=meta;while(h.nextSibling)h.nextSibling.remove();return h;}
+function bxHead(p,t,meta){const h=p.firstElementChild;if(h&&h.classList.contains("qhead")){const h2=h.querySelector("h2"),sp=h.querySelector(":scope>span");if(h2)(h2.querySelector(":scope>.fhdb")||h2).textContent=t;if(sp)sp.textContent=meta;while(h.nextSibling)h.nextSibling.remove();return h;}
   p.textContent="";const hd=bxEl("div","qhead");hd.append(bxEl("h2",null,t),bxEl("span","sm mono",meta));p.append(hd);return hd;}
 function bxColUI(){let p=$("bxCol");const first=$("avPanel")||document.querySelector('.wrap>section[data-tab="prog"]');if(!first)return;
   if(!p){p=bxEl("section","panel bxcol");p.id="bxCol";p.dataset.tab="prog";first.after(p);}
