@@ -119,6 +119,8 @@ function smBar(){const qs=$("quests");if(!qs||!cfg||cfg.blank)return;const sec=q
   const q=smPick();b.textContent="";b.append(smEl("span","smbt","[ SISTEMA ]"));
   if(smRecNeeded()&&!smRecDone())b.append(smEl("span","smbn","🔥 Salve sua sequência: 1 mínimo hoje"));
   else b.append(smEl("span","smbn",q?"Próxima: "+smName(q):smAllDone()?"Tudo feito hoje ✓":"Nada liberado agora"));
+  // 30/11: marca quando a barra só repete a próxima missão (na aba Foco o "FOCAR NA MISSÃO" já diz o mesmo: ver sistema.css)
+  b.classList.toggle("smq",!!q&&!(smRecNeeded()&&!smRecDone()));
   b.append(smEl("span","smbg",q?"ACEITAR ›":"›"));}
 {const _r=render;render=function(){_r.apply(this,arguments);try{smBar();}catch(e){}};}
 // ---- abre sozinho ao abrir o app (no máx. a cada 3 h, nunca por cima de outra tela) ----
