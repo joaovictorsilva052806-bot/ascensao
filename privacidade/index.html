@@ -25,6 +25,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
 th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 th{background:var(--panel);color:#fff}
 .tw{overflow-x:auto}
+.tw:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:8px}
 nav.toc{columns:2;column-gap:24px;font-size:14px}
 nav.toc a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;padding:0;break-inside:avoid}
 @media(max-width:520px){nav.toc{columns:1}}
@@ -65,7 +66,7 @@ footer a{color:var(--muted);margin-right:14px;display:inline-flex;align-items:ce
 
 <h2 id="opcional">3. O que sai do aparelho, só se você ligar</h2>
 <p>Cada recurso abaixo começa <b>desligado</b> e pede o seu "sim" antes de enviar qualquer coisa.</p>
-<div class="tw"><table>
+<div class="tw" tabindex="0" role="region" aria-label="Tabela: o que sai do aparelho (deslize para o lado)"><table>
 <tr><th>Recurso</th><th>O que é enviado</th><th>Quem vê</th><th>Como desligar</th></tr>
 <tr><td><b>Ranking, Liga e Turma</b></td><td>Apelido que você escolher, XP, nível, divisão da liga, pedidos e aceites de amizade e de Esquadrão, cutucadas, parabéns e desafios em dupla.</td><td>Quem usa o app vê o apelido, o XP e o nível na lista do ranking. Amigos veem as interações.</td><td>Em Progresso ou Turma: "Sair do ranking". Use um apelido, nunca o nome completo.</td></tr>
 <tr><td><b>Mural da turma</b> (14+)</td><td>Foto de prova que você escolher (reduzida para no máximo 80 KB), legenda de uma lista fixa, reações e denúncias. Para liberar o Mural: sua faixa de idade e, de 14 a 17 anos, o registro de que o responsável autorizou.</td><td>Só você e amigos confirmados. Ninguém recebe o endereço da foto.</td><td>Apague qualquer foto sua quando quiser. Todas são apagadas sozinhas em 7 dias.</td></tr>
