@@ -2662,7 +2662,11 @@ function streakDays(){const act=k=>(prog.log[k]||[]).some(e=>!/^(ach|checkin|tip
 function renderPills(){const n=streakDays();const today=(prog.log[todayKey()]||[]).some(e=>!/^(ach|checkin|tip|dun|sq|zap|ch|adm):/.test(String(e.q)));
   const st=$("streak");st.textContent="🔥 "+n+(n===1?" dia":" dias");st.classList.toggle("cold",!today);st.title=today?"Sequência garantida hoje":"Faça 1 quest hoje para manter a sequência";
   const dt=new Date();const ms=mainsFor(dt);const done=prog.log[todayKey()]||[];const ok=ms.filter(q=>done.some(e=>e.q===q.id)).length;
-  $("dayPill").textContent=ok+"/"+ms.length+" principais";$("dayPill").classList.toggle("full",ms.length>0&&ok===ms.length);}
+  $("dayPill").textContent=ok+"/"+ms.length+" principais";$("dayPill").classList.toggle("full",ms.length>0&&ok===ms.length);
+  // 30/11: logo depois da 1ª tarefa do dia (uma extra, ex.: almoço às 13h) o contador aparecia dizendo "0/3 principais":
+  // a 1ª vitória vinha com um zero do lado. Com tarefa da lista feita e nenhuma principal ainda, o contador espera o 1/3.
+  const ids=new Set(((cfg&&cfg.quests)||[]).map(q=>q.id).concat(((prog.extra||{})[todayKey()]||[]).map(q=>q.id)));
+  $("dayPill").hidden=ok===0&&done.some(e=>ids.has(e.q));}
 // ---------- Deslizar para concluir (estilo WhatsApp/Gmail) ----------
 (function(){let sw=null;const box=$("quests");
   box.addEventListener("pointerdown",e=>{const c=e.target.closest(".quest");if(!c||e.target.closest("button,a")||c.classList.contains("done"))return;sw={c,x:e.clientX,y:e.clientY,dx:0,lock:null,id:e.pointerId};});
