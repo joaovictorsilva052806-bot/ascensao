@@ -6141,6 +6141,10 @@ function muChip(q,tries){if(!q||!cfg||cfg.blank)return;tries=tries||0;if(muBlock
   b.addEventListener("click",()=>{b.remove();photo?muCompose(q):muSticker(q);});document.body.append(b);setTimeout(()=>{if(b.isConnected)b.remove();},8000);}
 {const _tg=toggle;toggle=function(q,kind){const tk=todayKey();const had=(prog.log[tk]||[]).some(e=>e.q===q.id);_tg.apply(this,arguments);
   try{const now=(prog.log[tk]||[]).some(e=>e.q===q.id);if(!had&&now&&!/^(s_fech|q_fech)$/.test(q.id))muChip(q);}catch(e){}};}
+// o atalho é da tarefa que acabou de ser feita: ao trocar de aba pela barra, ele sai junto. Antes ficava 8 s em cima das
+// tarefas/cartões da outra aba (ex.: tampava as Lendárias e a 1ª carta selada). Troca de aba feita pelo próprio app não mexe.
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#tabbar button[data-go]");if(!b||b.dataset.go===document.body.dataset.tab)return;
+  const c=$("muChip");if(c)c.remove();},true);
 // --- figurinha (todas as idades, fica no aparelho) ---
 function muSticker(q){const m=muEl("div","sysmodal mumodal");m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");const c=muEl("div","card");
   const title=String(q.title||"Tarefa").replace(/^\S+\s(?=Fechar)/,"").slice(0,60);
