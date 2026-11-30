@@ -30,3 +30,6 @@ body.insm{overflow:hidden}
 /* recompensa (atributo, nível, conquista) sempre por cima do Sistema: o jogador vê o prêmio, toca em Aceitar e volta para a missão */
 body.insm .sysmodal:not([hidden]),body.insm .levelup:not([hidden]){z-index:90}
 .sminv{min-height:48px;width:100%;margin-top:8px}
+/* Aba Foco (30/11): o botão "[ SISTEMA ] FOCAR NA MISSÃO" já mostra a mesma próxima missão; a barra só repetia (2 caixas iguais no topo).
+   Fica quando diz outra coisa (salvar a sequência, tudo feito, nada liberado) ou quando não há o botão de focar. */
+body[data-tab="foco"]:has(#fzTop:not([hidden]) .fzmis) #smBar.smq{display:none}
