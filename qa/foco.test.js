@@ -86,4 +86,4 @@ ok('offline abre o app (service worker)',(await p.title()).includes('Ascension')
 // desktop
 p=await page({});await p.setViewportSize({width:1280,height:800});await p.goto(B);await p.waitForTimeout(700);ok('desktop sem erro',p.errs.length===0);await p.ctx.close();
 await br.close();
-for(const [n,c] of res)console.log((c?'✅':'❌')+' '+n);console.log(res.filter(r=>r[1]).length+'/'+res.length);})();
+for(const [n,c] of res)console.log((c?'✅':'❌')+' '+n);console.log(res.filter(r=>r[1]).length+'/'+res.length);if(res.some(r=>!r[1]))process.exitCode=1;})();
