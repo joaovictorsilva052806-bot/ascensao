@@ -4830,11 +4830,13 @@ function avEvo(){const l=avLv();return l>=20?2:l>=10?1:0;}
 const AV_F=[["s",()=>AV_SKIN.length],["h",()=>AV_HAIR.length],["hc",()=>AV_HAIRC.length],["c",()=>AV_COL.length],["a",()=>AV_ACC.length],["f",()=>AV_FRAME.length],["e",()=>3],
   ["y",()=>AV_EYE.length],["r",()=>AV_FACE.length],["o",()=>AV_ALL.length+1],["bd",()=>AV_BEARD.length],["bw",()=>AV_BROW.length],["gl",()=>AV_GLS.length],["er",()=>AV_EAR.length],
   ["bt",()=>AV_BODY.length],["mo",()=>AV_MOUTH.length],["es",()=>AV_EYES.length],["hw",()=>AV_HEADS.length+2],["it",()=>AV_ITEMS.length+2],["px",()=>AV_CLS.length+1]];
-function avSt(){if(!prog.avatar||typeof prog.avatar!=="object"){let h=0;for(const ch of String((cfg&&cfg.name)||"a"))h=(h*31+ch.charCodeAt(0))>>>0;prog.avatar={s:h%6,h:1+(h>>3)%9,hc:(h>>5)%4,c:(h>>7)%8,a:0,f:0,y:(h>>9)%2,r:(h>>11)%3,bt:1};}
+function avSt(){if(!prog.avatar||typeof prog.avatar!=="object"){let h=0;for(const ch of String((cfg&&cfg.name)||"a"))h=(h*31+ch.charCodeAt(0))>>>0;prog.avatar={s:h%6,h:1+(h>>>3)%9,hc:(h>>>5)%4,c:(h>>>7)%8,a:0,f:0,y:(h>>>9)%2,r:(h>>>11)%3,bt:1};} /* >>> (sem sinal): com >> o nome longo dava cor negativa e o avatar sumia */
   const a=prog.avatar;for(const [k] of AV_F)if(k!=="e"&&!Number.isFinite(a[k]))a[k]=k==="bt"?1:0;return a;}
 // código público: classe + números (só dígitos e pontos). Códigos antigos de 8 campos continuam valendo.
 function avCode(){const a=avSt();let px=0;try{const p=(rpgState().past||[]).slice(-1)[0];px=p?AV_CLS.indexOf(p.id)+1:0;}catch(e){}
-  return [avCls()].concat(AV_F.map(([k])=>k==="e"?avEvo():k==="px"?px:a[k])).join(".");}
+  return [avCls()].concat(AV_F.map(([k,n])=>k==="e"?avEvo():k==="px"?px:avIx(a[k],n()))).join(".");}
+// lê o campo salvo dentro da lista (valor negativo de saves antigos vira válido só na tela; o save fica como está)
+function avIx(x,n){x=Math.trunc(Number(x))||0;return ((x%n)+n)%n;}
 function avParse(code){const m=/^([a-z]{1,14})((?:\.\d{1,2}){7,24})$/.exec(String(code||"").trim());if(!m)return null;
   const v=m[2].slice(1).split(".").map(Number);const o={cls:AV_CLS.includes(m[1])?m[1]:"x"};
   AV_F.forEach(([k,n],i)=>{const x=v[i]||0;o[k]=k==="e"?Math.min(2,x):x%n();});if(v.length<15)o.bt=1;return o;}
