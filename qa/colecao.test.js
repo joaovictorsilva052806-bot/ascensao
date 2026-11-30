@@ -55,4 +55,4 @@ ok('desktop: console sem erros',errs.length===0,errs.join(' | '));await ctx.clos
 // 6: perfil novo (onboarding) não ganha nada nem quebra
 {const ctx=await b.newContext({viewport:{width:390,height:844}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto(H+'comecar/');await p.waitForTimeout(1200);
   const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('asc-u-prog')||'{}'));ok('perfil novo: nenhum marco no onboarding',!(st.chest&&st.chest.frames&&st.chest.frames.length));ok('perfil novo: sem erro',errs.length===0,errs.join(' | '));await ctx.close();}
-await b.close();console.log(R.join('\n'));console.log(R.filter(r=>r.startsWith('PASS')).length+'/'+R.length);})();
+await b.close();console.log(R.join('\n'));console.log(R.filter(r=>r.startsWith('PASS')).length+'/'+R.length);if(R.some(r=>r.startsWith('FAIL')))process.exitCode=1;})();
