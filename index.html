@@ -7439,10 +7439,11 @@ function hrUI(){const st=document.querySelector('.wrap>section[data-tab="hoje"] 
 setTimeout(()=>{try{hrUI();}catch(e){}},0);
 // "Hoje: N concluída(s)" contava check-in, bônus e conquistas como tarefa (dava "4 concluídas" com 0/3 principais feitas).
 // Agora conta só as tarefas da lista de hoje; o XP continua sendo o do dia inteiro.
+// 30/11: "Nenhuma tarefa ainda" com a lista cheia logo abaixo parecia "lista vazia"; agora diz "feita".
 function hrDayCount(){const el=$("dayxp");if(!el)return;const tk=todayKey();const done=prog.log[tk]||[];if(!done.length)return;
   const ids=new Set(((cfg&&cfg.quests)||[]).map(q=>q.id).concat((prog.extra[tk]||[]).map(q=>q.id)));
   const n=done.filter(e=>ids.has(e.q)).length;let xp=0;for(const e of done)xp+=(e.xp||0)+(e.bonus||0);
-  el.textContent=n?"Hoje: "+n+(n===1?" tarefa feita":" tarefas feitas")+" · +"+xp+" XP no dia":"Nenhuma tarefa ainda · +"+xp+" XP de bônus. Comece pela primeira.";}
+  el.textContent=n?"Hoje: "+n+(n===1?" tarefa feita":" tarefas feitas")+" · +"+xp+" XP no dia":"Nenhuma tarefa feita ainda · +"+xp+" XP de bônus. Comece pela primeira.";}
 {const _r2=render;render=function(){_r2.apply(this,arguments);try{hrDayCount();}catch(e){}};}
 // Aba Hoje: as tarefas sobem para logo depois do cartão. Só ficam entre os dois a barra do Sistema (Próxima missão)
 // e a Forja (que se prende ao topo das tarefas). Desafios relâmpago, Comece por aqui, ranking da semana e chefão vão
