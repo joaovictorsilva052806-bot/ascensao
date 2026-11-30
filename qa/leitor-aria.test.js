@@ -55,12 +55,12 @@ for(const rm of ['no-preference','reduce']){const tag=`${nome} ${vn} ${rm}`;
   ok(`${tag}: fôlego da Torre é imagem com nome`,!!dots&&dots.role==='img'&&/de \d+ lutas/.test(dots.l||''),JSON.stringify(dots));
   // Minhas tarefas: o título dobra pelo teclado; "+ Nova" segue botão próprio
   await vai('mais');
-  const ed=()=>p.evaluate(()=>{const s=document.getElementById('edPanel'),h=s&&s.firstElementChild,t=h&&h.querySelector(':scope>h2');
-    return s&&{hRole:h.getAttribute('role'),hTab:h.getAttribute('tabindex'),tRole:t&&t.getAttribute('role'),tTab:t&&t.tabIndex,exp:t&&t.getAttribute('aria-expanded'),open:s.classList.contains('open'),nova:!!h.querySelector('#edNew')};});
+  const ed=()=>p.evaluate(()=>{const s=document.getElementById('edPanel'),h=s&&s.firstElementChild,t=h&&h.querySelector(':scope>h2>.fhdb');
+    return s&&{hRole:h.getAttribute('role'),hTab:h.getAttribute('tabindex'),tRole:t&&t.getAttribute('role'),h2Role:h.querySelector(':scope>h2').getAttribute('role'),tTab:t&&t.tabIndex,exp:t&&t.getAttribute('aria-expanded'),open:s.classList.contains('open'),nova:!!h.querySelector('#edNew')};});
   let e=await ed();
   ok(`${tag}: cabeçalho de Minhas tarefas não é botão (tem "+ Nova" dentro)`,!!e&&e.nova&&e.hRole===null&&e.hTab===null,JSON.stringify(e));
-  ok(`${tag}: título h2 é o botão de dobrar (foco, aria-expanded)`,!!e&&e.tRole==='button'&&e.tTab===0&&e.exp===String(e.open),JSON.stringify(e));
-  await p.evaluate(()=>document.querySelector('#edPanel>.fhd>h2').focus());
+  ok(`${tag}: título h2 continua título e o botão de dobrar fica dentro (foco, aria-expanded)`,!!e&&e.h2Role===null&&e.tRole==='button'&&e.tTab===0&&e.exp===String(e.open),JSON.stringify(e));
+  await p.evaluate(()=>document.querySelector('#edPanel>.fhd>h2>.fhdb').focus());
   const abertoAntes=e.open;await p.keyboard.press('Enter');await p.waitForTimeout(400);e=await ed();
   ok(`${tag}: Enter no título abre/fecha e aria-expanded acompanha`,e.open!==abertoAntes&&e.exp===String(e.open),JSON.stringify(e));
   await p.keyboard.press(' ');await p.waitForTimeout(400);e=await ed();

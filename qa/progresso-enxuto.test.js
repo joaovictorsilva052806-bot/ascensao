@@ -25,16 +25,16 @@ for(const [nome,url,P] of [['comecar',BASE+'/comecar/','asc-u-'],['raiz',BASE+'/
   await p.evaluate(()=>document.querySelector('#tabbar [data-go="prog"]').click());await p.waitForTimeout(600);await drain();
   const est=()=>p.evaluate(ids=>ids.map(id=>{const s=document.getElementById(id);if(!s)return {id,ok:false};const h=s.firstElementChild;const r=h.getBoundingClientRect();
     const corpo=[...s.children].slice(1).some(x=>x.getClientRects().length&&x.getBoundingClientRect().height>0);
-    return {id,ok:true,fold:s.classList.contains('fold'),open:s.classList.contains('open'),role:h.getAttribute('role'),exp:h.getAttribute('aria-expanded'),tab:h.tabIndex,alt:Math.round(r.height),corpo,nome:(h.textContent||'').trim().slice(0,30)};}),IDS);
+    return {id,ok:true,fold:s.classList.contains('fold'),open:s.classList.contains('open'),role:(h.querySelector('.fhdb')||h).getAttribute('role'),exp:(h.querySelector('.fhdb')||h).getAttribute('aria-expanded'),tab:(h.querySelector('.fhdb')||h).tabIndex,alt:Math.round(r.height),corpo,nome:(h.textContent||'').trim().slice(0,30)};}),IDS);
   let e=await est();
   for(const x of e){ok(`${tag}: ${x.id} existe`,x.ok);if(!x.ok)continue;
     ok(`${tag}: ${x.id} começa recolhido`,x.fold&&!x.open&&!x.corpo,JSON.stringify(x));
-    ok(`${tag}: ${x.id} cabeçalho é botão com aria-expanded=false`,x.role==='button'&&x.exp==='false'&&x.tab===0,JSON.stringify(x));
+    ok(`${tag}: ${x.id} cabeçalho tem botão com aria-expanded=false`,x.role==='button'&&x.exp==='false'&&x.tab===0,JSON.stringify(x));
     ok(`${tag}: ${x.id} cabeçalho com 44 px ou mais`,x.alt>=44,String(x.alt));}
   const altura=await p.evaluate(()=>document.documentElement.scrollHeight);
   ok(`${tag}: aba Progresso mais curta (<= 2.600 px)`,altura<=2600,String(altura));
   // teclado: Enter abre Atributos
-  await p.evaluate(()=>{const h=document.querySelector('#atPanel>.fhd');if(!h)return;h.scrollIntoView({block:'center'});h.focus();});
+  await p.evaluate(()=>{const h=document.querySelector('#atPanel>.fhd .fhdb');if(!h)return;h.scrollIntoView({block:'center'});h.focus();});
   await p.keyboard.press('Enter');await p.waitForTimeout(400);
   e=await est();ok(`${tag}: Enter abre Atributos`,e[0].open&&e[0].corpo&&e[0].exp==='true',JSON.stringify(e[0]));
   ok(`${tag}: radar dos atributos aparece aberto`,await p.evaluate(()=>[...document.querySelectorAll('#atPanel .atrow')].some(x=>x.getClientRects().length)));

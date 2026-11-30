@@ -55,9 +55,9 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   // ---------- AMIGOS ----------
   await tab(p,'amigos');await p.waitForTimeout(400);const fp=p.locator('#frPanel');
   // painéis recolhidos de Amigos: o título continua sendo botão depois de redesenhar (antes virava caixa vazia)
-  for(const id of ['frPanel','sqPanel']){const h=p.locator('#'+id+'>.fhd');ok(tag+' '+id+': título é botão com aria-expanded',await h.count()===1&&await h.getAttribute('role')==='button'&&await h.getAttribute('aria-expanded')==='false'&&(await h.textContent()).trim().length>0);}
+  for(const id of ['frPanel','sqPanel']){const h=p.locator('#'+id+'>.fhd .fhdb');ok(tag+' '+id+': título tem botão com aria-expanded',await h.count()===1&&await h.getAttribute('role')==='button'&&await h.getAttribute('aria-expanded')==='false'&&(await h.textContent()).trim().length>0);}
   await p.locator('#frPanel>.fhd').click();await p.waitForTimeout(300);
-  ok(tag+' amigos: toque no título abre',await p.locator('#frPanel>.fhd').getAttribute('aria-expanded')==='true'&&await fp.locator('button.go',{hasText:'Adicionar amigo'}).isVisible());
+  ok(tag+' amigos: toque no título abre',await p.locator('#frPanel>.fhd .fhdb').getAttribute('aria-expanded')==='true'&&await fp.locator('button.go',{hasText:'Adicionar amigo'}).isVisible());
   ok(tag+' amigos: painel abre',await fp.isVisible());
   ok(tag+' amigos: lista com você e Ana (dados)',(await fp.locator('.frlist li').count())===2&&(await fp.textContent()).includes('Ana'),await fp.textContent());
   await p.locator('#tmPanel .tmseg button[data-v="turma"]').click();await p.waitForTimeout(300);
@@ -76,9 +76,9 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   await inp.fill('Caio');await fp.locator('button.go',{hasText:'Pedir'}).click();await p.waitForTimeout(400);
   st=await LS(p,pre);ok(tag+' amigos: pedido salvo',!!st.friends.pend.Caio&&st.friends.pend.Bia==='2026-11-25'&&st.friends.l.includes('Ana'),JSON.stringify(st.friends));keep(st,tag,'amigos');
   await p.reload();await p.waitForTimeout(1200);await calm(p);await tab(p,'amigos');await p.waitForTimeout(400);
-  ok(tag+' amigos: continua aberto depois de recarregar (sessão)',await p.locator('#frPanel>.fhd').getAttribute('aria-expanded')==='true');
-  await p.locator('#frPanel>.fhd').press('Enter');await p.waitForTimeout(200);ok(tag+' amigos: Enter fecha',await p.locator('#frPanel>.fhd').getAttribute('aria-expanded')==='false'&&!(await p.locator('#frPanel .frlist').isVisible()));
-  await p.locator('#frPanel>.fhd').press('Enter');await p.waitForTimeout(200);
+  ok(tag+' amigos: continua aberto depois de recarregar (sessão)',await p.locator('#frPanel>.fhd .fhdb').getAttribute('aria-expanded')==='true');
+  await p.locator('#frPanel>.fhd .fhdb').press('Enter');await p.waitForTimeout(200);ok(tag+' amigos: Enter fecha',await p.locator('#frPanel>.fhd .fhdb').getAttribute('aria-expanded')==='false'&&!(await p.locator('#frPanel .frlist').isVisible()));
+  await p.locator('#frPanel>.fhd .fhdb').press('Enter');await p.waitForTimeout(200);
   st=await LS(p,pre);const tx=await p.locator('#frPanel').textContent();
   ok(tag+' amigos: sobrevive ao recarregar',st.friends.l.includes('Ana')&&!!st.friends.pend.Caio&&tx.includes('Ana')&&/Aguardando aceitar:.*Bia.*Caio|Caio.*Bia/.test(tx),tx);
   st=await LS(p,pre);ok(tag+' avatar ainda salvo depois de mexer em amigos',st.avatar.h===3&&st.avatar.ok===1);keep(st,tag,'final');
@@ -89,7 +89,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   if(!(await tmA.count())){await p.locator('#tmPanel .tmseg button[data-v="turma"]').click();await p.waitForTimeout(300);}
   // com ranking ligado o botão principal manda o link (.tminv); "por apelido" (.tmnick) abre o painel de amigos
   await p.locator('#tmPanel .tmempty .tmnick').click();await p.waitForTimeout(500);
-  ok(tag+' turma vazia: botão abre o painel de amigos',await p.locator('#frPanel>.fhd').getAttribute('aria-expanded')==='true'&&await p.locator('#frPanel input').isVisible());
+  ok(tag+' turma vazia: botão abre o painel de amigos',await p.locator('#frPanel>.fhd .fhdb').getAttribute('aria-expanded')==='true'&&await p.locator('#frPanel input').isVisible());
   ok(tag+' turma vazia: foco no campo do apelido',await p.evaluate(()=>document.activeElement&&document.activeElement.closest('#frPanel')&&document.activeElement.tagName==='INPUT'));
   ok(tag+' turma vazia: console limpo',errs.length===0,errs.join(' | '));await ctx.close();
   // ---------- Jogador antigo, sem avatar nem amigos: nada quebra e só ADICIONA campos ----------

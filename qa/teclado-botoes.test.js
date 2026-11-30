@@ -15,7 +15,7 @@ async function abre(b,prog,route='comecar/',pre='asc-u',vp){const ctx=await b.ne
   for(let i=0;i<8;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal:not([hidden]):not(#clsModal) button, #levelup:not([hidden]) #luClose')].find(x=>x.getClientRects().length);if(m){m.click();return 1;}return 0;});if(!n)break;await p.clock.runFor(300);}
   await p.evaluate(()=>{const t=document.querySelector('#tabbar [data-go="prog"]');if(t)t.click();});await p.clock.runFor(500);return {ctx,p,errs};}
 const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k+'-prog')),k);
-const st0=p=>p.evaluate(()=>{const g=document.getElementById('gdPanel');const h=g&&g.querySelector('.qhead');return g?[g.className,g.dataset.full||'',h.getAttribute('aria-expanded')||'',(g.closest('section')||g).className].join('|'):null;});
+const st0=p=>p.evaluate(()=>{const g=document.getElementById('gdPanel');const h=g&&g.querySelector('.qhead [role=button]');return g?[g.className,g.dataset.full||'',h.getAttribute('aria-expanded')||'',(g.closest('section')||g).className].join('|'):null;});
 (async()=>{const b=await chromium.launch();
 for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','raiz']]){
   for(const rm of [false,true]){const T=tag+(rm?' (reduce-motion)':'');
@@ -23,11 +23,11 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   await p.evaluate(()=>{const t=document.querySelector('#tabbar [data-go="hoje"]');t&&t.click();});await p.clock.runFor(600);
   // 1) "Comece por aqui": Enter faz o mesmo que 1 toque; toque desfaz (prova que foi 1 vez só); Espaço idem
   const a=await st0(p);ok(T+': painel "Comece por aqui" na tela',!!a);
-  await p.focus('#gdPanel .qhead');await p.keyboard.press('Enter');await p.clock.runFor(300);const e1=await st0(p);
+  await p.focus('#gdPanel .qhead [role=button]');await p.keyboard.press('Enter');await p.clock.runFor(300);const e1=await st0(p);
   ok(T+': Enter no "Comece por aqui" abre/fecha',e1!==a,a+' → '+e1);
   await p.evaluate(()=>document.querySelector('#gdPanel .qhead').click());await p.clock.runFor(300);
   ok(T+': Enter valeu 1 toque só (um toque volta ao início)',await st0(p)===a,await st0(p));
-  await p.focus('#gdPanel .qhead');await p.keyboard.press(' ');await p.clock.runFor(300);const e2=await st0(p);
+  await p.focus('#gdPanel .qhead [role=button]');await p.keyboard.press(' ');await p.clock.runFor(300);const e2=await st0(p);
   ok(T+': Espaço no "Comece por aqui" abre/fecha',e2!==a&&e2===e1,a+' → '+e2);
   // 2) nome da quest (já tinha Enter próprio): continua abrindo 1 vez só
   const tt=p.locator('.quest .tt').first();const x0=await tt.getAttribute('aria-expanded');await tt.focus();await p.keyboard.press('Enter');await p.clock.runFor(200);
