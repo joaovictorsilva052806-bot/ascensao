@@ -108,3 +108,20 @@ function ntTabFitSoon(){const bar=document.getElementById("tabbar");if(!bar)retu
   new MutationObserver(ntTabFitSoon).observe(bar,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   new MutationObserver(ntTabFitSoon).observe(document.body,{attributes:true,attributeFilter:["class"]});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ntTabFitSoon);ntTabFitSoon();}catch(e){}})();
+// 6) Aviso em cima da barra [ SISTEMA ]: o "+XP · Desfazer" e o "⭐ Colar figurinha" ficam fixos no rodapé e caíam bem em cima de
+//    "Próxima: … ACEITAR" logo depois de concluir. O nome da próxima missão sumia e o toque na barra podia cair no "Desfazer"
+//    (desmarcava a tarefa recém-feita). Agora, enquanto um deles está na tela e encostaria na barra, os dois sobem para logo
+//    acima dela. Sem animação (pula direto), nada é salvo.
+let ntDgRaf=0,ntDgT=0;
+function ntDodge(){ntDgRaf=0;clearTimeout(ntDgT);const root=document.documentElement;
+  const els=[$("toast"),$("muChip")].filter(e=>e&&!e.hidden&&e.getClientRects().length);const bar=$("smBar");let sh=0;
+  if(els.length&&bar&&!bar.hidden&&bar.getClientRects().length&&!document.body.classList.contains("inmission")){
+    const cur=parseFloat(root.style.getPropertyValue("--ntdg"))||0,B=bar.getBoundingClientRect();let top=1e9,bot=-1e9,l=1e9,r=-1e9;
+    for(const e of els){const x=e.getBoundingClientRect();top=Math.min(top,x.top+cur);bot=Math.max(bot,x.bottom+cur);l=Math.min(l,x.left);r=Math.max(r,x.right);}
+    if(B.bottom>top&&B.top<bot&&B.right>l&&B.left<r){const need=Math.ceil(bot-B.top+8);if(top-need>=56)sh=need;}}
+  const v=sh?sh+"px":"";if(root.style.getPropertyValue("--ntdg")!==v){if(v)root.style.setProperty("--ntdg",v);else root.style.removeProperty("--ntdg");}
+  if(els.length)ntDgT=setTimeout(ntDodgeSoon,250);} // a barra muda de lugar quando a lista se refaz: confere de novo enquanto o aviso está na tela
+function ntDodgeSoon(){if(!ntDgRaf)ntDgRaf=requestAnimationFrame(ntDodge);}
+(function(){try{const t=$("toast");if(t)new MutationObserver(ntDodgeSoon).observe(t,{attributes:true,attributeFilter:["hidden"],childList:true});
+  new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.id==="muChip")))ntDodgeSoon();}).observe(document.body,{childList:true});
+  addEventListener("scroll",()=>{const t=$("toast");if((t&&!t.hidden)||$("muChip"))ntDodgeSoon();},{passive:true});addEventListener("resize",ntDodgeSoon);}catch(e){}})();
