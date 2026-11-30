@@ -25,3 +25,5 @@ body:has(#muChip) .toast{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
 /* Volta depois de faltar: 1 cartão por vez no topo de Hoje (revisão horária 30/11 8h23). Os cartões .tip (Ajuste sugerido, Ranking,
    Novidades, Instalar...) já aparecem 1 por vez entre si; agora também esperam o cartão de volta sumir (1ª tarefa feita ou "Agora não"). */
 #ntVolta:not([hidden])~.panel.tip{display:none!important}
+/* aviso e "Colar figurinha" sobem acima da barra [ SISTEMA ] quando cairiam em cima dela (tools/noite.js ntDodge) */
+.toast,.much{margin-bottom:var(--ntdg,0px)}
