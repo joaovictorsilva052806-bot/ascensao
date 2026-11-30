@@ -20,7 +20,7 @@ function lgRival(m){if(m.pos===1){const b=m.rows.find(r=>r.n!==rankName());retur
   return "Faltam "+d+" XP para passar "+a.n+(d<=20?": 1 tarefa resolve.":".");}
 function lgUI(m){let pill=$("lgPill");const dp=$("dayPill");
   if(!pill&&dp){pill=document.createElement("span");pill.className="pill lg";pill.id="lgPill";pill.setAttribute("role","button");pill.tabIndex=0;dp.after(pill);
-    const go=()=>{goTab("prog");const p=$("rankPanel");if(p&&p.classList.contains("fold")&&!p.classList.contains("open")){const h=p.querySelector(".fhd");if(h)h.click();}setTimeout(()=>p&&p.scrollIntoView({block:"start"}),60);};
+    const go=()=>{const am=document.querySelector('#tabbar [data-go="amigos"]');if(am&&!am.hidden)am.click();else goTab("prog");const p=$("rankPanel");if(p&&p.classList.contains("fold")&&!p.classList.contains("open")){const h=p.querySelector(".fhd");if(h)h.click();}setTimeout(()=>p&&p.scrollIntoView({block:"start"}),60);};
     pill.addEventListener("click",go);pill.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});}
   if(pill){pill.hidden=!m;if(m){pill.textContent="🏆 "+m.pos+"º";pill.title=lgRival(m);}}
   let ln=$("lgLine");const rp=$("rankPanel");if(!ln&&rp){ln=document.createElement("div");ln.id="lgLine";ln.className="lgline";const ol=$("rkList");if(ol)ol.before(ln);}
