@@ -112,6 +112,8 @@ function smEmb(q,s,tk){
 function smInvOk(){return typeof cdInvite==="function"&&!(typeof tmKid==="function"&&tmKid());}
 function smAllDone(){try{const t=todaysQuests();return t.length>0&&t.every(x=>smDone(x));}catch(e){return false;}}
 // ---- barra fixa em Hoje: a próxima missão sempre a 1 toque ----
+// a barra vai mostrar "Próxima: <q>"? (mesma regra do smBar, sem depender da barra já estar na tela)
+function smBarSays(q){try{if(!q||!$("quests")||!cfg||cfg.blank)return false;if(smRecNeeded()&&!smRecDone())return false;const b=smPick();return !!b&&smName(b)===smName(q);}catch(e){return false;}}
 function smBar(){const qs=$("quests");if(!qs||!cfg||cfg.blank)return;const sec=qs.closest("section");if(!sec)return;let b=$("smBar");
   if(!b){b=smEl("button","smbar");b.id="smBar";b.type="button";b.onclick=()=>{smIdx=0;smShow();};sec.parentNode.insertBefore(b,sec);}
   const q=smPick();b.textContent="";b.append(smEl("span","smbt","[ SISTEMA ]"));
@@ -146,5 +148,7 @@ function smLift(c){const d=c.parentElement;if(!d||d.tagName!=="DETAILS"||d.open)
   if(!n)d.remove();else if(s)s.textContent=s.textContent.replace(/\(\d+\)/,"("+n+")");}
 {const _r=render;render=function(){_r.apply(this,arguments);try{smMark();}catch(e){}};}
 setTimeout(()=>{try{smMark();}catch(e){}if(typeof sysLine!=="function")return;const _sl=sysLine;sysLine=function(){const t=_sl.apply(this,arguments);try{const q=smNext();if(!q)return t;const nm=smName(q);
-  if(/Próxima missão(?: libera às \d+h)?: /.test(t))return t.replace(/Próxima missão(?: libera às \d+h)?: .*$/,"Próxima missão: "+nm+".");
+  // a barra [ SISTEMA ] logo abaixo já diz "Próxima: <nome>": a ficha não repete a frase (menos leitura, a tarefa sobe na tela)
+  {const m=/\s*Comece por: (.+)\.$/.exec(t);if(m&&(m[1]===q.title||m[1]===nm)&&smBarSays(q))return t.slice(0,m.index);}
+  if(/Próxima missão(?: libera às \d+h)?: /.test(t)){if(smBarSays(q))return t.replace(/\s*Próxima missão(?: libera às \d+h)?: .*$/,"");return t.replace(/Próxima missão(?: libera às \d+h)?: .*$/,"Próxima missão: "+nm+".");}
   if(/Sugestão: /.test(t))return t.replace(/Sugestão: .*$/,"Sugestão: "+(q.minTitle?nm+" (mínimo: "+q.minTitle+")":nm)+". O mínimo já vale.");}catch(e){}return t;};},0);
