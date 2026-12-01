@@ -81,6 +81,35 @@ textarea{min-height:70px;resize:vertical}
 .ask{display:flex;align-items:center;justify-content:center;min-height:52px;background:var(--fg);color:var(--bg);border-radius:12px;text-decoration:none;font-weight:800}
 .pv{white-space:pre-wrap;font-size:.85em;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px;color:var(--muted)}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+header.hero{position:relative;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 85%,#fff 0%) 0%,transparent 60%),linear-gradient(160deg,#1a0d0b 0%,#2a1210 55%,color-mix(in srgb,var(--accent) 55%,#1a0d0b) 100%);color:#fff;border-radius:0 0 26px 26px;overflow:hidden}
+header.hero .slogan,header.hero .info{color:rgba(255,255,255,.86)}
+header.hero .demo{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.35)}
+header.hero .abig{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+header.hero .status{background:rgba(0,0,0,.35)}
+header.hero .status.on{color:#7CF29A}header.hero .status.off{color:#FFB4A9}
+header.hero .closed{display:none}header.hero .status{margin-top:8px}
+.brand{display:flex;align-items:center;gap:12px;margin-top:10px}
+header.hero .info:empty{display:none}
+.sigla{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:22px;color:#fff;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent) 60%,#3a0a08);box-shadow:0 0 0 3px rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.45)}
+.brand h1{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:.8em;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.dest{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.dest::-webkit-scrollbar{display:none}
+.dcard{flex:none;width:min(78%,280px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.dpic{height:118px;display:grid;place-items:center;font-size:64px;background:radial-gradient(circle at 50% 120%,color-mix(in srgb,var(--accent) 60%,transparent),transparent 70%),var(--soft);position:relative}
+.dpic img{width:100%;height:100%;object-fit:cover}
+.tag{display:inline-block;font-size:.7em;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--accent-fg);padding:3px 8px;border-radius:999px}
+.dpic .tag{position:absolute;left:10px;top:10px;font-size:11px}
+.dbody{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.dbody b{font-size:1.05em}.dbody small{color:var(--muted);font-size:.84em;line-height:1.3}
+.drow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.drow .price{margin:0;font-size:1.1em}
+.dadd{white-space:nowrap;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-fg);font:inherit;font-weight:800;cursor:pointer}
+.item .tag{margin-left:6px;vertical-align:2px}
+.deps{display:flex;flex-direction:column;gap:10px}
+.dep{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;font-style:italic}
+.dep small{display:block;font-style:normal;color:var(--muted);margin-top:4px;font-size:.8em}
 @media (max-width:340px){.pic{width:56px;height:56px;font-size:26px}.qty button{width:40px;height:40px}.send{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -89,14 +118,17 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <div class="wrap">
 <header>
   <div class="top"><span class="demo" id="demo" hidden>Demonstração</span><button class="abig" id="abig" aria-pressed="false" aria-label="Aumentar letra">A+ letra</button></div>
-  <h1 id="nome"></h1>
+  <div class="brand"><span class="sigla" id="sigla" hidden></span><h1 id="nome"></h1></div>
   <p class="slogan" id="slogan"></p>
+  <div class="chips" id="chips" hidden></div>
   <span class="status" id="status"></span>
   <div class="info" id="info"></div>
   <div class="closed" id="closed" hidden></div>
 </header>
 <nav class="cats" id="cats" aria-label="Categorias"></nav>
+<section id="destq" hidden><h2>⭐ Mais pedidos</h2><div class="dest" id="dest"></div></section>
 <main id="menu"></main>
+<section id="deps" hidden><h2>💬 Quem pediu, aprovou</h2><div class="deps" id="depl"></div></section>
 
 <h2 id="f-h">Seu pedido</h2>
 <div class="form" id="form">
@@ -129,7 +161,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const CONFIG={"nome": "Ideal Burguer", "slogan": "Peça pelo celular · o pedido chega pronto no WhatsApp", "whatsapp": "5537991972904", "suporte": "5537991972904", "demo": true, "demoTexto": "Demonstração · não é o canal oficial · preços de exemplo", "tempo": "", "endereco": "R. João de Barro, 140 · Serra Verde", "entrega": {"ativa": true, "bairros": [["Serra Verde", 5], ["Bairros vizinhos", 7]], "outro": "taxa a combinar"}, "retirada": true, "pagamentos": ["Pix", "Cartão na entrega", "Dinheiro"], "cardapio": [{"categoria": "Sanduíches", "itens": [{"nome": "X-Burger", "desc": "Pão, carne, queijo, salada", "preco": 18, "emoji": "🍔"}, {"nome": "X-Bacon", "desc": "Carne, bacon, queijo, salada", "preco": 22, "emoji": "🍔"}, {"nome": "X-Tudo", "desc": "Carne, ovo, bacon, presunto, queijo, salada", "preco": 28, "emoji": "🍔"}]}, {"categoria": "Caldos", "itens": [{"nome": "Caldo de feijão", "desc": "Com bacon e torradinha", "preco": 15, "emoji": "🥣"}, {"nome": "Caldo de mandioca com carne", "desc": "", "preco": 17, "emoji": "🥣"}]}, {"categoria": "Porções", "itens": [{"nome": "Batata frita", "desc": "Serve 2", "preco": 22, "emoji": "🍟"}, {"nome": "Frango a passarinho", "desc": "", "preco": 30, "emoji": "🍗"}]}, {"categoria": "Bebidas", "itens": [{"nome": "Refrigerante lata", "desc": "350 ml", "preco": 6, "emoji": "🥤"}, {"nome": "Refrigerante 2 L", "desc": "", "preco": 14, "emoji": "🥤"}]}], "cor": "#B71C1C", "tema": "escuro"};
+const CONFIG={"nome": "Ideal Burguer", "slogan": "O sanduíche que enche a boca, agora a um toque do seu WhatsApp", "hero": true, "sigla": "IB", "chips": ["🕕 Ter a dom · 18h à 0h", "🛵 Delivery e retirada", "📍 Serra Verde"], "whatsapp": "5537991972904", "suporte": "5537991972904", "demo": true, "demoTexto": "Demonstração · não é o canal oficial · preços de exemplo", "cor": "#C62828", "corTexto": "#FFFFFF", "tema": "escuro", "endereco": "", "horarios": {"0": ["18:00", "00:00"], "2": ["18:00", "00:00"], "3": ["18:00", "00:00"], "4": ["18:00", "00:00"], "5": ["18:00", "00:00"], "6": ["18:00", "00:00"]}, "entrega": {"ativa": true, "bairros": [["Serra Verde", 4], ["Choro", 5], ["Bairros vizinhos", 7]], "outro": "taxa a combinar"}, "retirada": true, "pagamentos": ["Pix", "Cartão na entrega", "Dinheiro"], "depoimentos": [["Aquele tradicional sanduíche que enche a boca, saboroso e entrega em domicílio", "Avaliação no Google"], ["Rápida entrega, comida boa", "Avaliação no Google"], ["Excelente hambúrguer, atendimento e ainda entregam na comunidade do Choro", "Avaliação no Google"]], "cardapio": [{"categoria": "Combos", "itens": [{"nome": "Mega Combo X-Bacon", "desc": "X-Bacon + fritas + refri 350 ml", "preco": 39, "emoji": "🍔", "tag": "Promo do dia", "destaque": true}, {"nome": "Super Combo Patolino", "desc": "Patolino + batata + refrigerante lata", "preco": 42.99, "emoji": "🍔", "tag": "Mais pedido", "destaque": true}, {"nome": "Caldo + torradinha", "desc": "Caldo da casa com torradinha, pra noite fria", "preco": 16, "emoji": "🥣", "tag": "Da casa", "destaque": true}]}, {"categoria": "Sanduíches", "itens": [{"nome": "Patolino", "desc": "O clássico da casa", "preco": 29, "emoji": "🍔"}, {"nome": "X-Bacon", "desc": "Hambúrguer, bacon, queijo, salada", "preco": 26, "emoji": "🍔"}, {"nome": "X-Tudo", "desc": "Hambúrguer, ovo, bacon, presunto, queijo, salada", "preco": 30, "emoji": "🍔"}, {"nome": "X-Burger", "desc": "Hambúrguer, queijo, salada", "preco": 20, "emoji": "🍔"}]}, {"categoria": "Caldos", "itens": [{"nome": "Caldo de feijão", "desc": "Com bacon e cheiro-verde", "preco": 15, "emoji": "🥣"}, {"nome": "Caldo de mandioca com carne", "desc": "", "preco": 17, "emoji": "🥣"}]}, {"categoria": "Porções", "itens": [{"nome": "Batata frita", "desc": "Servida e no ponto certo · serve 2", "preco": 24, "emoji": "🍟"}, {"nome": "Frango a passarinho", "desc": "Serve 2", "preco": 32, "emoji": "🍗"}]}, {"categoria": "Bebidas", "itens": [{"nome": "Refrigerante lata", "desc": "350 ml", "preco": 6, "emoji": "🥤"}, {"nome": "Refrigerante 2 L", "desc": "", "preco": 14, "emoji": "🥤"}, {"nome": "Cerveja gelada", "desc": "Long neck", "preco": 9, "emoji": "🍺"}]}]};
 const C=CONFIG,$=id=>document.getElementById(id);
 if(C.tema==="escuro")document.documentElement.dataset.theme="dark";if(C.cor){const r=document.documentElement.style;r.setProperty("--accent",C.cor);if(C.corTexto)r.setProperty("--accent-fg",C.corTexto)}document.querySelector('meta[name=theme-color]').content=C.cor||"#C2410C";
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -142,6 +174,9 @@ let tipo=C.entrega&&C.entrega.ativa?"Entrega":"Retirada",paused=false;
 const abig=$("abig");function setBig(b){document.documentElement.classList.toggle("big",b);abig.setAttribute("aria-pressed",b);abig.textContent=b?"A− letra":"A+ letra";S(KEY+":big",b?"1":"0")}
 abig.onclick=()=>setBig(!document.documentElement.classList.contains("big"));if(S(KEY+":big")==="1")setBig(true);
 /* cabeçalho */
+if(C.hero){document.querySelector("header").classList.add("hero");if(C.sigla){$("sigla").textContent=C.sigla;$("sigla").hidden=false}}
+if(C.chips){C.chips.forEach(t=>{const c=document.createElement("span");c.className="chip";c.textContent=t;$("chips").appendChild(c)});$("chips").hidden=false}
+if(C.depoimentos){C.depoimentos.forEach(([t,f])=>{const d=document.createElement("div");d.className="dep";d.textContent="“"+t+"”";const sm=document.createElement("small");sm.textContent=f;d.appendChild(sm);$("depl").appendChild(d)});$("deps").hidden=false}
 $("nome").textContent=C.nome;$("slogan").textContent=C.slogan||"";$("demo").hidden=!C.demo;if(C.demoTexto)$("demo").textContent=C.demoTexto;
 const DIAS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 function agora(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
@@ -157,7 +192,7 @@ function head(){const a=aberto(),st=$("status");st.hidden=!!a.sem;st.className="
  const cl=$("closed");cl.hidden=a.on;cl.textContent="Pode deixar seu pedido: ele é atendido quando abrir.";}
 const inf=[];if(C.tempo)inf.push("⏱ "+C.tempo);if(C.entrega&&C.entrega.ativa){const v=C.entrega.bairros.map(b=>b[1]);inf.push("🛵 Entrega a partir de "+brl(Math.min(...v)))}
 if(C.retirada)inf.push("🏪 Retirada no balcão");if(C.endereco)inf.push("📍 "+C.endereco);
-inf.forEach(t=>{const s=document.createElement("span");s.textContent=t;$("info").appendChild(s)});
+if(!C.chips)inf.forEach(t=>{const s=document.createElement("span");s.textContent=t;$("info").appendChild(s)});
 $("rodape").textContent=(C.demo?"Demonstração feita por João Victor (Bellardi), não é o canal oficial da loja. O pedido de teste vai para o WhatsApp de quem montou a página. ":"")+"Ao tocar em Enviar, o WhatsApp abre com o pedido escrito. É só apertar enviar lá.";
 /* cardápio */
 const cats=$("cats"),menu=$("menu");
@@ -165,13 +200,16 @@ C.cardapio.forEach((c,ci)=>{const a=document.createElement("a");a.href="#cat"+ci
  const h=document.createElement("h2");h.id="cat"+ci;h.textContent=c.categoria;menu.appendChild(h);const l=document.createElement("div");l.className="list";l.id="list"+ci;menu.appendChild(l)});
 function card(it,i){const el=document.createElement("div");el.className="item";el.innerHTML=`<div class="pic" aria-hidden="true"></div><div class="t"><b></b><small></small><span class="price"></span></div><div class="qty"><button class="m" aria-label="Tirar um">−</button><span class="n"></span><button class="add" aria-label="Adicionar um">+</button></div>`;
  const pic=el.querySelector(".pic");if(it.foto){const im=new Image();im.loading="lazy";im.alt="";im.src=it.foto;im.onerror=()=>{pic.textContent=it.emoji||"🍽️"};pic.appendChild(im)}else pic.textContent=it.emoji||"🍽️";
- el.querySelector("b").textContent=it.nome;el.querySelector("small").textContent=it.desc||"";if(!it.desc)el.querySelector("small").remove();
+ el.querySelector("b").textContent=it.nome;if(it.tag&&!it.destaque){const t=document.createElement("span");t.className="tag";t.textContent=it.tag;el.querySelector("b").appendChild(t)}el.querySelector("small").textContent=it.desc||"";if(!it.desc)el.querySelector("small").remove();
  const[m,n,a]=el.querySelectorAll(".qty > *");m.onclick=()=>{it.q=Math.max(0,it.q-1);paint(it);upd()};a.onclick=()=>{it.q++;paint(it);upd();if(it.q===1)toast(it.nome+" adicionado")};
  it.el=el;it.bm=m;it.bn=n;it.ba=a;it.bp=el.querySelector(".price");return el}
 items.forEach((it,i)=>$("list"+it.cat).appendChild(card(it,i)));
 function paint(it){it.el.classList.toggle("out",it.out);it.el.classList.toggle("sel",it.q>0);it.bm.hidden=it.q===0;it.bn.textContent=it.q;it.ba.disabled=it.out;
  it.ba.setAttribute("aria-label",(it.out?"Esgotado: ":"Adicionar ")+it.nome);it.bm.setAttribute("aria-label","Tirar um "+it.nome);
- if(it.out){it.bp.innerHTML='<span class="tagout">Acabou hoje</span>'}else it.bp.textContent=brl(it.preco)}
+ if(it.out){it.bp.innerHTML='<span class="tagout">Acabou hoje</span>'}else it.bp.textContent=brl(it.preco);if(it.db){it.dp.textContent=it.out?"Acabou hoje":brl(it.preco);it.db.disabled=it.out;it.db.textContent=it.q?("✓ "+it.q+" no pedido"):"Adicionar";it.db.setAttribute("aria-label","Adicionar "+it.nome)}}
+items.filter(it=>it.destaque).forEach(it=>{const d=document.createElement("div");d.className="dcard";d.innerHTML='<div class="dpic" aria-hidden="true"></div><div class="dbody"><b></b><small></small><div class="drow"><span class="price"></span><button class="dadd"></button></div></div>';
+ const pc=d.querySelector(".dpic");if(it.foto){const im=new Image();im.alt="";im.src=it.foto;pc.appendChild(im)}else pc.append(it.emoji||"🍽️");if(it.tag){const t=document.createElement("span");t.className="tag";t.textContent=it.tag;pc.appendChild(t)}
+ d.querySelector("b").textContent=it.nome;d.querySelector("small").textContent=it.desc||"";it.dp=d.querySelector(".price");it.db=d.querySelector(".dadd");it.db.onclick=()=>it.ba.click();$("dest").appendChild(d);$("destq").hidden=false});
 items.forEach(paint);
 /* formulário */
 const fb=$("f-bairro");if(C.entrega&&C.entrega.ativa){fb.add(new Option("Escolha o bairro…",""));C.entrega.bairros.forEach(([b,v])=>fb.add(new Option(b+" · "+(v?brl(v):"grátis"),b)));if(C.entrega.outro)fb.add(new Option("Outro bairro · "+C.entrega.outro,"__outro"))}
