@@ -112,6 +112,11 @@ header.hero .info:empty{display:none}
 .dep small{display:block;font-style:normal;color:var(--muted);margin-top:4px;font-size:.8em}
 @media (max-width:340px){.pic{width:56px;height:56px;font-size:26px}.qty button{width:40px;height:40px}.send{padding:0 12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.again{margin:14px 16px 0;padding:12px 14px;border:1.5px dashed var(--accent);border-radius:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.again small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.again button,.ups button{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-fg);font:inherit;font-weight:800;white-space:nowrap}
+.ups{margin-top:12px;display:flex;flex-direction:column;gap:8px}.ups p{margin:0;font-weight:800}
+.ups div{display:flex;gap:8px;flex-wrap:wrap}.ups button{background:transparent;color:var(--fg);border:1.5px solid var(--accent);font-weight:700}
 </style>
 </head>
 <body>
@@ -126,6 +131,7 @@ header.hero .info:empty{display:none}
   <div class="closed" id="closed" hidden></div>
 </header>
 <nav class="cats" id="cats" aria-label="Categorias"></nav>
+<div class="again" id="again" hidden><div><b>🔁 Pedir de novo?</b><small id="again-t"></small></div><button id="again-b">Repetir</button></div>
 <section id="destq" hidden><h2>⭐ Mais pedidos</h2><div class="dest" id="dest"></div></section>
 <main id="menu"></main>
 <section id="deps" hidden><h2>💬 Quem pediu, aprovou</h2><div class="deps" id="depl"></div></section>
@@ -140,6 +146,7 @@ header.hero .info:empty{display:none}
   <div class="fld" id="w-troco" hidden><label for="f-troco">Troco para quanto? (deixe vazio se não precisa)</label><input id="f-troco" inputmode="decimal" placeholder="Ex.: 50"></div>
   <div class="fld"><label for="f-obs">Observação (opcional)</label><textarea id="f-obs" placeholder="Ex.: X-Burger sem cebola"></textarea></div>
 </div>
+<div class="ups" id="ups" hidden><p>Combina com o seu pedido:</p><div id="upsl"></div></div>
 <div class="sum" id="sum" style="margin-top:12px"></div>
 <p class="note" id="rodape"></p>
 
@@ -161,7 +168,7 @@ header.hero .info:empty{display:none}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const CONFIG={"nome": "Ideal Burguer", "slogan": "O sanduíche que enche a boca, agora a um toque do seu WhatsApp", "hero": true, "sigla": "IB", "chips": ["🕕 Ter a dom · 18h à 0h", "🛵 Delivery e retirada", "📍 Serra Verde"], "whatsapp": "5537991972904", "suporte": "5537991972904", "demo": true, "demoTexto": "Demonstração · não é o canal oficial · preços de exemplo", "cor": "#C62828", "corTexto": "#FFFFFF", "tema": "escuro", "endereco": "", "horarios": {"0": ["18:00", "00:00"], "2": ["18:00", "00:00"], "3": ["18:00", "00:00"], "4": ["18:00", "00:00"], "5": ["18:00", "00:00"], "6": ["18:00", "00:00"]}, "entrega": {"ativa": true, "bairros": [["Serra Verde", 4], ["Choro", 5], ["Bairros vizinhos", 7]], "outro": "taxa a combinar"}, "retirada": true, "pagamentos": ["Pix", "Cartão na entrega", "Dinheiro"], "depoimentos": [["Aquele tradicional sanduíche que enche a boca, saboroso e entrega em domicílio", "Avaliação no Google"], ["Rápida entrega, comida boa", "Avaliação no Google"], ["Excelente hambúrguer, atendimento e ainda entregam na comunidade do Choro", "Avaliação no Google"]], "cardapio": [{"categoria": "Combos", "itens": [{"nome": "Mega Combo X-Bacon", "desc": "X-Bacon + fritas + refri 350 ml", "preco": 39, "emoji": "🍔", "tag": "Promo do dia", "destaque": true}, {"nome": "Super Combo Patolino", "desc": "Patolino + batata + refrigerante lata", "preco": 42.99, "emoji": "🍔", "tag": "Mais pedido", "destaque": true}, {"nome": "Caldo + torradinha", "desc": "Caldo da casa com torradinha, pra noite fria", "preco": 16, "emoji": "🥣", "tag": "Da casa", "destaque": true}]}, {"categoria": "Sanduíches", "itens": [{"nome": "Patolino", "desc": "O clássico da casa", "preco": 29, "emoji": "🍔"}, {"nome": "X-Bacon", "desc": "Hambúrguer, bacon, queijo, salada", "preco": 26, "emoji": "🍔"}, {"nome": "X-Tudo", "desc": "Hambúrguer, ovo, bacon, presunto, queijo, salada", "preco": 30, "emoji": "🍔"}, {"nome": "X-Burger", "desc": "Hambúrguer, queijo, salada", "preco": 20, "emoji": "🍔"}]}, {"categoria": "Caldos", "itens": [{"nome": "Caldo de feijão", "desc": "Com bacon e cheiro-verde", "preco": 15, "emoji": "🥣"}, {"nome": "Caldo de mandioca com carne", "desc": "", "preco": 17, "emoji": "🥣"}]}, {"categoria": "Porções", "itens": [{"nome": "Batata frita", "desc": "Servida e no ponto certo · serve 2", "preco": 24, "emoji": "🍟"}, {"nome": "Frango a passarinho", "desc": "Serve 2", "preco": 32, "emoji": "🍗"}]}, {"categoria": "Bebidas", "itens": [{"nome": "Refrigerante lata", "desc": "350 ml", "preco": 6, "emoji": "🥤"}, {"nome": "Refrigerante 2 L", "desc": "", "preco": 14, "emoji": "🥤"}, {"nome": "Cerveja gelada", "desc": "Long neck", "preco": 9, "emoji": "🍺"}]}]};
+const CONFIG={"nome": "Ideal Burguer", "slogan": "O sanduíche que enche a boca, agora a um toque do seu WhatsApp", "hero": true, "sigla": "IB", "chips": ["🕕 Ter a dom · 18h à 0h", "🛵 Delivery e retirada", "📍 Serra Verde"], "whatsapp": "5537991972904", "suporte": "5537991972904", "demo": true, "demoTexto": "Demonstração · não é o canal oficial · preços de exemplo", "cor": "#C62828", "corTexto": "#FFFFFF", "tema": "escuro", "endereco": "", "horarios": {"0": ["18:00", "00:00"], "2": ["18:00", "00:00"], "3": ["18:00", "00:00"], "4": ["18:00", "00:00"], "5": ["18:00", "00:00"], "6": ["18:00", "00:00"]}, "entrega": {"ativa": true, "bairros": [["Serra Verde", 4], ["Choro", 5], ["Bairros vizinhos", 7]], "outro": "taxa a combinar"}, "retirada": true, "pagamentos": ["Pix", "Cartão na entrega", "Dinheiro"], "depoimentos": [["Aquele tradicional sanduíche que enche a boca, saboroso e entrega em domicílio", "Avaliação no Google"], ["Rápida entrega, comida boa", "Avaliação no Google"], ["Excelente hambúrguer, atendimento e ainda entregam na comunidade do Choro", "Avaliação no Google"]], "cardapio": [{"categoria": "Combos", "itens": [{"nome": "Mega Combo X-Bacon", "desc": "X-Bacon + fritas + refri 350 ml", "preco": 39, "emoji": "🍔", "tag": "Promo do dia", "destaque": true}, {"nome": "Super Combo Patolino", "desc": "Patolino + batata + refrigerante lata", "preco": 42.99, "emoji": "🍔", "tag": "Mais pedido", "destaque": true}, {"nome": "Caldo + torradinha", "desc": "Caldo da casa com torradinha, pra noite fria", "preco": 16, "emoji": "🥣", "tag": "Da casa", "destaque": true}]}, {"categoria": "Sanduíches", "itens": [{"nome": "Patolino", "desc": "O clássico da casa", "preco": 29, "emoji": "🍔"}, {"nome": "X-Bacon", "desc": "Hambúrguer, bacon, queijo, salada", "preco": 26, "emoji": "🍔"}, {"nome": "X-Tudo", "desc": "Hambúrguer, ovo, bacon, presunto, queijo, salada", "preco": 30, "emoji": "🍔"}, {"nome": "X-Burger", "desc": "Hambúrguer, queijo, salada", "preco": 20, "emoji": "🍔"}]}, {"categoria": "Turbine seu lanche", "itens": [{"nome": "+ Bacon", "desc": "Fatias extras de bacon", "preco": 4, "emoji": "🥓"}, {"nome": "+ Ovo", "desc": "", "preco": 2, "emoji": "🍳"}, {"nome": "+ Cheddar", "desc": "", "preco": 3, "emoji": "🧀"}, {"nome": "+ Hambúrguer extra", "desc": "Mais uma carne no lanche", "preco": 6, "emoji": "🍔"}]}, {"categoria": "Caldos", "itens": [{"nome": "Caldo de feijão", "desc": "Com bacon e cheiro-verde", "preco": 15, "emoji": "🥣"}, {"nome": "Caldo de mandioca com carne", "desc": "", "preco": 17, "emoji": "🥣"}]}, {"categoria": "Porções", "itens": [{"nome": "Batata frita", "desc": "Servida e no ponto certo · serve 2", "preco": 24, "emoji": "🍟"}, {"nome": "Frango a passarinho", "desc": "Serve 2", "preco": 32, "emoji": "🍗"}]}, {"categoria": "Bebidas", "itens": [{"nome": "Refrigerante lata", "desc": "350 ml", "preco": 6, "emoji": "🥤"}, {"nome": "Refrigerante 2 L", "desc": "", "preco": 14, "emoji": "🥤"}, {"nome": "Cerveja gelada", "desc": "Long neck", "preco": 9, "emoji": "🍺"}]}], "sugestoes": ["+ Bacon", "Refrigerante lata", "Batata frita"], "url": "https://joaovictorsilva052806-bot.github.io/ascensao/cardapio/ideal-burguer/"};
 const C=CONFIG,$=id=>document.getElementById(id);
 if(C.tema==="escuro")document.documentElement.dataset.theme="dark";if(C.cor){const r=document.documentElement.style;r.setProperty("--accent",C.cor);if(C.corTexto)r.setProperty("--accent-fg",C.corTexto)}document.querySelector('meta[name=theme-color]').content=C.cor||"#C2410C";
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -211,6 +218,14 @@ items.filter(it=>it.destaque).forEach(it=>{const d=document.createElement("div")
  const pc=d.querySelector(".dpic");if(it.foto){const im=new Image();im.alt="";im.src=it.foto;pc.appendChild(im)}else pc.append(it.emoji||"🍽️");if(it.tag){const t=document.createElement("span");t.className="tag";t.textContent=it.tag;pc.appendChild(t)}
  d.querySelector("b").textContent=it.nome;d.querySelector("small").textContent=it.desc||"";it.dp=d.querySelector(".price");it.db=d.querySelector(".dadd");it.db.onclick=()=>it.ba.click();$("dest").appendChild(d);$("destq").hidden=false});
 items.forEach(paint);
+/* pedir de novo */
+try{const last=JSON.parse(S(KEY+":last")||"null");const L=last&&last.map(([nm,q])=>[items.find(x=>x.nome===nm&&!x.out),q]).filter(x=>x[0]);
+ if(L&&L.length){$("again-t").textContent=L.map(([it,q])=>q+"x "+it.nome).join(", ");$("again").hidden=false;
+  $("again-b").onclick=()=>{L.forEach(([it,q])=>{it.q=q;paint(it)});upd();$("again").hidden=true;toast("Pedido anterior no carrinho");$("f-h").scrollIntoView({behavior:"smooth"})}}}catch(e){}
+/* sugestão */
+const SUG=(C.sugestoes||[]).map(nm=>items.find(x=>x.nome===nm)).filter(Boolean);
+function ups(e){const box=$("ups"),l=$("upsl");const sel=new Set(e.sel.map(x=>x.cat));const f=SUG.filter(it=>!it.q&&!it.out&&!sel.has(it.cat));box.hidden=!e.n||!f.length;l.innerHTML="";
+ f.slice(0,3).forEach(it=>{const b=document.createElement("button");b.type="button";b.textContent="+ "+it.nome.replace(/^\+\s*/,"")+" · "+brl(it.preco);b.onclick=()=>it.ba.click();l.appendChild(b)})}
 /* formulário */
 const fb=$("f-bairro");if(C.entrega&&C.entrega.ativa){fb.add(new Option("Escolha o bairro…",""));C.entrega.bairros.forEach(([b,v])=>fb.add(new Option(b+" · "+(v?brl(v):"grátis"),b)));if(C.entrega.outro)fb.add(new Option("Outro bairro · "+C.entrega.outro,"__outro"))}
 C.pagamentos.forEach(p=>$("f-pag").add(new Option(p,p)));
@@ -231,7 +246,7 @@ function mensagem(e){const a=aberto(),pag=$("f-pag").value,troco=$("f-troco").va
  if(tipo==="Entrega")L.push("Endereço: "+$("f-end").value.trim()+(bairro?", "+bairro:""));
  L.push("Pagamento: "+pag+(pag==="Dinheiro"&&troco?" · troco para R$ "+troco.replace(/^R\$\s*/,""):""));if(obs)L.push("Obs.: "+obs);
  return L.join("\n")}
-function upd(){const e=estado();const isEnt=tipo==="Entrega";$("w-bairro").hidden=$("w-end").hidden=!isEnt;$("w-troco").hidden=$("f-pag").value!=="Dinheiro";
+function upd(){const e=estado();ups(e);const isEnt=tipo==="Entrega";$("w-bairro").hidden=$("w-end").hidden=!isEnt;$("w-troco").hidden=$("f-pag").value!=="Dinheiro";
  $("cnt").textContent=e.n?e.n+(e.n===1?" item":" itens")+(isEnt&&e.fr.v?" + entrega":""):"Nenhum item";$("tot").textContent=brl(e.tot);
  const sum=$("sum"),send=$("send");
  if(!e.n){sum.innerHTML='<div><span>Toque no <b>+</b> dos itens para montar o pedido.</span></div>';send.className="send dis";send.textContent="Escolha os itens";send.href="#";$("pv").textContent="Escolha um item para ver a mensagem.";return}
@@ -242,7 +257,7 @@ function upd(){const e=estado();const isEnt=tipo==="Entrega";$("w-bairro").hidde
  send.className="send";send.textContent=ok?"Enviar no WhatsApp":"Continuar ›";send.href=ok?"https://wa.me/"+C.whatsapp+"?text="+encodeURIComponent(msg):"#"}
 $("send").addEventListener("click",ev=>{const e=estado();if(!e.n){ev.preventDefault();toast("Toque no + de um item primeiro");$("cats").scrollIntoView({behavior:"smooth"});return}
  const f=faltas();if(f.length){ev.preventDefault();f.forEach(id=>$(id).classList.add("err"));const first=$(f[0]);first.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>first.querySelector("input,select").focus({preventScroll:true}),350);toast("Falta só preencher seus dados");return}
- S(KEY+":cli",JSON.stringify({nome:$("f-nome").value.trim(),end:$("f-end").value.trim(),bairro:fb.value}));toast("Abrindo o WhatsApp…")});
+ S(KEY+":last",JSON.stringify(e.sel.map(it=>[it.nome,it.q])));S(KEY+":cli",JSON.stringify({nome:$("f-nome").value.trim(),end:$("f-end").value.trim(),bairro:fb.value}));toast("Abrindo o WhatsApp…")});
 let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),1800)}
 /* área do dono */
 const otog=$("otog"),owner=$("owner");otog.onclick=()=>{owner.hidden=!owner.hidden;otog.setAttribute("aria-expanded",String(!owner.hidden));if(!owner.hidden)owner.scrollIntoView({behavior:"smooth",block:"start"})};
