@@ -616,6 +616,8 @@ body:has(#muChip) .toast{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
 #ntVolta:not([hidden])~.panel.tip{display:none!important}
 /* aviso e "Colar figurinha" sobem acima da barra [ SISTEMA ] quando cairiam em cima dela (tools/noite.js ntDodge) */
 .toast,.much{margin-bottom:var(--ntdg,0px)}
+/* Mais › Ajustes e backup (e outros <details> simples de painel): resumo com 22px virava alvo difícil no celular. Agora 44px de toque; a margem negativa usa o respiro que já existia, então nada sai do lugar e a seta continua */
+.panel>details:not([class])>summary{padding-block:11px;margin-block:-11px;line-height:22px}
 /* ---- Quebrar correntes (tools/chain.*) ---- */
 .chc{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#0f1d38,#0a1222);margin-bottom:10px}
 .chc.done{border-color:var(--good)}
