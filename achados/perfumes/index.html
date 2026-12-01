@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Caravana · Perfume Árabe Original</title>
 <meta name="description" content="Os perfumes árabes mais vendidos no Brasil, só originais em loja oficial. Links diretos para a loja.">
+<meta property="og:title" content="Caravana · os 10 perfumes árabes mais vendidos">
+<meta property="og:description" content="Khamrah, Yara, Asad, Club de Nuit e mais, descritos pelas notas. Ideia de presente de Natal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joaovictorsilva052806-bot.github.io/ascensao/achados/perfumes/">
 <meta name="theme-color" content="#0f1420">
 <style>
 :root{--bg:#0f1420;--card:#171e2d;--card2:#1d2638;--ink:#eef1f6;--muted:#9aa5b8;--gold:#d4a72c;--gold2:#f0c75e;--line:#2a3348;--ok:#3ccf91}
@@ -56,6 +60,8 @@ footer p{margin:0 0 8px}
   <div class="brand"><i>◈</i>Caravana · perfume árabe</div>
   <h1>Cheiro de importado, preço de árabe</h1>
   <p class="lead">Os árabes mais vendidos no Brasil, descritos pelas notas. O preço você confere direto na loja. Antes de fechar, veja quem vende: prefira "Enviado pela Amazon" ou loja oficial, e peça nota fiscal.</p>
+  <div class="bf" id="natal" hidden><span class="dot"></span><div><b>Presente de Natal?</b> Confira o prazo de entrega na página da loja antes de fechar. Perto do dia 24, prefira "enviado pela Amazon" ou entrega rápida.</div></div>
+  <p class="lead" style="margin-top:10px"><a href="../">← Ver os outros achados</a></p>
 </header>
 <div class="bar">
   <input class="search" id="q" type="search" placeholder="Buscar: baunilha, oud, café..." aria-label="Buscar perfume">
@@ -73,6 +79,7 @@ footer p{margin:0 0 8px}
 /* Comissão: o ID da Amazon vem do afiliados.json da raiz (o mesmo da loja de achados e do app).
    Mercado Livre / Magalu: cole o link de afiliado no campo ml / mg. Campo ml vazio = busca normal do ML (sem comissão). */
 let AMAZON_TAG = "";
+const NATAL_ATE = "2026-12-25";
 const REVISADO_EM = "01/12/2026";
 const itens = [
  // c = público · n = nome · w = notas · a = ASIN Amazon (conferido 01/12/2026) · v = avaliações na Amazon · fba = enviado pela Amazon · ml/mg = link de afiliado
@@ -94,6 +101,7 @@ const cats = ["Tudo", ...new Set(itens.map(i => i.c))];
 let cur = "Tudo", termo = "";
 const $ = id => document.getElementById(id);
 $("rev").textContent = REVISADO_EM;
+$("natal").hidden = !(new Date() < new Date(NATAL_ATE + "T00:00:00-03:00"));
 function btn(href, cls, label){ return href ? `<a class="${cls}" href="${esc(href)}" rel="sponsored noopener" target="_blank">${label}</a>` : ""; }
 function draw(){
   $("f").innerHTML = cats.map(c => `<button class="${c===cur?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
