@@ -45,15 +45,20 @@ function afApoio(){const c=afCfg||{};if(!c.apoio)return "";
 function afLink(it){const amz=afK("amz");if(amz&&it[3])return "https://www.amazon.com.br/s?k="+encodeURIComponent(it[3])+"&tag="+encodeURIComponent(amz);
   if(afK("ml")&&it[4]){const u=afHttps(it[4]);if(u)return u;}return "";}
 function af18(){return typeof ad18==="function"&&ad18();}
+// 🎁 Presentes de Natal (pedido da EVA 7318999114): atalho para a vitrine Caravana (achados/perfumes/, PR #274), só 18+ e só com a
+// tag da Amazon ligada no afiliados.json (a página tira a comissão do mesmo arquivo). Some sozinho em 26/12. Sem "só hoje", sem prêmio.
+const AF_NATAL_ATE="2026-12-25";
+function afNatal(){try{return af18()&&!!afK("amz")&&todayKey()<=AF_NATAL_ATE;}catch(e){return false;}}
+function afNatalUrl(){return (location.pathname.indexOf("/comecar/")>=0?"../":"")+"achados/perfumes/";}
 function afOn(){return (!!afK("amz")||!!afK("ml"))&&af18();}
 // medição anônima: só soma no contador por aba do beta (só existe no /comecar/ e só conta com o envio ligado)
 function afCount(k,once){if(once){const tk=todayKey()+k;if(afSeen[tk])return;afSeen[tk]=1;}try{if(typeof betaTab==="function")betaTab(k);}catch(e){}}
 function afA(it,url,lbl,cls,k){const a=afEl("a",cls||"aflink",lbl||"Ver na loja ↗");a.href=url;a.target="_blank";a.rel="sponsored noopener noreferrer";
   a.setAttribute("aria-label","Ver "+it[0]+" na loja. "+AF_SEAL);a.addEventListener("click",()=>afCount(k||"afc"));return a;}
 function afGroups(){return afOn()?AF_GROUPS.map(([k,n])=>[n,(AF_ITEMS[k]||[]).map(it=>[it,afLink(it)]).filter(x=>x[1])]).filter(g=>g[1].length):[];}
-function afRender(){afLoad();let p=$("afPanel");const groups=afGroups(),apoio=af18()?afApoio():"";
+function afRender(){afLoad();let p=$("afPanel");const groups=afGroups(),apoio=af18()?afApoio():"",natal=afNatal();
   {const on=groups.length>0;Promise.resolve().then(()=>{try{afWrapUI();afHooks(on);}catch(e){}});}try{afDica(groups);}catch(e){}
-  if(!groups.length&&!apoio){if(p)p.hidden=true;return;}
+  if(!groups.length&&!apoio&&!natal){if(p)p.hidden=true;return;}
   if(!p){const ms=document.querySelectorAll('.wrap>section[data-tab="mais"]:not(#afPanel)');const anchor=ms[ms.length-1];if(!anchor)return;p=afEl("section","panel afpanel");p.id="afPanel";p.dataset.tab="mais";anchor.after(p);}
   p.hidden=false;p.textContent="";const hd=afEl("div","qhead");hd.append(afEl("h2",null,"🛡️ Arsenal do Herói"),afEl("span","sm mono","publicidade"));p.append(hd);
   if(groups.length){p.append(afEl("div","sm muted","Livros e equipamentos que o time indica, a mesma lista para todo mundo. Comprar é opcional e não muda nada no jogo."));
@@ -62,6 +67,9 @@ function afRender(){afLoad();let p=$("afPanel");const groups=afGroups(),apoio=af
         c.append(afEl("span","afseal",AF_SEAL),afA(it,url));g.append(c);}
       p.append(g);}
     p.append(afEl("p","sm muted afnote","O preço e a compra são da loja. O app não sabe o que você comprou e não guarda nada disso."+(afK("amz")?" "+AF_AMZ:"")));}
+  if(natal){const box=afEl("div","afnatal");box.append(afEl("b","aft","🎁 Presentes de Natal"),afEl("p","aff","Perfumes árabes bem avaliados, separados por público, com preço direto na loja."),afEl("span","afseal",AF_SEAL));
+    const a=afEl("a","afnlink","Ver os presentes ↗");a.href=afNatalUrl();a.target="_blank";a.rel="sponsored noopener noreferrer";a.setAttribute("aria-label","Ver os presentes de Natal. "+AF_SEAL);box.append(a);
+    hd.after(box);}
   if(apoio){const box=afEl("div","afapoio");box.append(afEl("b",null,"☕ Apoie o criador"),afEl("span","sm muted","Opcional, de qualquer valor. Não libera nada no jogo: o app é o mesmo para quem apoia e para quem não apoia."));
     const a=afEl("a","aflink","Apoiar ↗");a.href=apoio;a.target="_blank";a.rel="noopener noreferrer";a.addEventListener("click",()=>afCount("afap"));box.append(a);p.append(box);}
   if(document.body.dataset.tab==="mais")afCount("afv",true);}
