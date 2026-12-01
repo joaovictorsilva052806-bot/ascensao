@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Perfume Árabe Original · Achados</title>
+<title>Caravana · Perfume Árabe Original</title>
 <meta name="description" content="Os perfumes árabes mais vendidos no Brasil, só originais em loja oficial. Links diretos para a loja.">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f1420">
 <style>
 :root{--bg:#0f1420;--card:#171e2d;--card2:#1d2638;--ink:#eef1f6;--muted:#9aa5b8;--gold:#d4a72c;--gold2:#f0c75e;--line:#2a3348;--ok:#3ccf91}
@@ -54,9 +53,9 @@ footer p{margin:0 0 8px}
 <body>
 <div class="wrap">
 <header>
-  <div class="brand"><i>◈</i>Achados · Perfume árabe</div>
+  <div class="brand"><i>◈</i>Caravana · perfume árabe</div>
   <h1>Cheiro de importado, preço de árabe</h1>
-  <p class="lead">Os árabes mais vendidos no Brasil, descritos pelas notas. Só anúncio de loja oficial ou varejista grande, com nota fiscal. O preço você confere direto na loja.</p>
+  <p class="lead">Os árabes mais vendidos no Brasil, descritos pelas notas. O preço você confere direto na loja. Antes de fechar, veja quem vende: prefira "Enviado pela Amazon" ou loja oficial, e peça nota fiscal.</p>
 </header>
 <div class="bar">
   <input class="search" id="q" type="search" placeholder="Buscar: baunilha, oud, café..." aria-label="Buscar perfume">
@@ -65,28 +64,30 @@ footer p{margin:0 0 8px}
 <main class="grid" id="g"></main>
 <p class="empty" id="empty">Nada com esse nome por aqui. Tenta outra nota.</p>
 <footer>
-  <p><b>Aviso:</b> os links desta página são de afiliado. Se você comprar por eles, eu ganho uma pequena comissão e você não paga nada a mais.</p>
+  <p><b>Aviso:</b> os links desta página são de afiliado. Se você comprar por eles, eu ganho uma pequena comissão e você não paga nada a mais. Como associado da Amazon, recebo por compras qualificadas.</p>
   <p>Preço, frete, estoque e garantia são da loja. Compre só de loja oficial ou vendedor com nota fiscal. Esta página não vende nada e não recebe pagamento.</p>
   <p>Lista revisada em <span id="rev"></span></p>
 </footer>
 </div>
 <script>
-/* RASCUNHO. Para ligar a comissão: cole o link de afiliado de cada perfume no campo ml / mg / amz.
-   Campo vazio = botão abre a busca normal do Mercado Livre (sem comissão). */
-const REVISADO_EM = "30/11/2026";
+/* Comissão: o ID da Amazon vem do afiliados.json da raiz (o mesmo da loja de achados e do app).
+   Mercado Livre / Magalu: cole o link de afiliado no campo ml / mg. Campo ml vazio = busca normal do ML (sem comissão). */
+let AMAZON_TAG = "";
+const REVISADO_EM = "01/12/2026";
 const itens = [
- // c = público · n = nome · w = notas · ref = preço de referência (Beleza na Web, nov/2026)
- {c:"Unissex",i:"☕",n:"Lattafa Khamrah EDP 100 ml",w:"Canela, tâmara e baunilha. Doce, quente, o mais famoso da leva árabe.",ref:"ref. R$ 160-250"},
- {c:"Masculino",i:"🦁",n:"Lattafa Asad EDP 90 ml",w:"Pimenta-preta, tabaco e baunilha. Marcante, bom para a noite.",ref:"ref. R$ 220"},
- {c:"Masculino",i:"🖤",n:"Lattafa Fakhar Black EDP 90 ml",w:"Fresco e aromático, maçã e lavanda. Versátil para o dia a dia.",ref:"ref. R$ 220"},
- {c:"Feminino",i:"🌹",n:"Lattafa Fakhar Rose EDP 100 ml",w:"Floral de rosa e frutas brancas. Elegante, para trabalho e eventos.",ref:"ref. R$ 300"},
- {c:"Feminino",i:"🍬",n:"Lattafa Yara Candy EDP 100 ml",w:"Frutado e doce, linha do Yara. Jovem e chamativo.",ref:"ref. R$ 300"},
- {c:"Feminino",i:"🌸",n:"Al Wataniah Sabah Al Ward EDP 100 ml",w:"Floral doce, ótimo custo-benefício.",ref:"ref. R$ 160"},
- {c:"Feminino",i:"💍",n:"Al Wataniah Durrat Al Aroos EDP 100 ml",w:"Floral frutado e cremoso. Entre os mais vendidos do ano.",ref:"ref. R$ 160"},
- {c:"Masculino",i:"🌲",n:"Armaf Club de Nuit Intense Man EDT 105 ml",w:"Abacaxi, bétula defumada e almíscar. Clássico de projeção.",ref:"ref. R$ 290"},
- {c:"Masculino",i:"👑",n:"Lattafa Al Noble Wazeer EDP 100 ml",w:"Amadeirado e especiado. Sóbrio, para quem quer discreto.",ref:"ref. R$ 250"},
- {c:"Unissex",i:"🪵",n:"Lattafa Bade'e Al Oud For Glory EDP 100 ml",w:"Oud, açafrão e patchouli. O oud de entrada.",ref:"ref. R$ 200"}
+ // c = público · n = nome · w = notas · a = ASIN Amazon (conferido 01/12/2026) · v = avaliações na Amazon · fba = enviado pela Amazon · ml/mg = link de afiliado
+ {c:"Unissex",i:"☕",n:"Lattafa Khamrah EDP 100 ml",w:"Canela, tâmara e baunilha. Doce e quente, o mais famoso da leva árabe.",a:"B0B92Y18GT",v:"39 mil",fba:1},
+ {c:"Feminino",i:"🌷",n:"Lattafa Yara EDP 100 ml",w:"Orquídea, frutas e baunilha cremosa. O feminino árabe mais avaliado.",a:"B09C8VNWBP",v:"48 mil",fba:1},
+ {c:"Masculino",i:"🦁",n:"Lattafa Asad EDP 100 ml",w:"Pimenta-preta, tabaco e baunilha. Marcante, bom para a noite.",a:"B0B8TQ7YRW",v:"30 mil"},
+ {c:"Masculino",i:"🌲",n:"Armaf Club de Nuit Intense Man EDT 105 ml",w:"Abacaxi, bétula defumada e almíscar. Clássico de projeção.",a:"B00M3IFUMK",v:"76 mil"},
+ {c:"Unissex",i:"🪵",n:"Lattafa Bade'e Al Oud For Glory EDP 100 ml",w:"Oud, açafrão e patchouli. O oud de entrada.",a:"B08HVXDLXK",v:"15 mil",fba:1},
+ {c:"Unissex",i:"🫘",n:"Lattafa Khamrah Qahwa EDP 100 ml",w:"A versão com café do Khamrah. Para quem gosta de doce menos enjoativo.",a:"B0CN9PWGGL",v:"11 mil",fba:1},
+ {c:"Masculino",i:"🖤",n:"Lattafa Fakhar Black EDP 100 ml",w:"Fresco e aromático. Versátil para o dia a dia e o trabalho.",a:"B08RHWX6G1",v:"10 mil"},
+ {c:"Feminino",i:"🍬",n:"Lattafa Yara Candy EDP 100 ml",w:"Frutado e doce, da linha Yara. Jovem e chamativo.",a:"B0D9ZKD2Y6",v:"9,6 mil"},
+ {c:"Feminino",i:"🌸",n:"Al Wataniah Sabah Al Ward EDP 100 ml",w:"Floral doce. O melhor custo-benefício da lista.",a:"B093ZM679D",v:"2 mil"},
+ {c:"Masculino",i:"👑",n:"Lattafa Al Noble Wazeer EDP 100 ml",w:"Amadeirado e especiado. Sóbrio, para quem quer discreto.",a:"B0BGZJ6HQV",v:"970",fba:1}
 ];
+const amz = a => "https://www.amazon.com.br/dp/" + a + (AMAZON_TAG ? "?tag=" + encodeURIComponent(AMAZON_TAG) : "");
 const busca = n => "https://lista.mercadolivre.com.br/" + encodeURIComponent(n.toLowerCase().replace(/\s+/g,"-"));
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 const cats = ["Tudo", ...new Set(itens.map(i => i.c))];
@@ -101,16 +102,19 @@ function draw(){
   $("g").innerHTML = lista.map(i => `
    <article class="item">
      <div class="top"><div class="ico" aria-hidden="true">${i.i}</div>
-       <div><h2>${esc(i.n)}</h2><div class="tags"><span class="tag">${esc(i.c)}</span><span class="tag">Original</span></div></div></div>
+       <div><h2>${esc(i.n)}</h2><div class="tags"><span class="tag">${esc(i.c)}</span></div></div></div>
      <p class="why">${esc(i.w)}</p>
-     <div class="proof">${esc(i.ref)}</div>
-     <div class="btns">${btn(i.ml || busca(i.n),"amz","Ver no Mercado Livre")}${btn(i.amz,"","Amazon")}${btn(i.mg,"","Magalu")}</div>
+     <div class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</div>
+     <div class="btns">${btn(amz(i.a),"amz","Ver preço na Amazon")}${btn(i.ml || busca(i.n),"","Mercado Livre")}${btn(i.mg,"","Magalu")}</div>
    </article>`).join("");
   $("empty").style.display = lista.length ? "none" : "block";
 }
 $("f").addEventListener("click", e => { const c = e.target.dataset.c; if (c) { cur = c; draw(); } });
 $("q").addEventListener("input", e => { termo = e.target.value.trim(); draw(); });
 draw();
+fetch("../../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(j && typeof j.amazon==="string" && /^[\w-]{3,40}$/.test(j.amazon.trim())){AMAZON_TAG=j.amazon.trim();draw();}
+}).catch(()=>{});
 </script>
 </body>
 </html>
