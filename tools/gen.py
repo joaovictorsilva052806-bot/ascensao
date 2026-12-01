@@ -213,6 +213,9 @@ rep('</style></head>',R('tasks.css')+'</style></head>')
 rep('</style></head>',R('provas.css')+'</style></head>')
 # Provas Lendárias 14+ (tools/provas.*, versão 1.2): 15 provas de desenho, estudo e corpo, Ouro 1x; só adiciona prog.pv
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('tasks.js')+R('provas.js')+'\nlet saveTimer=null, SYNC="";')
+# Molde de Renda "Mercador de Achados" 18+ na aba Lendárias (tools/mercador.*, spec EVA 7319069525): conta própria do jogador, XP/Ouro só por etapa, nunca por venda; só adiciona prog.merc
+rep('</style></head>',R('mercador.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('mercador.js')+'\nlet saveTimer=null, SYNC="";')
 # Lendárias: foco e lugar na tela preservados quando a aba se redesenha (tools/tpfoco.js): só tela
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('tpfoco.js')+'\nlet saveTimer=null, SYNC="";')
 # código curto da Guilda: "Entrar numa Guilda" com 8 letras, sem mandar o código para a planilha (tools/codigo.*)

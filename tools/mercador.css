@@ -1,0 +1,24 @@
+/* ---- Molde de Renda "Mercador de Achados" (tools/mercador.*) ---- */
+.mcseal{display:block;font-size:.8rem;line-height:1.35}
+.mcrules{margin:0;padding-left:20px;display:grid;gap:4px;line-height:1.4}
+.mcq{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0;display:grid;gap:6px}
+.mcq legend{padding:0 4px;font-weight:600;line-height:1.35}
+.mcq .row{display:flex;gap:8px;flex-wrap:wrap}
+.mcopt{min-height:44px;min-width:72px}
+.mcopt.on{border-color:var(--glow);color:var(--glow)}
+.mcwhy{margin:0;line-height:1.4}
+.mcwhy.ok{color:var(--good)}
+.mcwhy.no{color:var(--text,inherit)}
+.mclojas{display:grid;gap:2px}
+.mclista{display:grid;gap:6px}
+.mcitem{display:flex;align-items:center;gap:6px}
+.mcpick{flex:1;min-height:44px;text-align:left;justify-content:flex-start;white-space:normal;line-height:1.3}
+.mcitem.on .mcpick{border-color:var(--glow);color:var(--glow)}
+.mcver{min-width:44px;justify-content:center}
+.mcpost{margin:0;padding:10px;border:1px dashed var(--line);border-radius:8px;line-height:1.45;user-select:text;-webkit-user-select:text}
+.mcstep .row{display:flex;gap:8px;flex-wrap:wrap}
+.mcdots{display:flex;gap:6px}
+.mcdots span{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.mcdots span.on{background:var(--glow);border-color:var(--glow)}
+.mcfeito{margin:0;padding-left:18px;line-height:1.5}
+.mcnext[aria-disabled="true"]{opacity:.6}
