@@ -107,7 +107,7 @@ function zapUI(){let p=$("zapPanel");const qp=$("quests")&&$("quests").closest("
   const list=zapToday();const n=list.filter(z=>zapDone(z.id)).length;
   const hd=zapEl("div","qhead");hd.append(zapEl("h2",null,"⚡ Desafios relâmpago"),zapEl("span","xp",n+"/3 · +"+ZAP_XP+" XP cada"));p.append(hd);
   const rl=zapRankLine();const rv=typeof dyRival==="function"?dyRival():null;
-  p.append(zapEl("div","zaprank",rl?rl.txt:(prog.rank&&prog.rank.on?"Cada desafio soma no ranking da semana.":ageNow()==="kid"?"Desafios rápidos para ganhar XP.":"Entre no ranking (em Progresso) e cada desafio te faz subir.")));
+  p.append(zapEl("div","zaprank",rl?rl.txt:(prog.rank&&prog.rank.on?"Cada desafio soma no ranking da semana.":ageNow()==="kid"?"Desafios rápidos para ganhar XP.":"Entre no ranking (em Amigos) e cada desafio te faz subir.")));
   if(rv)p.append(zapEl("div","zaprank zaprival",rv.txt));
   const g=zapEl("div","zapgrid");for(const z of list){const d=zapDone(z.id);const b=zapEl("button","zapc"+(d?" done":""));b.type="button";b.dataset.id=z.id;if(d)b.setAttribute("aria-label",z.t+": concluído");
     b.append(zapEl("span","ic",d?"✓":z.ic),zapEl("span","tt",z.t));if(zapPhotos().p[z.id])b.append(zapEl("span","ph","📸"));
