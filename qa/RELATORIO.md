@@ -1,5 +1,13 @@
 # Relatório de QA (ATENA)
 
+## 02/12/2026 · Tasks Lendárias v2.0: escada Comum → Rara → Épica → Lendária + Mercador em 4 degraus · PR rascunho
+
+- Pedido da EVA (#22, 7333765710 e 7333870004). Ouro por raridade 20/35/60/100; regra 2/2/2; dentro da raridade, 3 à vista + 1 por task feita; `buy` dá 0 Ouro e não abre raridade; "Já tenho conta" só em task à vista.
+- Trilha Renda (18+) e Trilha Ouro (14+, 21 provas: as 15 da 1.2 + 6 novas com texto provisório da ATENA). 14-17 vê só a Ouro, sem saque, Pix, R$ ou Carteira.
+- Mercador de Achados (rascunho #293) virou 4 degraus, 1 por raridade, substituindo a task Afiliado (que fica à vista só para quem já tinha começado).
+- Migração: backup em `*-prog-pretp2` antes; raridade com progresso antigo nasce aberta; título e moldura entregues sem cena. Só adiciona campos.
+- `qa/escada.test.js` novo 77/77. Ajustados: `tasks` 80/80, `provas` 73/73, `lendaria` 48/48, `tasks-novas-dez` 38/38; `lendarias-atalho/foco/requisito/volta` verdes sem mudança. Caches `ascensao-v400` / `ascensao-u-v412`.
+
 ## 29/11/2026 · Versão 1.2: 15 Provas Lendárias (desenho, estudo, corpo) · PR rascunho
 
 - Pedido da EVA (#22, 7257764084 e 7257768104): 15 tasks dos agentes, 14+, custo zero, prova sem rosto nem documento. Entraram como "Provas Lendárias" (tools/provas.*), em 3 trilhas, dentro da aba Lendárias.
