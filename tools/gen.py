@@ -208,6 +208,10 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('ouro.js')+'\nlet saveTimer=null, SY
 # trava de idade 18+ (tools/idade.js) e trilha Primeira Renda na aba Foco (tools/renda.*): só adiciona prog.idade e prog.renda
 rep('</style></head>',R('renda.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('idade.js')+R('renda.js')+'\nlet saveTimer=null, SYNC="";')
+# backup automático (tools/autobk.*): 1 cópia por dia neste aparelho (3 últimas) + 1 antes de a planilha substituir o progresso; arquivo .json para fora do aparelho. Só adiciona asc-u-autobk, fora do prog
+rep('</style></head>',R('autobk.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('autobk.js')+'\nlet saveTimer=null, SYNC="";')
+rep('else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt))){prog=Object.assign(','else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt))){try{abkSnap("sync");}catch(e){}prog=Object.assign(')
 # Tasks que pagam 18+ na aba Foco (tools/tasks.*): só adiciona prog.tp; Carteira real fica fora do prog, só no aparelho
 rep('</style></head>',R('tasks.css')+'</style></head>')
 rep('</style></head>',R('provas.css')+'</style></head>')
