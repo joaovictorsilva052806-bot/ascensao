@@ -36,7 +36,8 @@ function mcXP(T){const k="mc:"+T.id;for(const d in prog.log)if((prog.log[d]||[])
   try{addXP({q:k,kind:"mc",xp:MC_XP[T.id],stat:"vendas",bonus:0,t:new Date().toISOString()},"Mercador: "+tpName(T).replace(/^Mercador · /,"")+" +"+MC_XP[T.id]+" XP");}catch(e){}return MC_XP[T.id];}
 // conclui o degrau: mesma porta das outras tasks (f + Ouro da raridade + cena de subida), mais o XP do Mercador
 function mcFinish(T){if(mcLock(T))return;const r=tpSt();if(r[T.id].f)return;r[T.id].s={0:todayKey()};tpFin(T);mcXP(T);mcFoc=T.id;tpOpen=T.id;tpRender();try{tpLine();}catch(e){}}
-function mcBody(T,c){const x=mcX(T.id),done=!!x.f,lk=mcLock(T);
+function mcBody(T,c){if(T.tr){trBody(T,c);return;}// Editor de Reels e Pré-venda (tools/trilhas.js)
+  const x=mcX(T.id),done=!!x.f,lk=mcLock(T);
   c.append(tpEl("span","afseal mcseal",MC_SEAL));
   if(lk){c.append(tpEl("p","sm tpwarn","🔒 "+lk));return;}
   if(T.id==="m_regras"){const ol=tpEl("ol","mcrules");for(const s of MC_RULES)ol.append(tpEl("li",null,s));c.append(ol);

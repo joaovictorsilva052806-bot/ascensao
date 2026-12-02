@@ -46,6 +46,10 @@ Ficam em `tools/tasks.js` (antes `tools/lendaria.*`, #189). A lista vem de `miss
 
 Teste: `node qa/escada.test.js`.
 
+### Editor de Reels e Pré-venda responsável (18+)
+
+`tools/trilhas.js`: duas trilhas no molde do Mercador, 1 degrau por raridade. Editor de Reels: Regras (quiz: imagem, música, publicidade) → Reel de 15 s com roteiro-modelo → Portfólio de 3 Reels → 1 Reel pago. Pré-venda: Regras (quiz: prazo escrito, 7 dias do CDC art. 49, produto original) → Lista de 5 interessados (só contador) → 1º lote no prazo → 3 lotes sem devolução. A Lendária fecha com o código do comércio/parceiro: no `missoes-lendarias.json` vai só o SHA-256, em `"trilhas": {"reels": {"codigos_sha256": []}, "prevenda": {"codigos_sha256": []}}` (use código de 8+ letras e números aleatórios). Não pede nome, telefone nem link; só adiciona `prog.tp.<id>.c` e `.n`. Teste: `node qa/trilhas.test.js`.
+
 ## Segredos
 
 `tools/secret.js` e `tools/secret.css` (entram nos dois geradores): 25 conquistas ocultas (8 delas são piscadelas de cultura pop: só a referência, com nomes e textos nossos, sem personagens, falas ou marcas) com títulos raros, Terminal do Sistema (em Mais) para códigos e Modo Zen. Grava só `prog.sec` e `prog.secTitle`; o XP entra como `ach:<id>`. Teste: `node qa/segredos.test.js` com o servidor local ligado.

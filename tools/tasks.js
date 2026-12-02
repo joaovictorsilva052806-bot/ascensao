@@ -218,7 +218,7 @@ function tpCard(T){const r=tpSt(),s=r[T.id].s,n=tpN(T),done=n===T.s.length,tier=
   const sm=tpEl("summary","tpt");const nm=tpEl("span","tpnm");nm.append(tpEl("span","tptier",tier[0]),tpEl("span",null,(done?"✓ ":"")+T.t));if(T.p){const bd=tpEl("span","tpbadges");bd.append(tpEl("span","tpad","Publicidade · parceiro"));if(T.teste)bd.append(tpEl("span","tptest","TESTE · só você vê"));nm.append(bd);}sm.append(nm,tpEl("span","sm mono",n+"/"+T.s.length));c.append(sm);
   c.append(tpEl("p","tpwhen",T.when),tpEl("p","tpsub","💰 "+T.pay));
   if(T.mc){mcBody(T,c);if(T.links.length){const lk=tpEl("div","tplinks");lk.append(tpEl("span","sm muted","Páginas oficiais:"));T.links.forEach(([nm2,u])=>{const a=tpEl("a","tplink",nm2+" ↗");a.href=u;a.target="_blank";a.rel="noopener noreferrer";lk.append(a);});c.append(lk);}
-    c.append(tpEl("p","sm tpwarn","⚠️ "+T.warn),tpEl("p","sm muted",done||r[T.id].f?"✓ Concluído. +"+tier[1]+" 🪙 e +"+MC_XP[T.id]+" XP já entraram (uma vez só).":"Ao concluir: +"+tier[1]+" 🪙 de Ouro e +"+MC_XP[T.id]+" XP (uma vez só)."));return c;}
+    c.append(tpEl("p","sm tpwarn","⚠️ "+T.warn),tpEl("p","sm muted",done||r[T.id].f?"✓ Concluído. +"+tier[1]+" 🪙 e +"+(T.xp||MC_XP[T.id])+" XP já entraram (uma vez só).":"Ao concluir: +"+tier[1]+" 🪙 de Ouro e +"+(T.xp||MC_XP[T.id])+" XP (uma vez só)."));return c;}
   if(T.ja)c.append(tpEl("p","sm tpja","🔁 "+T.ja));
   if(T.acc&&!r[T.id].f){const j=tpEl("button","ghost tpjat","🔁 Já tenho conta: contar como feita");j.type="button";j.addEventListener("click",()=>tpJa(T));c.append(j);}
   if(T.ind)c.append(tpEl("p","sm tpind","Transparência: este é o link de indicação do criador do app. Se você se cadastrar por ele, o criador ganha uma comissão da "+T.par+". Para você não muda nada."));

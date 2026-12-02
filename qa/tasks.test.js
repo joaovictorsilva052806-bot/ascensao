@@ -38,9 +38,9 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   // 18+ com 1 missão: aberta
   ({ctx,p,errs}=await open(route,pre,CFG('adult'),P()));
   ok(tag+' com 1 missão feita: ranking e correntes voltam (sem asc-fresh)',!(await p.evaluate(()=>document.body.classList.contains('asc-fresh'))));
-  ok(tag+' 18+: aba Lendárias aberta, 3 Comuns + Mercador revelados e o resto selado (v2.0)',await vis(p)&&(await p.locator('#tpPanel .tpm[data-tp]').count())===4&&(await p.locator('#tpPanel .tpseal').count())>=15);
-  ok(tag+' ordem: Desapega (cai hoje), Mercador, PiniOn, YouGov',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]')].map(e=>e.dataset.tp).join()==='desapega,m_regras,pinion,yougov'&&/Cai hoje/.test(document.querySelector('#tpPanel .tpm[data-tp="desapega"] .tpwhen').textContent)));
-  ok(tag+' cada card tem raridade, quanto paga e quando cai',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]:not([data-tp^="m_"])')].every(c=>c.querySelector('.tptier')&&/💰/.test(c.querySelector('.tpsub').textContent)&&c.querySelector('.tpwhen').textContent.length>8&&c.querySelectorAll('.tpbtn').length===3)));
+  ok(tag+' 18+: aba Lendárias aberta, 3 Comuns + Mercador, Reels e Pré-venda revelados e o resto selado (v2.0)',await vis(p)&&(await p.locator('#tpPanel .tpm[data-tp]').count())===6&&(await p.locator('#tpPanel .tpseal').count())>=15);
+  ok(tag+' ordem: Desapega (cai hoje), Mercador, Reels, Pré-venda, PiniOn, YouGov',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]')].map(e=>e.dataset.tp).join()==='desapega,m_regras,rl_regras,pr_regras,pinion,yougov'&&/Cai hoje/.test(document.querySelector('#tpPanel .tpm[data-tp="desapega"] .tpwhen').textContent)));
+  ok(tag+' cada card tem raridade, quanto paga e quando cai',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]:not([data-tp^="m_"]):not([data-tp^="rl_"]):not([data-tp^="pr_"])')].every(c=>c.querySelector('.tptier')&&/💰/.test(c.querySelector('.tpsub').textContent)&&c.querySelector('.tpwhen').textContent.length>8&&c.querySelectorAll('.tpbtn').length===3)));
   ok(tag+' selada não mostra nome nem link',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpseal')].every(s=>!s.querySelector('a')&&/\?\?\?/.test(s.textContent)&&!/Prolific|Outlier|Inter/.test(s.textContent))));
   ok(tag+' Carteira trancada até a 1ª task',!(await p.locator('#tpPanel .tpwallet').count())&&/Conclua 1 Task Lendária para abrir a Carteira/.test(await p.textContent('#tpPanel'))&&!(await p.locator('#tpPanel .tpgot').count()));
   const txt=await p.textContent('#tpPanel');
@@ -50,7 +50,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   ok(tag+' links só para páginas oficiais, sem parâmetro de indicação, em aba nova',hrefs.length===5&&hrefs.every(([h,t,r])=>/^https:\/\/(www\.)?(olx\.com\.br|facebook\.com|enjoei\.com\.br|pinion\.app|yougov\.com)\/[a-z\/]*$/.test(h)&&t==='_blank'&&/noopener/.test(r)),JSON.stringify(hrefs));
   // filtro de raridade
   await p.click('#tpPanel .tpchip.t-c');await p.waitForTimeout(150);
-  ok(tag+' filtro Comum mostra só comuns',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm')].every(e=>e.classList.contains('t-c'))&&document.querySelectorAll('#tpPanel .tpm[data-tp]').length===4));
+  ok(tag+' filtro Comum mostra só comuns',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm')].every(e=>e.classList.contains('t-c'))&&document.querySelectorAll('#tpPanel .tpm[data-tp]').length===6));
   await p.click('#tpPanel .tpchip:not([class*="t-"])');await p.waitForTimeout(150);
   // Hoje: linha com o próximo passo; tocar abre a task
   await p.evaluate(()=>document.querySelector('#tabbar [data-go="hoje"]').click());await p.waitForTimeout(250);
@@ -64,7 +64,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(300);
   const pp=await pop(p);
   st=await LS(p,pre+'-prog');ok(tag+' 3/3: +20 Ouro (Comum) e task concluída',st.ouro===20&&!!st.tp.desapega.f,JSON.stringify({o:st.ouro,tp:st.tp}));
-  ok(tag+' 1ª task concluída: aviso de Carteira desbloqueada e nova task revelada',/CARTEIRA DESBLOQUEADA/.test(pp)&&/nova task .*se revelou/.test(pp)&&!!st.tpwal&&(await p.locator('#tpPanel .tpm[data-tp]').count())===5&&!!(await p.locator('#tpPanel .tpm[data-tp="clickworker"]').count()),pp);
+  ok(tag+' 1ª task concluída: aviso de Carteira desbloqueada e nova task revelada',/CARTEIRA DESBLOQUEADA/.test(pp)&&/nova task .*se revelou/.test(pp)&&!!st.tpwal&&(await p.locator('#tpPanel .tpm[data-tp]').count())===7&&!!(await p.locator('#tpPanel .tpm[data-tp="clickworker"]').count()),pp);
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(150);
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(300);await pop(p);
   st=await LS(p,pre+'-prog');ok(tag+' desmarcar e marcar de novo não paga de novo',st.ouro===20,String(st.ouro));

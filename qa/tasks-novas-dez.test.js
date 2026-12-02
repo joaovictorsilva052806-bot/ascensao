@@ -24,7 +24,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
    await ctx.close();}
   {const {ctx,p}=await open(route,pre,'adult',tp(3));const c=p.locator('#tpPanel .tpm[data-tp="pinion"]');ok(tag+' PiniOn é a 4ª a se revelar (depois de 3 feitas)',(await c.count())===1);
    if(await c.count()){await c.evaluate(e=>e.open=true);const t=await c.textContent();const h=await c.evaluate(e=>[...e.querySelectorAll('a[href]')].map(a=>a.href));ok(tag+' PiniOn: link oficial e aviso de golpe',h.includes('https://pinion.app/')&&/é golpe/.test(t),h.join(','));}
-   const seals=await p.locator('#tpPanel .tpseal').count(),cards=await p.locator('#tpPanel .ldtier .tpm[data-tp]').count();ok(tag+' v2.0: cartas + seladas = 25 (22 tasks + 4 degraus do Mercador - Afiliado antigo)',seals+cards===25&&seals>0,seals+'+'+cards);await ctx.close();}
+   const seals=await p.locator('#tpPanel .tpseal').count(),cards=await p.locator('#tpPanel .ldtier .tpm[data-tp]').count();ok(tag+' v2.0: cartas + seladas = 33 (22 tasks + 4 degraus do Mercador + 8 do Editor de Reels e da Pré-venda - Afiliado antigo)',seals+cards===33&&seals>0,seals+'+'+cards);await ctx.close();}
   {const {ctx,p,errs}=await open(route,pre,'adult',tp(20));
    for(const [id,[nm,url]] of Object.entries(NEW)){
      const c=p.locator(`#tpPanel .tpm[data-tp="${id}"]`);const n=await c.count();ok(tag+' '+nm+': revelada depois das 20',n===1);if(!n)continue;

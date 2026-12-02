@@ -1,5 +1,11 @@
 # Relatório de QA (ATENA)
 
+## 02/12/2026 · Trilhas "Editor de Reels" e "Pré-venda responsável" na escada v2.0 · PR rascunho (em cima do #306)
+
+- Pedidos da EVA (#22, 7350426009 e 7352392866). `tools/trilhas.js`: 4 degraus por trilha, 1 por raridade, em ordem, no mesmo molde do Mercador. Quiz com porquê; Rara/Épica autodeclaradas (checklist ou contador); Lendária só fecha com código cujo SHA-256 está em `missoes-lendarias.json` → `trilhas.<reels|prevenda>.codigos_sha256`. Sem código cadastrado, a Lendária mostra o caminho e não fecha.
+- Dados: só adiciona `prog.tp.<id>.c` (checklist) e `.n` (contador). Nada de nome, telefone, link ou código salvo. XP `tr:<id>` 15/25/40/60 e Ouro da raridade, 1 vez. 14-17 não vê (Trilha Renda é 18+).
+- `qa/trilhas.test.js` novo 63/63 (raiz e /comecar/, 390 e 1280). Ajustados à contagem nova (+2 cartas por raridade): `escada` 77/77, `tasks` 80/80, `lendaria` 48/48, `provas` 0 falhas, `tasks-novas-dez` 38/38; `lendarias-atalho/foco/requisito/volta` verdes sem mudança. Cache `ascensao-v440` / `ascensao-u-v452`.
+
 ## 02/12/2026 · Tasks Lendárias v2.0: escada Comum → Rara → Épica → Lendária + Mercador em 4 degraus · PR rascunho
 
 - Pedido da EVA (#22, 7333765710 e 7333870004). Ouro por raridade 20/35/60/100; regra 2/2/2; dentro da raridade, 3 à vista + 1 por task feita; `buy` dá 0 Ouro e não abre raridade; "Já tenho conta" só em task à vista.

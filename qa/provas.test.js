@@ -94,7 +94,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   ok(tag+' no dia seguinte os 20 entram inteiros',st.ouro===210&&st.ouroX.got['pv:o_mao']==='2026-11-28',st.ouro);await ctx.close();
   // 18+: Provas dentro das Tasks Lendárias, sem mexer nas tasks que pagam
   ({ctx,p,errs}=await open(route,pre,CFG('adult'),P(),{rm:'reduce'}));
-  ok(tag+' 18+: Trilha Renda primeiro, sem Provas misturadas',!(await p.locator('#pvSec').count())&&(await p.locator('#tpPanel .tpm[data-tp]').count())===4);
+  ok(tag+' 18+: Trilha Renda primeiro, sem Provas misturadas',!(await p.locator('#pvSec').count())&&(await p.locator('#tpPanel .tpm[data-tp]').count())===6);
   await p.click('#tpPanel .ldtr[data-trail="ouro"]');await p.waitForTimeout(250);
   ok(tag+' 18+ Trilha Ouro: Provas dentro do painel, sem tasks que pagam',!!(await p.locator('#tpPanel #pvSec').count())&&!(await p.locator('#tpPanel.pvsolo,#tpPanel .tpm[data-tp]').count()));
   await abre(p,'o_mao');

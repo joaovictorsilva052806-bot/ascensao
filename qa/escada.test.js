@@ -28,7 +28,7 @@ ok('escada e Mercador sem Math.random, getRandomValues ou bxRnd',!/Math\.random|
 for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route?'/comecar/':'/';
   // 1) começo: só Comuns abertas, card do próximo andar, selos coloridos
   let {ctx,p,errs}=await open(route,pre,CFG('adult'),P());
-  ok(tag+' começo: só Comuns à vista (3 + Mercador), resto selado por raridade',JSON.stringify(await ids(p))===JSON.stringify(['desapega','m_regras','pinion','yougov'])&&(await p.locator('#tpPanel .ldtier.t-r .tpseal').count())===8&&(await p.locator('#tpPanel .ldtier.t-e .tpseal').count())===5);
+  ok(tag+' começo: só Comuns à vista (3 + Mercador + Reels + Pré-venda), resto selado por raridade',JSON.stringify(await ids(p))===JSON.stringify(['desapega','m_regras','rl_regras','pr_regras','pinion','yougov'])&&(await p.locator('#tpPanel .ldtier.t-r .tpseal').count())===10&&(await p.locator('#tpPanel .ldtier.t-e .tpseal').count())===7);
   ok(tag+' próximo andar: "Faltam 2 Comuns para abrir as RARAS" com barra',await p.evaluate(()=>{const f=document.querySelector('#tpPanel .ldfloor');return !!f&&/Faltam 2 Comuns para abrir as RARAS/.test(f.textContent)&&!!f.querySelector('[role=progressbar]');}));
   ok(tag+' só o próximo selo da Comum pulsa',(await p.locator('#tpPanel .tpseal.nx').count())===1&&(await p.locator('#tpPanel .ldtier.t-c .tpseal.nx').count())===1);
   ok(tag+' Ouro por raridade: 20/35/60/100 no cabeçalho',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .ldtn')].map(e=>e.textContent.match(/\d+/)[0]).join()==='20,35,60,100'));
@@ -37,7 +37,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   ok(tag+' 1 Comum feita: Raras seguem fechadas, falta 1',await p.evaluate(()=>/Falta 1 Comum para abrir as RARAS/.test(document.querySelector('#tpPanel .ldfloor').textContent))&&!(await p.locator('#tpPanel .ldtier.t-r .tpm[data-tp]').count()));
   const pop=await open3(p,'pinion');
   ok(tag+' 2 Comuns: cena de RARIDADE DESBLOQUEADA com título Explorador',/RARIDADE DESBLOQUEADA/.test(pop)&&/Explorador/.test(pop),pop);
-  ok(tag+' Raras abertas: 3 à vista + degrau do Mercador (trancado até as Regras)',(await p.locator('#tpPanel .ldtier.t-r .tpm[data-tp]').count())===4&&/Conclua antes: Mercador · Regras do Mercador/.test(await p.textContent('#tpPanel .tpm[data-tp="m_conta"]')));
+  ok(tag+' Raras abertas: 3 à vista + degraus do Mercador, Reels e Pré-venda (trancados até as Regras)',(await p.locator('#tpPanel .ldtier.t-r .tpm[data-tp]').count())===6&&/Conclua antes: Mercador · Regras do Mercador/.test(await p.textContent('#tpPanel .tpm[data-tp="m_conta"]')));
   let g=await prog(p,pre);
   ok(tag+' recompensa fixa entregue: título e moldura do Explorador, Ouro 20+20',g.chest.titles.some(t=>t.id==='ld_t_exp')&&g.chest.frames.includes('ld_f_exp')&&g.ouro===40&&!!g.ld.up.r,JSON.stringify([g.ouro,g.ld]));
   ok(tag+' Chama da semana acesa',/Chama da semana acesa/.test(await p.textContent('#tpPanel .ldflame')));

@@ -144,3 +144,10 @@ body.asc-d1 #sysLine,body.asc-d1 #hrTog,body.asc-d1 #dayxp,body.asc-d1 #dayPill,
 .mcdots .tpbar{flex:1}
 .mcnext{min-height:44px;width:100%;margin:6px 0}
 .mcnext[aria-disabled="true"],.mcday[aria-disabled="true"],.tpbtn[aria-disabled="true"]{opacity:.6}
+/* Editor de Reels e Pré-venda (tools/trilhas.js) */
+.trroteiro{white-space:pre-line}
+.trrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+.trplus{flex:1;min-height:44px}
+.trminus{min-height:44px}
+.trck{margin:6px 0}
+.trsem{line-height:1.4}

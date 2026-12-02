@@ -1,5 +1,5 @@
 {
-  "_leia": "Missões de parceiros na aba Lendárias (tools/tasks.js, só 18+). Uma missão só aparece com id, parceiro, titulo, ganho, passos (1 a 6) e link https. \"teste\": true = só o Modo Criador do JV vê (para testar antes de abrir a todos); troque para false para liberar aos 18+. \"link\" pode ser o seu link de indicação (https); nesse caso deixe \"indicacao\": true, que o card avisa que o criador ganha comissão. \"compra\": true = depende de compra, não dá Ouro. \"regras\" (https) é opcional. Lista vazia = a área some.",
+  "_leia": "Missões de parceiros na aba Lendárias (tools/tasks.js, só 18+). Uma missão só aparece com id, parceiro, titulo, ganho, passos (1 a 6) e link https. \"teste\": true = só o Modo Criador do JV vê (para testar antes de abrir a todos); troque para false para liberar aos 18+. \"link\" pode ser o seu link de indicação (https); nesse caso deixe \"indicacao\": true, que o card avisa que o criador ganha comissão. \"compra\": true = depende de compra, não dá Ouro. \"regras\" (https) é opcional. Lista vazia = a área some. \"trilhas\": códigos das Lendárias do Editor de Reels e da Pré-venda (tools/trilhas.js), só o SHA-256 do código escrito em MAIÚSCULAS: {\"reels\": {\"codigos_sha256\": []}, \"prevenda\": {\"codigos_sha256\": []}}. Lista vazia = a Lendária não fecha.",
   "missoes": [
     {
       "id": "cuponomia",
@@ -18,5 +18,13 @@
       "link": "https://www.cuponomia.com.br/ref/921f2b0a094a",
       "regras": ""
     }
-  ]
+  ],
+  "trilhas": {
+    "reels": {
+      "codigos_sha256": []
+    },
+    "prevenda": {
+      "codigos_sha256": []
+    }
+  }
 }
