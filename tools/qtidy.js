@@ -48,7 +48,7 @@ function qtTidy(){const box=$("quests");if(!box)return;let nextMoved=false;
 if(typeof sysLine==="function"){const _sl=sysLine;sysLine=function(){const t=_sl();try{const dt=new Date();const done=prog.log[todayKey()]||[];
   const left=mainsFor(dt).filter(q=>!done.some(e=>e.q===q.id));if(!left.length)return t;const nx=left[0];const ok=(typeof slotSort==="function"?slotSort(left):left).find(q=>qtLocked(q)==null);
   const nm=q=>qtShort(q)||q.title;
-  if(t.includes("Próxima missão: "+nx.title)){if(ok)return t.replace("Próxima missão: "+nx.title,"Próxima missão: "+nm(ok));const lk=qtLocked(nx);return t.replace("Próxima missão: "+nx.title+".","Próxima missão libera às "+lk+"h: "+nm(nx)+".");}
+  if(t.includes("Próxima missão: "+nx.title)){if(ok)return t.replace("Próxima missão: "+nx.title,"Próxima missão: "+nm(ok));/* tudo trancado: anuncia a que libera primeiro (Fechar o dia às 20h antes de Deitar às 21h) */const sn=left.slice().sort((a,b)=>(qtLocked(a)||0)-(qtLocked(b)||0))[0]||nx;const lk=qtLocked(sn);return t.replace("Próxima missão: "+nx.title+".","Próxima missão libera às "+lk+"h: "+nm(sn)+".");}
   if(t.includes("Sugestão: "+(nx.minTitle||nx.title))&&ok&&ok!==nx)return t.replace("Sugestão: "+(nx.minTitle||nx.title),"Sugestão: "+(ok.minTitle||nm(ok)));}catch(e){}return t;};}
 setTimeout(()=>{try{qtTidy();}catch(e){}},0);
 // vira a hora com o app aberto: libera sozinho
