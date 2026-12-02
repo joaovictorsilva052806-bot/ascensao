@@ -26,3 +26,5 @@
 .quest .t .tt::before{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px}
 #streak,#shieldPill,#clsPill{position:relative}
 #streak::before,#shieldPill::before,#clsPill::before{content:"";position:absolute;left:-2px;right:-2px;top:-8px;bottom:-8px}
+/* Extras de hoje / Concluídas: o cabeçalho que abre e fecha a lista media 43px; agora tem os 44px de toque (WCAG 2.5.5) */
+#quests details>summary{min-height:44px;box-sizing:border-box;cursor:pointer}
