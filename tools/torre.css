@@ -5,3 +5,100 @@
 .artx.twg b{color:var(--rk,#f2c14e);letter-spacing:.02em}
 .artx.twm b{color:#ffd166}
 .twnext{margin:4px 0 8px}
+/* 🗼 Torre lendária (02/12): cena, escada do decênio, tesouro do Guardião, relicário, abertura e revelação.
+   Animação infinita só com transform/opacity (regra de desempenho do app); tudo para com prefers-reduced-motion. */
+.twhero{position:relative;contain:paint;display:grid;grid-template-columns:1fr 112px;align-items:end;gap:6px;margin:6px 0 8px;padding:12px 10px 10px 14px;border-radius:14px;overflow:hidden;isolation:isolate;
+  border:1px solid color-mix(in srgb,var(--rk,#9fb0c8) 45%,transparent);
+  background:radial-gradient(90% 80% at 80% 100%,color-mix(in srgb,var(--rk,#9fb0c8) 26%,transparent),transparent 70%),linear-gradient(180deg,#050912,#0a1324)}
+.twfog{position:absolute;inset:auto -40% 0 -40%;height:55%;z-index:-1;pointer-events:none;opacity:.55;
+  background:radial-gradient(40% 60% at 30% 100%,color-mix(in srgb,var(--rk,#9fb0c8) 30%,transparent),transparent 70%),radial-gradient(35% 50% at 75% 100%,rgba(255,255,255,.08),transparent 70%);animation:twFog 14s ease-in-out infinite alternate}
+@keyframes twFog{to{transform:translateX(18%)}}
+.twht{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.twseal{font-family:var(--f-display,inherit);font-size:.68rem;letter-spacing:.14em;padding:2px 8px;border-radius:5px;color:#05080f;background:var(--rk,#9fb0c8);font-weight:700}
+.twband{font-family:var(--f-display,inherit);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--rk,#9fb0c8);margin-top:4px}
+.twfl{display:flex;align-items:baseline;gap:6px;line-height:1}
+.twnum{font-family:var(--f-display,inherit);font-size:2.7rem;font-weight:800;color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--rk,#9fb0c8) 70%,transparent)}
+.twof{font-family:var(--f-display,inherit);font-size:.95rem;color:var(--muted,#9fb0c8)}
+.twsub{font-size:.8rem;color:#c9d6ea}
+.twgl{display:flex;flex-direction:column;gap:3px;width:100%;margin-top:6px}
+.twgl>span{font-size:.72rem;color:var(--muted,#9fb0c8);letter-spacing:.04em}
+.twhero .twbar{margin:0}
+.twtower{align-self:stretch;display:flex;align-items:flex-end;justify-content:center}
+.twtsv{width:112px;height:140px;display:block}
+.tww{fill:#13203a}.tww.on{fill:var(--rk,#9fb0c8);opacity:.85}.tww.e{stroke:#ffd166;stroke-width:.8}
+.tww.g{fill:#1b2944;stroke:var(--rk,#9fb0c8);stroke-width:1}.tww.g.on{fill:var(--rk,#9fb0c8)}
+.tww.cur{fill:#fff;animation:twBlink 1.6s ease-in-out infinite}
+@keyframes twBlink{50%{opacity:.35}}
+.twbeacon{animation:twBlink 2.4s ease-in-out infinite;transform-origin:60px 6px}
+.twhero.inf .twnum{color:#ff3d6e}
+/* escada do decênio */
+.twsteps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:0 0 10px}
+.twst{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:40px;border-radius:7px;border:1px solid var(--line,#1f2e4d);background:#0a1222;color:var(--muted,#9fb0c8)}
+.twst b{font-size:.66rem;font-weight:600;font-variant-numeric:tabular-nums}
+.twst i{font-style:normal;font-size:.7rem;line-height:1;min-height:.8rem}
+.twst.done{background:color-mix(in srgb,var(--rk,#9fb0c8) 14%,#0a1222);border-color:color-mix(in srgb,var(--rk,#9fb0c8) 40%,transparent);color:#dfe8f7}
+.twst.cur{border-color:#fff;color:#fff;box-shadow:0 0 0 1px #fff inset,0 0 12px color-mix(in srgb,var(--rk,#9fb0c8) 70%,transparent)}
+.twst.guard{border-color:color-mix(in srgb,var(--rk,#f2c14e) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--rk,#f2c14e) 22%,transparent),#0a1222)}
+.twst.elite:not(.done){border-color:rgba(255,209,102,.5)}
+.arnext.twguard{border-color:var(--rk,#f2c14e);box-shadow:0 0 16px color-mix(in srgb,var(--rk,#f2c14e) 30%,transparent)}
+/* tesouro do próximo Guardião */
+.twprize{position:relative;margin:12px 0 10px;padding:10px 10px 8px;border-radius:14px;border:1px solid color-mix(in srgb,var(--rc,#f2c14e) 55%,transparent);
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--rc,#f2c14e) 18%,transparent),transparent 70%),#08101e;overflow:hidden}
+.twprize::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);animation:twShine 5.5s ease-in-out infinite}
+@keyframes twShine{0%,60%{transform:translateX(0)}100%{transform:translateX(420%)}}
+.twph{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.twpk{font-family:var(--f-display,inherit);font-size:.74rem;letter-spacing:.08em;color:var(--rc,#f2c14e)}
+.twex{font-size:.62rem;letter-spacing:.1em;padding:2px 6px;border-radius:5px;border:1px solid color-mix(in srgb,var(--rc,#f2c14e) 60%,transparent);color:var(--rc,#f2c14e)}
+.twpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:8px 0}
+.twit{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line,#1f2e4d);min-width:0}
+.twit small{font-size:.62rem;color:var(--muted,#9fb0c8);letter-spacing:.04em;text-transform:uppercase}
+.twit b{font-size:.72rem;line-height:1.2;overflow-wrap:anywhere}
+.twiv{height:48px;display:flex;align-items:center;justify-content:center}
+.twiv .twrl{width:46px;height:46px}
+.twiv .bxring{padding:3px}
+.twsw{display:block;width:58px;height:40px;border-radius:7px;border:1px solid rgba(255,255,255,.18);background-color:#0b1426}
+.twtt{font-size:.78rem;font-weight:600;color:#fff;padding:0 2px}
+.twit-t{justify-content:center}
+.twpb{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.twpb i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,var(--rk,#9fb0c8),var(--rc,#f2c14e))}
+.twleft{font-size:.78rem;color:#c9d6ea;margin-top:5px}
+.twprize .twnext{margin:2px 0 0;font-size:.74rem}
+.twtop{color:var(--gold,#f2c14e)}
+.twrl{display:block}
+.twglow{filter:drop-shadow(0 0 6px var(--rc,#f2c14e))}
+/* relicário */
+.twvault{margin:12px 0 4px;padding:10px;border-radius:14px;border:1px solid var(--line,#1f2e4d);background:#070d19}
+.twvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.twvh b{font-size:.92rem}
+.twvg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.twrel{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 2px 4px;border-radius:10px;border:1px solid var(--line,#1f2e4d);background:#0a1222;color:var(--muted,#9fb0c8);font:inherit;cursor:pointer}
+.twrel .twrl{width:34px;height:34px}
+.twrel span{font-size:.62rem;white-space:nowrap}
+.twrel.own{border-color:color-mix(in srgb,var(--rc) 60%,transparent);background:radial-gradient(80% 70% at 50% 35%,color-mix(in srgb,var(--rc) 22%,transparent),#0a1222);color:#fff}
+.twrel.own .twrl{filter:drop-shadow(0 0 5px var(--rc))}
+.twrel.sel{outline:2px solid var(--rc,#7cf4ff);outline-offset:1px}
+.twvd{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:3px solid var(--rc,#7cf4ff);background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:2px}
+.twvd b{color:#fff}.twvd .twvr{font-size:.72rem;color:var(--rc,#7cf4ff);letter-spacing:.04em}.twvd p{margin:2px 0;font-style:italic;color:#c9d6ea;font-size:.85rem}
+.twhowtx{margin:6px 0 4px}
+/* luta: prêmio em jogo + abertura */
+.twfight{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--rk,#f2c14e) 60%,transparent);background:color-mix(in srgb,var(--rk,#f2c14e) 8%,transparent);font-size:.8rem;color:#e7eefb}
+.twfight .twrl{width:34px;height:34px;flex:none}
+.arcard{position:relative}
+.twintro{position:absolute;left:0;right:0;top:0;height:min(48vh,330px);z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 18px;
+  background:radial-gradient(70% 60% at 50% 50%,rgba(2,7,13,.92),rgba(2,7,13,.75) 60%,transparent);animation:twIntro 2.6s ease both}
+.twintro .twik{font-family:var(--f-display,inherit);font-size:.74rem;letter-spacing:.22em;color:var(--rk,#f2c14e)}
+.twintro b{font-family:var(--f-display,inherit);font-size:1.35rem;color:#fff;text-shadow:0 0 20px var(--rk,#f2c14e)}
+.twintro i{font-size:.85rem;color:#c9d6ea}
+.twintro.g b{font-size:1.5rem}
+@keyframes twIntro{0%{opacity:0}12%{opacity:1}70%{opacity:1}100%{opacity:0}}
+/* vitória: relíquia revelada */
+.twreveal{display:flex;align-items:center;gap:12px;margin:8px 0;padding:10px;border-radius:12px;border:1px solid var(--rc,#f2c14e);background:radial-gradient(90% 90% at 15% 50%,color-mix(in srgb,var(--rc,#f2c14e) 26%,transparent),#08101e 70%);text-align:left}
+.twra{flex:none;width:68px;height:68px;animation:twPop .7s cubic-bezier(.2,1.6,.4,1) both}
+.twra .twrl{width:68px;height:68px}
+@keyframes twPop{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+.twrt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.twrt small{font-family:var(--f-display,inherit);font-size:.64rem;letter-spacing:.12em;color:var(--rc,#f2c14e)}
+.twrt b{font-size:1.02rem;color:#fff}
+.twrt>span:not(.sm){font-style:italic;font-size:.82rem;color:#c9d6ea}
+@media (prefers-reduced-motion:reduce){.twfog,.tww.cur,.twbeacon,.twprize::after,.twra{animation:none}.twintro{animation:none}}
+#arPanel .arhd>.mono{min-width:0;flex:1 1 0;white-space:normal;overflow-wrap:anywhere}
