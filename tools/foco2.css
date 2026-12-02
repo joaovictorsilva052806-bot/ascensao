@@ -33,3 +33,6 @@ body.infz .sysmodal:not([hidden]),body.infz .levelup:not([hidden]){z-index:90}
 .fzpf,.fzpark .add{flex-wrap:wrap}
 .fzpf input,.fzpark .add input{flex:999 1 220px;box-sizing:border-box}
 .fzpf button,.fzpark .add button{flex:1 0 auto;min-height:44px}
+
+/* XP do bloco dentro do botão de começar (02/12) */
+.fzxp{display:inline-block;margin-left:4px;font-size:.78em;font-weight:700;color:inherit;white-space:nowrap}

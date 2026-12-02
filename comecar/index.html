@@ -1392,6 +1392,9 @@ body.infz .sysmodal:not([hidden]),body.infz .levelup:not([hidden]){z-index:90}
 .fzpf,.fzpark .add{flex-wrap:wrap}
 .fzpf input,.fzpark .add input{flex:999 1 220px;box-sizing:border-box}
 .fzpf button,.fzpark .add button{flex:1 0 auto;min-height:44px}
+
+/* XP do bloco dentro do botão de começar (02/12) */
+.fzxp{display:inline-block;margin-left:4px;font-size:.78em;font-weight:700;color:inherit;white-space:nowrap}
 /* ---- Forja: treino em casa (tools/forja.*) ---- */
 .fjhome{border-color:var(--gold)}
 .fjhome .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -2151,14 +2154,14 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
   </section>
 
   <section data-tab="foco" class="panel" id="focusPanel">
-    <div class="qhead"><h2>Modo foco</h2><span class="xp">+15 XP por bloco</span></div>
+    <div class="qhead"><h2>Modo foco</h2><span class="xp">+6 a +15 XP por bloco</span></div>
     <div class="timer" id="timer">25:00</div>
     <div class="row">
       <select id="focusQuest" aria-label="Quest ligada ao foco"></select>
     </div>
     <div class="row">
-      <button class="go" type="button" id="focusStart">Começar 25 min</button>
-      <button class="ghost" type="button" id="focusShort">Só 10 min</button>
+      <button class="go" type="button" id="focusStart">Começar 25 min <small class="fzxp">+15 XP</small></button>
+      <button class="ghost" type="button" id="focusShort">Só 10 min <small class="fzxp">+6 XP</small></button>
       <button class="ghost" type="button" id="focusStop" hidden>Desistir</button>
     </div>
     <div class="note" id="focusNote">Escolha a quest, aperte começar e deixe o celular virado para baixo. Ao terminar, o XP entra e a quest é marcada.</div>
@@ -2637,8 +2640,10 @@ function focusUI(){const f=prog.focus;const on=!!(f&&f.end);$("focusStart").hidd
   const left=f.end-Date.now();$("timer").textContent=fmt(left);if(typeof fxTick==="function")fxTick();
   if(left<=0)finishFocus();else if(!focusTick)focusTick=setInterval(focusUI,1000);}
 function startFocus(min){prog.focus={end:Date.now()+min*60000,min,q:$("focusQuest").value};save();focusUI();$("focusNote").textContent="Foco ligado. Pode bloquear a tela: o tempo continua contando. Toque no tempo para abrir a sala de foco.";if(typeof fxStart==="function")fxStart(min);}
+// XP de um bloco de foco (mostrado nos botões, para o jogador saber antes de começar)
+function focusXP(min){return min>=25?15:6;}
 function finishFocus(){const f=prog.focus;prog.focus=null;clearInterval(focusTick);focusTick=null;if(typeof fxEnd==="function")fxEnd(true);
-  const xp=f.min>=25?15:6;
+  const xp=focusXP(f.min);
   addXP({q:"foco:"+Date.now(),kind:"full",xp,stat:"mente",bonus:0,t:new Date().toISOString()},"Bloco de foco concluído. +"+xp+" XP");
   const q=f.q&&todaysQuests().find(x=>x.id===f.q);
   if(q&&!(prog.log[todayKey()]||[]).some(e=>e.q===q.id))toggle(q,f.min>=25||!q.minTitle?"full":"min");
@@ -6703,7 +6708,7 @@ function fzUI(){const p=$("focusPanel");if(!p)return;const on=!!(prog.focus&&pro
   if(q){const b=fzEl("button","go fzmis");b.type="button";b.append(fzEl("span","fzk","[ SISTEMA ] FOCAR NA MISSÃO"),fzEl("span","fzt",(typeof qtShort==="function"&&qtShort(q))||q.title));
     b.onclick=()=>{const sel=$("focusQuest");if(sel){fillFocusSelect();sel.value=q.id;}startFocus(25);};t.append(b);}
   const r=fzEl("div","fzdur");r.append(fzEl("span","sm muted","Outro tempo:"));
-  for(const m of [15,50]){const b=fzEl("button","ghost",m+" min");b.type="button";b.onclick=()=>startFocus(m);r.append(b);}w.append(r);}
+  for(const m of [15,50]){const b=fzEl("button","ghost",m+" min ");b.append(fzEl("small","fzxp","+"+(typeof focusXP==="function"?focusXP(m):(m>=25?15:6))+" XP"));b.type="button";b.onclick=()=>startFocus(m);r.append(b);}w.append(r);}
 // ---- 2) sala de foco: barra de progresso e anotar distração sem sair ----
 function fzRoom(){const fr=$("froom");if(!fr)return;let bar=$("fzBar");
   if(!bar){bar=fzEl("div","fzbar");bar.id="fzBar";bar.setAttribute("aria-hidden","true");bar.append(fzEl("i"));const t=$("froomT");t.after(bar);

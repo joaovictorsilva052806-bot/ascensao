@@ -18,7 +18,7 @@ function fzUI(){const p=$("focusPanel");if(!p)return;const on=!!(prog.focus&&pro
   if(q){const b=fzEl("button","go fzmis");b.type="button";b.append(fzEl("span","fzk","[ SISTEMA ] FOCAR NA MISSÃO"),fzEl("span","fzt",(typeof qtShort==="function"&&qtShort(q))||q.title));
     b.onclick=()=>{const sel=$("focusQuest");if(sel){fillFocusSelect();sel.value=q.id;}startFocus(25);};t.append(b);}
   const r=fzEl("div","fzdur");r.append(fzEl("span","sm muted","Outro tempo:"));
-  for(const m of [15,50]){const b=fzEl("button","ghost",m+" min");b.type="button";b.onclick=()=>startFocus(m);r.append(b);}w.append(r);}
+  for(const m of [15,50]){const b=fzEl("button","ghost",m+" min ");b.append(fzEl("small","fzxp","+"+(typeof focusXP==="function"?focusXP(m):(m>=25?15:6))+" XP"));b.type="button";b.onclick=()=>startFocus(m);r.append(b);}w.append(r);}
 // ---- 2) sala de foco: barra de progresso e anotar distração sem sair ----
 function fzRoom(){const fr=$("froom");if(!fr)return;let bar=$("fzBar");
   if(!bar){bar=fzEl("div","fzbar");bar.id="fzBar";bar.setAttribute("aria-hidden","true");bar.append(fzEl("i"));const t=$("froomT");t.after(bar);
