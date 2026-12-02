@@ -1693,12 +1693,12 @@ body[data-tab=lenda] .wrap>section[data-tab]:not([data-tab=lenda]){display:none}
 body:not([data-tab=lenda]) .wrap>section[data-tab=lenda]{display:none}
 .tppanel{--gold:#f5c542;border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 9%,transparent),transparent 220px)}
 .tppanel h2{color:var(--gold);text-shadow:0 0 10px color-mix(in srgb,var(--gold) 45%,transparent)}
-.tpm.t-c{--tc:#9fb3c8}.tpm.t-r{--tc:#5aa9ff}.tpm.t-l{--tc:#f5c542}
+.t-c{--tc:#9fb3c8}.t-r{--tc:#5aa9ff}.t-e{--tc:#c38bff}.t-l{--tc:#f5c542}
 .tpm{border-left:3px solid var(--tc,var(--line))}
 .tpm.t-l{box-shadow:0 0 14px -6px #f5c542}
 .tpnm{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tptier{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tc,var(--muted));font-weight:700}
-.tpchip.t-c{--tc:#9fb3c8}.tpchip.t-r{--tc:#5aa9ff}.tpchip.t-l{--tc:#f5c542}
+
 .tpfil{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tpchip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--tc,var(--line));background:transparent;color:var(--tc,var(--text));font:inherit;font-size:.85rem;cursor:pointer}
 .tpchip.on{background:color-mix(in srgb,var(--tc,var(--glow)) 22%,transparent);font-weight:700}
@@ -1763,6 +1763,46 @@ body.asc-d1 #sysLine,body.asc-d1 #hrTog,body.asc-d1 #dayxp,body.asc-d1 #dayPill,
 .tptest{font-family:var(--f-mono);font-size:.66rem;color:#c98bff;border:1px dashed #c98bff;border-radius:3px;padding:0 5px}
 .tpind{margin:0 0 8px;line-height:1.45;border-left:3px solid #c98bff;padding-left:8px}
 .tpvault .ghost{min-height:44px;padding:0 18px}
+/* Escada v2.0 (tools/escada.js): raridades com cor, próximo andar, chama da semana, 1º real */
+.tpm.t-e{box-shadow:0 0 12px -7px #c38bff}
+.ldtier{display:grid;gap:8px;margin-top:6px}
+.ldth{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid color-mix(in srgb,var(--tc) 50%,var(--line));padding:6px 0 4px}
+.ldtn{font-weight:800;letter-spacing:.08em;color:var(--tc);font-size:.82rem}
+.ldfloor{border:1px solid color-mix(in srgb,var(--tc,var(--glow)) 60%,var(--line));border-radius:12px;padding:10px 12px;display:grid;gap:6px;background:color-mix(in srgb,var(--tc,var(--glow)) 8%,transparent)}
+.ldfloor .tpbar>i{background:var(--tc,var(--glow))}
+.ldfh{font-size:.72rem;letter-spacing:.12em;color:var(--tc,var(--glow));font-weight:800}
+.ldft{font-weight:700;line-height:1.35}
+.ldfr{line-height:1.4}
+.ldtrail{display:flex;flex-wrap:wrap;gap:6px}
+.ldflame{display:flex;align-items:center;gap:8px;font-size:.88rem;line-height:1.35;color:var(--muted)}
+.ldflame.on{color:var(--text,inherit)}
+.ldfi{font-size:1.2rem}
+.ld1r{border:1px solid color-mix(in srgb,#f5c542 55%,var(--line));border-radius:10px;padding:8px 10px;display:grid;gap:4px;margin:8px 0}
+.ld1rt{font-weight:700;color:#f5c542}
+.ld1rb,.tpjat,.mccopy,.mcday{min-height:44px;width:100%;margin:4px 0}
+.tpcod{margin-top:6px}
+/* Mercador de Achados (tools/mercador.js) */
+.mcseal{display:block;font-size:.8rem;line-height:1.35;margin:4px 0 8px}
+.mcrules{margin:0 0 8px;padding-left:20px;display:grid;gap:4px;line-height:1.4}
+.mcq{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px;display:grid;gap:6px}
+.mcq legend{padding:0 4px;font-weight:600;line-height:1.35}
+.mcq .row{display:flex;gap:8px;flex-wrap:wrap}
+.mcopt{min-height:44px;min-width:72px}
+.mcopt.on{border-color:var(--glow);color:var(--glow)}
+.mcwhy{margin:0;line-height:1.4}
+.mcwhy.ok{color:var(--good)}
+.mclista{display:grid;gap:6px;margin-bottom:6px}
+.mcitem{display:flex;align-items:center;gap:6px}
+.mcpick{flex:1;min-height:44px;text-align:left;white-space:normal;line-height:1.3}
+.mcitem.on .mcpick{border-color:var(--glow);color:var(--glow)}
+.mcver{min-width:44px;justify-content:center}
+.mcpost{margin:0 0 6px;padding:10px;border:1px dashed var(--line);border-radius:8px;line-height:1.45;user-select:text;-webkit-user-select:text}
+.mcdots{display:flex;gap:6px;margin:6px 0 2px}
+.mcdots span{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.mcdots span.on{background:var(--tc,var(--glow));border-color:var(--tc,var(--glow))}
+.mcdots .tpbar{flex:1}
+.mcnext{min-height:44px;width:100%;margin:6px 0}
+.mcnext[aria-disabled="true"],.mcday[aria-disabled="true"],.tpbtn[aria-disabled="true"]{opacity:.6}
 /* ---- Provas Lendárias 14+ (tools/provas.*) ---- */
 .pvsec{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .pvsolo .pvsec{border-top:0;padding-top:0;margin-top:0}
@@ -1777,7 +1817,7 @@ body.asc-d1 #sysLine,body.asc-d1 #hrTog,body.asc-d1 #dayxp,body.asc-d1 #dayPill,
 .pvchip{min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:.85rem;cursor:pointer;flex:1 1 auto}
 .pvchip.on{border-color:#f5c542;background:color-mix(in srgb,#f5c542 18%,transparent);font-weight:700}
 .pvchip:focus-visible,.pvbtn:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
-.pvm{border:1px solid var(--line);border-left:3px solid #f5c542;border-radius:10px;background:#0a1222;padding:0 12px}
+.pvm{border:1px solid var(--line);border-left:3px solid var(--tc,#f5c542);border-radius:10px;background:#0a1222;padding:0 12px}
 .pvm[open]{border-color:#f5c542;padding-bottom:10px;display:grid;gap:8px}
 .pvm.ok{opacity:.85}
 .pvt{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}
@@ -8334,119 +8374,120 @@ setTimeout(()=>{try{rdRender();}catch(e){}},60);
 // "compra": true = não dá Ouro (#196). "indicacao": true = link de indicação do criador: o card avisa a comissão, sem letra miúda.
 // Dados conferidos em 27/11/2026: /mnt/project-files/ascensao/receita/plataformas-que-pagam-27nov.md (valores mudam: vale o app de cada plataforma).
 const TP_META=50,TP_SHOW=3;
-const TP_TIER={c:["Comum",20],r:["Rara",30],l:["Lendária",50]};
+// v2.0 (#22, 7333765710): escada Comum → Rara → Épica → Lendária (tools/escada.js). Ouro 1 vez por task, pela raridade.
+const TP_TIER={c:["Comum",20],r:["Rara",35],e:["Épica",60],l:["Lendária",100]};
 const TP_NOTE="Quem paga é sempre o comprador ou a plataforma, direto para você. O app não guarda seu link, quem você indicou nem dinheiro nenhum. Valores mudam: vale o que está no app de cada plataforma. Meta não é promessa de ganho.";
 const TP_WREF="Proibido criar conta no lugar de outra pessoa, usar dados de outra pessoa ou mandar o link em massa ou em grupo: a plataforma cancela o prêmio e a conta. Indique só quem realmente vai usar.";
 const TP_WJOB="Ninguém sério cobra para você começar. Se pedirem taxa, depósito ou \"kit\", é golpe: saia.";
 const TP_L=[
- {id:"desapega",ja:"Nada para vender? Quase toda casa tem: roupa que não serve, celular ou fone antigo, livro, brinquedo, móvel parado, ferramenta, panela, acessório de videogame.",tier:"l",t:"📦 Desapega",pay:"O preço que você combinar, sem comissão na venda direta.",when:"💸 Cai hoje: Pix do comprador na hora da venda.",
+ {id:"desapega",ja:"Nada para vender? Quase toda casa tem: roupa que não serve, celular ou fone antigo, livro, brinquedo, móvel parado, ferramenta, panela, acessório de videogame.",tier:"c",t:"📦 Desapega",pay:"O preço que você combinar, sem comissão na venda direta.",when:"💸 Cai hoje: Pix do comprador na hora da venda.",
   warn:"Nunca entregue antes de o dinheiro cair na sua conta. Confira o Pix no app do seu banco: print de comprovante não vale. Entrega em local público e movimentado.",
   links:[["OLX","https://www.olx.com.br/"],["Facebook Marketplace","https://www.facebook.com/marketplace/"],["Enjoei","https://www.enjoei.com.br/"]],
   s:["Escolher 1 coisa parada e tirar 3 fotos com luz natural, mostrando defeitos se tiver.",
      "Anunciar com preço um pouco abaixo dos anúncios iguais (vende mais rápido).",
      "Vendeu: conferiu o Pix no SEU banco e só então entregou, em local público."]},
- {id:"cashback",buy:true,ja:"Já tem conta? Pule o passo 1: só ative o cashback antes da próxima compra que você já ia fazer.",tier:"c",t:"🛍️ Cashback nas compras de Natal",pay:"De volta uma parte da compra que você já ia fazer (costuma ser 3% a 15%).",when:"⏳ Pendente em 1 a 2 dias; libera quando a loja confirma a compra.",
+ {id:"pinion",acc:1,tier:"c",t:"🛒 Missões no mercado e pesquisas (PiniOn)",pay:"Valor de cada missão aparece no app antes de aceitar: pesquisa, foto de gôndola ou preço, cliente oculto.",when:"⏳ Cai no saldo do app depois que a resposta é aprovada; saque por Pix a partir do mínimo do app.",
+  warn:TP_WJOB+" Foto só da gôndola e do preço: sem rosto de ninguém. Missão na rua, só em lugar movimentado e de dia.",links:[["PiniOn","https://pinion.app/"]],
+  s:["Baixar o PiniOn pela loja oficial e completar o perfil.",
+     "Fazer 1 pesquisa no app e 1 missão perto de você (mercado ou farmácia), se aparecer.",
+     "Resposta aprovada: ver o saldo e sacar por Pix quando chegar no mínimo."]},
+ {id:"yougov",acc:1,tier:"c",t:"🗳️ Pesquisas de opinião (YouGov)",pay:"Pontos por pesquisa respondida, trocados por dinheiro quando batem o mínimo do painel.",when:"⏳ Juntar os pontos leva semanas. O prazo do resgate aparece no painel.",
+  warn:"Responda sempre com sinceridade: respostas incoerentes bloqueiam a conta.",links:[["YouGov","https://yougov.com/"]],
+  s:["Criar a conta no painel do Brasil e completar o perfil.",
+     "Responder 1 pesquisa por dia quando chegar o convite.",
+     "Bateu o mínimo de pontos: resgatar pelo próprio painel."]},
+ {id:"clickworker",acc:1,tier:"c",t:"🖱️ Microtarefas (Clickworker)",pay:"Pequenas tarefas de texto, foto e pesquisa. Saque a partir de €10.",when:"⏳ Lote semanal, de quarta a sexta, no PayPal.",
+  warn:"O cadastro às vezes fecha para o Brasil: se fechar, pule para a próxima.",links:[["Clickworker","https://www.clickworker.com/"]],
+  s:["Criar a conta e fazer as avaliações de qualificação.",
+     "Fazer as tarefas liberadas até juntar €10.",
+     "Pedir o saque no PayPal e conferir no lote da semana."]},
+ {id:"banco",acc:1,ja:"Já tem conta? Vá direto à aba Indicar amigos. Não conhece ninguém? Pule para a próxima task.",tier:"c",t:"🏦 Indique o banco (PicPay ou C6)",pay:"Varia por campanha (saldo ou pontos), na aba \"Indicar amigos\".",when:"⏳ Depende da campanha (o C6 já levou até 45 dias).",
+  warn:TP_WREF,links:[["PicPay","https://picpay.com/"],["C6 Bank","https://www.c6bank.com.br/"]],
+  s:["Abrir \"Indicar amigos\" no app e ler a campanha de hoje.",
+     "Pensar em até 3 pessoas que querem abrir conta.",
+     "Mandar o link, uma pessoa por vez, e acompanhar no app."]},
+ {id:"inter",acc:1,ja:"Já tem conta? Vá direto ao link de indicação. Não conhece ninguém? Pule para a próxima task.",tier:"c",t:"🟠 Indique o Inter",pay:"1.000 pontos Loop por conta aprovada (2.000 pontos ≈ R$ 40). É ponto, não dinheiro: troca por cashback.",when:"⏳ Quando a conta do amigo é aprovada.",
+  warn:TP_WREF,links:[["Inter","https://inter.co/"]],
+  s:["No app do Inter, abrir \"Indique e ganhe\" e ler a regra.",
+     "Pensar em até 3 pessoas que querem uma conta digital.",
+     "Mandar o link, uma pessoa por vez, e acompanhar os pontos no Loop."]},
+ {id:"cashback",acc:1,buy:true,ja:"Já tem conta? Pule o passo 1: só ative o cashback antes da próxima compra que você já ia fazer.",tier:"c",t:"🛍️ Cashback nas compras de Natal",pay:"De volta uma parte da compra que você já ia fazer (costuma ser 3% a 15%).",when:"⏳ Pendente em 1 a 2 dias; libera quando a loja confirma a compra.",
   warn:"Só vale para compra que você já ia fazer: não compre só pelo cashback. Abra a loja pelo app de cashback e compre no mesmo acesso, sem bloqueador de anúncio.",
   links:[["Cuponomia","https://www.cuponomia.com.br/"],["Méliuz","https://www.meliuz.com.br/"]],
   s:["Criar a SUA conta na Cuponomia ou no Méliuz.",
      "Achar a loja no app de cashback e ativar o cashback antes de comprar.",
      "Comprar nesse mesmo acesso e conferir o cashback pendente no app."]},
- {id:"mpago",ja:"Já tem conta? Ótimo: o link de Convide e ganhe já está no seu app. Não conhece ninguém que vende? Faça o Cashback, que não depende de indicar.",tier:"l",t:"💳 Indique a maquininha",pay:"Mercado Pago: até R$ 30 por contato que usar o app e prêmio maior se ele comprar a maquininha (o valor muda por campanha: confira no app). PagBank também paga por maquininha ativada.",when:"⏳ Poucos dias depois que a pessoa cumpre a regra.",
-  warn:TP_WREF,links:[["Mercado Pago","https://www.mercadopago.com.br/"],["PagBank","https://pagbank.com.br/"]],
-  s:["Abrir \"Convide e ganhe\" no app e ler quanto paga, a regra e o prazo.",
-     "Listar até 3 pessoas que vendem e precisam de maquininha (comércio, autônomo, personal).",
-     "Mandar o link no WhatsApp, uma pessoa por vez, explicando o benefício dela."]},
- {id:"pinion",tier:"c",t:"🛒 Missões no mercado e pesquisas (PiniOn)",pay:"Valor de cada missão aparece no app antes de aceitar: pesquisa, foto de gôndola ou preço, cliente oculto.",when:"⏳ Cai no saldo do app depois que a resposta é aprovada; saque por Pix a partir do mínimo do app.",
-  warn:TP_WJOB+" Foto só da gôndola e do preço: sem rosto de ninguém. Missão na rua, só em lugar movimentado e de dia.",links:[["PiniOn","https://pinion.app/"]],
-  s:["Baixar o PiniOn pela loja oficial e completar o perfil.",
-     "Fazer 1 pesquisa no app e 1 missão perto de você (mercado ou farmácia), se aparecer.",
-     "Resposta aprovada: ver o saldo e sacar por Pix quando chegar no mínimo."]},
- {id:"prolific",ja:"Já tem conta? Ative as notificações de estudo: as vagas somem em minutos.",tier:"r",t:"🔬 Pesquisas acadêmicas (Prolific)",pay:"Estudos pagos em libra ou dólar. Saque a partir de £6 / US$ 6.",when:"⏳ Depois de aprovado, saque no PayPal no mesmo dia (os 4 primeiros têm 72 h de espera). Pode ter fila para entrar.",
+ {id:"prolific",acc:1,ja:"Já tem conta? Ative as notificações de estudo: as vagas somem em minutos.",tier:"r",t:"🔬 Pesquisas acadêmicas (Prolific)",pay:"Estudos pagos em libra ou dólar. Saque quando o saldo aprovado somar £6 ou US$ 6.",when:"⏳ Saque no PayPal; entre os 4 primeiros saques há 72 h de espera (regra conferida em 02/12/2026 na central do Prolific). Pode ter fila para entrar.",
   warn:"Precisa de PayPal e de verificação de identidade. Responda com atenção: resposta apressada é rejeitada e não paga.",links:[["Prolific","https://www.prolific.com/"]],
   s:["Criar a conta de participante e fazer a verificação de identidade.",
      "Completar o perfil inteiro (mais estudos aparecem para quem tem perfil completo).",
      "Fazer 1 estudo do começo ao fim e conferir o saldo aprovado."]},
- {id:"afiliado",tier:"l",t:"🛍️ Afiliado: comissão por produto vendido (Shopee, Amazon ou Mercado Livre)",pay:"Uma % de cada compra feita pelo seu link. Varia por categoria e muda com o programa: veja no painel antes de divulgar.",when:"⏳ Shopee: até o dia 10 do mês, a partir de R$ 30. Amazon: cerca de 60 dias depois do mês da venda, a partir de R$ 30.",
-  warn:"Grátis para entrar: quem cobra \"curso obrigatório\" para isso não é o programa. Avise que é link de afiliado (#publi) e nada de mandar em massa ou em grupo que não é seu. Comprar pelo próprio link não conta.",links:[["Shopee Afiliados","https://affiliate.shopee.com.br/"],["Amazon Associados","https://associados.amazon.com.br/"],["Mercado Livre Afiliados","https://www.mercadolivre.com.br/l/afiliados-home"]],
-  s:["Escolher 1 programa e fazer o cadastro com os seus dados (CPF) e a sua rede pública.",
-     "Separar 3 produtos que você usa de verdade e gerar o link de cada um.",
-     "Postar 1 indicação honesta com #publi no seu status ou rede e acompanhar as vendas no painel."]},
- {id:"inter",ja:"Já tem conta? Vá direto ao link de indicação. Não conhece ninguém? Pule para a próxima task.",tier:"c",t:"🟠 Indique o Inter",pay:"1.000 pontos Loop por conta aprovada (2.000 pontos ≈ R$ 40). É ponto, não dinheiro: troca por cashback.",when:"⏳ Quando a conta do amigo é aprovada.",
-  warn:TP_WREF,links:[["Inter","https://inter.co/"]],
-  s:["No app do Inter, abrir \"Indique e ganhe\" e ler a regra.",
-     "Pensar em até 3 pessoas que querem uma conta digital.",
-     "Mandar o link, uma pessoa por vez, e acompanhar os pontos no Loop."]},
- {id:"meliuz",ja:"Já tem conta? O seu link de indicação já está no app; mande para 1 pessoa por vez. Não conhece ninguém? Use o cashback na sua próxima compra.",tier:"r",t:"🎟️ Indique o cashback",pay:"Méliuz (campanha de hoje): R$ 50 para você e R$ 5 para quem entra. Cuponomia também tem Indique e ganhe.",when:"⏳ Lento: só libera quando o indicado gasta R$ 500 em compras válidas em até 90 dias.",
-  warn:TP_WREF+" O Méliuz proíbe anunciar o link em buscadores.",links:[["Méliuz","https://www.meliuz.com.br/"],["Cuponomia","https://www.cuponomia.com.br/"]],
-  s:["Abrir \"Indique e ganhe\" no app de cashback e ler a regra de hoje.",
-     "Pensar em até 3 pessoas que compram online com frequência.",
-     "Mandar o link, uma pessoa por vez, explicando o cashback que ela ganha."]},
- {id:"outlier",ja:"Já tem conta? Veja se abriu projeto novo em português nesta semana.",tier:"l",t:"🤖 Treinar IA em português (Outlier)",pay:"Até US$ 10 por hora em projetos de português, mais bônus.",when:"⏳ Semanal, por PayPal ou AirTM, depois de passar no teste.",
-  warn:TP_WJOB,links:[["Outlier","https://outlier.ai/"]],
-  s:["Criar a conta e escolher projetos de português.",
-     "Fazer a avaliação inicial com calma (é ela que libera as tarefas).",
-     "Concluir a 1ª tarefa paga e conferir o pagamento da semana."]},
- {id:"yougov",tier:"c",t:"🗳️ Pesquisas de opinião (YouGov)",pay:"Pontos por pesquisa respondida, trocados por dinheiro quando batem o mínimo do painel.",when:"⏳ Juntar os pontos leva semanas. O prazo do resgate aparece no painel.",
-  warn:"Responda sempre com sinceridade: respostas incoerentes bloqueiam a conta.",links:[["YouGov","https://yougov.com/"]],
-  s:["Criar a conta no painel do Brasil e completar o perfil.",
-     "Responder 1 pesquisa por dia quando chegar o convite.",
-     "Bateu o mínimo de pontos: resgatar pelo próprio painel."]},
- {id:"userlytics",tier:"r",t:"🧪 Testar sites e apps (Userlytics)",pay:"Valor por teste, informado em cada convite.",when:"⏳ PayPal, na 1ª sexta-feira depois de 15 dias da aprovação.",
+ {id:"userlytics",acc:1,tier:"r",t:"🧪 Testar sites e apps (Userlytics)",pay:"Valor por teste, informado em cada convite.",when:"⏳ PayPal, na 1ª sexta-feira depois de 15 dias da aprovação.",
   warn:"Os testes gravam a tela e a voz: não mostre senha, documento nem dados de banco.",links:[["Userlytics","https://www.userlytics.com/"]],
   s:["Criar o perfil de testador e ligar o PayPal.",
      "Fazer o teste de qualificação, falando em voz alta o que pensa.",
      "Aceitar 1 convite, concluir o teste e conferir a aprovação."]},
- {id:"freelas",tier:"l",t:"💼 Freela rápido (99Freelas)",pay:"O valor do projeto. A taxa (5% a 20%) é paga pelo contratante.",when:"⏳ Saque por Pix em até 6 dias úteis no plano grátis.",
-  warn:TP_WJOB+" Combine tudo pela plataforma: fora dela você perde a proteção.",links:[["99Freelas","https://www.99freelas.com.br/"]],
-  s:["Criar o perfil com 1 coisa que você faz bem (texto, design, planilha, vídeo).",
-     "Mandar proposta em 3 projetos pequenos, com prazo curto e exemplo do seu trabalho.",
-     "Entregou e o cliente aprovou: sacar por Pix."]},
- {id:"motorista",ja:"Não é motorista? Essa não paga para você: pule para a próxima task.",tier:"r",t:"🚗 Indique motorista (Uber ou 99)",pay:"Valor definido por cidade, mostrado no app. Uber paga até 50 indicações.",when:"⏳ Na semana seguinte ao indicado cumprir as viagens (até 90 dias).",
-  warn:TP_WREF+" Só para quem já é motorista ativo.",links:[["Uber","https://www.uber.com/br/"],["99","https://99app.com/"]],
-  s:["No app de motorista, abrir \"Indicar\" e ver o valor da sua cidade.",
-     "Pensar em até 3 pessoas que querem dirigir e têm carro e CNH.",
-     "Mandar o link, uma pessoa por vez, e acompanhar as viagens dela no app."]},
- {id:"dataann",tier:"r",t:"🧠 Tarefas de IA por hora (DataAnnotation)",pay:"Até US$ 40 por hora, conforme a dificuldade.",when:"⏳ Semanal, depois de aprovado no teste.",
-  warn:TP_WJOB,links:[["DataAnnotation","https://www.dataannotation.tech/"]],
-  s:["Criar a conta e fazer o teste inicial com calma.",
-     "Aprovado: escolher 1 projeto que você entende.",
-     "Concluir as primeiras horas e conferir o pagamento da semana."]},
- {id:"clickworker",tier:"c",t:"🖱️ Microtarefas (Clickworker)",pay:"Pequenas tarefas de texto, foto e pesquisa. Saque a partir de €10.",when:"⏳ Lote semanal, de quarta a sexta, no PayPal.",
-  warn:"O cadastro às vezes fecha para o Brasil: se fechar, pule para a próxima.",links:[["Clickworker","https://www.clickworker.com/"]],
-  s:["Criar a conta e fazer as avaliações de qualificação.",
-     "Fazer as tarefas liberadas até juntar €10.",
-     "Pedir o saque no PayPal e conferir no lote da semana."]},
- {id:"appen",tier:"c",t:"🌐 Projetos de dados (CrowdGen)",pay:"Pagamento por projeto, com transferência em reais.",when:"⏳ Mensal.",
+ {id:"appen",acc:1,tier:"r",t:"🌐 Projetos de dados (CrowdGen)",pay:"Pagamento por projeto, com transferência em reais.",when:"⏳ Mensal.",
   warn:TP_WJOB,links:[["CrowdGen","https://crowdgen.com/"]],
   s:["Criar o perfil completo, com idiomas e aparelhos que você usa.",
      "Candidatar-se a 1 projeto em português.",
      "Concluir as tarefas do mês e conferir a fatura."]},
- {id:"fiverr",tier:"r",t:"🌎 Serviço para o mundo (Fiverr ou Workana)",pay:"O valor do seu serviço. A Fiverr fica com 20%.",when:"⏳ Fiverr: 14 dias depois da entrega. Workana: quando o cliente libera.",
-  warn:TP_WJOB+" Receba sempre pela plataforma.",links:[["Fiverr","https://www.fiverr.com/"],["Workana","https://www.workana.com/"]],
-  s:["Criar 1 serviço com título claro, preço de entrada e 3 exemplos.",
-     "Responder rápido e entregar antes do prazo.",
-     "1ª entrega aprovada: conferir o saldo liberado."]},
- {id:"banco",ja:"Já tem conta? Vá direto à aba Indicar amigos. Não conhece ninguém? Pule para a próxima task.",tier:"c",t:"🏦 Indique o banco (PicPay ou C6)",pay:"Varia por campanha (saldo ou pontos), na aba \"Indicar amigos\".",when:"⏳ Depende da campanha (o C6 já levou até 45 dias).",
-  warn:TP_WREF,links:[["PicPay","https://picpay.com/"],["C6 Bank","https://www.c6bank.com.br/"]],
-  s:["Abrir \"Indicar amigos\" no app e ler a campanha de hoje.",
-     "Pensar em até 3 pessoas que querem abrir conta.",
-     "Mandar o link, uma pessoa por vez, e acompanhar no app."]},
- {id:"sofisa",ja:"Não conhece quem investe? Essa não paga para você: pule para a próxima.",tier:"c",t:"📈 Indique quem investe (Sofisa)",pay:"R$ 50 para você e R$ 50 para quem entra.",when:"⏳ Cerca de 30 dias depois que o indicado aplica R$ 1.000 por 12 meses ou mais.",
+ {id:"meliuz",acc:1,ja:"Já tem conta? O seu link de indicação já está no app; mande para 1 pessoa por vez. Não conhece ninguém? Use o cashback na sua próxima compra.",tier:"r",t:"🎟️ Indique o cashback",pay:"Méliuz (campanha de hoje): R$ 50 para você e R$ 5 para quem entra. Cuponomia também tem Indique e ganhe.",when:"⏳ Lento: só libera quando o indicado gasta R$ 500 em compras válidas em até 90 dias.",
+  warn:TP_WREF+" O Méliuz proíbe anunciar o link em buscadores.",links:[["Méliuz","https://www.meliuz.com.br/"],["Cuponomia","https://www.cuponomia.com.br/"]],
+  s:["Abrir \"Indique e ganhe\" no app de cashback e ler a regra de hoje.",
+     "Pensar em até 3 pessoas que compram online com frequência.",
+     "Mandar o link, uma pessoa por vez, explicando o cashback que ela ganha."]},
+ {id:"mpago",acc:1,ja:"Já tem conta? Ótimo: o link de Convide e ganhe já está no seu app. Não conhece ninguém que vende? Faça o Cashback, que não depende de indicar.",tier:"r",t:"💳 Indique a maquininha",pay:"Mercado Pago: até R$ 30 por contato que usar o app e prêmio maior se ele comprar a maquininha (o valor muda por campanha: confira no app). PagBank também paga por maquininha ativada.",when:"⏳ Poucos dias depois que a pessoa cumpre a regra.",
+  warn:TP_WREF,links:[["Mercado Pago","https://www.mercadopago.com.br/"],["PagBank","https://pagbank.com.br/"]],
+  s:["Abrir \"Convide e ganhe\" no app e ler quanto paga, a regra e o prazo.",
+     "Listar até 3 pessoas que vendem e precisam de maquininha (comércio, autônomo, personal).",
+     "Mandar o link no WhatsApp, uma pessoa por vez, explicando o benefício dela."]},
+ {id:"sofisa",acc:1,ja:"Não conhece quem investe? Essa não paga para você: pule para a próxima.",tier:"r",t:"📈 Indique quem investe (Sofisa)",pay:"R$ 50 para você e R$ 50 para quem entra.",when:"⏳ Cerca de 30 dias depois que o indicado aplica R$ 1.000 por 12 meses ou mais.",
   warn:TP_WREF+" Indique só quem já investe: nunca convença alguém a aplicar só pelo prêmio.",links:[["Sofisa Direto","https://www.sofisadireto.com.br/"]],
   s:["No app, abrir a área de indicação e ler a regra.",
      "Pensar em quem já investe e procura CDB.",
      "Mandar o link, uma pessoa por vez."]},
- {id:"stock",tier:"r",t:"📸 Venda fotos e vídeos (Adobe Stock ou Shutterstock)",pay:"Royalty a cada licença vendida. Conteúdo feito com IA precisa ser marcado como IA.",when:"⏳ Lento: Adobe paga a partir de US$ 25; Shutterstock, todo mês.",
+ {id:"motorista",acc:1,ja:"Não é motorista? Essa não paga para você: pule para a próxima task.",tier:"r",t:"🚗 Indique motorista (Uber ou 99)",pay:"Valor definido por cidade, mostrado no app. Uber paga até 50 indicações.",when:"⏳ Na semana seguinte ao indicado cumprir as viagens (até 90 dias).",
+  warn:TP_WREF+" Só para quem já é motorista ativo.",links:[["Uber","https://www.uber.com/br/"],["99","https://99app.com/"]],
+  s:["No app de motorista, abrir \"Indicar\" e ver o valor da sua cidade.",
+     "Pensar em até 3 pessoas que querem dirigir e têm carro e CNH.",
+     "Mandar o link, uma pessoa por vez, e acompanhar as viagens dela no app."]},
+ {id:"dataann",acc:1,tier:"e",t:"🧠 Tarefas de IA por hora (DataAnnotation)",pay:"Até US$ 40 por hora, conforme a dificuldade.",when:"⏳ Semanal, depois de aprovado no teste.",
+  warn:TP_WJOB,links:[["DataAnnotation","https://www.dataannotation.tech/"]],
+  s:["Criar a conta e fazer o teste inicial com calma.",
+     "Aprovado: escolher 1 projeto que você entende.",
+     "Concluir as primeiras horas e conferir o pagamento da semana."]},
+ {id:"outlier",acc:1,ja:"Já tem conta? Veja se abriu projeto novo em português nesta semana.",tier:"e",t:"🤖 Treinar IA em português (Outlier)",pay:"Até US$ 10 por hora em projetos de português, mais bônus.",when:"⏳ Semanal, por PayPal ou AirTM, depois de passar no teste.",
+  warn:TP_WJOB,links:[["Outlier","https://outlier.ai/"]],
+  s:["Criar a conta e escolher projetos de português.",
+     "Fazer a avaliação inicial com calma (é ela que libera as tarefas).",
+     "Concluir a 1ª tarefa paga e conferir o pagamento da semana."]},
+ {id:"stock",acc:1,tier:"e",t:"📸 Venda fotos e vídeos (Adobe Stock ou Shutterstock)",pay:"Royalty a cada licença vendida. Conteúdo feito com IA precisa ser marcado como IA.",when:"⏳ Lento: Adobe paga a partir de US$ 25; Shutterstock, todo mês.",
   warn:"Só envie o que é seu, sem rosto de outra pessoa sem autorização e sem marca famosa. Conteúdo de IA sempre rotulado.",links:[["Adobe Stock","https://contributor.stock.adobe.com/"],["Shutterstock","https://submit.shutterstock.com/"]],
   s:["Criar a conta de colaborador.",
      "Enviar 10 fotos ou vídeos seus, com título e palavras-chave em inglês.",
      "Aprovados: acompanhar as vendas no painel."]},
- {id:"pet",tier:"r",t:"🐶 Passear ou hospedar pets (DogHero)",pay:"Você define o preço do passeio ou da diária. A plataforma cuida da cobrança do tutor.",when:"⏳ Depois do serviço concluído, pelo app. Aprovação do perfil leva até 7 dias.",
+ {id:"pet",acc:1,tier:"e",t:"🐶 Passear ou hospedar pets (DogHero)",pay:"Você define o preço do passeio ou da diária. A plataforma cuida da cobrança do tutor.",when:"⏳ Depois do serviço concluído, pelo app. Aprovação do perfil leva até 7 dias.",
   warn:TP_WJOB+" Só aceite pet que você dá conta. Passeio de dia e em lugar movimentado.",links:[["DogHero","https://www.doghero.com.br/seja-heroi-doghero"]],
   s:["Criar o perfil de herói com fotos suas e do espaço, e fazer o teste.",
      "Aprovado: abrir 2 horários de passeio na semana.",
      "Fazer o 1º passeio, pedir avaliação ao tutor e ver o pagamento no app."]},
- {id:"aula",tier:"l",t:"📚 Dar aula particular (Superprof)",pay:"Você define o preço da hora/aula. O site diz que não cobra comissão sobre o que o aluno paga.",when:"💸 O aluno paga você pela aula, do jeito que vocês combinarem.",
+ {id:"afiliado",old:1,tier:"e",t:"🛍️ Afiliado: comissão por produto vendido (Shopee, Amazon ou Mercado Livre)",pay:"Uma % de cada compra feita pelo seu link. Varia por categoria e muda com o programa: veja no painel antes de divulgar.",when:"⏳ Shopee: até o dia 10 do mês, a partir de R$ 30. Amazon: cerca de 60 dias depois do mês da venda, a partir de R$ 30.",
+  warn:"Grátis para entrar: quem cobra \"curso obrigatório\" para isso não é o programa. Avise que é link de afiliado (#publi) e nada de mandar em massa ou em grupo que não é seu. Comprar pelo próprio link não conta.",links:[["Shopee Afiliados","https://affiliate.shopee.com.br/"],["Amazon Associados","https://associados.amazon.com.br/"],["Mercado Livre Afiliados","https://www.mercadolivre.com.br/l/afiliados-home"]],
+  s:["Escolher 1 programa e fazer o cadastro com os seus dados (CPF) e a sua rede pública.",
+     "Separar 3 produtos que você usa de verdade e gerar o link de cada um.",
+     "Postar 1 indicação honesta com #publi no seu status ou rede e acompanhar as vendas no painel."]},
+ {id:"freelas",acc:1,tier:"l",t:"💼 Freela rápido (99Freelas)",pay:"O valor do projeto. A taxa (5% a 20%) é paga pelo contratante.",when:"⏳ Saque por Pix em até 6 dias úteis no plano grátis.",
+  warn:TP_WJOB+" Combine tudo pela plataforma: fora dela você perde a proteção.",links:[["99Freelas","https://www.99freelas.com.br/"]],
+  s:["Criar o perfil com 1 coisa que você faz bem (texto, design, planilha, vídeo).",
+     "Mandar proposta em 3 projetos pequenos, com prazo curto e exemplo do seu trabalho.",
+     "Entregou e o cliente aprovou: sacar por Pix."]},
+ {id:"fiverr",acc:1,tier:"l",t:"🌎 Serviço para o mundo (Fiverr ou Workana)",pay:"O valor do seu serviço. A Fiverr fica com 20%.",when:"⏳ Fiverr: 14 dias depois da entrega. Workana: quando o cliente libera.",
+  warn:TP_WJOB+" Receba sempre pela plataforma.",links:[["Fiverr","https://www.fiverr.com/"],["Workana","https://www.workana.com/"]],
+  s:["Criar 1 serviço com título claro, preço de entrada e 3 exemplos.",
+     "Responder rápido e entregar antes do prazo.",
+     "1ª entrega aprovada: conferir o saldo liberado."]},
+ {id:"aula",acc:1,tier:"l",t:"📚 Dar aula particular (Superprof)",pay:"Você define o preço da hora/aula. O site diz que não cobra comissão sobre o que o aluno paga.",when:"💸 O aluno paga você pela aula, do jeito que vocês combinarem.",
   warn:TP_WJOB+" 1ª aula em lugar público ou online. Plano pago do site é opcional: não precisa para começar.",links:[["Superprof","https://www.superprof.com.br/dar-aulas-particulares/"]],
   s:["Criar o anúncio grátis com 1 matéria que você domina (escola, idioma, música, programa).",
      "Pôr preço, foto e um texto curto de como é a sua aula.",
@@ -8461,16 +8502,24 @@ function tpPClean(j){const L=j&&Array.isArray(j.missoes)?j.missoes:[];const out=
       pay=String(m.ganho||"").trim().slice(0,200),st=(Array.isArray(m.passos)?m.passos:[]).map(x=>String(x||"").trim().slice(0,160)).filter(Boolean).slice(0,6),link=tpHttps(m.link),reg=tpHttps(m.regras);
     if(!(id&&par&&tit&&pay&&st.length&&link))continue;
     const links=[[par,link]];if(reg)links.push(["Regras",reg]);
-    out.push({id:"p_"+id,pid:id,p:true,par,tier:"l",t:"🏷️ "+tit,pay,when:"⏳ Prazo e valor: pelas regras do parceiro.",warn:TP_WREF,links,s:st,
-      buy:m.compra===true,teste:m.teste===true,ind:m.indicacao===true});}
+    // comércio local (v2.0): Lendária da escada; o comércio paga por Pix direto e informa um código. Só o SHA-256 do código fica no JSON.
+    const loc=m.local===true,cod=/^[0-9a-f]{64}$/i.test(String(m.codigo_sha256||""))?String(m.codigo_sha256).toLowerCase():"";
+    if(loc&&!cod)continue;
+    out.push({id:"p_"+id,pid:id,p:true,par,tier:"l",t:(loc?"🏪 ":"🏷️ ")+tit,pay,when:loc?"💸 O comércio paga por Pix direto para você. O app só confirma com o código que ele te passa.":"⏳ Prazo e valor: pelas regras do parceiro.",warn:loc?TP_WJOB+" Combine valor e prazo com o comércio antes de começar.":TP_WREF,links,s:st,
+      buy:m.compra===true,teste:m.teste===true,ind:m.indicacao===true,loc,cod});}
   return out;}
 function tpPUrl(){return (location.pathname.indexOf("/comecar/")>=0?"../":"")+"missoes-lendarias.json";}
 function tpPLoad(){if(TP_PL||tpPTry>2)return;tpPTry++;
   try{const c=JSON.parse(localStorage.getItem(TP_PK)||"null");if(c)TP_PL=tpPClean(c);}catch(e){}
   try{fetch(tpPUrl(),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;TP_PL=tpPClean(j);try{localStorage.setItem(TP_PK,JSON.stringify(j));}catch(e){}try{tpRender();}catch(e){}}).catch(()=>{});}catch(e){}}
 function tpCr(){try{return typeof crOn==="function"&&crOn();}catch(e){return false;}}
-function tpP(){if(!TP_PL)tpPLoad();const cr=tpCr();return (TP_PL||[]).filter(T=>!T.teste||cr);}
-function tpAll(){return TP_L.concat(tpP());}
+function tpPAll(){if(!TP_PL)tpPLoad();const cr=tpCr();return (TP_PL||[]).filter(T=>!T.teste||cr);}
+function tpP(){return tpPAll().filter(T=>!T.loc);}// bloco "Missões de parceiros" (fora da escada)
+function tpAll(){return TP_L.concat(tpPAll());}
+// a escada da Trilha Renda: tasks fixas + Mercador + comércio local (Lendária)
+function tpLad(){const loc=tpPAll().filter(T=>T.loc);if(!loc.length)return TP_L;const i=TP_L.findIndex(T=>T.tier==="l");return TP_L.slice(0,i).concat(loc,TP_L.slice(i));}// comércio local abre a Lendária
+function tpStarted(T){const x=tpSt()[T.id];return !!(x&&(x.f||Object.keys(x.s||{}).length));}
+function tpLadder(){const r=tpSt();return ldCalc(tpLad(),{done:T=>!!r[T.id].f,started:tpStarted});}
 // progresso antigo das Missões de Parceiros (prog.lend, #189): copia para prog.tp uma vez, sem apagar prog.lend
 function tpLendMig(r){try{const L=prog.lend;if(!L||typeof L!=="object"||Array.isArray(L))return;for(const id in L){const k="p_"+String(id).replace(/[^a-z0-9_-]/gi,"").slice(0,24),x=L[id];
     if(r[k]||!x||typeof x!=="object"||!x.s||typeof x.s!=="object")continue;r[k]={s:Object.assign({},x.s)};if(x.f)r[k].f=x.f;}}catch(e){}}
@@ -8490,28 +8539,35 @@ function tpZap(){try{if(typeof zapToday!=="function")return null;const w=z=>z.s|
 let tpWasOpen,tpZapBack=null;function tpUnlockCheck(){const o=tpOpenTab();if(tpWasOpen===false&&o){const back=tpZapBack&&typeof zapDone==="function"&&zapDone(tpZapBack);tpZapBack=null;
   setTimeout(()=>{if(back){const s=$("zapSheet");if(!s||s.hidden){const n=tpNext();tpGo(n&&n.T.id);toast("⚜️ Tasks Lendárias abertas. Comece por esta.");return;}}toast("⚜️ Tasks Lendárias abertas. Veja o que paga na aba Lendárias.");},900);}tpWasOpen=o;}
 function tpWal(){return !!prog.tpwal;}
-function tpVis(){return Math.min(TP_L.length,TP_SHOW+tpDone());}
+function tpVisL(){const o=tpLadder();return tpLad().filter(T=>o.vis.has(T.id));}
 // Carteira real: só no aparelho, fora do prog
 const TP_WK=(location.pathname.indexOf("/comecar/")>=0?"asc-u":"ascensao")+"-real";
 function tpW(){try{const a=JSON.parse(localStorage.getItem(TP_WK)||"[]");return Array.isArray(a)?a.filter(x=>x&&isFinite(+x.v)&&+x.v>0):[];}catch(e){return [];}}
 function tpWSave(a){try{localStorage.setItem(TP_WK,JSON.stringify(a.slice(0,200)));}catch(e){}}
 function tpBRL(v){return "R$ "+(+v).toFixed(2).replace(".",",");}
 function tpAdd(src,raw,st){const v=Math.round(parseFloat(String(raw).replace(/\s|R\$/g,"").replace(",","."))*100)/100;if(!(v>0&&v<1e6)){toast("Digite um valor maior que zero.");return false;}
-  const b=tpW();const e={d:todayKey(),src,v};if(st==="p")e.st="p";b.unshift(e);tpWSave(b);toast((st==="p"?"Pendente: ":"Anotado: ")+tpBRL(v)+". Fica só neste aparelho.");return true;}
+  const b=tpW();const e={d:todayKey(),src,v};if(st==="p")e.st="p";b.unshift(e);tpWSave(b);toast((st==="p"?"Pendente: ":"Anotado: ")+tpBRL(v)+". Fica só neste aparelho.");if(st!=="p")setTimeout(()=>{try{ld1r();}catch(e){}},0);return true;}
 function tpToday(){const d=todayKey();return tpW().filter(x=>x.d===d&&x.st!=="p").reduce((a,y)=>a+(+y.v),0);}
-let tpOpen=null,tpF="all";
-function tpStep(T,i){const r=tpSt(),s=r[T.id].s;
+let tpOpen=null,tpF="all",tpTrail="renda";try{if(sessionStorage.getItem("asc-trail")==="ouro")tpTrail="ouro";}catch(e){}
+function tpFin(T,ja){const r=tpSt();if(r[T.id].f)return;const o=tpLadder(),before=o.vis;r[T.id].f=todayKey();if(ja)r[T.id].ja=1;const tier=TP_TIER[T.tier];let g=0;
+  if(!T.buy)try{if(typeof orGive==="function")g=orGive("tp:"+T.id,tier[1],"Task "+tier[0]);}catch(e){}
+  const first=!prog.tpwal;if(first)prog.tpwal=todayKey();
+  try{haptic([10,30,10]);}catch(e){}save();
+  const n=tpLadder();const nx=tpLad().find(x=>n.vis.has(x.id)&&!before.has(x.id)&&x.tier===T.tier);ldAnon("renda",T,n);
+  const msg=(first?"A Carteira foi desbloqueada: anote ali o que você receber. ":"")+(nx?"Uma nova task "+TP_TIER[nx.tier][0]+" se revelou. ":"")+(T.buy?"Compra não conta para abrir a próxima raridade. ":"")+(T.mc?"":"O dinheiro, quando vier, vem direto de quem paga.")+(g?" +"+g+" 🪙 de Ouro.":"");
+  try{sysPop(first?"CARTEIRA DESBLOQUEADA":"TASK "+tier[0].toUpperCase()+" CONCLUÍDA",tpName(T),msg,null,"Fechar");}catch(e){toast("✓ Task concluída"+(g?" · +"+g+" 🪙":""));}
+  ldUp(o,n);}
+function tpStep(T,i){const r=tpSt(),s=r[T.id].s;if(T.loc&&i===T.s.length-1&&!s[i])return;// o último passo do comércio local só fecha pelo código
   if(s[i])delete s[i];else s[i]=todayKey();
-  const all=T.s.every((x,k)=>s[k]);let g=0;
-  if(all&&!r[T.id].f){const before=tpVis();r[T.id].f=todayKey();const tier=TP_TIER[T.tier];
-    if(!T.buy)try{if(typeof orGive==="function")g=orGive("tp:"+T.id,tier[1],"Task "+tier[0]);}catch(e){}
-    const first=!prog.tpwal;if(first)prog.tpwal=todayKey();
-    try{haptic([10,30,10]);}catch(e){}save();
-    const nx=!T.p&&tpVis()>before?TP_L[tpVis()-1]:null;
-    const msg=(first?"A Carteira foi desbloqueada: anote ali o que você receber. ":"")+(nx?"Uma nova task se revelou: "+TP_TIER[nx.tier][0]+". ":"")+"O dinheiro, quando vier, vem direto de quem paga."+(g?" +"+g+" 🪙 de Ouro.":"");
-    try{sysPop(first?"CARTEIRA DESBLOQUEADA":"TASK "+tier[0].toUpperCase()+" CONCLUÍDA",tpName(T),msg,null,"Fechar");}catch(e){toast("✓ Task concluída"+(g?" · +"+g+" 🪙":""));}}
-  else{if(!all&&r[T.id].f)delete r[T.id].f;save();}
+  const all=T.s.every((x,k)=>s[k]);
+  if(all&&!r[T.id].f)tpFin(T);
+  else{if(!all&&r[T.id].f&&!r[T.id].ja)delete r[T.id].f;save();}
   tpOpen=T.id;tpRender();try{tpLine();}catch(e){}}
+// "Já tenho conta": conta como feita (com o Ouro da raridade), mas só aparece em task à vista, então nunca pula raridade fechada
+function tpJa(T){const r=tpSt();if(r[T.id].f||!tpLadder().vis.has(T.id))return;T.s.forEach((x,k)=>{if(!r[T.id].s[k])r[T.id].s[k]=todayKey();});tpFin(T,1);tpOpen=T.id;tpRender();try{tpLine();}catch(e){}}
+async function tpCode(T,raw){const v=String(raw||"").trim().toUpperCase();if(!v){toast("Digite o código que o comércio te passou.");return;}
+  let h="";try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){}
+  if(h!==T.cod){toast("Código não confere. Confira com o comércio.");return;}const r=tpSt();T.s.forEach((x,k)=>{if(!r[T.id].s[k])r[T.id].s[k]=todayKey();});tpFin(T);tpOpen=T.id;tpRender();try{tpLine();}catch(e){}}
 // "Quanto ganhei" dentro de cada card: alimenta a Carteira real (só no aparelho)
 function tpGot(T){const f=tpEl("form","tpwf tpgot");const inp=tpEl("input");inp.type="text";inp.inputMode="decimal";inp.maxLength=12;inp.autocomplete="off";inp.placeholder="Quanto ganhei (R$)";inp.setAttribute("aria-label","Quanto ganhei com "+tpName(T)+", em reais");
   const add=tpEl("button","go tpwadd","Anotar");add.type="submit";f.append(inp,add);
@@ -8520,17 +8576,21 @@ function tpCard(T){const r=tpSt(),s=r[T.id].s,n=tpN(T),done=n===T.s.length,tier=
   const c=tpEl("details","tpm t-"+T.tier+(done?" ok":""));c.dataset.tp=T.id;c.open=tpOpen===T.id;c.addEventListener("toggle",()=>{if(c.open)tpOpen=T.id;else if(tpOpen===T.id)tpOpen=null;});
   const sm=tpEl("summary","tpt");const nm=tpEl("span","tpnm");nm.append(tpEl("span","tptier",tier[0]),tpEl("span",null,(done?"✓ ":"")+T.t));if(T.p){const bd=tpEl("span","tpbadges");bd.append(tpEl("span","tpad","Publicidade · parceiro"));if(T.teste)bd.append(tpEl("span","tptest","TESTE · só você vê"));nm.append(bd);}sm.append(nm,tpEl("span","sm mono",n+"/"+T.s.length));c.append(sm);
   c.append(tpEl("p","tpwhen",T.when),tpEl("p","tpsub","💰 "+T.pay));
+  if(T.mc){mcBody(T,c);if(T.links.length){const lk=tpEl("div","tplinks");lk.append(tpEl("span","sm muted","Páginas oficiais:"));T.links.forEach(([nm2,u])=>{const a=tpEl("a","tplink",nm2+" ↗");a.href=u;a.target="_blank";a.rel="noopener noreferrer";lk.append(a);});c.append(lk);}
+    c.append(tpEl("p","sm tpwarn","⚠️ "+T.warn),tpEl("p","sm muted",done||r[T.id].f?"✓ Concluído. +"+tier[1]+" 🪙 e +"+MC_XP[T.id]+" XP já entraram (uma vez só).":"Ao concluir: +"+tier[1]+" 🪙 de Ouro e +"+MC_XP[T.id]+" XP (uma vez só)."));return c;}
   if(T.ja)c.append(tpEl("p","sm tpja","🔁 "+T.ja));
+  if(T.acc&&!r[T.id].f){const j=tpEl("button","ghost tpjat","🔁 Já tenho conta: contar como feita");j.type="button";j.addEventListener("click",()=>tpJa(T));c.append(j);}
   if(T.ind)c.append(tpEl("p","sm tpind","Transparência: este é o link de indicação do criador do app. Se você se cadastrar por ele, o criador ganha uma comissão da "+T.par+". Para você não muda nada."));
   const ol=tpEl("ol","tpsteps");T.s.forEach((x,i)=>{const li=tpEl("li");const b=tpEl("button",(s[i]?"ghost":"go")+" tpbtn",(s[i]?"✓ ":"")+x);b.type="button";b.dataset.i=i;
-    b.setAttribute("aria-pressed",s[i]?"true":"false");b.addEventListener("click",()=>tpStep(T,i));li.append(b);ol.append(li);});c.append(ol);
+    b.setAttribute("aria-pressed",s[i]?"true":"false");if(T.loc&&i===T.s.length-1&&!s[i]){b.setAttribute("aria-disabled","true");b.title="Fecha com o código do comércio";}b.addEventListener("click",()=>tpStep(T,i));li.append(b);ol.append(li);});c.append(ol);
+  if(T.loc&&!r[T.id].f){const f=tpEl("form","tpwf tpcod");const inp=tpEl("input");inp.type="text";inp.maxLength=24;inp.autocomplete="off";inp.autocapitalize="characters";inp.placeholder="Código do comércio";inp.setAttribute("aria-label","Código que o comércio informou");
+    const go=tpEl("button","go tpwadd","Confirmar");go.type="submit";f.append(inp,go);f.addEventListener("submit",ev=>{ev.preventDefault();tpCode(T,inp.value);});c.append(f);}
   const lk=tpEl("div","tplinks");lk.append(tpEl("span","sm muted",T.p?"Link do parceiro:":"Páginas oficiais:"));T.links.forEach(([nm2,u],k)=>{const a=tpEl("a","tplink",nm2+" ↗");a.href=u;a.target="_blank";a.rel=(T.p&&k===0?"sponsored ":"")+"noopener noreferrer";lk.append(a);});c.append(lk);
   c.append(tpEl("p","sm tpwarn","⚠️ "+T.warn));
   if(tpWal())c.append(tpGot(T));
   c.append(tpEl("p","sm muted",T.buy?"Esta task não dá Ouro: o app nunca premia compra. O ganho é só o cashback da plataforma.":done?"✓ Concluída. +"+tier[1]+" 🪙 já entrou (uma vez só).":"Ao marcar os "+T.s.length+" passos: +"+tier[1]+" 🪙 de Ouro (uma vez só)."));
   return c;}
-function tpSealed(T,k){const d=tpEl("div","tpm tpseal t-"+T.tier+(k===0?" nx":""));d.setAttribute("role","img");d.setAttribute("aria-label","Task selada, raridade "+TP_TIER[T.tier][0]+(k===0?", é a próxima a se revelar":""));
-  d.append(tpEl("span","tptier",TP_TIER[T.tier][0]),tpEl("span","tpq","???"));if(k===0)d.append(tpEl("span","tpnx","próxima"));return d;}
+
 // Carteira = PLACAR do que o jogador anotou que recebeu fora do app. O app não guarda dinheiro.
 const TP_MARCOS=[[50,"Primeiro Saque"],[100,"Caçador de Recompensas"],[500,"Lenda da Carteira"]];
 function tpSum(a,f){return a.filter(f).reduce((x,y)=>x+(+y.v),0);}
@@ -8554,7 +8614,7 @@ function tpWallet(){const a=tpW(),rec=a.filter(x=>x.st!=="p"),pen=a.filter(x=>x.
       r.append(b,x);sh.append(r);d.append(sh);}}
   // registrar ganho em 2 toques
   const rg=tpEl("details","tpwreg");rg.append(tpEl("summary",null,"＋ Registrar ganho"));
-  const f=tpEl("form","tpwf");const sel=tpEl("select");sel.setAttribute("aria-label","De onde veio");for(const T of TP_L.slice(0,tpVis()).concat(tpP()))sel.append(new Option(tpName(T),T.id));sel.append(new Option("Outro","outro"));
+  const f=tpEl("form","tpwf");const sel=tpEl("select");sel.setAttribute("aria-label","De onde veio");for(const T of tpVisL().filter(x=>!x.mc).concat(tpP()))sel.append(new Option(tpName(T),T.id));sel.append(new Option("Outro","outro"));
   const stt=tpEl("select","tpwst");stt.setAttribute("aria-label","Situação");stt.append(new Option("Recebido","r"),new Option("Pendente","p"));
   const inp=tpEl("input");inp.type="text";inp.inputMode="decimal";inp.maxLength=12;inp.autocomplete="off";inp.placeholder="Valor em R$";inp.setAttribute("aria-label","Valor em reais");
   const add=tpEl("button","go tpwadd","Anotar");add.type="submit";f.append(sel,stt,inp,add);
@@ -8563,7 +8623,7 @@ function tpWallet(){const a=tpW(),rec=a.filter(x=>x.st!=="p"),pen=a.filter(x=>x.
   if(a.length){const ul=tpEl("ul","tpwl");a.slice(0,12).forEach((x,k)=>{const T=tpAll().find(t=>t.id===x.src);const li=tpEl("li","sm"+(x.st==="p"?" pen":""));
       li.append(tpEl("span","tpwi",(T?T.t.split(" ")[0]:"✨")),tpEl("span","tpwn",(T?tpName(T):"Outro")+" · "+x.d.slice(8,10)+"/"+x.d.slice(5,7)),tpEl("span","mono tpwv",(x.st==="p"?"⏳ ":"✓ ")+tpBRL(x.v)));
       if(x.st==="p"){const ok=tpEl("button","ghost tpwok","Caiu ✓");ok.type="button";ok.setAttribute("aria-label","Marcar "+tpBRL(x.v)+" como recebido");
-        ok.addEventListener("click",()=>{const b=tpW();const y=b.find(z=>z.d===x.d&&z.src===x.src&&+z.v===+x.v&&z.st==="p");if(y){delete y.st;tpWSave(b);}toast("Recebido: "+tpBRL(x.v));tpCoins(d);setTimeout(()=>tpRender(true),500);});li.append(ok);}
+        ok.addEventListener("click",()=>{const b=tpW();const y=b.find(z=>z.d===x.d&&z.src===x.src&&+z.v===+x.v&&z.st==="p");if(y){delete y.st;tpWSave(b);}toast("Recebido: "+tpBRL(x.v));try{ld1r();}catch(e){}tpCoins(d);setTimeout(()=>tpRender(true),500);});li.append(ok);}
       ul.append(li);});d.append(ul);
     const clr=tpEl("button","ghost tpwclr","Apagar a carteira");clr.type="button";clr.addEventListener("click",()=>{if(clr.dataset.c){tpWSave([]);try{localStorage.removeItem(TP_WK);}catch(e){}toast("Carteira apagada.");tpRender(true);}else{clr.dataset.c="1";clr.textContent="Toque de novo para apagar tudo";}});d.append(clr);}
   d.append(tpEl("p","sm muted","É só o seu placar: o app não guarda, não recebe e não vê dinheiro. Fica só neste aparelho, fora da planilha e de qualquer ranking. Ganho fora do app pode ter imposto: veja \"Recebi sem CNPJ\" na Primeira Renda."));
@@ -8589,25 +8649,37 @@ function tpRender(keepW){try{tpTab();}catch(e){}let p=$("tpPanel");if(!tpOn()){i
     // caminho mais curto até o que paga: 1 desafio relâmpago (tools/zap.js) já conta como missão (tpMission)
     const z=tpZap();if(z){const q=tpEl("button","go tpzap","⚡ Abrir agora: "+z.t);q.type="button";q.addEventListener("click",()=>{tpZapBack=z.id;goTab("hoje");zapOpen(z);});v.append(q);}
     const go=tpEl("button",z?"ghost":"go","Ir para as missões de hoje");go.type="button";go.addEventListener("click",()=>goTab("hoje"));v.append(go);p.append(v);return;}
-  p.classList.remove("tplock");
-  const dn=tpDone(),vis=tpVis();
-  hd.append(tpEl("h2",null,"⚜️ Tasks Lendárias"),tpEl("span","sm mono",dn+" concluídas · "+vis+"/"+TP_L.length+" reveladas"));
+  p.classList.remove("tplock");try{ldMig();}catch(e){}
+  hd.append(tpEl("h2",null,"⚜️ Tasks Lendárias"),tpEl("span","sm mono",tpDone()+" concluídas"));
+  // 18+ escolhe a trilha: Renda (dinheiro de quem paga) ou Ouro (provas 14+, tools/provas.js)
+  const two=typeof pvOn==="function"&&pvOn();if(!two)tpTrail="renda";
+  if(two){const sw=tpEl("div","ldtrail");sw.setAttribute("role","group");sw.setAttribute("aria-label","Escolher a trilha");
+    for(const [k,lb] of [["renda","💰 Trilha Renda"],["ouro","🪙 Trilha Ouro"]]){const b=tpEl("button","tpchip ldtr"+(tpTrail===k?" on":""),lb);b.type="button";b.dataset.trail=k;b.setAttribute("aria-pressed",tpTrail===k?"true":"false");
+      b.addEventListener("click",()=>{tpTrail=k;try{sessionStorage.setItem("asc-trail",k);}catch(e){}tpRender();});sw.append(b);}p.append(sw);}
+  p.append(ldFlame());
+  if(tpTrail==="ouro")return;// a seção da Trilha Ouro entra pelo pvMount
+  const o=tpLadder();try{ldUp({open:{}},o);}catch(e){}
   if(tpWal()){const w=tpWallet();const wr=w.querySelector(".tpwreg");if(wr)wr.open=!!wo;p.append(w);}
   if(tpWal()){const td=tpToday(),pc=Math.min(100,Math.round(td/TP_META*100));const mt=tpEl("div","tpmeta");
     mt.append(tpEl("div","tpmt","🎯 Meta de hoje: seus primeiros "+tpBRL(TP_META).replace(",00","")),tpEl("div","sm mono tpmv",td>=TP_META?"✓ Meta batida: "+tpBRL(td)+" anotados hoje":"Anotado hoje: "+tpBRL(td)+" de "+tpBRL(TP_META)));
     const bar=tpEl("div","tpbar");bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","Meta de hoje");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax","100");bar.setAttribute("aria-valuenow",String(pc));const fill=tpEl("i");fill.style.width=pc+"%";bar.append(fill);mt.append(bar);
     p.append(mt);}
   else p.append(tpEl("div","tpmeta tpwlock","🔒 Conclua 1 Task Lendária para abrir a Carteira e a meta do dia."));
-  p.append(tpEl("div","sm muted tpintro","Quem paga é o comprador ou a plataforma, direto para você. Comece pelo Desapega: é o único que cai hoje."));
+  p.append(ldFloor(o));
+  p.append(tpEl("div","sm muted tpintro","Comece pelas Comuns: qualquer um faz. Cada 2 feitas abrem a próxima raridade, e a Lendária é a que paga mais. Quem paga é o comprador ou a plataforma, direto para você."));
   const PP=tpP();if(PP.length){const pb=tpEl("div","tppar");pb.id="tpParc";pb.append(tpEl("div","tpparh","🏷️ Missões de parceiros"));for(const T of PP)pb.append(tpCard(T));p.append(pb);}
   const fl=tpEl("div","tpfil");fl.setAttribute("role","group");fl.setAttribute("aria-label","Filtrar por raridade");
-  for(const [k,lb] of [["all","Todas"],["l","Lendária"],["r","Rara"],["c","Comum"]]){const b=tpEl("button","tpchip"+(k!=="all"?" t-"+k:"")+(tpF===k?" on":""),lb);b.type="button";b.setAttribute("aria-pressed",tpF===k?"true":"false");b.addEventListener("click",()=>{tpF=k;tpRender();});fl.append(b);}
+  for(const [k,lb] of [["all","Todas"],["c","Comum"],["r","Rara"],["e","Épica"],["l","Lendária"]]){const b=tpEl("button","tpchip"+(k!=="all"?" t-"+k:"")+(tpF===k?" on":""),lb);b.type="button";b.setAttribute("aria-pressed",tpF===k?"true":"false");b.addEventListener("click",()=>{tpF=k;tpRender();});fl.append(b);}
   p.append(fl);
-  const sg=tpEl("div","tpseals");TP_L.forEach((T,k)=>{if(tpF!=="all"&&T.tier!==tpF)return;if(k<vis)p.append(tpCard(T));else sg.append(tpSealed(T,k-vis));});
-  if(sg.children.length){p.append(tpEl("div","sm muted tpslh","🔒 "+sg.children.length+" seladas · cada task concluída revela a próxima"));p.append(sg);}
+  const L=tpLad();
+  for(const t of LD_T){if(tpF!=="all"&&tpF!==t)continue;const sec=tpEl("div","ldtier t-"+t);sec.dataset.tier=t;sec.append(ldHead(t,o));
+    const TL=L.filter(T=>T.tier===t&&(!T.old||o.vis.has(T.id)));const sg=tpEl("div","tpseals");let k=0;
+    for(const T of TL){if(o.open[t]&&o.vis.has(T.id))sec.append(tpCard(T));else{sg.append(ldSeal(t,o.open[t]&&k===0,o.open[t]?"":"raridade fechada"));k++;}}
+    if(sg.children.length){sec.append(tpEl("div","sm muted tpslh","🔒 "+sg.children.length+" selada"+(sg.children.length>1?"s":"")+(o.open[t]?" · cada task feita aqui revela a próxima":" · abre com "+LD_NEED+" "+ldName(LD_T[LD_T.indexOf(t)-1],LD_NEED)+" feitas")));sec.append(sg);}
+    p.append(sec);}
   p.append(tpEl("p","sm tpnote",TP_NOTE));}
 // Hoje: uma linha só (integra as Lendárias com o dia). Trancada: pista misteriosa. Aberta: o próximo passo que paga.
-function tpNext(){const r=tpSt(),v=tpVis();for(const T of TP_L.slice(0,v)){const i=T.s.findIndex((x,k)=>!r[T.id].s[k]);if(i>=0)return {T,i};}return null;}
+function tpNext(){const r=tpSt();for(const T of tpVisL()){if(r[T.id].f||T.mc||T.loc)continue;const i=T.s.findIndex((x,k)=>!r[T.id].s[k]);if(i>=0)return {T,i};}return null;}
 function tpGo(id){goTab("lenda");if(id){tpOpen=id;tpF="all";}tpRender();const p=$("tpPanel");if(!p)return;
   setTimeout(()=>{const c=id&&p.querySelector('.tpm[data-tp="'+id+'"]');if(c){c.open=true;c.scrollIntoView({block:"start"});const b=c.querySelector(".tpbtn.go");if(b)try{b.focus({preventScroll:true});}catch(e){}}},60);}
 function tpLine(){let l=$("tpLine");if(!tpOn()){if(l)l.hidden=true;return;}
@@ -8626,6 +8698,159 @@ function tpFresh(){try{const f=!!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length
   const d1=f&&typeof ascQuietD1==="function"&&ascQuietD1();document.body.classList.toggle("asc-d1",d1);document.body.classList.toggle("asc-d1nc",d1&&!rpgState().cls);}catch(e){}}
 {const _r=render;render=function(){_r.apply(this,arguments);try{tpRender();}catch(e){}try{tpLine();}catch(e){}try{tpUnlockCheck();}catch(e){}tpFresh();};}
 setTimeout(()=>{try{tpRender();}catch(e){}try{tpLine();}catch(e){}},70);
+// ---------- Escada v2.0 (Tasks Lendárias): Comum → Rara → Épica → Lendária. Spec da EVA na #22 (7333765710) ----------
+// Vale para as 2 trilhas: Trilha Renda (18+, tools/tasks.js) e Trilha Ouro (14+, tools/provas.js). Cada trilha tem a sua escada.
+// Regra 2/2/2: Comum sempre aberta; 2 Comuns feitas abrem as Raras, 2 Raras as Épicas, 2 Épicas as Lendárias.
+// Dentro de uma raridade aberta: TP_SHOW à vista + 1 a cada task feita nela. Task com compra (buy) não conta para abrir a próxima.
+// Migração sem perder nada: raridade com qualquer progresso antigo (nela ou acima) já nasce aberta, e task começada fica sempre à vista.
+// Recompensa da subida é FIXA (nada sorteado): título + moldura (Explorador, Veterano, Lenda); a moldura nunca cai no baú.
+// Só ADICIONA prog.ld = {up:{r|e|l: dia}, v2: dia da 1ª abertura na v2.0, bk: 1 (backup feito)} e prog.tp1r (dia do 1º real).
+const LD_T=["c","r","e","l"],LD_NEED=2;
+const LD_UP={r:["ld_t_exp","Explorador","ld_f_exp","Moldura do Explorador","#5aa9ff","#bfe0ff"],
+  e:["ld_t_vet","Veterano","ld_f_vet","Moldura do Veterano","#b36bff","#e7c8ff"],
+  l:["ld_t_lenda","Lenda","ld_f_lenda","Moldura da Lenda","#f5c542","#fff2b0"]};
+const LD_PL={c:"COMUNS",r:"RARAS",e:"ÉPICAS",l:"LENDÁRIAS"},LD_DOT={c:"⚪",r:"🔵",e:"🟣",l:"🟡"};
+const LD_PLN={c:"Comuns",r:"Raras",e:"Épicas",l:"Lendárias"};
+function ldName(t,n){return n>1?LD_PLN[t]||"?":(TP_TIER[t]||["?"])[0];}
+// f = {done(T), started(T)}. Itens com trail:1 (Mercador) ficam à vista em toda raridade aberta, fora da conta de reveladas.
+function ldCalc(L,f){const o={open:{},cnt:{},dn:{},tot:{},vis:new Set(),nx:null};let prev=true;
+  LD_T.forEach((t,i)=>{const TL=L.filter(T=>T.tier===t);
+    const legacy=L.some(T=>LD_T.indexOf(T.tier)>=i&&f.started(T));const op=i===0||prev||legacy;
+    o.open[t]=op;o.cnt[t]=TL.filter(T=>f.done(T)&&!T.buy).length;o.dn[t]=TL.filter(T=>f.done(T)).length;o.tot[t]=TL.length;
+    if(op){const sl=TL.filter(T=>!T.trail&&!T.old);const n=Math.min(sl.length,TP_SHOW+o.dn[t]);
+      sl.slice(0,n).forEach(T=>o.vis.add(T.id));TL.forEach(T=>{if(T.trail||f.started(T))o.vis.add(T.id);});}
+    else if(!o.nx){const p=LD_T[i-1];o.nx={t,from:p,falta:Math.max(1,LD_NEED-o.cnt[p]),cnt:o.cnt[p]};}
+    prev=op&&o.cnt[t]>=LD_NEED;});
+  return o;}
+// card fixo "próximo andar"
+function ldFloor(o,ouro){const d=tpEl("div","ldfloor");
+  if(o.nx){const n=o.nx;d.classList.add("t-"+n.t);
+    d.append(tpEl("div","ldfh",LD_DOT[n.t]+" PRÓXIMO ANDAR"),tpEl("div","ldft","Falta"+(n.falta>1?"m ":" ")+n.falta+" "+ldName(n.from,n.falta)+" para abrir as "+LD_PL[n.t]));
+    const pc=Math.round(100*Math.min(LD_NEED,n.cnt)/LD_NEED);const bar=tpEl("div","tpbar");bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","Próximo andar: "+n.cnt+" de "+LD_NEED);
+    bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(LD_NEED));bar.setAttribute("aria-valuenow",String(Math.min(LD_NEED,n.cnt)));const i=tpEl("i");i.style.width=pc+"%";bar.append(i);d.append(bar);
+    const up=LD_UP[n.t];d.append(tpEl("div","sm muted ldfr","Ao subir: título \""+up[1]+"\" + "+up[3]+". Fixo, sem sorteio."+(ouro?"":" Compra não conta.")));}
+  else{d.classList.add("t-l");d.append(tpEl("div","ldfh","🟡 ÚLTIMO ANDAR"),tpEl("div","ldft","Todas as raridades abertas. Agora é colecionar Lendárias."));}
+  return d;}
+// selos "???" na cor da raridade; o 1º selado de uma raridade aberta é o próximo e pulsa (sem movimento com reduce-motion)
+function ldSeal(t,nx,lock){const d=tpEl("div","tpm tpseal t-"+t+(nx?" nx":""));d.setAttribute("role","img");
+  d.setAttribute("aria-label","Task selada, raridade "+ldName(t)+(nx?", é a próxima a se revelar":lock?", "+lock:""));
+  d.append(tpEl("span","tptier",ldName(t)),tpEl("span","tpq","???"));if(nx)d.append(tpEl("span","tpnx","próxima"));return d;}
+function ldHead(t,o){const h=tpEl("div","ldth t-"+t);h.append(tpEl("span","ldtn",LD_DOT[t]+" "+ldName(t).toUpperCase()+" · "+TP_TIER[t][1]+" 🪙"),
+  tpEl("span","sm mono",o.open[t]?o.dn[t]+"/"+o.tot[t]+" feitas":"🔒 "+LD_NEED+" "+ldName(LD_T[LD_T.indexOf(t)-1],LD_NEED)+" abrem"));return h;}
+// ---- subida de raridade: cena + título e moldura fixos (uma vez por raridade, valem para as 2 trilhas) ----
+function ldSt(){let x=prog.ld;if(!x||typeof x!=="object"||Array.isArray(x))x=prog.ld={};if(!x.up||typeof x.up!=="object"||Array.isArray(x.up))x.up={};return x;}
+function ldHook(){try{if(typeof BX_FR==="undefined")return;const c=bxSt();for(const t in LD_UP){const u=LD_UP[t];
+  if(!BX_FR.some(f=>f[0]===u[2]))BX_FR.push([u[2],u[3],3,u[4],u[5],"escada"]);
+  if(c.titles.some(x=>x.id===u[0])&&!BX_TT.some(x=>x[0]===u[0]))BX_TT.push([u[0],u[1],3]);}}catch(e){}}
+function ldGrant(t){const u=LD_UP[t];if(!u)return;ldHook();try{const c=bxSt();
+  if(!c.titles.some(x=>x.id===u[0])){if(!BX_TT.some(x=>x[0]===u[0]))BX_TT.push([u[0],u[1],3]);bxGiveTitle(u[0],u[1],"Escada");}
+  if(!c.frames.includes(u[2])){c.frames.push(u[2]);save();try{bxColUI();}catch(e){}}}catch(e){}}
+// o=antes, n=depois; quiet = só entrega (migração), sem cena
+function ldUp(o,n,quiet){const x=ldSt();const got=[];for(const t of ["r","e","l"])if(n.open[t]&&!x.up[t]){x.up[t]=todayKey();ldGrant(t);got.push(t);}
+  if(!got.length)return;save();const t=got[got.length-1],u=LD_UP[t];
+  if(quiet)return;
+  try{anon("lv-"+t);}catch(e){}
+  try{haptic([15,40,15,40,15]);}catch(e){}try{if(typeof sparks==="function"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)sparks(true);}catch(e){}
+  try{sysPop("RARIDADE DESBLOQUEADA",LD_DOT[t]+" "+LD_PL[t]+" ABERTAS","Você subiu de andar. Recompensa fixa: título \""+u[1]+"\" e "+u[3]+", já na sua coleção.",null,"Ver as "+LD_PL[t].toLowerCase());}
+  catch(e){toast(LD_PL[t]+" abertas: título "+u[1]);}}
+// ---- migração v2.0: backup ANTES (uma vez), depois só calcula. Volta: nada antigo mudou; o backup fica em <prefixo>-prog-pretp2 ----
+const LD_BK=(location.pathname.indexOf("/comecar/")>=0?"asc-u":"ascensao")+"-prog-pretp2";
+function ldMig(){if(prog.ld&&prog.ld.v2)return;
+  try{if(!localStorage.getItem(LD_BK))localStorage.setItem(LD_BK,JSON.stringify(prog));}catch(e){return;}// backup ANTES de tocar em qualquer campo; sem backup, não migra
+  const x=ldSt();x.bk=1;x.v2=todayKey();save();
+  // raridades que o jogador já tinha alcançado: entrega título e moldura sem cena
+  try{ldUp({open:{}},tpLadder(),true);}catch(e){}try{if(typeof pvLadder==="function")ldUp({open:{}},pvLadder(),true);}catch(e){}}
+// ---- Chama da semana: 1 task por semana mantém acesa. Perder a semana não tira XP nem Ouro ----
+function ldMon(k){const [y,m,d]=String(k).split("-").map(Number);const x=new Date(y,m-1,d);x.setDate(x.getDate()-((x.getDay()+6)%7));return dkey(x);}
+function ldWeeks(){const W=new Set();const add=f=>{if(/^\d{4}-\d{2}-\d{2}$/.test(String(f||"")))W.add(ldMon(f));};
+  try{for(const k in (prog.tp||{}))if(prog.tp[k]&&typeof prog.tp[k]==="object")add(prog.tp[k].f);}catch(e){}
+  try{for(const k in (prog.pv||{}))if(prog.pv[k]&&typeof prog.pv[k]==="object")add(prog.pv[k].f);}catch(e){}return W;}
+function ldFlame(){const W=ldWeeks(),cur=ldMon(todayKey()),on=W.has(cur);let n=0;const d=new Date(cur+"T12:00:00");if(!on)d.setDate(d.getDate()-7);
+  for(let i=0;i<104;i++){if(!W.has(dkey(d)))break;n++;d.setDate(d.getDate()-7);}
+  const e=tpEl("div","ldflame"+(on?" on":""));e.append(tpEl("span","ldfi",on?"🔥":"🕯️"),
+    tpEl("span","ldfx",on?"Chama da semana acesa"+(n>1?" · "+n+" semanas seguidas":"")+".":"Chama da semana: 1 task até domingo acende"+(n?" (já são "+n+" semana"+(n>1?"s":"")+")":"")+". Se apagar, você não perde XP nem Ouro."));return e;}
+// ---- Conquista "1º real" (só 18+, dentro da Carteira): o card para compartilhar NUNCA mostra o valor ----
+const LD_SHARE="Conquistei meu 1º real com as Tasks Lendárias do Ascension. ⚜️ Bora subir de raridade junto? https://joaovictorsilva052806-bot.github.io/ascensao/comecar/";
+function ld1r(){if(prog.tp1r||typeof tpW!=="function")return;if(!tpW().some(x=>x.st!=="p"))return;prog.tp1r=todayKey();save();
+  try{anon("lv-1real");}catch(e){}try{haptic([15,40,15]);}catch(e){}
+  try{sysPop("CONQUISTA","🏅 1º real","O primeiro dinheiro de verdade, direto de quem pagou. O valor fica só com você: o card de compartilhar não mostra quanto.",null,"Fechar");}catch(e){}}
+function ld1rCard(){if(!prog.tp1r)return null;const d=tpEl("div","ld1r");d.append(tpEl("div","ld1rt","🏅 Conquista: 1º real"),tpEl("div","sm muted","Card sem valor, pronto para mandar."));
+  const b=tpEl("button","ghost ld1rb","📤 Compartilhar a conquista");b.type="button";
+  b.addEventListener("click",()=>{try{if(navigator.share){navigator.share({text:LD_SHARE}).catch(()=>{});return;}}catch(e){}
+    try{navigator.clipboard.writeText(LD_SHARE).then(()=>toast("Texto copiado: cole onde quiser."),()=>toast(LD_SHARE));}catch(e){toast(LD_SHARE);}});d.append(b);return d;}
+// ---- métricas (funil anônimo, só com opt-in, tools/tele.js): 1ª Comum, raridades abertas, 1º real e trilha ativa ----
+function ldAnon(trail,T,o){try{if(typeof anon!=="function")return;anon("lv-"+trail);if(T.tier==="c"&&o.dn.c===1)anon("lv-"+trail+"-c1");}catch(e){}}
+// ---------- Mercador de Achados na escada v2.0 (Trilha Renda, 18+): spec da EVA na #22 (7319069525 e 7333870004) ----------
+// A task "Afiliado" da Épica vira uma trilha de 4 degraus, um em cada raridade, em ordem:
+// ⚪ Regras do Mercador (quiz) · 🔵 Abra sua conta · 🟣 Vitrine de 7 dias · 🟡 Portfólio de Mercador (10 itens + 30 dias).
+// Regras duras: cada jogador usa a PRÓPRIA conta de afiliado; o app não vê, não guarda e não repassa dinheiro e nunca pede ID,
+// senha ou link do perfil. XP/Ouro só por etapa de aprendizado ou ação própria, NUNCA por clique, compra ou venda (Amazon
+// Associados, Requisitos g e u). Sem indicação em cadeia, sem ranking de vendas. Selo de publicidade visível.
+// Grava em prog.tp como as outras tasks: m_*.f (feita), m_vit.v = {dia:1} (dias de conteúdo, até 40), m_port.i = [itens marcados].
+// XP pela chave "mc:<id>" (uma vez); Ouro pela tabela da raridade (orGive "tp:<id>", uma vez).
+const MC_XP={m_regras:15,m_conta:25,m_vit:40,m_port:60},MC_DV=7,MC_DP=30,MC_IT=10;
+const MC_SEAL="Publicidade · cada jogador usa a própria conta de afiliado. O app não ganha nada com o seu link.";
+const MC_RULES=["Conta própria: o app nunca pede o seu ID de afiliado nem senha.","Família e amigos não compram \"para te ajudar\": a loja proíbe.","Todo post leva #publi e diz que o link é de afiliado.","Só indique o que você recomendaria de verdade.","Nada de \"só hoje\" falso, spam ou promessa de ganho."];
+const MC_QUIZ=[["Posso pedir para a minha família comprar pelo meu link?",0,"Não. A loja proíbe pedir a parentes e amigos que comprem para gerar comissão."],
+ ["O app me dá XP ou Ouro quando alguém compra pelo meu link?",0,"Não. XP e Ouro vêm só do que você aprende e faz. Venda não vale ponto."],
+ ["Preciso avisar no post que é publicidade?",1,"Sim. Use #publi e diga que é link de afiliado, sempre."]];
+const MC_LOJAS=[["Amazon Associados","https://associados.amazon.com.br/"],["Shopee Afiliados","https://affiliate.shopee.com.br/"],["Mercado Livre Afiliados","https://www.mercadolivre.com.br/l/afiliados-home"]];
+// lista do mês: os 10 da vitrine Caravana (achados/perfumes), página do produto SEM tag (o jogador gera o próprio link)
+const MC_LISTA=[["B0B92Y18GT","Lattafa Khamrah EDP 100 ml"],["B09C8VNWBP","Lattafa Yara EDP 100 ml"],["B0B8TQ7YRW","Lattafa Asad EDP 100 ml"],
+ ["B00M3IFUMK","Armaf Club de Nuit Intense Man EDT 105 ml"],["B08HVXDLXK","Lattafa Bade'e Al Oud For Glory EDP 100 ml"],["B0CN9PWGGL","Lattafa Khamrah Qahwa EDP 100 ml"],
+ ["B08RHWX6G1","Lattafa Fakhar Black EDP 100 ml"],["B0D9ZKD2Y6","Lattafa Yara Candy EDP 100 ml"],["B093ZM679D","Al Wataniah Sabah Al Ward EDP 100 ml"],["B0BGZJ6HQV","Lattafa Al Noble Wazeer EDP 100 ml"]];
+const MC_POST="Achei este achado com ótimo custo-benefício: [nome]. [1 frase sua, honesta, sobre por que indicaria]. Link na bio. #publi · link de afiliado: eu ganho comissão se você comprar, sem custo extra para você.";
+const MC_W="Nada por clique, compra ou venda: XP e Ouro só pelo que você aprende e faz. Sem ganho por indicado. Nunca peça a família ou amigos para comprar.";
+const MC_L=[
+ {id:"m_regras",trail:1,mc:1,tier:"c",t:"🧺 Mercador · Regras do Mercador",pay:"Aprender as regras que mantêm a SUA conta de afiliado de pé.",when:"🧠 Quiz de 3 perguntas. Errou? Leia o porquê e tente de novo.",warn:MC_W,links:[],s:["Quiz"]},
+ {id:"m_conta",trail:1,mc:1,req:"m_regras",tier:"r",t:"🧺 Mercador · Abra sua conta de afiliado",pay:"A comissão é sua e vem direto da loja, pela sua conta.",when:"⏳ A loja pode levar alguns dias para aprovar o cadastro.",warn:MC_W,links:MC_LOJAS,s:["Conta"]},
+ {id:"m_vit",trail:1,mc:1,req:"m_conta",tier:"e",t:"🧺 Mercador · Vitrine de 7 dias",pay:"Comissão da loja nas compras feitas pelo SEU link (o app não conta nem vê).",when:"📅 1 status ou Story por dia com #publi. Dias soltos valem.",warn:MC_W,links:[],s:["Vitrine"]},
+ {id:"m_port",trail:1,mc:1,req:"m_vit",tier:"l",t:"🧺 Mercador · Portfólio de Mercador",pay:"Um perfil público que vende sozinho, com 10 achados e links seus.",when:"📅 10 itens com link próprio + 30 dias de conteúdo.",warn:MC_W,links:[],s:["Portfólio"]}];
+// entram em TP_L logo depois da 1ª task de cada raridade
+for(const M of MC_L){const i=TP_L.findIndex(T=>T.tier===M.tier);TP_L.splice(i<0?TP_L.length:i+1,0,M);}
+let mcAns={},mcFoc=null;
+function mcX(id){const r=tpSt();return r[id];}
+function mcV(){const x=mcX("m_vit");if(!x.v||typeof x.v!=="object"||Array.isArray(x.v))x.v={};return x.v;}
+function mcDays(){return Object.keys(mcV()).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).length;}
+function mcItems(){const x=mcX("m_port");if(!Array.isArray(x.i))x.i=[];x.i=x.i.filter(a=>MC_LISTA.some(y=>y[0]===a));return x.i;}
+function mcLock(T){if(!T.req)return "";return tpSt()[T.req]&&tpSt()[T.req].f?"":"Conclua antes: "+tpName(TP_L.find(x=>x.id===T.req)||{t:"? anterior"})+".";}
+function mcXP(T){const k="mc:"+T.id;for(const d in prog.log)if((prog.log[d]||[]).some(e=>e.q===k))return 0;
+  try{addXP({q:k,kind:"mc",xp:MC_XP[T.id],stat:"vendas",bonus:0,t:new Date().toISOString()},"Mercador: "+tpName(T).replace(/^Mercador · /,"")+" +"+MC_XP[T.id]+" XP");}catch(e){}return MC_XP[T.id];}
+// conclui o degrau: mesma porta das outras tasks (f + Ouro da raridade + cena de subida), mais o XP do Mercador
+function mcFinish(T){if(mcLock(T))return;const r=tpSt();if(r[T.id].f)return;r[T.id].s={0:todayKey()};tpFin(T);mcXP(T);mcFoc=T.id;tpOpen=T.id;tpRender();try{tpLine();}catch(e){}}
+function mcBody(T,c){const x=mcX(T.id),done=!!x.f,lk=mcLock(T);
+  c.append(tpEl("span","afseal mcseal",MC_SEAL));
+  if(lk){c.append(tpEl("p","sm tpwarn","🔒 "+lk));return;}
+  if(T.id==="m_regras"){const ol=tpEl("ol","mcrules");for(const s of MC_RULES)ol.append(tpEl("li",null,s));c.append(ol);
+    if(done){c.append(tpEl("p","sm","✓ Regras aprendidas."));return;}
+    MC_QUIZ.forEach((q,i)=>{const f=tpEl("fieldset","mcq");f.append(tpEl("legend",null,(i+1)+". "+q[0]));const row=tpEl("div","row");
+      for(const [lb,v] of [["Sim",1],["Não",0]]){const b=tpEl("button","ghost mcopt"+(mcAns[i]===v?" on":""),lb);b.type="button";b.dataset.q=String(i);b.dataset.v=String(v);b.setAttribute("aria-pressed",String(mcAns[i]===v));
+        b.addEventListener("click",()=>{mcAns[i]=v;tpOpen=T.id;mcFoc=T.id;tpRender();});row.append(b);}
+      f.append(row);if(i in mcAns){const ok=mcAns[i]===q[1];const s=tpEl("p","sm mcwhy"+(ok?" ok":" no"),(ok?"✓ Certo. ":"✗ Quase. ")+q[2]);s.setAttribute("role","status");f.append(s);}c.append(f);});
+    const all=MC_QUIZ.every((q,i)=>mcAns[i]===q[1]);const b=tpEl("button","go mcnext",all?"Entendi as regras ✓":"Acerte as 3 para seguir");b.type="button";if(!all)b.setAttribute("aria-disabled","true");
+    b.addEventListener("click",()=>{if(!MC_QUIZ.every((q,i)=>mcAns[i]===q[1])){toast("Falta acertar "+MC_QUIZ.filter((q,i)=>mcAns[i]!==q[1]).length+" pergunta(s).");return;}mcFinish(T);});c.append(b);return;}
+  if(T.id==="m_conta"){c.append(tpEl("p","tpsub","Escolha UMA loja e faça o cadastro de afiliado no site oficial, com os seus dados. O app não pede nada disso: nem ID, nem senha."));
+    if(done){c.append(tpEl("p","sm","✓ Conta própria aberta (autodeclarado)."));return;}
+    const b=tpEl("button","go mcnext","Abri a minha conta ✓");b.type="button";b.addEventListener("click",()=>mcFinish(T));c.append(b);return;}
+  // vitrine e portfólio: dias de conteúdo (1 por dia, autodeclarado)
+  const dd=mcDays(),hoje=!!mcV()[todayKey()],need=T.id==="m_vit"?MC_DV:MC_DP;
+  if(T.id==="m_vit"){c.append(tpEl("p","tpsub","Publique no SEU perfil usando o modelo. Troque o que está entre colchetes."));const pre=tpEl("p","mcpost",MC_POST);c.append(pre);
+    const cp=tpEl("button","ghost mccopy","Copiar o modelo");cp.type="button";cp.addEventListener("click",()=>{try{navigator.clipboard.writeText(MC_POST).then(()=>toast("Modelo copiado."),()=>toast("Segure o texto para copiar."));}catch(e){toast("Segure o texto para copiar.");}});c.append(cp);}
+  if(T.id==="m_port"){const it=mcItems();c.append(tpEl("p","tpsub","Gere o SEU link de cada achado na loja (SiteStripe na Amazon) e coloque no seu perfil público. O app não pede o link do perfil."));
+    const L=tpEl("div","mclista");L.setAttribute("role","group");L.setAttribute("aria-label","Lista do mês: marque cada item com link próprio");
+    for(const [a,nm] of MC_LISTA){const on=it.includes(a);const r=tpEl("div","mcitem"+(on?" on":""));const b=tpEl("button","ghost mcpick",(on?"✓ ":"")+nm);b.type="button";b.dataset.a=a;b.setAttribute("aria-pressed",String(on));
+      b.addEventListener("click",()=>{if(tpSt().m_port.f)return;const s=mcItems();const i=s.indexOf(a);if(i>=0)s.splice(i,1);else s.push(a);save();tpOpen=T.id;mcFoc=T.id;tpRender();});
+      const lk=tpEl("a","tplink mcver","Ver ↗");lk.href="https://www.amazon.com.br/dp/"+a;lk.target="_blank";lk.rel="noopener noreferrer";lk.setAttribute("aria-label","Ver "+nm+" na Amazon");r.append(b,lk);L.append(r);}
+    c.append(L,tpEl("p","sm mono mccount",it.length+" de "+MC_IT+" itens com link próprio"));}
+  const dots=tpEl("div","mcdots");dots.setAttribute("role","img");dots.setAttribute("aria-label",Math.min(dd,need)+" de "+need+" dias de conteúdo");
+  if(need<=MC_DV)for(let i=0;i<need;i++)dots.append(tpEl("span",i<dd?"on":null));else{const bar=tpEl("div","tpbar");const i=tpEl("i");i.style.width=Math.round(100*Math.min(dd,need)/need)+"%";bar.append(i);dots.append(bar);}
+  c.append(dots,tpEl("p","sm mono",Math.min(dd,need)+" de "+need+" dias"+(T.id==="m_port"?" (contam os da vitrine)":"")));
+  if(done){c.append(tpEl("p","sm","✓ Degrau concluído."));if(T.id==="m_vit"&&!tpSt().m_port.f)c.append(tpEl("p","sm muted","Continue marcando os dias no Portfólio de Mercador."));return;}
+  if(T.id==="m_vit"||(T.id==="m_port"&&dd<MC_DP)){const b=tpEl("button",(hoje?"ghost":"go")+" mcday",hoje?"Hoje já conta ✓ · volte amanhã":"Postei hoje com #publi ✓");b.type="button";if(hoje)b.setAttribute("aria-disabled","true");
+    b.addEventListener("click",()=>{const v=mcV(),tk=todayKey();if(v[tk]){toast("Hoje já conta. Amanhã tem mais.");return;}v[tk]=1;const ks=Object.keys(v).sort();while(ks.length>40)delete v[ks.shift()];
+      try{haptic([10,30,10]);}catch(e){}save();if(T.id==="m_vit"&&mcDays()>=MC_DV){mcFinish(T);return;}toast("Dia "+mcDays()+" de conteúdo.");tpOpen=T.id;mcFoc=T.id;tpRender();});c.append(b);}
+  if(T.id==="m_port"){const ok=mcItems().length>=MC_IT&&dd>=MC_DP;const b=tpEl("button","go mcnext",ok?"Portfólio pronto ✓":"Faltam "+Math.max(0,MC_IT-mcItems().length)+" itens e "+Math.max(0,MC_DP-dd)+" dias");b.type="button";if(!ok)b.setAttribute("aria-disabled","true");
+    b.addEventListener("click",()=>{if(!(mcItems().length>=MC_IT&&mcDays()>=MC_DP)){toast("Ainda falta: 10 itens e 30 dias.");return;}mcFinish(T);});c.append(b);}}
 // ---------- Provas Lendárias (versão 1.2): 15 provas de desenho, estudo e corpo, 14+ (tools/provas.*) ----------
 // Conteúdo: ORION (desenho), ATLAS (estudo) e ARES (corpo e hábito), anexo da EVA na #22 (29/11/2026, comentário 7257768104).
 // Regras: 14+ (até 13 e "sem idade" no /comecar/ = some), custo zero, a prova nunca mostra rosto, corpo, documento ou endereço.
@@ -8641,30 +8866,42 @@ const PV_DOR="Dia contado. Pare o que doeu e descanse. Procure um profissional d
 const PV_ARES="⚠️ Leve água e, para caminhar, escolha um lugar movimentado e de dia.";
 const PV_FOTO="📷 Foto só da folha (sem rosto, mão, documento ou endereço). Ela fica no seu aparelho: o app só marca o check.";
 const PV_L=[
- // ORION: desenho e criatividade (em ordem, 1 por dia)
- {id:"o_mao",tr:"o",d:1,t:"✏️ Mão Firme",p:PV_FOTO,s:["Numa folha A4, desenhar 20 linhas paralelas à mão livre.","Na mesma folha, desenhar 10 círculos à mão livre.","Tirar a foto só da folha e guardar no seu aparelho."]},
- {id:"o_escala",tr:"o",d:2,t:"📐 Escala Mestre",p:PV_FOTO+" Na folha: as 2 vistas, a escala \"1:5\" e 4 cotas.",s:["Escolher um objeto da casa e medir com régua ou trena (em cm).","Desenhar a vista de frente e a vista de topo em escala 1:5.","Escrever \"1:5\" e 4 cotas em cm. Foto só da folha."]},
- {id:"o_quarto",tr:"o",d:3,t:"🏠 Quarto dos Sonhos",p:PV_FOTO,s:["Desenhar a planta de um quarto imaginário de 3 x 4 m em escala 1:50.","Colocar porta, janela e cama.","Colocar mais 2 móveis e tirar a foto só da folha."]},
- {id:"o_fuga",tr:"o",d:4,t:"🌆 Ponto de Fuga",p:PV_FOTO+" As linhas-guia ficam visíveis.",s:["Marcar a linha do horizonte e 2 pontos de fuga.","Desenhar uma esquina inventada com 3 prédios, deixando as linhas-guia.","Desenhar 1 árvore e tirar a foto só da folha."]},
- {id:"o_2050",tr:"o",d:5,t:"🏛️ Arquiteto de 2050",p:PV_FOTO,s:["Fazer o croqui de uma praça ou prédio público do futuro.","Desenhar a planta e a fachada.","Escrever 3 linhas sobre uma ideia sustentável do projeto. Foto só da folha."]},
- // ATLAS: estudo e carreira
- {id:"a_memoria",tr:"a",d:3,t:"🧠 Maratona da Memória",n:5,w:7,k:1,unit:"sessão",p:"A prova é o seu caderno de erros: fica com você. O app só conta as sessões.",
-  how:"Sessão de 25 min: estude, feche o material e teste-se sem olhar. Anote o que errou.",btn:"✓ Fiz 1 sessão hoje"},
- {id:"a_cert",tr:"a",d:4,t:"🎓 Certificado na Mão",p:"O certificado fica no seu aparelho. Serve o que mostra só nome, carga horária e data, sem CPF.",
-  s:["Escolher 1 curso gratuito de 20 h ou mais (de escola, governo ou plataforma conhecida).","Assistir e fazer as atividades até o fim, no seu ritmo.","Baixar o certificado e conferir: nome, carga e data, sem CPF."]},
- {id:"a_simulado",tr:"a",d:3,t:"📝 Simulado de Verdade",p:"A folha de respostas fica com você. O app só marca o check.",
-  s:["Separar uma prova antiga inteira e o tempo oficial dela.","Fazer no tempo oficial, sem consulta.","Corrigir e explicar 3 erros com as suas palavras."]},
- {id:"a_ensine",tr:"a",d:2,t:"🗣️ Ensine para Aprender",p:"Prova: um áudio só da sua voz ou as 3 perguntas anotadas. Fica no seu aparelho.",
+ // ⚪ Comum
+ {id:"o_mao",tier:"c",ch:1,tr:"o",d:1,t:"✏️ Mão Firme",p:PV_FOTO,s:["Numa folha A4, desenhar 20 linhas paralelas à mão livre.","Na mesma folha, desenhar 10 círculos à mão livre.","Tirar a foto só da folha e guardar no seu aparelho."]},
+ {id:"r_quarto",tier:"c",tr:"r",d:1,t:"🧹 Quarto organizado",p:"Foto opcional só do canto arrumado (sem rosto nem documento). Fica no seu aparelho.",
+  s:["Escolher 1 canto do quarto: mesa, cama ou chão.","Guardar ou separar para doar 10 coisas fora do lugar.","Olhar o canto pronto e marcar. Foto, se quiser, só do canto."]},
+ {id:"r_cama",tier:"c",tr:"r",d:1,t:"🛏️ Comandante da Manhã",n:7,w:7,k:1,unit:"manhã",p:"Toque em \"feito\" antes das 10h ou guarde uma foto só da cama arrumada.",how:"Arrumar a cama ao acordar por 7 dias.",btn:"✓ Arrumei hoje"},
+ {id:"r_agua",tier:"c",tr:"r",d:1,t:"💧 Água em dia",n:5,w:7,k:1,unit:"dia",p:"Sem foto e sem número: o app só conta o dia.",how:"Deixar uma garrafa de água à vista e terminar ela até a noite, em 5 de 7 dias.",btn:"✓ Bebi a garrafa hoje"},
+ {id:"o_ideia",tier:"c",tr:"o",d:1,t:"💡 Ideia em 1 min",p:"A folha fica com você. O app só marca o check.",
+  s:["Pôr um cronômetro de 1 minuto.","Anotar 5 ideias para melhorar algo da sua casa, rua ou escola.","Circular a melhor e escrever 1 frase de como testar."]},
+ // 🔵 Rara
+ {id:"o_escala",tier:"r",ch:1,tr:"o",d:2,t:"📐 Escala Mestre",p:PV_FOTO+" Na folha: as 2 vistas, a escala \"1:5\" e 4 cotas.",s:["Escolher um objeto da casa e medir com régua ou trena (em cm).","Desenhar a vista de frente e a vista de topo em escala 1:5.","Escrever \"1:5\" e 4 cotas em cm. Foto só da folha."]},
+ {id:"o_redes",tier:"r",tr:"o",d:2,t:"🪑 Redesenhe um objeto",p:PV_FOTO,
+  s:["Escolher um objeto do dia a dia (copo, cadeira, mochila).","Desenhar como ele é hoje e anotar 1 problema dele.","Desenhar a sua versão melhorada. Foto só da folha."]},
+ {id:"a_ensine",tier:"r",tr:"a",d:2,t:"🗣️ Ensine para Aprender",p:"Prova: um áudio só da sua voz ou as 3 perguntas anotadas. Fica no seu aparelho.",
   s:["Escolher um tema que você está estudando.","Explicar em 3 minutos para alguém leigo, sem ler.","Anotar as 3 perguntas que a pessoa fez (ou guardar o áudio)."]},
- {id:"a_portfolio",tr:"a",d:4,t:"📁 Portfólio Vivo",p:"O arquivo fica com você. Sem telefone, endereço ou documento no que for mostrar.",
+ {id:"a_resumo",tier:"r",tr:"a",d:2,t:"📄 Resumo de 1 página",p:"O resumo fica com você. O app só marca o check.",
+  s:["Escolher 1 aula ou capítulo que você estudou esta semana.","Resumir em 1 página, com as suas palavras e sem copiar.","Fechar o material e explicar o resumo em voz alta em 1 minuto."]},
+ {id:"r_passos",tier:"r",tr:"r",d:2,t:"🥾 Passos do Explorador",n:5,w:7,k:1,unit:"caminhada",dor:1,p:"Sem foto: o app só conta o dia.",how:"Caminhada de 20 min ao ar livre em 5 de 7 dias.",btn:"✓ Caminhei hoje"},
+ // 🟣 Épica
+ {id:"o_quarto",tier:"e",ch:1,tr:"o",d:3,t:"🏠 Quarto dos Sonhos",p:PV_FOTO,s:["Desenhar a planta de um quarto imaginário de 3 x 4 m em escala 1:50.","Colocar porta, janela e cama.","Colocar mais 2 móveis e tirar a foto só da folha."]},
+ {id:"o_fuga",tier:"e",ch:1,tr:"o",d:4,t:"🌆 Ponto de Fuga",p:PV_FOTO+" As linhas-guia ficam visíveis.",s:["Marcar a linha do horizonte e 2 pontos de fuga.","Desenhar uma esquina inventada com 3 prédios, deixando as linhas-guia.","Desenhar 1 árvore e tirar a foto só da folha."]},
+ {id:"a_memoria",tier:"e",tr:"a",d:3,t:"🧠 Maratona da Memória",n:5,w:7,k:1,unit:"sessão",p:"A prova é o seu caderno de erros: fica com você. O app só conta as sessões.",
+  how:"Sessão de 25 min: estude, feche o material e teste-se sem olhar. Anote o que errou.",btn:"✓ Fiz 1 sessão hoje"},
+ {id:"a_simulado",tier:"e",tr:"a",d:3,t:"📝 Simulado de Verdade",p:"A folha de respostas fica com você. O app só marca o check.",
+  s:["Separar uma prova antiga inteira e o tempo oficial dela.","Fazer no tempo oficial, sem consulta.","Corrigir e explicar 3 erros com as suas palavras."]},
+ {id:"r_forja",tier:"e",tr:"r",d:3,t:"⚒️ Forja de Ferro",n:3,w:7,k:1,unit:"treino",dor:1,p:"Sem foto: o app só conta o dia.",how:"3 treinos do Forja (10 min ou mais) em 7 dias.",btn:"✓ Treinei hoje"},
+ {id:"r_noite",tier:"e",tr:"r",d:4,t:"🌙 Guardião da Noite",n:5,w:7,k:1,unit:"noite",p:"Sem horário e sem horas de sono: o app só conta a noite.",how:"Telas fora 30 min antes de dormir em 5 de 7 noites.",btn:"✓ Fiz ontem à noite"},
+ // 🟡 Lendária
+ {id:"o_2050",tier:"l",ch:1,tr:"o",d:5,t:"🏛️ Arquiteto de 2050",p:PV_FOTO,s:["Fazer o croqui de uma praça ou prédio público do futuro.","Desenhar a planta e a fachada.","Escrever 3 linhas sobre uma ideia sustentável do projeto. Foto só da folha."]},
+ {id:"a_cert",tier:"l",tr:"a",d:4,t:"🎓 Certificado na Mão",p:"O certificado fica no seu aparelho. Serve o que mostra só nome, carga horária e data, sem CPF.",
+  s:["Escolher 1 curso gratuito de 20 h ou mais (de escola, governo ou plataforma conhecida).","Assistir e fazer as atividades até o fim, no seu ritmo.","Baixar o certificado e conferir: nome, carga e data, sem CPF."]},
+ {id:"a_portfolio",tier:"l",tr:"a",d:4,t:"📁 Portfólio Vivo",p:"O arquivo fica com você. Sem telefone, endereço ou documento no que for mostrar.",
   s:["Escolher 1 trabalho novo seu (da escola, da faculdade ou pessoal).","Descrever em 3 linhas: o problema, a ferramenta e o resultado.","Colocar no currículo ou no portfólio e salvar a versão nova."]},
- // ARES: corpo e hábito (nenhum dado de saúde)
- {id:"r_forja",tr:"r",d:3,t:"⚒️ Forja de Ferro",n:3,w:7,k:1,unit:"treino",dor:1,p:"Sem foto: o app só conta o dia.",how:"3 treinos do Forja (10 min ou mais) em 7 dias.",btn:"✓ Treinei hoje"},
- {id:"r_passos",tr:"r",d:2,t:"🥾 Passos do Explorador",n:5,w:7,k:1,unit:"caminhada",dor:1,p:"Sem foto: o app só conta o dia.",how:"Caminhada de 20 min ao ar livre em 5 de 7 dias.",btn:"✓ Caminhei hoje"},
- {id:"r_cama",tr:"r",d:1,t:"🛏️ Comandante da Manhã",n:7,w:7,k:1,unit:"manhã",p:"Toque em \"feito\" antes das 10h ou guarde uma foto só da cama arrumada.",how:"Arrumar a cama ao acordar por 7 dias.",btn:"✓ Arrumei hoje"},
- {id:"r_noite",tr:"r",d:4,t:"🌙 Guardião da Noite",n:5,w:7,k:1,unit:"noite",p:"Sem horário e sem horas de sono: o app só conta a noite.",how:"Telas fora 30 min antes de dormir em 5 de 7 noites.",btn:"✓ Fiz ontem à noite"},
- {id:"r_corrente",tr:"r",d:5,t:"⛓️ Corrente Inquebrável",n:5,w:7,k:3,unit:"dia",dor:1,p:"Sem foto: o app só conta o dia.",how:"21 dias com 1 ação física mínima. Cada semana aceita 2 folgas: 5 dias de ação em cada uma das 3 semanas.",btn:"✓ Fiz minha ação hoje"}];
-let pvTab="o",pvOpenId=null;
+ {id:"r_corrente",tier:"l",tr:"r",d:5,t:"⛓️ Corrente Inquebrável",n:5,w:7,k:3,unit:"dia",dor:1,p:"Sem foto: o app só conta o dia.",how:"21 dias com 1 ação física mínima. Cada semana aceita 2 folgas: 5 dias de ação em cada uma das 3 semanas.",btn:"✓ Fiz minha ação hoje"},
+ {id:"a_cv",tier:"l",tr:"a",d:5,t:"🧾 Currículo v1",p:"O currículo fica com você. Sem CPF, endereço completo ou foto: só cidade e um contato, se quiser.",
+  s:["Montar o currículo em 1 página: objetivo, formação, cursos e projetos.","Conferir: nada de CPF, endereço completo ou foto.","Pedir para 1 pessoa ler, fazer 1 ajuste e salvar em PDF."]}];
+let pvOpenId=null;
 function pvEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function pvName(T){return T.t.replace(/^\S+\s/,"");}
 function pvDay(k,n){const [y,m,d]=String(k).split("-").map(Number);const x=new Date(y,m-1,d);x.setDate(x.getDate()+n);return dkey(x);}
@@ -8675,7 +8912,10 @@ function pvOn(){try{if(!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length))return 
 function pvSt(){let r=prog.pv;if(!r||typeof r!=="object"||Array.isArray(r))r=prog.pv={};
   for(const T of PV_L){let x=r[T.id];if(!x||typeof x!=="object"||Array.isArray(x))x=r[T.id]={};
     if(T.s&&(!x.s||typeof x.s!=="object"||Array.isArray(x.s)))x.s={};if(T.n&&(!x.c||typeof x.c!=="object"||Array.isArray(x.c)))x.c={};}return r;}
-function pvG(T){return PV_G[T.d]||30;}
+// v2.0: Ouro pela raridade da escada (TP_TIER, tools/tasks.js), igual à Trilha Renda. PV_G fica só como referência da 1.2.
+function pvG(T){return (TP_TIER[T.tier]||[0,PV_G[T.d]||30])[1];}
+function pvStarted(T){const x=pvSt()[T.id];return !!(x.f||x.r||Object.keys(x.s||{}).length||Object.keys(x.c||{}).length);}
+function pvLadder(){return ldCalc(PV_L,{done:pvDone,started:pvStarted});}
 function pvPaid(T){try{return !!orX().got["pv:"+T.id];}catch(e){return false;}}
 // paga inteiro ou deixa para amanhã (o orGive corta no teto do dia e gastaria a chave)
 function pvPay(T){try{if(typeof orGive!=="function"||pvPaid(T))return 0;const cap=typeof OR_CAP!=="undefined"?OR_CAP:200;const x=orX();
@@ -8689,25 +8929,25 @@ function pvTot(T){return T.n?T.n*T.k:T.s.length;}
 function pvDone(T){return !!pvSt()[T.id].f;}
 function pvProg(T){const x=pvSt()[T.id];if(x.f)return pvTot(T);return T.n?pvCnt(T,x):T.s.filter((s,i)=>x.s[i]).length;}
 // desenho: em ordem, 1 por dia (a próxima abre no dia seguinte ao da anterior)
-function pvLock(T){if(T.tr!=="o")return "";const L=PV_L.filter(t=>t.tr==="o"),i=L.indexOf(T);if(i<=0)return "";const pv=pvSt()[L[i-1].id];
+function pvLock(T){if(!T.ch)return "";const L=PV_L.filter(t=>t.ch),i=L.indexOf(T);if(i<=0)return "";const pv=pvSt()[L[i-1].id];
   if(!pv.f)return i===L.findIndex(t=>!pvSt()[t.id].f)+1?"Conclua "+pvName(L[i-1])+" para abrir.":"Abre depois da anterior.";if(pv.f>=todayKey())return "Abre amanhã: 1 prova de desenho por dia.";return "";}
-function pvWin(T,g){const msg=(g?"+"+g+" 🪙 de Ouro. ":pvPaid(T)?"":"O teto de Ouro de hoje encheu: os "+pvG(T)+" 🪙 entram inteiros amanhã. ")+(T.tr==="o"&&T.id!=="o_2050"?"A próxima prova de desenho abre amanhã.":"A prova fica com você: o app só marcou o check.");
+function pvWin(T,g){const msg=(g?"+"+g+" 🪙 de Ouro. ":pvPaid(T)?"":"O teto de Ouro de hoje encheu: os "+pvG(T)+" 🪙 entram inteiros amanhã. ")+(T.ch&&T.id!=="o_2050"?"A próxima prova de desenho em escala abre amanhã.":"A prova fica com você: o app só marcou o check.");
   try{haptic([10,30,10]);}catch(e){}try{sysPop("PROVA LENDÁRIA CONCLUÍDA",pvName(T),msg,null,"Fechar");}catch(e){toast("✓ Prova concluída"+(g?" · +"+g+" 🪙":""));}}
-function pvStep(T,i){if(pvLock(T))return;const x=pvSt()[T.id];if(x.s[i])delete x.s[i];else x.s[i]=todayKey();
+function pvStep(T,i){if(pvLock(T))return;const lo=pvLadder();const x=pvSt()[T.id];if(x.s[i])delete x.s[i];else x.s[i]=todayKey();
   const all=T.s.every((s,k)=>x.s[k]);let fin=false;if(all&&!x.f){x.f=todayKey();fin=true;}else if(!all&&x.f&&!pvPaid(T))delete x.f;
-  save();const g=fin?pvPay(T):0;if(fin)pvWin(T,g);pvOpenId=T.id;pvRefresh();}
-function pvCheck(T,dor){const x=pvSt()[T.id],tk=todayKey();if(x.f||x.c[tk])return;
+  save();const g=fin?pvPay(T):0;if(fin){pvWin(T,g);const n=pvLadder();ldAnon("ouro",T,n);ldUp(lo,n);}pvOpenId=T.id;pvRefresh();}
+function pvCheck(T,dor){const x=pvSt()[T.id],tk=todayKey();if(x.f||x.c[tk])return;const lo=pvLadder();
   if(!x.r||pvBroken(T,x)||pvDiff(x.r,tk)>=T.w*T.k)x.r=tk;x.c[tk]=dor?"d":1;
   const old=pvDay(tk,-60);for(const k in x.c)if(k<old)delete x.c[k];
   let fin=false;if(pvBlocks(T,x).every(b=>b.c>=T.n)){x.f=tk;fin=true;}save();
   if(dor){try{sysPop("SENTI DOR, PAREI",pvName(T),PV_DOR,null,"Entendi");}catch(e){toast(PV_DOR);}}
-  const g=fin?pvPay(T):0;if(fin)pvWin(T,g);else if(!dor)toast("✓ "+pvName(T)+": "+pvCnt(T,x)+" de "+pvTot(T));pvOpenId=T.id;pvRefresh();}
+  const g=fin?pvPay(T):0;if(fin){pvWin(T,g);const n=pvLadder();ldAnon("ouro",T,n);ldUp(lo,n);}else if(!dor)toast("✓ "+pvName(T)+": "+pvCnt(T,x)+" de "+pvTot(T));pvOpenId=T.id;pvRefresh();}
 function pvUndo(T){const x=pvSt()[T.id],tk=todayKey();if(x.f||!x.c[tk])return;delete x.c[tk];if(x.r===tk&&!Object.keys(x.c).some(k=>k>tk))delete x.r;save();pvOpenId=T.id;pvRefresh();}
 function pvCard(T){const x=pvSt()[T.id],lk=pvLock(T),done=!!x.f,n=pvProg(T),tot=pvTot(T),tk=todayKey();
-  if(lk){const d=pvEl("div","pvm pvseal");d.dataset.pv=T.id;d.setAttribute("role","img");d.setAttribute("aria-label","Prova selada: "+lk);
-    d.append(pvEl("span","pvd","Nível "+T.d+"/5"),pvEl("span","pvq","???"),pvEl("span","sm muted pvwhy",lk));return d;}
-  const c=pvEl("details","pvm"+(done?" ok":""));c.dataset.pv=T.id;c.open=pvOpenId===T.id;c.addEventListener("toggle",()=>{if(c.open)pvOpenId=T.id;else if(pvOpenId===T.id)pvOpenId=null;});
-  const sm=pvEl("summary","pvt");const nm=pvEl("span","pvnm");nm.append(pvEl("span","pvd","Nível "+T.d+"/5 · "+pvG(T)+" 🪙"),pvEl("span",null,(done?"✓ ":"")+T.t));sm.append(nm,pvEl("span","sm mono",n+"/"+tot));c.append(sm);
+  if(lk){const d=pvEl("div","pvm pvseal t-"+T.tier);d.dataset.pv=T.id;d.setAttribute("role","img");d.setAttribute("aria-label","Prova selada: "+lk);
+    d.append(pvEl("span","pvd tptier",ldName(T.tier)),pvEl("span","pvq","???"),pvEl("span","sm muted pvwhy",lk));return d;}
+  const c=pvEl("details","pvm t-"+T.tier+(done?" ok":""));c.dataset.pv=T.id;c.open=pvOpenId===T.id;c.addEventListener("toggle",()=>{if(c.open)pvOpenId=T.id;else if(pvOpenId===T.id)pvOpenId=null;});
+  const sm=pvEl("summary","pvt");const nm=pvEl("span","pvnm");nm.append(pvEl("span","pvd tptier",ldName(T.tier)+" · "+PV_TR[T.tr][0]+" "+PV_TR[T.tr][1]+" · "+pvG(T)+" 🪙"),pvEl("span",null,(done?"✓ ":"")+T.t));sm.append(nm,pvEl("span","sm mono",n+"/"+tot));c.append(sm);
   if(T.n){c.append(pvEl("p","pvhow",T.how));
     const bx=pvEl("div","pvdots");bx.setAttribute("role","img");bx.setAttribute("aria-label",n+" de "+tot+" "+T.unit+(tot>1?"s":""));
     for(let i=0;i<tot;i++)bx.append(pvEl("i",i<n?"on":null));c.append(bx);
@@ -8725,17 +8965,15 @@ function pvCard(T){const x=pvSt()[T.id],lk=pvLock(T),done=!!x.f,n=pvProg(T),tot=
   c.append(pvEl("p","sm pvproof",T.p));
   c.append(pvEl("p","sm muted",done?(pvPaid(T)?"✓ Concluída. +"+pvG(T)+" 🪙 já entrou (uma vez só).":"✓ Concluída. Os "+pvG(T)+" 🪙 entram amanhã (teto do dia)."):"Ao concluir: +"+pvG(T)+" 🪙 de Ouro (uma vez só)."));
   return c;}
-function pvSection(){const s=pvEl("div","pvsec");s.id="pvSec";const fd=PV_L.filter(pvDone).length;
-  const hd=pvEl("div","pvhd");hd.append(pvEl("div","pvh","⚔️ Provas Lendárias"),pvEl("span","sm mono",fd+"/"+PV_L.length));s.append(hd);
-  s.append(pvEl("p","sm muted pvintro","Desenho, estudo e corpo. Custo zero. Cada prova dá Ouro uma vez."));
-  const tb=pvEl("div","pvtabs");tb.setAttribute("role","group");tb.setAttribute("aria-label","Escolher a trilha");
-  for(const k of ["o","a","r"]){const L=PV_L.filter(t=>t.tr===k),dn=L.filter(pvDone).length;const b=pvEl("button","pvchip"+(pvTab===k?" on":""),PV_TR[k][0]+" "+PV_TR[k][1]+" "+dn+"/"+L.length);
-    b.type="button";b.dataset.tr=k;b.setAttribute("aria-pressed",pvTab===k?"true":"false");b.setAttribute("aria-label","Trilha "+PV_TR[k][1]+", "+PV_TR[k][2]+": "+dn+" de "+L.length);
-    b.addEventListener("click",()=>{pvTab=k;pvOpenId=null;pvRefresh();});tb.append(b);}
-  s.append(tb);
-  if(pvTab==="r")s.append(pvEl("p","sm pvwarn",PV_ARES+" Sem ranking: aqui é você contra você."));
-  if(pvTab==="o")s.append(pvEl("p","sm muted pvwhy","As provas de desenho abrem em ordem, 1 por dia."));
-  for(const T of PV_L)if(T.tr===pvTab)s.append(pvCard(T));
+function pvSection(){const s=pvEl("div","pvsec");s.id="pvSec";const fd=PV_L.filter(pvDone).length;const o=pvLadder();try{ldUp({open:{}},o);}catch(e){}
+  const hd=pvEl("div","pvhd");hd.append(pvEl("div","pvh","🪙 Trilha Ouro · Provas Lendárias"),pvEl("span","sm mono",fd+"/"+PV_L.length));s.append(hd);
+  s.append(pvEl("p","sm muted pvintro","Desenho, estudo e corpo. Custo zero, sem dinheiro. Comece pelas Comuns: cada 2 feitas abrem a próxima raridade."));
+  s.append(ldFloor(o,true));
+  s.append(pvEl("p","sm pvwarn",PV_ARES+" Sem ranking: aqui é você contra você."));
+  for(const t of LD_T){const sec=pvEl("div","ldtier t-"+t);sec.dataset.tier=t;sec.append(ldHead(t,o));const sg=pvEl("div","tpseals");let k=0;
+    for(const T of PV_L.filter(x=>x.tier===t)){if(o.open[t]&&o.vis.has(T.id))sec.append(pvCard(T));else{sg.append(ldSeal(t,o.open[t]&&k===0,o.open[t]?"":"raridade fechada"));k++;}}
+    if(sg.children.length){sec.append(pvEl("div","sm muted tpslh","🔒 "+sg.children.length+" selada"+(sg.children.length>1?"s":"")+(o.open[t]?" · cada prova feita aqui revela a próxima":" · abre com "+LD_NEED+" "+ldName(LD_T[LD_T.indexOf(t)-1],LD_NEED)+" feitas")));sec.append(sg);}
+    s.append(sec);}
   s.append(pvEl("p","sm pvnote","Nenhuma prova mostra rosto, corpo, documento ou endereço. O app não recebe foto nem arquivo: a prova fica no seu aparelho e o app só marca o check."));
   return s;}
 // 14 a 17 (ou 18+ ainda sem a trava liberada): a aba Lendárias mostra só as Provas, sem nada de dinheiro
@@ -8744,13 +8982,13 @@ function pvSolo(){const w=document.querySelector(".wrap");if(!w)return;let p=$("
   p.hidden=false;p.textContent="";p.classList.add("pvsolo");const hd=pvEl("div","qhead");p.append(hd);
   const open=typeof tpMission==="function"?tpMission():true;
   if(!open){p.classList.add("tplock");hd.append(pvEl("h2",null,"⚔️ Provas Lendárias"),pvEl("span","sm mono","🔒"));
-    const v=pvEl("div","tpvault");v.append(pvEl("div","tpsig","🔒"),pvEl("p","tpq","O Sistema guarda 15 provas lendárias."),pvEl("p","sm muted","Só se revelam para quem já provou constância."));
+    const v=pvEl("div","tpvault");v.append(pvEl("div","tpsig","🔒"),pvEl("p","tpq","O Sistema guarda "+PV_L.length+" provas lendárias."),pvEl("p","sm muted","Só se revelam para quem já provou constância."));
     const ul=pvEl("ul","tpreq");ul.append(pvEl("li","ok","✓ 14+ confirmado"),pvEl("li",null,"○ Conclua 1 missão de hoje (um desafio relâmpago já vale)"));v.append(ul);
     const go=pvEl("button","go","Ir para as missões de hoje");go.type="button";go.addEventListener("click",()=>goTab("hoje"));v.append(go);p.append(v);return;}
-  p.classList.remove("tplock");hd.append(pvEl("h2",null,"⚔️ Provas Lendárias"),pvEl("span","sm mono",PV_L.filter(pvDone).length+"/"+PV_L.length));
-  const s=pvSection();s.querySelector(".pvhd").remove();p.append(s);}
+  p.classList.remove("tplock");try{ldMig();}catch(e){}hd.append(pvEl("h2",null,"⚔️ Provas Lendárias"),pvEl("span","sm mono",PV_L.filter(pvDone).length+"/"+PV_L.length));
+  p.append(ldFlame());const s=pvSection();s.querySelector(".pvhd").remove();p.append(s);}
 function pvMount(){const p=$("tpPanel");
-  if(typeof tpOn==="function"&&tpOn()){if(p)p.classList.remove("pvsolo");if(!p||p.hidden||p.classList.contains("tplock"))return;const o=$("pvSec");if(o)o.remove();
+  if(typeof tpOn==="function"&&tpOn()){if(p)p.classList.remove("pvsolo");const o=$("pvSec");if(o)o.remove();if(!p||p.hidden||p.classList.contains("tplock")||tpTrail!=="ouro")return;
     const s=pvSection(),nt=p.querySelector(".tpnote");if(nt)p.insertBefore(s,nt);else p.append(s);return;}
   if(pvOn())pvSolo();else if(p&&p.classList.contains("pvsolo"))p.hidden=true;}
 // redesenha só a seção (rápido); no painel 14-17 refaz o painel
@@ -8764,7 +9002,7 @@ function pvRefresh(){try{if(typeof tpOn==="function"&&tpOn()){const o=$("pvSec")
 // tela; depois, devolve o foco a ele (sem rolar) e compensa a rolagem para ele ficar no mesmo lugar.
 // Só tela: nada salvo, XP, Ouro e regras iguais. Rolagem sempre instantânea (vale também com reduce-motion).
 {const _tpRender=tpRender;let tpTap=null;
-  const TPK=[".tpbtn",".tpchip","summary.tpt",".tpwok"];
+  const TPK=[".tpbtn",".tpchip","summary.tpt",".tpwok",".mcopt",".mcpick",".mcday",".mcnext",".tpjat"];
   function tpKey(el,p){if(!el||!p||!el.closest||!p.contains(el))return null;const k=TPK.find(s=>el.matches(s));if(!k)return null;
     const c=el.closest("[data-tp]"),sc=c||p;return {tp:c?c.dataset.tp:"",k,n:[...sc.querySelectorAll(k)].indexOf(el),top:el.getBoundingClientRect().top};}
   function tpFind(a,p){const sc=a.tp?[...p.querySelectorAll("[data-tp]")].find(e=>e.dataset.tp===a.tp):p;return sc&&a.n>=0?sc.querySelectorAll(a.k)[a.n]:null;}

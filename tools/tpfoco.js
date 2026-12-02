@@ -5,7 +5,7 @@
 // tela; depois, devolve o foco a ele (sem rolar) e compensa a rolagem para ele ficar no mesmo lugar.
 // Só tela: nada salvo, XP, Ouro e regras iguais. Rolagem sempre instantânea (vale também com reduce-motion).
 {const _tpRender=tpRender;let tpTap=null;
-  const TPK=[".tpbtn",".tpchip","summary.tpt",".tpwok"];
+  const TPK=[".tpbtn",".tpchip","summary.tpt",".tpwok",".mcopt",".mcpick",".mcday",".mcnext",".tpjat"];
   function tpKey(el,p){if(!el||!p||!el.closest||!p.contains(el))return null;const k=TPK.find(s=>el.matches(s));if(!k)return null;
     const c=el.closest("[data-tp]"),sc=c||p;return {tp:c?c.dataset.tp:"",k,n:[...sc.querySelectorAll(k)].indexOf(el),top:el.getBoundingClientRect().top};}
   function tpFind(a,p){const sc=a.tp?[...p.querySelectorAll("[data-tp]")].find(e=>e.dataset.tp===a.tp):p;return sc&&a.n>=0?sc.querySelectorAll(a.k)[a.n]:null;}

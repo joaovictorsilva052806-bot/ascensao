@@ -33,6 +33,19 @@ Pontos de entrada no JS: `render()` desenha tudo; `toggle(quest, "full"|"min")` 
 
 Ficam em `tools/tasks.js` (antes `tools/lendaria.*`, #189). A lista vem de `missoes-lendarias.json` (raiz): troque parceiro, passos ou link sem trem novo; sem o arquivo, fica só a lista fixa. Entram no topo da aba Lendárias, fora da revelação 1 a 1, com selo "Publicidade · parceiro" e link `rel="sponsored"`. `"teste": true` = só o Modo Criador vê; `"compra": true` = não dá Ouro (#196); `"indicacao": true` = link de indicação do criador, com aviso de comissão. O progresso antigo de `prog.lend` é copiado para `prog.tp` sem apagar. Teste: `node qa/lendaria.test.js`.
 
+## Tasks Lendárias v2.0: escada de raridade
+
+`tools/escada.js` (+ `tasks.js`, `mercador.js`, `provas.js`): Comum → Rara → Épica → Lendária, com Ouro fixo por raridade (20/35/60/100, uma vez por task). Regra 2/2/2: 2 Comuns feitas abrem as Raras, 2 Raras as Épicas, 2 Épicas as Lendárias; dentro de cada raridade aberta, 3 à vista e mais 1 a cada task feita. Task com compra (`buy`) dá 0 Ouro e não abre raridade. "Já tenho conta" conta como feita, só em task à vista.
+
+- **Duas trilhas, a mesma escada:** Trilha Renda (só 18+, `ad18`) e Trilha Ouro (14+, as provas de ORION, ATLAS e ARES, sem dinheiro). 14 a 17 vê só a Trilha Ouro.
+- **Mercador de Achados:** 4 degraus, 1 por raridade (Regras → Conta própria → Vitrine de 7 dias → Portfólio). XP/Ouro só por etapa, nunca por clique, compra ou venda; o app não pede ID, senha nem link do perfil.
+- **Comércio local** (`missoes-lendarias.json`, `"local": true` + `"codigo_sha256"`): entra na Lendária; o comércio paga por Pix direto e o último passo fecha só com o código que ele passa (no JSON vai só o SHA-256).
+- **Instigar:** card "próximo andar" com barra, selos `???` na cor da raridade (o próximo pulsa; parado com reduce-motion), cena de subida com título + moldura fixos (Explorador, Veterano, Lenda; a moldura nunca cai no baú), Chama da semana (1 task por semana; apagar não tira nada) e conquista "1º real" com card de compartilhar sem valor.
+- **Migração:** backup em `<prefixo>-prog-pretp2` antes; raridade com progresso antigo (nela ou acima) já nasce aberta, e task começada fica à vista. Só adiciona `prog.ld`, `prog.tp1r`, `prog.tp.<id>.ja`, `prog.tp.m_vit.v` e `prog.tp.m_port.i`.
+- **Métricas** (funil anônimo, só com opt-in): `lv-renda`/`lv-ouro` (trilha ativa no dia), `lv-renda-c1`/`lv-ouro-c1` (1ª Comum), `lv-r`/`lv-e`/`lv-l` (raridade aberta) e `lv-1real`.
+
+Teste: `node qa/escada.test.js`.
+
 ## Segredos
 
 `tools/secret.js` e `tools/secret.css` (entram nos dois geradores): 25 conquistas ocultas (8 delas são piscadelas de cultura pop: só a referência, com nomes e textos nossos, sem personagens, falas ou marcas) com títulos raros, Terminal do Sistema (em Mais) para códigos e Modo Zen. Grava só `prog.sec` e `prog.secTitle`; o XP entra como `ach:<id>`. Teste: `node qa/segredos.test.js` com o servidor local ligado.

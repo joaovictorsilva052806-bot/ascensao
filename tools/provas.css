@@ -12,7 +12,7 @@
 .pvchip{min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:.85rem;cursor:pointer;flex:1 1 auto}
 .pvchip.on{border-color:#f5c542;background:color-mix(in srgb,#f5c542 18%,transparent);font-weight:700}
 .pvchip:focus-visible,.pvbtn:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
-.pvm{border:1px solid var(--line);border-left:3px solid #f5c542;border-radius:10px;background:#0a1222;padding:0 12px}
+.pvm{border:1px solid var(--line);border-left:3px solid var(--tc,#f5c542);border-radius:10px;background:#0a1222;padding:0 12px}
 .pvm[open]{border-color:#f5c542;padding-bottom:10px;display:grid;gap:8px}
 .pvm.ok{opacity:.85}
 .pvt{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}

@@ -34,12 +34,12 @@ body[data-tab=lenda] .wrap>section[data-tab]:not([data-tab=lenda]){display:none}
 body:not([data-tab=lenda]) .wrap>section[data-tab=lenda]{display:none}
 .tppanel{--gold:#f5c542;border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 9%,transparent),transparent 220px)}
 .tppanel h2{color:var(--gold);text-shadow:0 0 10px color-mix(in srgb,var(--gold) 45%,transparent)}
-.tpm.t-c{--tc:#9fb3c8}.tpm.t-r{--tc:#5aa9ff}.tpm.t-l{--tc:#f5c542}
+.t-c{--tc:#9fb3c8}.t-r{--tc:#5aa9ff}.t-e{--tc:#c38bff}.t-l{--tc:#f5c542}
 .tpm{border-left:3px solid var(--tc,var(--line))}
 .tpm.t-l{box-shadow:0 0 14px -6px #f5c542}
 .tpnm{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tptier{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tc,var(--muted));font-weight:700}
-.tpchip.t-c{--tc:#9fb3c8}.tpchip.t-r{--tc:#5aa9ff}.tpchip.t-l{--tc:#f5c542}
+
 .tpfil{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .tpchip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--tc,var(--line));background:transparent;color:var(--tc,var(--text));font:inherit;font-size:.85rem;cursor:pointer}
 .tpchip.on{background:color-mix(in srgb,var(--tc,var(--glow)) 22%,transparent);font-weight:700}
@@ -104,3 +104,43 @@ body.asc-d1 #sysLine,body.asc-d1 #hrTog,body.asc-d1 #dayxp,body.asc-d1 #dayPill,
 .tptest{font-family:var(--f-mono);font-size:.66rem;color:#c98bff;border:1px dashed #c98bff;border-radius:3px;padding:0 5px}
 .tpind{margin:0 0 8px;line-height:1.45;border-left:3px solid #c98bff;padding-left:8px}
 .tpvault .ghost{min-height:44px;padding:0 18px}
+/* Escada v2.0 (tools/escada.js): raridades com cor, próximo andar, chama da semana, 1º real */
+.tpm.t-e{box-shadow:0 0 12px -7px #c38bff}
+.ldtier{display:grid;gap:8px;margin-top:6px}
+.ldth{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid color-mix(in srgb,var(--tc) 50%,var(--line));padding:6px 0 4px}
+.ldtn{font-weight:800;letter-spacing:.08em;color:var(--tc);font-size:.82rem}
+.ldfloor{border:1px solid color-mix(in srgb,var(--tc,var(--glow)) 60%,var(--line));border-radius:12px;padding:10px 12px;display:grid;gap:6px;background:color-mix(in srgb,var(--tc,var(--glow)) 8%,transparent)}
+.ldfloor .tpbar>i{background:var(--tc,var(--glow))}
+.ldfh{font-size:.72rem;letter-spacing:.12em;color:var(--tc,var(--glow));font-weight:800}
+.ldft{font-weight:700;line-height:1.35}
+.ldfr{line-height:1.4}
+.ldtrail{display:flex;flex-wrap:wrap;gap:6px}
+.ldflame{display:flex;align-items:center;gap:8px;font-size:.88rem;line-height:1.35;color:var(--muted)}
+.ldflame.on{color:var(--text,inherit)}
+.ldfi{font-size:1.2rem}
+.ld1r{border:1px solid color-mix(in srgb,#f5c542 55%,var(--line));border-radius:10px;padding:8px 10px;display:grid;gap:4px;margin:8px 0}
+.ld1rt{font-weight:700;color:#f5c542}
+.ld1rb,.tpjat,.mccopy,.mcday{min-height:44px;width:100%;margin:4px 0}
+.tpcod{margin-top:6px}
+/* Mercador de Achados (tools/mercador.js) */
+.mcseal{display:block;font-size:.8rem;line-height:1.35;margin:4px 0 8px}
+.mcrules{margin:0 0 8px;padding-left:20px;display:grid;gap:4px;line-height:1.4}
+.mcq{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 8px;display:grid;gap:6px}
+.mcq legend{padding:0 4px;font-weight:600;line-height:1.35}
+.mcq .row{display:flex;gap:8px;flex-wrap:wrap}
+.mcopt{min-height:44px;min-width:72px}
+.mcopt.on{border-color:var(--glow);color:var(--glow)}
+.mcwhy{margin:0;line-height:1.4}
+.mcwhy.ok{color:var(--good)}
+.mclista{display:grid;gap:6px;margin-bottom:6px}
+.mcitem{display:flex;align-items:center;gap:6px}
+.mcpick{flex:1;min-height:44px;text-align:left;white-space:normal;line-height:1.3}
+.mcitem.on .mcpick{border-color:var(--glow);color:var(--glow)}
+.mcver{min-width:44px;justify-content:center}
+.mcpost{margin:0 0 6px;padding:10px;border:1px dashed var(--line);border-radius:8px;line-height:1.45;user-select:text;-webkit-user-select:text}
+.mcdots{display:flex;gap:6px;margin:6px 0 2px}
+.mcdots span{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.mcdots span.on{background:var(--tc,var(--glow));border-color:var(--tc,var(--glow))}
+.mcdots .tpbar{flex:1}
+.mcnext{min-height:44px;width:100%;margin:6px 0}
+.mcnext[aria-disabled="true"],.mcday[aria-disabled="true"],.tpbtn[aria-disabled="true"]{opacity:.6}

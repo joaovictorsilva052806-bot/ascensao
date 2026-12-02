@@ -212,7 +212,7 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('idade.js')+R('renda.js')+'\nlet sav
 rep('</style></head>',R('tasks.css')+'</style></head>')
 rep('</style></head>',R('provas.css')+'</style></head>')
 # Provas Lendárias 14+ (tools/provas.*, versão 1.2): 15 provas de desenho, estudo e corpo, Ouro 1x; só adiciona prog.pv
-rep('\nlet saveTimer=null, SYNC="";','\n'+R('tasks.js')+R('provas.js')+'\nlet saveTimer=null, SYNC="";')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('tasks.js')+R('escada.js')+R('mercador.js')+R('provas.js')+'\nlet saveTimer=null, SYNC="";')
 # Lendárias: foco e lugar na tela preservados quando a aba se redesenha (tools/tpfoco.js): só tela
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('tpfoco.js')+'\nlet saveTimer=null, SYNC="";')
 # código curto da Guilda: "Entrar numa Guilda" com 8 letras, sem mandar o código para a planilha (tools/codigo.*)
