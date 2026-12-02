@@ -7560,8 +7560,12 @@ function hrApplyBg(sec){const h=hrSt();const lv=hrLv();let b=HR_BG.find(x=>x[0]=
 function hrMotto(){const h1=$("titleName");if(!h1)return;let m=$("heroMotto");const t=hrSt().motto.trim();
   if(!m){m=hrEl("div","hrmotto");m.id="heroMotto";const after=$("bxTitle")||$("secTitle")||h1;after.after(m);}m.hidden=!t;m.textContent=t?"“"+t+"”":"";}
 function hrPose(){const w=$("heroAv");if(!w)return;const av=w.querySelector(".hav");if(!av)return;
-  const old=w.querySelector(".hrsay");if(old)old.remove();const s=hrEl("span","hrsay",HR_POSE[Math.floor(Math.random()*HR_POSE.length)]);s.setAttribute("aria-hidden","true");w.append(s);
-  av.classList.remove("hrhop");void av.offsetWidth;av.classList.add("hrhop");try{haptic([12,40,12]);}catch(e){}setTimeout(()=>{s.remove();av.classList.remove("hrhop");},1400);}
+  /* o avatar fica no topo do cartão e o botão no fim da ficha: sem rolar, a pose acontecia fora da tela e parecia que o botão não fazia nada */
+  const r=w.getBoundingClientRect(),top=(document.querySelector(".hudtop")||{}).offsetHeight||60;
+  if(r.top<top||r.bottom>innerHeight-90){let rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+    w.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"});setTimeout(()=>hrPoseGo(w,av),rm?0:450);}else hrPoseGo(w,av);}
+function hrPoseGo(w,av){const old=w.querySelector(".hrsay");if(old)old.remove();const s=hrEl("span","hrsay",HR_POSE[Math.floor(Math.random()*HR_POSE.length)]);s.setAttribute("aria-hidden","true");w.append(s);
+  av.classList.remove("hrhop");void av.offsetWidth;av.classList.add("hrhop");try{haptic([12,40,12]);}catch(e){}clearTimeout(hrPoseGo.t);hrPoseGo.t=setTimeout(()=>{s.remove();av.classList.remove("hrhop");},1400);}
 // --- a ficha ---
 function hrBody(box){box.textContent="";const lv=hrLv();let xp=0;try{xp=totalXP();}catch(e){}const need=Math.max(0,xpFor(lv+1)-xp);const nx=hrNext(lv);
   // 1. próximo nível
