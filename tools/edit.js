@@ -32,9 +32,12 @@ $("edDel").addEventListener("click",()=>{const b=$("edDel");if(!edCur)return;if(
   const q=(cfg.quests||[]).find(x=>x.id===edCur);cfg=Object.assign({},cfg,{quests:(cfg.quests||[]).filter(x=>x.id!==edCur)});if(q&&q.main)cfg.startDate=todayKey();
   edSave();save();edClose();render();toast("Tarefa apagada. Os pontos que ela deu continuam.");});
 // ---------- Ajuste automático: principal que ficou para trás 3 vezes em 5 dias ----------
-function adjFind(){if(!cfg||cfg.blank)return null;const sn=(prog.adj||{});const now=todayKey();
+// Carência (02/12): os mesmos DEBT_GRACE primeiros dias que nunca geram dívida também não contam como "ficou para trás"
+// (antes, no 4º dia o jogador novo já via o cartão cobrando os dias do onboarding).
+function adjGrace(){if(!cfg||!/^\d{4}-\d{2}-\d{2}$/.test(cfg.startDate||""))return "";const [y,m,d]=cfg.startDate.split("-").map(Number);return dkey(new Date(y,m-1,d+(typeof DEBT_GRACE==="number"?DEBT_GRACE:0)));}
+function adjFind(){if(!cfg||cfg.blank)return null;const sn=(prog.adj||{});const now=todayKey();const g0=adjGrace();
   for(const q of (cfg.quests||[]).filter(q=>q.main&&q.id!=="s_fech")){if(sn[q.id]&&sn[q.id]>now)continue;let elig=0,miss=0;
-    for(let i=1;i<=7&&elig<5;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);if(cfg.startDate&&k<cfg.startDate)break;const dow=(d.getDay()+6)%7;
+    for(let i=1;i<=7&&elig<5;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);if(cfg.startDate&&k<cfg.startDate)break;if(g0&&k<g0)break;const dow=(d.getDay()+6)%7;
       if(q.days&&!q.days.includes(dow))continue;if(isRest(k))continue;elig++;if(!(prog.log[k]||[]).some(e=>e.q===q.id))miss++;}
     if(elig>=3&&miss>=3)return {q,miss,elig};}return null;}
 let adjQ=null;
