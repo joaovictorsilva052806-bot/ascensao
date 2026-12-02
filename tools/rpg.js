@@ -50,7 +50,18 @@ function statXP(){const st={foco:0,vendas:0,mente:0,corpo:0};for(const e of entr
   const c=rpgState().cls;if(c&&c.stat&&st[c.stat]!=null)st[c.stat]=Math.round(st[c.stat]*AFF);return st;}
 function coinsEarned(){let s=0;for(const e of entries())s+=Math.max(0,(e.xp||0)+(e.bonus||0));return Math.floor(s/10);}
 function rpgTip(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return TIPS[n%TIPS.length];}
-let sysQ=[];function sysPop(tag,title,text,cb,lbl){sysQ.push([tag,title,text,cb,lbl]);if(sysQ.length===1)sysNext();}
+// Avisos de evolução (ATRIBUTO, HABILIDADE) que chegam juntos viram UMA janela com a lista, não 2 a 3 "Aceitar" seguidos
+// (revisão 02/12 13h23: no dia de subir de nível vinham LEVEL UP + HABILIDADE + ATRIBUTO). Junta no último da fila se ele
+// ainda não abriu, ou se abriu há menos de 1,5 s (ninguém leu ainda). Máximo de 4 avisos por janela.
+const SYS_FAM=/^(ATRIBUTO|HABILIDADE DESBLOQUEADA)$/;
+let sysQ=[];function sysPop(tag,title,text,cb,lbl){
+  if(SYS_FAM.test(tag)&&!cb&&!lbl&&sysQ.length){const q=sysQ[sysQ.length-1];const shown=sysQ.length===1&&sysShown&&sysShown.isConnected;
+    if(SYS_FAM.test(q[0])&&!q[3]&&!q[4]&&(q[5]||[]).length<3&&(!shown||Date.now()-(sysShown._at||0)<1500)){
+      (q[5]=q[5]||[]).push([tag,title,text]);if(shown)sysExtra(sysShown,[tag,title,text]);return;}}
+  sysQ.push([tag,title,text,cb,lbl]);if(sysQ.length===1)sysNext();}
+function sysExtra(m,x){const c=m.querySelector(".card"),b=c&&c.querySelector("button.go");if(!b)return;const d=document.createElement("div");d.className="sysx";
+  const t=document.createElement("div");t.className="tag";t.textContent=x[0];const h=document.createElement("strong");h.textContent=x[1];const p=document.createElement("p");p.className="sm";p.textContent=x[2];p.id="sysP"+(sysNext._n=(sysNext._n||0)+1);
+  d.append(t,h,p);c.insertBefore(d,b);m.setAttribute("aria-describedby",(m.getAttribute("aria-describedby")||"")+" "+p.id);}
 let sysShown=null;function sysNext(){if(!sysQ.length||(sysShown&&sysShown.isConnected))return;
   // uma janela por vez: espera o criador de avatar fechar (ele abre sozinho no 1º acesso)
   // e a galeria de classes: aviso que chega com ela aberta (marco, atributo) espera ela fechar, nunca abre por cima (revisão 02/12)
@@ -60,7 +71,7 @@ let sysShown=null;function sysNext(){if(!sysQ.length||(sysShown&&sysShown.isConn
   const lu=document.getElementById("levelup");if(lu&&!lu.hidden){lu.hidden=true;sysNext._lu=1;}
   const [tag,title,text,cb,lbl]=sysQ[0];const m=document.createElement("div");m.className="sysmodal";m.setAttribute("role","dialog");sysShown=m;
   const c=document.createElement("div");c.className="card";const a=document.createElement("div");a.className="tag";a.textContent="[ SISTEMA ] "+tag;const h=document.createElement("h3");h.textContent=title;const p=document.createElement("p");p.className="sm";p.textContent=text;p.id="sysP"+(sysNext._n=(sysNext._n||0)+1);m.setAttribute("aria-describedby",p.id);
-  const b=document.createElement("button");b.className="go";b.type="button";b.textContent=lbl||"Aceitar";b.addEventListener("click",()=>{if(!m.isConnected)return;m.remove();sysQ.shift();if(cb)try{cb();}catch(e){}if(sysQ.length)sysNext();else{if(sysNext._lu){sysNext._lu=0;const l=document.getElementById("levelup");if(l)l.hidden=false;}setTimeout(render,50);}});c.append(a,h,p,b);m.append(c);
+  const b=document.createElement("button");b.className="go";b.type="button";b.textContent=lbl||"Aceitar";b.addEventListener("click",()=>{if(!m.isConnected)return;m.remove();sysQ.shift();if(cb)try{cb();}catch(e){}if(sysQ.length)sysNext();else{if(sysNext._lu){sysNext._lu=0;const l=document.getElementById("levelup");if(l)l.hidden=false;}setTimeout(render,50);}});c.append(a,h,p,b);m.append(c);m._at=Date.now();for(const x of (sysQ[0][5]||[]))sysExtra(m,x);
   // Esc faz o mesmo que o botão (é a única saída da janela); o foco já está dentro dela (tools/dialogo.js)
   m.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.repeat){e.preventDefault();e.stopPropagation();b.click();}});
   document.body.append(m);try{const ua=navigator.userActivation;if(navigator.vibrate&&(!ua||ua.hasBeenActive))navigator.vibrate([10,30,10]);}catch(e){}}
