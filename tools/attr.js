@@ -100,6 +100,9 @@ function atBonus(q,e){const k=atCls();if(!k||!e)return 0;const as=atOf(q,q&&q.st
     if(now&&now!==had&&!now.cb){const b=atBonus(q,now);if(b>0){now.cb=b;now.bonus=(now.bonus||0)+b;s.pb[tk]=(s.pb[tk]||0)+b;}}
     for(const k in s.pb)if(k<tk)delete s.pb[k];save();if(now&&now.cb&&now!==had)setTimeout(()=>{try{const k=atCls();toast("⚔️ Classe: +"+now.cb+" XP"+(k&&AT_PAS[k.pas]?" ("+AT_PAS[k.pas][0]+")":""));}catch(e){}},900);
     atCheckUp();}catch(e){}};}
+// XP que entra fora das quests (check-in, masmorra, relâmpago...) também sobe atributo: avisa na hora, junto da ação,
+// e não na próxima abertura do app, antes do check-in do dia seguinte (revisão 02/12).
+{const _ax=addXP;addXP=function(){const r=_ax.apply(this,arguments);try{setTimeout(atCheckUp,0);}catch(e){}return r;};}
 // --- aviso quando um atributo sobe de nível ---
 function atCheckUp(){const s=atSt();const l=atLevels();if(!Object.keys(s.seen).length){s.seen=l;save();return;}let ch=false;
   for(const a of AT_IDS){if(l[a]>(s.seen[a]||1)){const x=AT_BY[a];try{if(ascQuietD1())toast(x[1]+" "+x[2]+" nível "+l[a]);else sysPop("ATRIBUTO",x[1]+" "+x[2]+" nível "+l[a],"Você treinou "+x[2]+" ("+x[4]+"). Continue que o radar cresce.");}catch(e){}s.seen[a]=l[a];ch=true;}}if(ch)save();}

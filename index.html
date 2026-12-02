@@ -2548,6 +2548,9 @@ function earnedXP(){return entries().reduce((s,e)=>s+(e.xp||0)+(e.bonus||0),0);}
 // Punição leve e recuperável: cada quest principal não feita (nem no mínimo) num dia passado = -10 XP.
 // Redenção: fazer todas as principais no dia seguinte perdoa a dívida do dia anterior.
 const PEN=10, DEBT_DAYS=3, DEBT_GRACE=3; // carência: os 3 primeiros dias de jogo nunca geram dívida
+// CHAVE (decisão do JV, issue #22, 02/12/2026): true = dia sem abrir o app (nenhum registro no log, nem check-in) não gera Dívida.
+// false = regra atual: toda principal não feita nos últimos DEBT_DAYS dias cobra −PEN XP. Só cálculo de tela: nada salvo muda nos dois casos.
+const DEBT_IDLE=false;
 function mainsFor(dt){const dow=(dt.getDay()+6)%7;return ((cfg&&cfg.quests)||[]).filter(q=>q.main&&!q.once&&(!q.days||q.days.includes(dow)));}
 function onceDoneBefore(q,tk){if(!q.once)return false;for(const k in prog.log){if(k!==tk&&(prog.log[k]||[]).some(e=>e.q===q.id))return true;}return false;}
 function visibleToday(q,dow,tk){return (!q.days||q.days.includes(dow))&&!onceDoneBefore(q,tk);}
@@ -2557,7 +2560,7 @@ function penalties(){
   const [y,m,d]=cfg.startDate.split("-").map(Number);const dt=new Date(y,m-1,d+DEBT_GRACE);const tk=todayKey();
   // Punição leve: só os últimos DEBT_DAYS dias contam. Quem some uma semana volta sem o XP zerado.
   const lim=new Date();lim.setHours(0,0,0,0);lim.setDate(lim.getDate()-DEBT_DAYS);if(dt<lim)dt.setTime(lim.getTime());
-  while(dkey(dt)<tk){const k=dkey(dt);const done=prog.log[k]||[];if(isRest(k)){dt.setDate(dt.getDate()+1);continue;}
+  while(dkey(dt)<tk){const k=dkey(dt);const done=prog.log[k]||[];if(isRest(k)||(DEBT_IDLE&&!done.length)){dt.setDate(dt.getDate()+1);continue;}
     const missed=mainsFor(dt).filter(q=>!done.some(e=>e.q===q.id));
     if(missed.length){const nx=new Date(dt);nx.setDate(nx.getDate()+1);
       out.push({date:k,amount:missed.length*PEN,missed:missed.map(q=>q.title),forgiven:allMainsDone(nx),redeemable:dkey(nx)===tk});}
@@ -3570,9 +3573,12 @@ $("edDel").addEventListener("click",()=>{const b=$("edDel");if(!edCur)return;if(
   const q=(cfg.quests||[]).find(x=>x.id===edCur);cfg=Object.assign({},cfg,{quests:(cfg.quests||[]).filter(x=>x.id!==edCur)});if(q&&q.main)cfg.startDate=todayKey();
   edSave();save();edClose();render();toast("Tarefa apagada. Os pontos que ela deu continuam.");});
 // ---------- Ajuste automático: principal que ficou para trás 3 vezes em 5 dias ----------
-function adjFind(){if(!cfg||cfg.blank)return null;const sn=(prog.adj||{});const now=todayKey();
+// Carência (02/12): os mesmos DEBT_GRACE primeiros dias que nunca geram dívida também não contam como "ficou para trás"
+// (antes, no 4º dia o jogador novo já via o cartão cobrando os dias do onboarding).
+function adjGrace(){if(!cfg||!/^\d{4}-\d{2}-\d{2}$/.test(cfg.startDate||""))return "";const [y,m,d]=cfg.startDate.split("-").map(Number);return dkey(new Date(y,m-1,d+(typeof DEBT_GRACE==="number"?DEBT_GRACE:0)));}
+function adjFind(){if(!cfg||cfg.blank)return null;const sn=(prog.adj||{});const now=todayKey();const g0=adjGrace();
   for(const q of (cfg.quests||[]).filter(q=>q.main&&q.id!=="s_fech")){if(sn[q.id]&&sn[q.id]>now)continue;let elig=0,miss=0;
-    for(let i=1;i<=7&&elig<5;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);if(cfg.startDate&&k<cfg.startDate)break;const dow=(d.getDay()+6)%7;
+    for(let i=1;i<=7&&elig<5;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);if(cfg.startDate&&k<cfg.startDate)break;if(g0&&k<g0)break;const dow=(d.getDay()+6)%7;
       if(q.days&&!q.days.includes(dow))continue;if(isRest(k))continue;elig++;if(!(prog.log[k]||[]).some(e=>e.q===q.id))miss++;}
     if(elig>=3&&miss>=3)return {q,miss,elig};}return null;}
 let adjQ=null;
@@ -3640,7 +3646,8 @@ function rpgTip(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYea
 let sysQ=[];function sysPop(tag,title,text,cb,lbl){sysQ.push([tag,title,text,cb,lbl]);if(sysQ.length===1)sysNext();}
 let sysShown=null;function sysNext(){if(!sysQ.length||(sysShown&&sysShown.isConnected))return;
   // uma janela por vez: espera o criador de avatar fechar (ele abre sozinho no 1º acesso)
-  if(document.querySelector(".avmk")||(()=>{const r=document.getElementById("fzRef");return r&&!r.hidden&&r.getClientRects().length;})()){clearTimeout(sysNext._t);sysNext._t=setTimeout(sysNext,1000);return;}// uma janela por vez também com o LEVEL UP: a mensagem do Sistema (a causa: "Tempo cumprido", "Masmorra vencida")
+  // e a galeria de classes: aviso que chega com ela aberta (marco, atributo) espera ela fechar, nunca abre por cima (revisão 02/12)
+  if(document.querySelector(".avmk")||(()=>{const g=document.getElementById("clsModal");return g&&!g.hidden&&g.getClientRects().length;})()||(()=>{const r=document.getElementById("fzRef");return r&&!r.hidden&&r.getClientRects().length;})()){clearTimeout(sysNext._t);sysNext._t=setTimeout(sysNext,1000);return;}// uma janela por vez também com o LEVEL UP: a mensagem do Sistema (a causa: "Tempo cumprido", "Masmorra vencida")
   // vem primeiro e o LEVEL UP (a comemoração) volta logo depois. Antes as duas abriam uma por cima da outra (2 "Continuar")
   // e a do Sistema roubava o toque do Continuar do LEVEL UP.
   const lu=document.getElementById("levelup");if(lu&&!lu.hidden){lu.hidden=true;sysNext._lu=1;}
@@ -6375,6 +6382,9 @@ function atBonus(q,e){const k=atCls();if(!k||!e)return 0;const as=atOf(q,q&&q.st
     if(now&&now!==had&&!now.cb){const b=atBonus(q,now);if(b>0){now.cb=b;now.bonus=(now.bonus||0)+b;s.pb[tk]=(s.pb[tk]||0)+b;}}
     for(const k in s.pb)if(k<tk)delete s.pb[k];save();if(now&&now.cb&&now!==had)setTimeout(()=>{try{const k=atCls();toast("⚔️ Classe: +"+now.cb+" XP"+(k&&AT_PAS[k.pas]?" ("+AT_PAS[k.pas][0]+")":""));}catch(e){}},900);
     atCheckUp();}catch(e){}};}
+// XP que entra fora das quests (check-in, masmorra, relâmpago...) também sobe atributo: avisa na hora, junto da ação,
+// e não na próxima abertura do app, antes do check-in do dia seguinte (revisão 02/12).
+{const _ax=addXP;addXP=function(){const r=_ax.apply(this,arguments);try{setTimeout(atCheckUp,0);}catch(e){}return r;};}
 // --- aviso quando um atributo sobe de nível ---
 function atCheckUp(){const s=atSt();const l=atLevels();if(!Object.keys(s.seen).length){s.seen=l;save();return;}let ch=false;
   for(const a of AT_IDS){if(l[a]>(s.seen[a]||1)){const x=AT_BY[a];try{if(ascQuietD1())toast(x[1]+" "+x[2]+" nível "+l[a]);else sysPop("ATRIBUTO",x[1]+" "+x[2]+" nível "+l[a],"Você treinou "+x[2]+" ("+x[4]+"). Continue que o radar cresce.");}catch(e){}s.seen[a]=l[a];ch=true;}}if(ch)save();}
@@ -6752,10 +6762,13 @@ function smBar(){const qs=$("quests");if(!qs||!cfg||cfg.blank)return;const sec=q
 {const _r=render;render=function(){_r.apply(this,arguments);try{smBar();}catch(e){}};}
 // ---- abre sozinho ao abrir o app (no máx. a cada 3 h, nunca por cima de outra tela) ----
 // em navegador automatizado (testes) não abre sozinho, para não cobrir a tela dos outros testes; o teste do Sistema liga com asc-sm-qa
+function smCiPend(){if(typeof dailyCheckin!=="function")return false;const tk=todayKey();return dailyCheckin.shown!==tk&&!(prog.log[tk]||[]).some(e=>String(e.q).startsWith("checkin:"));}
 function smAutoOk(){try{return !navigator.webdriver||localStorage.getItem("asc-sm-qa")==="1";}catch(e){return true;}}
 function smAuto(n){n=n||0;try{if(!cfg||cfg.blank||smSt().off||!smAutoOk())return;let last=0;try{last=+localStorage.getItem("asc-sm-last")||0;}catch(e){}if(Date.now()-last<SM_GAP)return;
   const busy=($("onb")&&!$("onb").hidden)||[...document.querySelectorAll(".sysmodal:not([hidden]),#clsModal:not([hidden]),.levelup:not([hidden])")].some(e=>e.getClientRects().length)||(typeof sysQ!=="undefined"&&sysQ.length)||($("msSheet")&&!$("msSheet").hidden)||($("zapSheet")&&!$("zapSheet").hidden)||document.body.classList.contains("inmission");
   if(busy){if(n<80)setTimeout(()=>smAuto(n+1),1500);return;}
+  // check-in primeiro: é a vitória de 1 toque do dia. Se ele ainda não saiu hoje, chama o check-in e a Missão espera a vez.
+  if(n<80&&smCiPend()){try{dailyCheckin();}catch(e){}setTimeout(()=>smAuto(n+1),1500);return;}
   if(!smCands().length&&smEnergy())return;try{localStorage.setItem("asc-sm-last",String(Date.now()));}catch(e){}smIdx=0;smShow();}catch(e){}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("smSheet")&&!$("smSheet").hidden)smClose();});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(smAuto,1200);});
@@ -6770,11 +6783,17 @@ function smMark(){const q=smNext();if(!q)return;const c=document.querySelector('
 // a PRÓXIMA nunca fica escondida (28/11 14h23): no dia 1 o Sistema escolhia "10 min na minha missão" (tarefa de qualquer hora),
 // mas ela morava em "Extras de hoje", fechado: a barra dizia ACEITAR e a lista não mostrava o cartão. Agora o cartão sobe para
 // o topo das tarefas de hoje (só na tela; nada é gravado). O contador do "Extras" acompanha e o grupo some se ficar vazio.
-function smLift(c){const d=c.parentElement;if(!d||d.tagName!=="DETAILS"||d.open)return;const box=$("quests");const g=box&&box.querySelector(":scope > .qgroup");
+// madrugada (02/12): com todas as principais trancadas, o "Extras de hoje" abre e sobe para o topo, e a PRÓXIMA ficava embaixo do
+// cabeçalho "Extras de hoje (N)" (rótulo errado e 55 px mais baixa; no iPhone SE encostava na barra de abas). Agora ela sai do grupo e
+// fica sozinha no topo da lista, acima dos extras. Só na tela; nada é gravado.
+function smLiftTop(c,d){const w=document.createElement("div");w.className="qgroup smtop";d.before(w);w.append(c);smExtraCount(d);}
+function smExtraCount(d){const n=d.querySelectorAll(":scope > .quest").length;const s=d.querySelector(":scope > summary");if(!n)d.remove();else if(s)s.textContent=s.textContent.replace(/\(\d+\)/,"("+n+")");}
+function smLift(c){const d=c.parentElement;if(!d||d.tagName!=="DETAILS")return;const box=$("quests");
+  if(d.open){if(box&&box.firstElementChild===d)smLiftTop(c,d);return;}
+  const g=box&&box.querySelector(":scope > .qgroup");
   if(!g){d.open=true;return;}
   // à noite o "Fechar o dia" liberado segue no topo (regra do slot); a PRÓXIMA vem logo abaixo dele
-  const f=g.querySelector(":scope > .quest");if(f&&/^(s_fech|q_fech)$/.test(f.dataset.q)&&!f.classList.contains("qtlock"))f.after(c);else g.prepend(c);const n=d.querySelectorAll(":scope > .quest").length;const s=d.querySelector(":scope > summary");
-  if(!n)d.remove();else if(s)s.textContent=s.textContent.replace(/\(\d+\)/,"("+n+")");}
+  const f=g.querySelector(":scope > .quest");if(f&&/^(s_fech|q_fech)$/.test(f.dataset.q)&&!f.classList.contains("qtlock"))f.after(c);else g.prepend(c);smExtraCount(d);}
 {const _r=render;render=function(){_r.apply(this,arguments);try{smMark();}catch(e){}};}
 setTimeout(()=>{try{smMark();}catch(e){}if(typeof sysLine!=="function")return;const _sl=sysLine;sysLine=function(){const t=_sl.apply(this,arguments);try{const q=smNext();if(!q)return t;const nm=smName(q);
   // a barra [ SISTEMA ] logo abaixo já diz "Próxima: <nome>": a ficha não repete a frase (menos leitura, a tarefa sobe na tela)

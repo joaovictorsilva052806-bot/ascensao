@@ -130,10 +130,13 @@ function smBar(){const qs=$("quests");if(!qs||!cfg||cfg.blank)return;const sec=q
 {const _r=render;render=function(){_r.apply(this,arguments);try{smBar();}catch(e){}};}
 // ---- abre sozinho ao abrir o app (no máx. a cada 3 h, nunca por cima de outra tela) ----
 // em navegador automatizado (testes) não abre sozinho, para não cobrir a tela dos outros testes; o teste do Sistema liga com asc-sm-qa
+function smCiPend(){if(typeof dailyCheckin!=="function")return false;const tk=todayKey();return dailyCheckin.shown!==tk&&!(prog.log[tk]||[]).some(e=>String(e.q).startsWith("checkin:"));}
 function smAutoOk(){try{return !navigator.webdriver||localStorage.getItem("asc-sm-qa")==="1";}catch(e){return true;}}
 function smAuto(n){n=n||0;try{if(!cfg||cfg.blank||smSt().off||!smAutoOk())return;let last=0;try{last=+localStorage.getItem("asc-sm-last")||0;}catch(e){}if(Date.now()-last<SM_GAP)return;
   const busy=($("onb")&&!$("onb").hidden)||[...document.querySelectorAll(".sysmodal:not([hidden]),#clsModal:not([hidden]),.levelup:not([hidden])")].some(e=>e.getClientRects().length)||(typeof sysQ!=="undefined"&&sysQ.length)||($("msSheet")&&!$("msSheet").hidden)||($("zapSheet")&&!$("zapSheet").hidden)||document.body.classList.contains("inmission");
   if(busy){if(n<80)setTimeout(()=>smAuto(n+1),1500);return;}
+  // check-in primeiro: é a vitória de 1 toque do dia. Se ele ainda não saiu hoje, chama o check-in e a Missão espera a vez.
+  if(n<80&&smCiPend()){try{dailyCheckin();}catch(e){}setTimeout(()=>smAuto(n+1),1500);return;}
   if(!smCands().length&&smEnergy())return;try{localStorage.setItem("asc-sm-last",String(Date.now()));}catch(e){}smIdx=0;smShow();}catch(e){}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("smSheet")&&!$("smSheet").hidden)smClose();});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(smAuto,1200);});
@@ -148,11 +151,17 @@ function smMark(){const q=smNext();if(!q)return;const c=document.querySelector('
 // a PRÓXIMA nunca fica escondida (28/11 14h23): no dia 1 o Sistema escolhia "10 min na minha missão" (tarefa de qualquer hora),
 // mas ela morava em "Extras de hoje", fechado: a barra dizia ACEITAR e a lista não mostrava o cartão. Agora o cartão sobe para
 // o topo das tarefas de hoje (só na tela; nada é gravado). O contador do "Extras" acompanha e o grupo some se ficar vazio.
-function smLift(c){const d=c.parentElement;if(!d||d.tagName!=="DETAILS"||d.open)return;const box=$("quests");const g=box&&box.querySelector(":scope > .qgroup");
+// madrugada (02/12): com todas as principais trancadas, o "Extras de hoje" abre e sobe para o topo, e a PRÓXIMA ficava embaixo do
+// cabeçalho "Extras de hoje (N)" (rótulo errado e 55 px mais baixa; no iPhone SE encostava na barra de abas). Agora ela sai do grupo e
+// fica sozinha no topo da lista, acima dos extras. Só na tela; nada é gravado.
+function smLiftTop(c,d){const w=document.createElement("div");w.className="qgroup smtop";d.before(w);w.append(c);smExtraCount(d);}
+function smExtraCount(d){const n=d.querySelectorAll(":scope > .quest").length;const s=d.querySelector(":scope > summary");if(!n)d.remove();else if(s)s.textContent=s.textContent.replace(/\(\d+\)/,"("+n+")");}
+function smLift(c){const d=c.parentElement;if(!d||d.tagName!=="DETAILS")return;const box=$("quests");
+  if(d.open){if(box&&box.firstElementChild===d)smLiftTop(c,d);return;}
+  const g=box&&box.querySelector(":scope > .qgroup");
   if(!g){d.open=true;return;}
   // à noite o "Fechar o dia" liberado segue no topo (regra do slot); a PRÓXIMA vem logo abaixo dele
-  const f=g.querySelector(":scope > .quest");if(f&&/^(s_fech|q_fech)$/.test(f.dataset.q)&&!f.classList.contains("qtlock"))f.after(c);else g.prepend(c);const n=d.querySelectorAll(":scope > .quest").length;const s=d.querySelector(":scope > summary");
-  if(!n)d.remove();else if(s)s.textContent=s.textContent.replace(/\(\d+\)/,"("+n+")");}
+  const f=g.querySelector(":scope > .quest");if(f&&/^(s_fech|q_fech)$/.test(f.dataset.q)&&!f.classList.contains("qtlock"))f.after(c);else g.prepend(c);smExtraCount(d);}
 {const _r=render;render=function(){_r.apply(this,arguments);try{smMark();}catch(e){}};}
 setTimeout(()=>{try{smMark();}catch(e){}if(typeof sysLine!=="function")return;const _sl=sysLine;sysLine=function(){const t=_sl.apply(this,arguments);try{const q=smNext();if(!q)return t;const nm=smName(q);
   // a barra [ SISTEMA ] logo abaixo já diz "Próxima: <nome>": a ficha não repete a frase (menos leitura, a tarefa sobe na tela)
