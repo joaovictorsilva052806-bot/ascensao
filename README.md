@@ -116,6 +116,10 @@ Grava só `prog.ouro` (inteiro), `prog.ouroX` (com `mig`) e `prog.f30`. Teste: `
 
 Teste: `node qa/cm.test.js`.
 
+## Backup automático
+
+`tools/autobk.js` e `tools/autobk.css` (entram nos dois geradores): o jogador não precisa fazer nada. Na 1ª abertura de cada dia sai uma cópia do progresso neste aparelho (guarda as 3 últimas) e, no app do criador, uma cópia logo antes de a planilha substituir o progresso local. Pede ao navegador para não apagar os dados (`navigator.storage.persist`). Em Mais > Backup do progresso: status, "↩ Voltar para uma cópia" (passa pelo `restoreBackup`, que confirma e guarda o atual em `-prebackup`), "💾 Salvar arquivo" (.json; no celular abre o compartilhar para salvar em Arquivos/Drive) e "📂 Abrir arquivo". As cópias ficam em `asc-u-autobk`/`ascensao-autobk`, fora do `prog`: não sobem para a planilha e somem no "Apagar tudo". Não há código de restauração: precisaria de servidor guardando o progresso de cada um. Teste: `node qa/backup-auto.test.js`.
+
 ## Reinstalação do app pessoal
 
 Na 1ª ligação da planilha num aparelho (link `#s=` ou colar o endereço), a planilha vence e o progresso local vira backup em `ascensao-prog-prelink`. Teste: `node qa/religar.test.js`.
