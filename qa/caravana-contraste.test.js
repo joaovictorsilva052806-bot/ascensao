@@ -1,37 +1,52 @@
-// Vitrine Caravana (/achados/perfumes/): todo texto passa no contraste WCAG AA nos dois temas e todo toque tem 44px.
-// Antes de 01/12 16h23 ela nasceu com as cores velhas da /achados/ (o conserto do #276 não chegou nela): no tema claro
-// a marca "Caravana · perfume árabe" ficava em 2,96:1 e o selo verde de avaliações em 3,91:1; os filtros
-// (Tudo/Unissex/Feminino/Masculino) tinham 37px de altura e o "← Ver os outros achados" só 20px.
+// Caravana (/achados/perfumes/ e /achados/perfumes/presente/): desde o #302 (02/12) a vitrine mora em
+// caravanaperfumes.github.io e estes endereços só redirecionam. O teste antigo (contraste da vitrine, #294) media
+// uma página que não existe mais e ficou vermelho na main. Agora confere o que importa no endereço velho:
+// 1) leva para o endereço novo certo (com JS e, sem JS, pelo meta refresh), mantendo o #âncora;
+// 2) sem loop (chega e para no host novo) e sem erro de console;
+// 3) quem fica parado na página (JS desligado, leitor de tela) lê o aviso e o link com contraste AA, sem rolagem lateral.
+// Rede externa é simulada (page.route), então roda offline.
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/caravana-contraste.test.js
-const {chromium}=require('playwright');const U=(process.env.QA_URL||'http://localhost:8000')+'/achados/perfumes/';
+const {chromium}=require('playwright');const B=(process.env.QA_URL||'http://localhost:8000')+'/achados/perfumes/';
+const NOVO='https://caravanaperfumes.github.io/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
+const CASOS=[{nome:'vitrine',de:B,para:NOVO},{nome:'presente',de:B+'presente/',para:NOVO+'presente/'}];
 (async()=>{const b=await chromium.launch();
-for(const scheme of ['light','dark'])for(const vp of [{width:390,height:844},{width:1280,height:800}]){
-  const nome=scheme+' '+vp.width;
-  const c=await b.newContext({viewport:vp,colorScheme:scheme});const p=await c.newPage();const errs=[];
-  p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/ERR_TUNNEL|ERR_PROXY|Failed to load resource/.test(m.text()))errs.push(m.text());});
-  const r=await p.goto(U);ok(nome+': abre',r&&r.status()===200);await p.waitForTimeout(800);
-  // mostra o aviso de Black Friday também (fica escondido fora da data)
-  await p.evaluate(()=>{const e=document.getElementById('bf');if(e)e.hidden=false;});
-  const res=await p.evaluate(()=>{
-    const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return null;const [r,g,b]=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return {L:.2126*r+.7152*g+.0722*b,a:m[3]===undefined?1:+m[3]};};
-    // fundo: o primeiro ancestral com cor sólida; gradiente conta pela cor mais clara E pela mais escura (pior caso)
-    const bgOf=e=>{while(e){const s=getComputedStyle(e);if(s.backgroundImage&&s.backgroundImage!=='none'){const cs=(s.backgroundImage.match(/#[0-9a-f]{3,6}|rgba?\([^)]+\)/gi)||[]);
-        return cs.map(x=>{if(x[0]==='#'){const h=x.length===4?x.slice(1).split('').map(y=>y+y).join(''):x.slice(1);return lum('rgb('+[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)).join(',')+')').L;}return lum(x).L;});}
-      const l=lum(s.backgroundColor);if(l&&l.a>0.9)return [l.L];e=e.parentElement;}return [1];};
-    const bad=[];let n=0;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let t;const seen=new Set();
-    while(t=w.nextNode()){if(!t.textContent.trim())continue;const e=t.parentElement;if(seen.has(e)||!e.getClientRects().length)continue;seen.add(e);
-      const s=getComputedStyle(e);if(s.visibility==='hidden'||+s.opacity<0.5)continue;const f=lum(s.color);if(!f||f.a<0.8)continue;n++;
-      const big=parseFloat(s.fontSize)>=18.66||(parseFloat(s.fontSize)>=14&&+s.fontWeight>=700);
-      for(const bg of bgOf(e)){const hi=Math.max(f.L,bg),lo=Math.min(f.L,bg),cr=(hi+.05)/(lo+.05);
-        if(cr<(big?3:4.5)){bad.push((e.className||e.tagName)+' "'+t.textContent.trim().slice(0,24)+'" '+cr.toFixed(2));break;}}}
-    return {n,bad:[...new Set(bad)].slice(0,8)};});
-  ok(nome+': mediu texto da vitrine',res.n>20,res.n);
-  ok(nome+': todo texto com contraste AA',!res.bad.length,res.bad.join(' | '));
-  const peq=await p.evaluate(()=>[...document.querySelectorAll('a,button,[role=button],summary,input,select')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden')
-    .map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.height<44||r.width<44).map(([e,r])=>(e.textContent||e.tagName).trim().slice(0,20)+' '+Math.round(r.width)+'x'+Math.round(r.height)));
-  ok(nome+': todo toque com 44px',!peq.length,peq.join(' | '));
-  ok(nome+': sem rolagem lateral',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  ok(nome+': sem erro de console',!errs.length,errs.join(' | '));
-  await c.close();}
+for(const k of CASOS){
+  // 1) com JS: chega no endereço novo, com a âncora, sem loop
+  {const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();const errs=[];const idas=[];
+   p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text());});
+   await c.route('https://caravanaperfumes.github.io/**',r=>{idas.push(r.request().url());r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>novo</title><p>ok</p>'});});
+   const r=await p.goto(k.de+'#khamrah');ok(k.nome+': endereço velho responde 200',r&&r.status()===200);
+   await p.waitForURL(u=>u.toString().startsWith(NOVO),{timeout:8000}).catch(()=>{});await p.waitForTimeout(1500);
+   ok(k.nome+': chega no endereço novo certo',p.url().split('#')[0]===k.para,p.url());
+   ok(k.nome+': mantém o #âncora',p.url().endsWith('#khamrah'),p.url());
+   ok(k.nome+': sem loop (no máximo 2 pedidos ao host novo)',idas.length>=1&&idas.length<=2,idas.length+' pedidos');
+   ok(k.nome+': sem erro de console',!errs.length,errs.join(' | '));
+   await c.close();}
+  // 2) sem JS: o meta refresh leva sozinho
+  {const c=await b.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});const p=await c.newPage();
+   await c.route('https://caravanaperfumes.github.io/**',r=>r.fulfill({status:200,contentType:'text/html',body:'<p>ok</p>'}));
+   await p.goto(k.de);await p.waitForURL(u=>u.toString().startsWith(NOVO),{timeout:8000}).catch(()=>{});
+   ok(k.nome+': sem JS, o meta refresh leva ao endereço novo',p.url()===k.para,p.url());
+   await c.close();}
+  // 3) quem fica na página: aviso legível, link certo, contraste AA nos dois temas
+  for(const scheme of ['light','dark'])for(const vp of [{width:390,height:844},{width:1280,height:800}]){
+    const nome=k.nome+' '+scheme+' '+vp.width;
+    const c=await b.newContext({viewport:vp,colorScheme:scheme,javaScriptEnabled:false});const p=await c.newPage();
+    // tira só o meta refresh para a página ficar parada e ser medida
+    await c.route(k.de,async r=>{const res=await r.fetch();const t=(await res.text()).replace(/<meta http-equiv="refresh"[^>]*>/i,'');r.fulfill({response:res,body:t});});
+    await p.goto(k.de);
+    const res=await p.evaluate(()=>{
+      const lum=c=>{const m=c.match(/[\d.]+/g);const [r,g,b]=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b;};
+      const bgOf=e=>{while(e){const s=getComputedStyle(e);const m=s.backgroundColor.match(/[\d.]+/g);if(m&&(m[3]===undefined||+m[3]>0.9))return lum(s.backgroundColor);e=e.parentElement;}return 1;};
+      const bad=[];let n=0;for(const e of document.querySelectorAll('p,a')){if(!e.getClientRects().length)continue;n++;
+        const f=lum(getComputedStyle(e).color),bg=bgOf(e),cr=(Math.max(f,bg)+.05)/(Math.min(f,bg)+.05);if(cr<4.5)bad.push(e.tagName+' '+cr.toFixed(2));}
+      const a=document.querySelector('a');return {n,bad,href:a&&a.href,txt:document.body.innerText,lang:document.documentElement.lang,
+        canon:(document.querySelector('link[rel=canonical]')||{}).href,lateral:document.documentElement.scrollWidth>innerWidth};});
+    ok(nome+': aviso "mudou de endereço" visível',/mudou de endereço/i.test(res.txt),res.txt.slice(0,60));
+    ok(nome+': link e canonical apontam para o endereço novo',res.href===k.para&&res.canon===k.para,res.href+' / '+res.canon);
+    ok(nome+': texto e link com contraste AA',res.n>=2&&!res.bad.length,res.n+' · '+res.bad.join(' | '));
+    ok(nome+': lang pt-BR e sem rolagem lateral',res.lang==='pt-BR'&&!res.lateral);
+    await c.close();}
+}
 await b.close();console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log((R.length-f)+'/'+R.length);process.exit(f?1:0);})();
