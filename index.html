@@ -9163,16 +9163,18 @@ const AF_ITEMS={
  forja:[]};
 const AF_GROUPS=[["forja","⚒️ Forja"],["estudo","📚 Estudo"]];
 const AF_DICA_DAYS=3;
-let afCfg=null,afTry=0,afGot=0;const afSeen={};
+let afCfg=null,afTry=0,afGot=0,afBusy=0;const afSeen={};
 function afEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 const afTag=v=>String(v||"").trim().replace(/[^A-Za-z0-9_-]/g,"").slice(0,40);
 const afHttps=u=>{try{const x=new URL(String(u||""));return x.protocol==="https:"?x.href:"";}catch(e){return "";}};
 // afiliados.json: {"amazon":"tag-20","mercadolivre":"","apoio":"https://..."}; o arquivo manda, AFIL é o reserva
 function afClean(j){if(!j||typeof j!=="object"||Array.isArray(j))return null;return {amz:afTag(j.amazon),ml:afTag(j.mercadolivre),apoio:afHttps(j.apoio)};}
 function afUrl(){return (location.pathname.indexOf("/comecar/")>=0?"../":"")+"afiliados.json";}
-function afLoad(){if(afGot||afTry>1)return;afTry++;
+// afBusy: um pedido por vez. O render roda 2-4 vezes no load antes da resposta chegar; sem isso o arquivo era baixado 2x (e 4x com rede lenta).
+// afTry continua dando 1 nova tentativa só quando o pedido anterior FALHOU.
+function afLoad(){if(afGot||afBusy||afTry>1)return;afTry++;afBusy=1;
   if(!afCfg)try{afCfg=afClean(JSON.parse(localStorage.getItem(AF_CFG_KEY)||"null"));}catch(e){}
-  try{fetch(afUrl(),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{const c=afClean(j);if(!c)return;afGot=1;afCfg=c;try{localStorage.setItem(AF_CFG_KEY,JSON.stringify(j));}catch(e){}afRender();}).catch(()=>{});}catch(e){}}
+  try{fetch(afUrl(),{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{const c=afClean(j);if(!c)return;afGot=1;afCfg=c;try{localStorage.setItem(AF_CFG_KEY,JSON.stringify(j));}catch(e){}afBusy=0;afRender();}).catch(()=>{}).finally(()=>{afBusy=0;});}catch(e){afBusy=0;}}
 function afK(k){const c=afCfg||{};return afTag(c[k])||afTag(AFIL[k]);}
 function afApoio(){const c=afCfg||{};if(!c.apoio)return "";
   // na loja da Apple, doação/gorjeta fora do app é barrada (regras 3.1.1 e 3.2.2): no app nativo o apoio não aparece
