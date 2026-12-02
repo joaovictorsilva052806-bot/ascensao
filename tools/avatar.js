@@ -189,7 +189,7 @@ function avSvg(o,size){if(!o)return "";const sz=size||48,big=sz>=80,id="g"+Math.
   const hp=hk.map(k=>avHead(k,P));const has=f=>hp.some(x=>x[f]);
   const ik=o.it===1?"":o.it>=2?AV_ITEMS[o.it-2][1]:out[3];
   const hr=avHair(o.h),face=AV_FACEP[o.r||0],es=o.es||0;
-  let g='<defs><radialGradient id="'+id+'" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="'+C+'" stop-opacity=".42"/><stop offset="1" stop-color="#060a14"/></radialGradient><clipPath id="c'+id+'"><circle cx="50" cy="50" r="44"/></clipPath><clipPath id="f'+id+'"><path d="'+face+'"/></clipPath><clipPath id="e'+id+'"><path d="'+AV_EYEP[es]+'"/></clipPath></defs>';
+  let g='<defs><radialGradient id="'+id+'" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="'+C+'" stop-opacity=".42"/><stop offset="1" stop-color="#060a14"/></radialGradient><clipPath id="c'+id+'"><circle cx="50" cy="50" r="44"/></clipPath><clipPath id="f'+id+'"><path d="'+face+'"/></clipPath><clipPath id="e'+id+'"><path d="'+AV_EYEP[es]+'"/></clipPath><linearGradient id="l'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><radialGradient id="k'+id+'" cx="50%" cy="40%" r="55%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient></defs>';
   g+='<circle cx="50" cy="50" r="46" fill="url(#'+id+')"/>';
   let b='<path d="M6 74 L40 14 M60 98 L96 36 M0 44 L24 4" stroke="'+C+'" stroke-opacity=".16" stroke-width="1.2"/>';
   // aura de energia (mais forte a cada evolução)
@@ -204,16 +204,17 @@ function avSvg(o,size){if(!o)return "";const sz=size||48,big=sz>=80,id="g"+Math.
   // pescoço e roupa (tipo de corpo muda a largura dos ombros)
   b+='<path d="M45 56 L55 56 L55.8 67 L50 72 L44.2 67Z" fill="'+S+'"'+OL+'/><path d="M45 56 L55 56 L55.4 62 Q50 65.6 44.6 62Z" fill="'+SD+'"/>';
   const bk=[.88,1,1.12][o.bt==null?1:o.bt]||1;
-  b+='<g transform="translate(50 0) scale('+bk+' 1) translate(-50 0)">'+avBody(out[1],P)+'<path d="'+AV_SHD+'" fill="#000" fill-opacity=".26"/><path d="M15.5 81 Q19 73.5 32 70.6" stroke="#fff" stroke-opacity=".22" stroke-width="1.6" fill="none"/>';
+  b+='<g transform="translate(50 0) scale('+bk+' 1) translate(-50 0)">'+avBody(out[1],P)+'<path d="'+AV_SH+'" fill="url(#l'+id+')"/><path d="'+AV_SHD+'" fill="#000" fill-opacity=".26"/><path d="M12.6 92 L14.4 82 Q17.4 74.6 31 71" stroke="'+CL+'" stroke-opacity=".55" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M15.5 81 Q19 73.5 32 70.6" stroke="#fff" stroke-opacity=".22" stroke-width="1.6" fill="none"/>';
   if(o.e>=1)b+='<path d="M13 82 Q16 73 32 69.5 L43 66" stroke="'+CL+'" stroke-width="1.3" fill="none"/>';
   b+='</g>';
   // cabeça
   const ear='<path d="M35.4 42.6 Q31.4 41.6 31.9 46.4 Q32.5 50.8 36 50.6Z" fill="'+S+'"'+OL+'/>';
   b+=ear+avMir(ear.replace('fill="'+S+'"','fill="'+SD+'"'));
   const er=o.er||0;if(er){const j=er===1?'<circle cx="33" cy="52.4" r="2" fill="none" stroke="'+I+'" stroke-width="1.5"/><circle cx="33" cy="52.4" r="2" fill="none" stroke="#f2c14e" stroke-width=".8"/>':er===2?'<path d="M33 49.8 L34.4 51.4 L33 53 L31.6 51.4Z" fill="'+CL+'"'+OL+'/>':'<circle cx="33" cy="51.6" r="1" fill="#cfd6e2"'+OL+'/><circle cx="32.4" cy="47.2" r=".8" fill="#cfd6e2"'+OL+'/>';b+=j+avMir(j);}
-  b+='<path d="'+face+'" fill="'+S+'"'+OL+'/>';
+  b+='<path d="'+face+'" fill="'+S+'"'+OL+'/><path d="'+face+'" fill="url(#k'+id+')"/>';
   b+='<g clip-path="url(#f'+id+')"><path d="M57.5 27 Q66 31 66 40 L65.5 50 Q63 57 56.5 61.5 L50 65.5 Q57.5 56 58.6 46 Q59.4 36 57.5 27Z" fill="'+SD+'" fill-opacity=".8"/><path d="M33 37.5 Q50 32.5 67 37.5 L67 43 Q58 39.4 50 40.4 Q42 39.4 33 43Z" fill="'+SD+'" fill-opacity=".55"/>';
   if(o.bd===1||o.bd===2)b+='<path d="M30 50 Q38 54.5 44 54.6 L56 54.6 Q62 54.5 70 50 L70 70 L30 70Z" fill="'+HD+'" fill-opacity="'+(o.bd===1?.28:0)+'"/>';
+  b+='<path d="M35.9 41 Q35.8 49.5 39.2 55.6" stroke="'+CL+'" stroke-opacity=".5" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M41.6 31.2 Q45 29.4 48.4 29.9" stroke="#fff" stroke-opacity=".18" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
   b+='</g>';
   const blush='<path d="M38.4 52.2 L40.4 51 M40 52.6 L42 51.4" stroke="#ff7a7a" stroke-opacity=".55" stroke-width=".7"/>';if(!(o.bd>=2&&o.bd!==4))b+=blush+avMir(blush);
   if(!has("noface")){
@@ -239,7 +240,7 @@ function avSvg(o,size){if(!o)return "";const sz=size||48,big=sz>=80,id="g"+Math.
       else if(mo===3)b+='<path d="M47 56.3 L53 56.3 L52 58.3 L48 58.3Z" fill="#f4f6fb" stroke="'+MC+'" stroke-width=".8" stroke-linejoin="round"/>';
       else b+='<path d="M47.3 56.9 Q50.3 57.7 53 56.5" stroke="'+MC+'" stroke-width="1" fill="none" stroke-linecap="round"/>';}}
   // cabelo da frente (cel-shading: contorno + brilho)
-  if(hr[1]&&!has("nof"))b+='<path d="'+hr[1]+'" fill="'+H+'"'+OL+'/><path d="'+hr[2]+'" stroke="'+HL+'" stroke-width="1.8" stroke-linecap="round" fill="none" stroke-opacity=".9"/>';
+  if(hr[1]&&!has("nof"))b+='<path d="'+hr[1]+'" fill="'+H+'"'+OL+'/><path d="'+hr[2]+'" stroke="'+HL+'" stroke-width="1.8" stroke-linecap="round" fill="none" stroke-opacity=".9"/><path d="'+hr[2]+'" transform="translate(6 1.6) scale(.92)" stroke="'+HL+'" stroke-width="1" stroke-linecap="round" fill="none" stroke-opacity=".45"/>';
   for(const x of hp)if(x.f)b+=x.f;
   if(o.a===1)b+='<path d="M31 46 Q31 24.5 50 24.5 Q69 24.5 69 46" fill="none" stroke="'+C+'" stroke-width="2"/><circle cx="31" cy="47" r="4" fill="'+C+'"'+OL+'/><path d="M31 51 Q34 60 42 58" stroke="'+C+'" stroke-width="1.6" fill="none"/>';
   if(o.a===4)b+='<path d="M36 24 L40 13 L45 21.5 L50 9 L55 21.5 L60 13 L64 24Z" fill="#f2c14e"'+OL+'/><path d="M50 14.2 L52.6 17.4 L50 20.6 L47.4 17.4Z" fill="'+C+'"/>';

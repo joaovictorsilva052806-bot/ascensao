@@ -13,8 +13,8 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   const ctx=await b.newContext({viewport:{width:390,height:844}});const p=await ctx.newPage();const errs=[];
   p.on('pageerror',e=>errs.push(e.message));
   // conta só os sorteios que nascem de uma compra ou resgate com Ouro (pela pilha da chamada).
-  // Fora da conta, por serem só enfeite visual: avSvg (id único do SVG) e sparks (ângulo das faíscas).
-  await p.addInitScript(()=>{window.__rc=0;const VIS=['avSvg','sparks'];const hit=()=>{const s=new Error().stack||'';const c=(s.split('\n')[3]||'').trim().split(' ')[1]||'';if(/orBuy|orSpend|orChest/.test(s)&&!VIS.includes(c)){window.__rc++;const f=s.split('\n').slice(2,4).map(l=>l.trim().split(' ')[1]).join('<');(window.__rf=window.__rf||{})[f]=1;}};const mr=Math.random;Math.random=function(){hit();return mr();};const gv=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function(a){hit();return gv(a);};});
+  // Fora da conta, por serem só enfeite visual: avSvg (id único do SVG), sparks e fx2Burst/fx2Level (ângulo das partículas, tools/fx2.js).
+  await p.addInitScript(()=>{window.__rc=0;const VIS=['avSvg','sparks','fx2Burst','fx2Level'];const hit=()=>{const s=new Error().stack||'';const c=(s.split('\n')[3]||'').trim().split(' ')[1]||'';if(/orBuy|orSpend|orChest/.test(s)&&!VIS.includes(c)){window.__rc++;const f=s.split('\n').slice(2,4).map(l=>l.trim().split(' ')[1]).join('<');(window.__rf=window.__rf||{})[f]=1;}};const mr=Math.random;Math.random=function(){hit();return mr();};const gv=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=function(a){hit();return gv(a);};});
   await p.clock.install({time:new Date('2026-11-27T10:00:00')});await p.goto(U+route+'__seed__');
   await p.evaluate(([c,o,pre])=>{localStorage.setItem(pre+'-cfg',JSON.stringify(c));localStorage.setItem(pre+'-prog',JSON.stringify(o));localStorage.setItem(pre+'-season','2');localStorage.setItem(pre+'-tele',JSON.stringify({asked:1}));localStorage.setItem('asc-u-perm','1');localStorage.setItem('asc-u-intro','1');},[CFG,PROG,pre]);
   await p.goto(U+route);await p.waitForTimeout(1500);

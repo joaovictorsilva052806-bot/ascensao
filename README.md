@@ -116,6 +116,10 @@ Grava só `prog.ouro` (inteiro), `prog.ouroX` (com `mig`) e `prog.f30`. Teste: `
 
 Teste: `node qa/cm.test.js`.
 
+## Efeitos 2.0
+
+`tools/fx2.js` e `tools/fx2.css` (entram nos dois geradores, depois de `rpg.js` e `avatar.js`): o `sparks()` vira estilhaços, pontos de luz e estrelas com leve gravidade, mais uma onda de choque; quantidade de 8 a 22 conforme o XP, teto de 70 na tela, tudo some em até 1 s. No level up, raios girando atrás do avatar e brasas subindo (1,6 s). Com reduce-motion nada disso aparece. No desenho do avatar (`tools/avatar.js`): volume na roupa (luz em cima, sombra embaixo), luz de contorno na cor da aura, sombra suave nas bordas do rosto e 2º brilho no cabelo. Não grava nada. Teste: `node qa/efeitos.test.js`.
+
 ## Reinstalação do app pessoal
 
 Na 1ª ligação da planilha num aparelho (link `#s=` ou colar o endereço), a planilha vence e o progresso local vira backup em `ascensao-prog-prelink`. Teste: `node qa/religar.test.js`.

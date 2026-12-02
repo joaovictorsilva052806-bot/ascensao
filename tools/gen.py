@@ -238,6 +238,9 @@ rep('</style></head>',R('indique.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('indique.js')+'\nlet saveTimer=null, SYNC="";')
 # marcos para leitor de tela: banner, main e h1 invisível com o nome da aba (tools/marcos.js): só tela
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('marcos.js')+'\nlet saveTimer=null, SYNC="";')
+# efeitos 2.0 (tools/fx2.*): partículas melhores ao ganhar XP e explosão no level up; reduce-motion desliga; não grava nada
+rep('</style></head>',R('fx2.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('fx2.js')+'\nlet saveTimer=null, SYNC="";')
 # acabamento visual (tools/visual.css): só CSS, por último para valer sobre os módulos
 rep('</style></head>',R('visual.css')+'</style></head>')
 if not ROOT: open('comecar/index.html','w').write(s)
