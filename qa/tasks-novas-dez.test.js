@@ -20,11 +20,11 @@ async function open(route,pre,age,done){const ctx=await b.newContext({viewport:{
 for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route?'/comecar/':'/';
   {const {ctx,p}=await open(route,pre,'adult',tp(0));
    const seen=await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]')].map(e=>e.dataset.tp));
-   ok(tag+' 18+ no início: as novas ficam seladas',!seen.some(x=>['pinion','pet','aula','afiliado'].includes(x)),seen.join(','));
+   ok(tag+' 18+ no início: as novas ficam seladas',!seen.some(x=>['pet','aula','afiliado'].includes(x)),seen.join(','));
    await ctx.close();}
   {const {ctx,p}=await open(route,pre,'adult',tp(3));const c=p.locator('#tpPanel .tpm[data-tp="pinion"]');ok(tag+' PiniOn é a 4ª a se revelar (depois de 3 feitas)',(await c.count())===1);
    if(await c.count()){await c.evaluate(e=>e.open=true);const t=await c.textContent();const h=await c.evaluate(e=>[...e.querySelectorAll('a[href]')].map(a=>a.href));ok(tag+' PiniOn: link oficial e aviso de golpe',h.includes('https://pinion.app/')&&/é golpe/.test(t),h.join(','));}
-   const seals=await p.locator('#tpPanel .tpseal').count();ok(tag+' contagem de seladas inclui as novas (3 feitas: 22 - 6 = 16)',seals===16,String(seals));await ctx.close();}
+   const seals=await p.locator('#tpPanel .tpseal').count(),cards=await p.locator('#tpPanel .ldtier .tpm[data-tp]').count();ok(tag+' v2.0: cartas + seladas = 25 (22 tasks + 4 degraus do Mercador - Afiliado antigo)',seals+cards===25&&seals>0,seals+'+'+cards);await ctx.close();}
   {const {ctx,p,errs}=await open(route,pre,'adult',tp(20));
    for(const [id,[nm,url]] of Object.entries(NEW)){
      const c=p.locator(`#tpPanel .tpm[data-tp="${id}"]`);const n=await c.count();ok(tag+' '+nm+': revelada depois das 20',n===1);if(!n)continue;

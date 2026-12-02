@@ -27,7 +27,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
     let {ctx,p}=await open(route,pre,CFG(age),P(),o);
     // 1.2: 14-17 (e 18+ com responsável) vê a aba só com as Provas Lendárias (tools/provas.js), nunca as tasks que pagam
     const teen=age==='teen'||!!o.tele;
-    ok(tag+' '+nm+(teen?': só as Provas, nada que paga, sem linha em Hoje':': sem aba, sem painel e sem linha em Hoje'),(teen?(await tabOn(p))&&!!(await p.locator('#tpPanel.pvsolo').count())&&!(await p.locator('#tpPanel .tpm,#tpPanel .tpwallet,#tpPanel a').count()):!(await tabOn(p))&&!(await vis(p)))&&!(await p.locator('text=Tasks Lendárias').count())&&!(await p.evaluate(()=>{const l=document.getElementById('tpLine');return !!l&&!l.hidden;})));await ctx.close();}
+    ok(tag+' '+nm+(teen?': só as Provas, nada que paga, sem linha em Hoje':': sem aba, sem painel e sem linha em Hoje'),(teen?(await tabOn(p))&&!!(await p.locator('#tpPanel.pvsolo').count())&&!(await p.locator('#tpPanel .tpm[data-tp],#tpPanel .tpwallet,#tpPanel a').count()):!(await tabOn(p))&&!(await vis(p)))&&!(await p.locator('text=Tasks Lendárias').count())&&!(await p.evaluate(()=>{const l=document.getElementById('tpLine');return !!l&&!l.hidden;})));await ctx.close();}
   // 18+ sem nenhuma missão: aba trancada, com mistério
   let {ctx,p,errs}=await open(route,pre,CFG('adult'),P({log:{}}),{tab:false});
   await p.evaluate(()=>document.querySelector('#tabbar [data-go="hoje"]').click());await p.waitForTimeout(250);
@@ -38,23 +38,23 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   // 18+ com 1 missão: aberta
   ({ctx,p,errs}=await open(route,pre,CFG('adult'),P()));
   ok(tag+' com 1 missão feita: ranking e correntes voltam (sem asc-fresh)',!(await p.evaluate(()=>document.body.classList.contains('asc-fresh'))));
-  ok(tag+' 18+: aba Lendárias aberta, 3 tasks reveladas e o resto selado',await vis(p)&&(await p.locator('#tpPanel .tpm[data-tp]').count())===3&&(await p.locator('#tpPanel .tpseal').count())>=15);
-  ok(tag+' ordem: Desapega (cai hoje), Cashback, Maquininha',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]')].map(e=>e.dataset.tp).join()==='desapega,cashback,mpago'&&/Cai hoje/.test(document.querySelector('#tpPanel .tpm[data-tp="desapega"] .tpwhen').textContent)));
-  ok(tag+' cada card tem raridade, quanto paga e quando cai',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]')].every(c=>c.querySelector('.tptier')&&/💰/.test(c.querySelector('.tpsub').textContent)&&c.querySelector('.tpwhen').textContent.length>8&&c.querySelectorAll('.tpbtn').length===3)));
+  ok(tag+' 18+: aba Lendárias aberta, 3 Comuns + Mercador revelados e o resto selado (v2.0)',await vis(p)&&(await p.locator('#tpPanel .tpm[data-tp]').count())===4&&(await p.locator('#tpPanel .tpseal').count())>=15);
+  ok(tag+' ordem: Desapega (cai hoje), Mercador, PiniOn, YouGov',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]')].map(e=>e.dataset.tp).join()==='desapega,m_regras,pinion,yougov'&&/Cai hoje/.test(document.querySelector('#tpPanel .tpm[data-tp="desapega"] .tpwhen').textContent)));
+  ok(tag+' cada card tem raridade, quanto paga e quando cai',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]:not([data-tp^="m_"])')].every(c=>c.querySelector('.tptier')&&/💰/.test(c.querySelector('.tpsub').textContent)&&c.querySelector('.tpwhen').textContent.length>8&&c.querySelectorAll('.tpbtn').length===3)));
   ok(tag+' selada não mostra nome nem link',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpseal')].every(s=>!s.querySelector('a')&&/\?\?\?/.test(s.textContent)&&!/Prolific|Outlier|Inter/.test(s.textContent))));
   ok(tag+' Carteira trancada até a 1ª task',!(await p.locator('#tpPanel .tpwallet').count())&&/Conclua 1 Task Lendária para abrir a Carteira/.test(await p.textContent('#tpPanel'))&&!(await p.locator('#tpPanel .tpgot').count()));
   const txt=await p.textContent('#tpPanel');
   ok(tag+' sem promessa de ganho',!/ganhe R\$|renda garantida|garantid/i.test(txt));
-  ok(tag+' avisos de segurança e de regras',/Nunca entregue antes/.test(txt)&&/Proibido criar conta no lugar de outra pessoa/.test(txt));
+  ok(tag+' avisos de segurança e de regras',/Nunca entregue antes/.test(txt)&&/Ninguém sério cobra para você começar/.test(txt));
   const hrefs=await p.$$eval('#tpPanel a',as=>as.map(a=>[a.href,a.target,a.rel]));
-  ok(tag+' links só para páginas oficiais, sem parâmetro de indicação, em aba nova',hrefs.length===7&&hrefs.every(([h,t,r])=>/^https:\/\/(www\.)?(olx\.com\.br|facebook\.com|enjoei\.com\.br|cuponomia\.com\.br|meliuz\.com\.br|mercadopago\.com\.br|pagbank\.com\.br)\/[a-z\/]*$/.test(h)&&t==='_blank'&&/noopener/.test(r)),JSON.stringify(hrefs));
+  ok(tag+' links só para páginas oficiais, sem parâmetro de indicação, em aba nova',hrefs.length===5&&hrefs.every(([h,t,r])=>/^https:\/\/(www\.)?(olx\.com\.br|facebook\.com|enjoei\.com\.br|pinion\.app|yougov\.com)\/[a-z\/]*$/.test(h)&&t==='_blank'&&/noopener/.test(r)),JSON.stringify(hrefs));
   // filtro de raridade
-  await p.click('#tpPanel .tpchip.t-l');await p.waitForTimeout(150);
-  ok(tag+' filtro Lendária mostra só lendárias',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm')].every(e=>e.classList.contains('t-l'))&&document.querySelectorAll('#tpPanel .tpm[data-tp]').length===2));
+  await p.click('#tpPanel .tpchip.t-c');await p.waitForTimeout(150);
+  ok(tag+' filtro Comum mostra só comuns',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm')].every(e=>e.classList.contains('t-c'))&&document.querySelectorAll('#tpPanel .tpm[data-tp]').length===4));
   await p.click('#tpPanel .tpchip:not([class*="t-"])');await p.waitForTimeout(150);
   // Hoje: linha com o próximo passo; tocar abre a task
   await p.evaluate(()=>document.querySelector('#tabbar [data-go="hoje"]').click());await p.waitForTimeout(250);
-  ok(tag+' Hoje: 1 linha com o próximo passo que paga',await p.evaluate(()=>{const l=document.getElementById('tpLine');return !!l&&!l.hidden&&l.getClientRects().length>0&&/Lendária · Desapega · passo 1 de 3/.test(l.textContent)&&!l.classList.contains('fold')&&l.getBoundingClientRect().height>=44;}));
+  ok(tag+' Hoje: 1 linha com o próximo passo que paga',await p.evaluate(()=>{const l=document.getElementById('tpLine');return !!l&&!l.hidden&&l.getClientRects().length>0&&/Comum · Desapega · passo 1 de 3/.test(l.textContent)&&!l.classList.contains('fold')&&l.getBoundingClientRect().height>=44;}));
   await p.click('#tpLine button');await p.waitForTimeout(400);
   ok(tag+' tocar na linha abre a aba com Desapega aberta',await p.evaluate(()=>{const c=document.querySelector('#tpPanel .tpm[data-tp="desapega"]');return document.body.dataset.tab==='lenda'&&!!c&&c.open&&c.getClientRects().length>0;}));
   // 2 de 3 passos: sem Ouro; 3º: +50 (Lendária), Carteira abre, nova task se revela
@@ -63,16 +63,16 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   ok(tag+' a task continua aberta depois de marcar',await p.evaluate(()=>document.querySelector('#tpPanel .tpm[data-tp="desapega"]').open));
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(300);
   const pp=await pop(p);
-  st=await LS(p,pre+'-prog');ok(tag+' 3/3: +50 Ouro (Lendária) e task concluída',st.ouro===50&&!!st.tp.desapega.f,JSON.stringify({o:st.ouro,tp:st.tp}));
-  ok(tag+' 1ª task concluída: aviso de Carteira desbloqueada e nova task revelada',/CARTEIRA DESBLOQUEADA/.test(pp)&&/nova task se revelou/.test(pp)&&!!st.tpwal&&(await p.locator('#tpPanel .tpm[data-tp]').count())===4&&!!(await p.locator('#tpPanel .tpm[data-tp="pinion"]').count()),pp);
+  st=await LS(p,pre+'-prog');ok(tag+' 3/3: +20 Ouro (Comum) e task concluída',st.ouro===20&&!!st.tp.desapega.f,JSON.stringify({o:st.ouro,tp:st.tp}));
+  ok(tag+' 1ª task concluída: aviso de Carteira desbloqueada e nova task revelada',/CARTEIRA DESBLOQUEADA/.test(pp)&&/nova task .*se revelou/.test(pp)&&!!st.tpwal&&(await p.locator('#tpPanel .tpm[data-tp]').count())===5&&!!(await p.locator('#tpPanel .tpm[data-tp="clickworker"]').count()),pp);
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(150);
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(300);await pop(p);
-  st=await LS(p,pre+'-prog');ok(tag+' desmarcar e marcar de novo não paga de novo',st.ouro===50,String(st.ouro));
+  st=await LS(p,pre+'-prog');ok(tag+' desmarcar e marcar de novo não paga de novo',st.ouro===20,String(st.ouro));
   ok(tag+' dados antigos intactos',st.velho==='fica'&&st.rpg.cls.id==='mago');
   // Carteira
   ok(tag+' meta de hoje aparece com a Carteira',/Meta de hoje: seus primeiros R\$ 50/.test(await p.textContent('#tpPanel .tpmeta')));
   await p.click('#tpPanel .tpwallet .tpwreg summary');await p.waitForTimeout(100);
-  await p.fill('#tpPanel .tpwallet .tpwf input','25,50');await p.click('#tpPanel .tpwallet .tpwadd');await p.waitForTimeout(800);
+  await p.fill('#tpPanel .tpwallet .tpwf input','25,50');await p.click('#tpPanel .tpwallet .tpwadd');await p.waitForTimeout(800);await pop(p);// v2.0: conquista "1º real"
   const w=await LS(p,pre+'-real');st=await LS(p,pre+'-prog');
   ok(tag+' carteira anota fora do prog',Array.isArray(w)&&w.length===1&&w[0].v===25.5&&!JSON.stringify(st).includes('25.5'),JSON.stringify(w));
   ok(tag+' total aparece em destaque',/R\$ 25,50/.test(await p.textContent('#tpPanel .tpwallet .tpwbig')));
@@ -88,20 +88,20 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   ok(tag+' "Caiu ✓" move para recebido',/R\$ 35,50/.test(await p.textContent('#tpPanel .tpwbig'))&&!(await p.locator('#tpPanel .tpwok').count()));
   await p.evaluate(k=>{const a=JSON.parse(localStorage.getItem(k));a.shift();localStorage.setItem(k,JSON.stringify(a));},pre+'-real');
   await p.click('#tpPanel .tpchip:not([class*="t-"])');await p.waitForTimeout(200);
-  // cashback depende de compra: concluir não dá Ouro
-  {const o0=(await LS(p,pre+'-prog')).ouro;await p.evaluate(()=>{const c=document.querySelector('#tpPanel .tpm[data-tp="cashback"]');c.open=true;});await p.waitForTimeout(100);
-   for(let i=0;i<3;i++){await p.click('#tpPanel .tpm[data-tp="cashback"] .tpbtn[data-i="'+i+'"]');await p.waitForTimeout(150);}await pop(p);
-   const s2=await LS(p,pre+'-prog');ok(tag+' cashback (compra) concluído não dá Ouro',s2.ouro===o0&&!!s2.tp.cashback.f&&/nunca premia compra/.test(await p.textContent('#tpPanel .tpm[data-tp="cashback"]')),JSON.stringify({o0,o:s2.ouro}));}
+  // 2ª Comum (compra e 2/2/2 ficam em qa/escada.test.js): +20 e abre as Raras
+  {const o0=(await LS(p,pre+'-prog')).ouro;await p.evaluate(()=>{const c=document.querySelector('#tpPanel .tpm[data-tp="pinion"]');c.open=true;});await p.waitForTimeout(100);
+   for(let i=0;i<3;i++){await p.click('#tpPanel .tpm[data-tp="pinion"] .tpbtn[data-i="'+i+'"]');await p.waitForTimeout(150);}await pop(p);
+   const s2=await LS(p,pre+'-prog');ok(tag+' 2ª Comum concluída: +20 Ouro',s2.ouro===o0+20&&!!s2.tp.pinion.f,JSON.stringify({o0,o:s2.ouro}));}
   ok(tag+' meta de hoje soma o anotado hoje',/Anotado hoje: R\$ 25,50 de R\$ 50,00/.test(await p.textContent('#tpPanel .tpmeta')));
-  await p.evaluate(()=>{const c=document.querySelector('#tpPanel .tpm[data-tp="cashback"]');c.open=true;});await p.waitForTimeout(100);
-  await p.fill('#tpPanel .tpm[data-tp="cashback"] .tpgot input','30');await p.click('#tpPanel .tpm[data-tp="cashback"] .tpgot .tpwadd');await p.waitForTimeout(800);
+  await p.evaluate(()=>{const c=document.querySelector('#tpPanel .tpm[data-tp="pinion"]');c.open=true;});await p.waitForTimeout(100);
+  await p.fill('#tpPanel .tpm[data-tp="pinion"] .tpgot input','30');await p.click('#tpPanel .tpm[data-tp="pinion"] .tpgot .tpwadd');await p.waitForTimeout(800);
   const w2=await LS(p,pre+'-real');
-  ok(tag+' "quanto ganhei" do card entra na Carteira com a origem certa e bate a meta',w2.length===2&&w2[0].src==='cashback'&&w2[0].v===30&&/Meta batida/.test(await p.textContent('#tpPanel .tpmeta')),JSON.stringify(w2));
+  ok(tag+' "quanto ganhei" do card entra na Carteira com a origem certa e bate a meta',w2.length===2&&w2[0].src==='pinion'&&w2[0].v===30&&/Meta batida/.test(await p.textContent('#tpPanel .tpmeta')),JSON.stringify(w2));
     await p.click('#tpPanel .tpwclr');await p.waitForTimeout(100);await p.click('#tpPanel .tpwclr');await p.waitForTimeout(200);
   ok(tag+' apagar a carteira pede 2 toques e apaga',(await p.evaluate(k=>localStorage.getItem(k),pre+'-real'))===null);
   ok(tag+' console limpo',errs.length===0,errs.join(' | '));await ctx.close();
   for(const vp of [{width:320,height:640},{width:1280,height:800}]){({ctx,p,errs}=await open(route,pre,CFG('adult'),P(),{vp,rm:'reduce'}));
-    await p.click('#tpPanel .tpm[data-tp="mpago"] summary');await p.waitForTimeout(150);
+    await p.click('#tpPanel .tpm[data-tp="desapega"] summary');await p.waitForTimeout(150);
     ok(tag+' '+vp.width+'px: sem rolagem lateral, toques de 44 px, barra com a aba',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&[...document.querySelectorAll('#tpPanel .tpm[open] .tpbtn,#tpPanel .tplink,#tpPanel summary,#tpPanel .tpchip')].every(e=>e.getBoundingClientRect().height>=44))&&await tabOn(p)&&errs.length===0,errs.join('|'));await ctx.close();}
 }
 const src=require('fs').readFileSync(__dirname+'/../tools/tasks.js','utf8');

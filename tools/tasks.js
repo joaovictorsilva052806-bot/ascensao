@@ -144,7 +144,9 @@ function tpPClean(j){const L=j&&Array.isArray(j.missoes)?j.missoes:[];const out=
     // comércio local (v2.0): Lendária da escada; o comércio paga por Pix direto e informa um código. Só o SHA-256 do código fica no JSON.
     const loc=m.local===true,cod=/^[0-9a-f]{64}$/i.test(String(m.codigo_sha256||""))?String(m.codigo_sha256).toLowerCase():"";
     if(loc&&!cod)continue;
-    out.push({id:"p_"+id,pid:id,p:true,par,tier:"l",t:(loc?"🏪 ":"🏷️ ")+tit,pay,when:loc?"💸 O comércio paga por Pix direto para você. O app só confirma com o código que ele te passa.":"⏳ Prazo e valor: pelas regras do parceiro.",warn:loc?TP_WJOB+" Combine valor e prazo com o comércio antes de começar.":TP_WREF,links,s:st,
+    // fora da escada (bloco de parceiros): raridade pelo JSON ("raridade": c/r/e/l), padrão Comum, para não pular a escada pelo Ouro
+    const rar=loc?"l":(["c","r","e","l"].includes(m.raridade)?m.raridade:"c");
+    out.push({id:"p_"+id,pid:id,p:true,par,tier:rar,t:(loc?"🏪 ":"🏷️ ")+tit,pay,when:loc?"💸 O comércio paga por Pix direto para você. O app só confirma com o código que ele te passa.":"⏳ Prazo e valor: pelas regras do parceiro.",warn:loc?TP_WJOB+" Combine valor e prazo com o comércio antes de começar.":TP_WREF,links,s:st,
       buy:m.compra===true,teste:m.teste===true,ind:m.indicacao===true,loc,cod});}
   return out;}
 function tpPUrl(){return (location.pathname.indexOf("/comecar/")>=0?"../":"")+"missoes-lendarias.json";}
