@@ -31,8 +31,9 @@ await p.locator('#hrBox button',{hasText:'Aurora'}).click();await p.waitForTimeo
 ok(nm+' fundo aurora',(await sec.getAttribute('data-hbg'))==='aurora');
 await p.locator('#hrBox button',{hasText:'Galáxia'}).click();await p.waitForTimeout(300);
 ok(nm+' fundo travado não aplica',(await sec.getAttribute('data-hbg'))==='aurora');
-await p.locator('#hrBox button',{hasText:'Pose'}).click();await p.waitForTimeout(200);
+await p.locator('#hrBox button',{hasText:'Pose'}).click();await p.waitForTimeout(700);
 ok(nm+' pose',await p.locator('#heroAv .hrsay').count()===1);
+ok(nm+' pose aparece na tela (avatar rola para a vista)',await p.evaluate(()=>{const r=document.getElementById('heroAv').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}));
 ok(nm+' sem rolagem lateral',!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)));
 await p.waitForTimeout(1500);await sec.screenshot({path:OUT+'/card-aberto-'+nm+'.png'});
 await p.reload();await p.waitForTimeout(2500);await drain(p);
