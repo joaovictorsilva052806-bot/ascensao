@@ -208,6 +208,9 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('ouro.js')+'\nlet saveTimer=null, SY
 # trava de idade 18+ (tools/idade.js) e trilha Primeira Renda na aba Foco (tools/renda.*): só adiciona prog.idade e prog.renda
 rep('</style></head>',R('renda.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('idade.js')+R('renda.js')+'\nlet saveTimer=null, SYNC="";')
+# avatar pela foto, só 18+ (tools/avfoto.*): a foto é lida só no aparelho, vira 2 cores (pele e cabelo) e é apagada; não grava nada novo
+rep('</style></head>',R('avfoto.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('avfoto.js')+'\nlet saveTimer=null, SYNC="";')
 # Tasks que pagam 18+ na aba Foco (tools/tasks.*): só adiciona prog.tp; Carteira real fica fora do prog, só no aparelho
 rep('</style></head>',R('tasks.css')+'</style></head>')
 rep('</style></head>',R('provas.css')+'</style></head>')

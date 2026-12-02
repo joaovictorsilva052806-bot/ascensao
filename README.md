@@ -116,6 +116,10 @@ Grava só `prog.ouro` (inteiro), `prog.ouroX` (com `mig`) e `prog.f30`. Teste: `
 
 Teste: `node qa/cm.test.js`.
 
+## Avatar pela foto (só 18+)
+
+`tools/avfoto.js` e `tools/avfoto.css` (entram nos dois geradores): botão "📸 Criar pela foto" no criador de avatar, só quando `ad18()` libera (14 a 17 e até 13 não veem). Consentimento explícito toda vez (caixa marcada antes de escolher ou tirar a foto). A foto é desenhada num canvas de no máximo 160 px, o app tira só o tom de pele e a cor do cabelo (média aparada de 2 regiões, cor mais próxima em Lab), mostra o resultado com "Ajustar" de 1 toque e apaga o canvas em "Usar" ou "Agora não". Nada vai para a rede, nada é gravado; o jogador ainda confirma em "Pronto ✓". Sem reconhecimento de rosto e sem biblioteca de fora. Teste: `node qa/avatar-foto.test.js`.
+
 ## Reinstalação do app pessoal
 
 Na 1ª ligação da planilha num aparelho (link `#s=` ou colar o endereço), a planilha vence e o progresso local vira backup em `ascensao-prog-prelink`. Teste: `node qa/religar.test.js`.
