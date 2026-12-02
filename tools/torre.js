@@ -92,6 +92,7 @@ const TW_BGS={// andar: [nome, id, camada] (fundos do cartão da ficha; entram n
  60:["Galeria Escura","tw_b_galeria","radial-gradient(60% 55% at 50% 0%,rgba(199,125,255,.36),transparent 72%),repeating-linear-gradient(90deg,rgba(199,125,255,.08) 0 2px,transparent 2px 22px)"],
  80:["Raios da Torre Dourada","tw_b_ouro","repeating-conic-gradient(from 0deg at 50% 112%,rgba(242,193,78,.13) 0 4deg,transparent 4deg 12deg),radial-gradient(90% 70% at 50% 112%,rgba(242,193,78,.36),transparent 70%)"],
  100:["Véu Carmesim","tw_b_veu","radial-gradient(70% 60% at 50% 38%,rgba(255,61,110,.32),transparent 70%),repeating-linear-gradient(0deg,rgba(255,61,110,.06) 0 1px,transparent 1px 6px),linear-gradient(180deg,rgba(11,11,16,.55),rgba(40,6,18,.5))"]};
+const TW_POSE={30:"👁️ Eu vi.",50:"🗼 Meio caminho, zero volta.",70:"🌙 Nem o escuro me para.",90:"💛 Bate de novo.",100:"👑 Mais forte que ontem."};
 const twRar=r=>{try{return [BX_RAR[r],BX_RCOL[r]];}catch(e){return [["","Raro","Épico","Lendário"][r],["#9fb0c8","#4da3ff","#c77dff","#f2c14e"][r]];}};
 function twMkObj(){const a=prog&&prog.arena;return a&&a.mk&&typeof a.mk==="object"?a.mk:{};}
 function twBgSync(){try{if(typeof HR_BG==="undefined")return;const mk=twMkObj();for(const n in TW_BGS){const b=TW_BGS[n];if(mk[n]&&!HR_BG.some(x=>x[0]===b[1]))HR_BG.push([b[1],"🗼 "+b[0],1,b[2]]);}}catch(e){}}
@@ -131,7 +132,7 @@ function twItemsOf(n){const m=TW_MK[n];const it=[];if(!m)return it;
   if(TW_RL[n])it.push(["r",TW_RL[n][0]]);
   if(m[2]==="t"||m[2]==="tf")it.push(["t",m[4]]);
   if(m[2]==="f")it.push(["f",m[4],m[3]]);if(m[2]==="tf")it.push(["f",m[6],m[5]]);
-  if(TW_BGS[n])it.push(["b",TW_BGS[n][0],TW_BGS[n][2]]);return it;}
+  if(TW_BGS[n])it.push(["b",TW_BGS[n][0],TW_BGS[n][2]]);if(TW_POSE[n])it.push(["p",TW_POSE[n]]);return it;}
 function twPrize(n,a){const box=twEl("div","twprize");const r=TW_RL[n];const rar=twRar(r?r[2]:1);box.style.setProperty("--rc",rar[1]);
   const hd=twEl("div","twph");hd.append(twEl("span","twpk","🎁 TESOURO DO ANDAR "+n),twEl("span","twex",n===TW_MAX?"LENDÁRIO · SÓ NA TORRE":"SÓ NA TORRE"));box.append(hd);
   const row=twEl("div","twpi");
@@ -139,8 +140,9 @@ function twPrize(n,a){const box=twEl("div","twprize");const r=TW_RL[n];const rar
     if(k==="r")v.innerHTML=twRelicSvg(n,true,"twglow");
     else if(k==="f"){const ring=twEl("span","bxring");ring.style.cssText=typeof bxFrameCss==="function"?bxFrameCss(x):"";try{ring.innerHTML=avMine(34);}catch(e){ring.textContent="🙂";}v.append(ring);}
     else if(k==="b"){const sw=twEl("span","twsw");sw.style.backgroundImage=x;v.append(sw);}
+    else if(k==="p")v.append(twEl("span","twposev",nm.split(" ")[0]));
     else v.append(twEl("span","twtt","« "+nm+" »"));
-    c.append(v,twEl("small",null,{r:"Relíquia",f:"Moldura",b:"Fundo do cartão",t:"Título"}[k]));if(k!=="t")c.append(twEl("b",null,nm));row.append(c);}
+    c.append(v,twEl("small",null,{r:"Relíquia",f:"Moldura",b:"Fundo do cartão",t:"Título",p:"Pose"}[k]));if(k!=="t")c.append(twEl("b",null,k==="p"?nm.replace(/^\S+\s/,""):nm));row.append(c);}
   box.append(row);
   const d0=n-10,left=Math.max(0,n-a.fl+1),pct=Math.max(0,Math.min(100,(a.fl-1-d0)/10*100));
   const pb=twEl("div","twpb");pb.setAttribute("role","img");pb.setAttribute("aria-label","Faltam "+left+" andares");const fi=twEl("i");fi.style.transform="scaleX("+(pct/100).toFixed(3)+")";pb.append(fi);
@@ -158,7 +160,7 @@ function twVault(){const mk=twMkObj();const v=twEl("div","twvault");const ns=Obj
   if(twSel&&TW_RL[twSel]){const n=twSel,r=TW_RL[n],own=!!mk[n],rar=twRar(r[2]);det.style.setProperty("--rc",rar[1]);
     det.append(twEl("b",null,own?r[0]:"??? · andar "+n),twEl("span","twvr",own?rar[0]+" · conquistada em "+String(mk[n]).split("-").reverse().slice(0,2).join("/"):"Raridade: "+rar[0]));
     det.append(twEl("p",null,own?"“"+r[3]+"”":"Vença o "+(TW_GUARD[n]?TW_GUARD[n][0]:"Guardião")+" no andar "+n+" para revelar."));
-    const its=twItemsOf(n).filter(x=>x[0]!=="r").map(x=>({t:"título",f:"moldura",b:"fundo"}[x[0]]+" « "+x[1]+" »"));if(its.length)det.append(twEl("span","sm muted",(own?"Também deu: ":"Também dá: ")+its.join(" · ")+"."));}
+    const its=twItemsOf(n).filter(x=>x[0]!=="r").map(x=>({t:"título",f:"moldura",b:"fundo",p:"pose"}[x[0]]+" « "+x[1]+" »"));if(its.length)det.append(twEl("span","sm muted",(own?"Também deu: ":"Também dá: ")+its.join(" · ")+"."));}
   else det.hidden=true;v.append(det);return v;}
 // --- painel: monta a cena e reordena (inimigo e botão de luta sobem, explicação desce para "Como cada atributo luta") ---
 {const _u=arUI;arUI=function(){_u.apply(this,arguments);try{const p=$("arPanel");if(!p||p.hidden||!cfg||cfg.blank)return;
@@ -203,11 +205,21 @@ function twVault(){const mk=twMkObj();const v=twEl("div","twvault");const ns=Obj
 {const _e=arEnd;arEnd=function(win){const B=arB_;const n=B&&B.foe?B.foe.n:0;const had=!!(arSt().mk||{})[n];const r=_e.apply(this,arguments);
   try{if(win&&n&&!had&&(arSt().mk||{})[n]&&TW_RL[n]){const m=$("arModal");const res=m&&m.querySelector(".arres");if(res){const rv=twEl("div","twreveal");const rl=TW_RL[n],rar=twRar(rl[2]);rv.style.setProperty("--rc",rar[1]);
     const art=twEl("span","twra");art.innerHTML=twRelicSvg(n,true,"twglow");rv.append(art);const tx=twEl("div","twrt");tx.append(twEl("small",null,"RELÍQUIA OBTIDA · "+rar[0].toUpperCase()),twEl("b",null,rl[0]),twEl("span",null,"“"+rl[3]+"”"));
-    const its=twItemsOf(n).filter(x=>x[0]!=="r").map(x=>({t:"título",f:"moldura",b:"fundo do cartão"}[x[0]]+" « "+x[1]+" »"));if(its.length)tx.append(twEl("span","sm muted","+ "+its.join(" · ")));rv.append(tx);
+    const its=twItemsOf(n).filter(x=>x[0]!=="r").map(x=>({t:"título",f:"moldura",b:"fundo do cartão",p:"pose"}[x[0]]+" « "+x[1]+" »"));if(its.length)tx.append(twEl("span","sm muted","+ "+its.join(" · ")));rv.append(tx);
     const h=res.querySelector("b");if(h)h.after(rv);else res.prepend(rv);try{haptic([20,60,20,60,40]);}catch(e){}}}}catch(e){}return r;};}
 // --- Coleção do baú: moldura da Torre bloqueada dizia "aos torre itens"; agora diz o andar ---
 if(typeof bxColUI==="function"){const _c=bxColUI;bxColUI=function(){_c.apply(this,arguments);try{const bs=document.querySelectorAll("#bxCol .bxgrid .bxf");const own=bxSt().frames;
   BX_FR.forEach((f,i)=>{if(f[5]!=="torre"||own.includes(f[0])||!bs[i])return;let k=0;for(const n in TW_MK){const m=TW_MK[n];if(m[3]===f[0]||m[5]===f[0])k=n;}
     const s=bs[i].querySelector(".bxfr");if(s)s.textContent="🗼 andar "+k;bs[i].setAttribute("aria-label","Moldura bloqueada, só na Torre do Véu, andar "+k);});}catch(e){}};}
 // gancho de teste (como o arQA): vence a luta aberta sem depender do d20
-try{window.twQA={win:()=>{if(arB_){arB_.fh=0;arEnd(true);}},relics:()=>Object.keys(TW_RL).map(Number).filter(n=>twMkObj()[n]),bgs:()=>typeof HR_BG!=="undefined"?HR_BG.filter(b=>/^tw_b_/.test(b[0])).map(b=>b[0]):[]};}catch(e){}
+try{window.twQA={win:()=>{if(arB_){arB_.fh=0;arEnd(true);}},relics:()=>Object.keys(TW_RL).map(Number).filter(n=>twMkObj()[n]),poses:()=>{twPoseSync();return typeof HR_POSE!=="undefined"?HR_POSE.filter(x=>Object.values(TW_POSE).includes(x)):[];},fx:()=>twPoseFx(),bgs:()=>typeof HR_BG!=="undefined"?HR_BG.filter(b=>/^tw_b_/.test(b[0])).map(b=>b[0]):[]};}catch(e){}
+// --- poses da Torre (andares 30, 50, 70, 90 e 100): entram na lista do botão ✨ Pose da ficha só para quem venceu o Guardião.
+// Quando sai uma pose da Torre, o balão ganha a cor do rank e um anel de energia passa pelo avatar (só transform/opacity).
+function twPoseSync(){try{if(typeof HR_POSE==="undefined"||!Array.isArray(HR_POSE))return;const mk=twMkObj();for(const n in TW_POSE)if(mk[n]&&!HR_POSE.includes(TW_POSE[n]))HR_POSE.push(TW_POSE[n]);}catch(e){}}
+{const _r=render;render=function(){twPoseSync();return _r.apply(this,arguments);};}
+function twPoseFx(){const w=$("heroAv");const s=w&&w.querySelector(".hrsay");if(!s||s.dataset.tw)return false;const tx=s.textContent;let n=0;for(const k in TW_POSE)if(TW_POSE[k]===tx)n=+k;if(!n)return false;
+  s.dataset.tw="1";s.classList.add("twpose");const rk=twBand(Math.min(n,TW_MAX))[3];s.style.setProperty("--rk",rk);
+  const ring=twEl("span","twring");ring.setAttribute("aria-hidden","true");ring.style.setProperty("--rk",rk);w.append(ring);setTimeout(()=>{try{ring.remove();}catch(e){}},1300);return true;}
+if(typeof hrPose==="function"){const _p=hrPose;hrPose=function(){twPoseSync();const r=_p.apply(this,arguments);try{if(!twPoseFx())setTimeout(()=>{try{twPoseFx();}catch(e){}},500);}catch(e){}return r;};}
+// a pose em si roda no hrPoseGo (depois de rolar até o avatar): o efeito da Torre vem logo atrás, sem esperar
+if(typeof hrPoseGo==="function"){const _g=hrPoseGo;hrPoseGo=function(){const r=_g.apply(this,arguments);try{twPoseFx();}catch(e){}return r;};}

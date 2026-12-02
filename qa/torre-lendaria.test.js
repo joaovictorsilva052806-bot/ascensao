@@ -36,6 +36,7 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   ({ctx,p,errs}=await abre(b,base({arena:{fl:40,best:39,w:40,l:3,day:{}}}),route,pre));await p.clock.runFor(1500);
   ok(tag+': quem já venceu 10, 20 e 30 ganha as 3 relíquias na hora',JSON.stringify(await p.evaluate(()=>twQA.relics()))==='[10,20,30]');
   ok(tag+': fundo « Névoa do Eco » (andar 20) entra na ficha',JSON.stringify(await p.evaluate(()=>twQA.bgs()))==='["tw_b_eco"]');
+  ok(tag+': pose da Torre do andar 30 entra no botão Pose',JSON.stringify(await p.evaluate(()=>twQA.poses()))==='["👁️ Eu vi."]');
   ok(tag+': Relicário 3/10 com 3 acesas',await p.evaluate(()=>/3\/10/.test(document.querySelector('#arPanel .twvh').textContent)&&document.querySelectorAll('#arPanel .twrel.own').length===3));
   await p.evaluate(()=>document.querySelectorAll('#arPanel .twrel')[2].click());await p.clock.runFor(200);
   ok(tag+': relíquia conquistada mostra a lenda',/Olho da Quimera/.test(await p.textContent('#arPanel .twvd'))&&/Escolhe uma e termina/.test(await p.textContent('#arPanel .twvd')));
@@ -48,6 +49,7 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   let s=await st(p,pre);
   ok(tag+': marco 40 salvo, título e fundo do 40',!!s.arena.mk['40']&&s.chest.titles.some(t=>t.id==='tw_vento')&&JSON.stringify(await p.evaluate(()=>twQA.bgs()))==='["tw_b_eco","tw_b_vento"]');
   ok(tag+': nada novo no save da Torre (só fl, best, w, l, day, mk)',Object.keys(s.arena).sort().join()==='best,day,fl,l,mk,w',Object.keys(s.arena).join());
+  ok(tag+': Tesouro do 50 mostra a pose como prêmio',/POSE|Pose/.test(await p.textContent('#arPanel .twprize'))&&/Meio caminho, zero volta/.test(await p.textContent('#arPanel .twprize')));
   await p.evaluate(()=>{document.querySelector('#arModal .arres .ghost, #arModal .arres button:last-child').click();});await p.clock.runFor(400);
   // ficha: o fundo da Torre aparece e dá para usar
   await p.evaluate(()=>document.querySelector('#tabbar [data-go="hoje"]').click());await p.clock.runFor(600);
@@ -56,6 +58,10 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   await p.clock.runFor(400);s=await st(p,pre);
   ok(tag+': fundo da Torre na ficha e em uso',chip==='ok'&&s.hero&&s.hero.bg==='tw_b_vento',chip+' '+JSON.stringify(s.hero));
   await p.evaluate(()=>document.querySelector('#tabbar [data-go="prog"]').click());await p.clock.runFor(500);
+  const fx=await p.evaluate(()=>{const w=document.getElementById('heroAv');if(!w)return 'sem avatar';const s=document.createElement('span');s.className='hrsay';s.textContent='👁️ Eu vi.';w.append(s);const r=twQA.fx();const ok=r&&!!w.querySelector('.twring')&&s.classList.contains('twpose');s.remove();return ok?'ok':'falhou';});
+  ok(tag+': pose da Torre ganha cor do rank e anel de energia',fx==='ok',fx);
+  const pz=await p.evaluate(async()=>{const b=[...document.querySelectorAll('#hrBox button')].find(x=>/Pose/.test(x.textContent));if(!b)return 'sem botão';b.click();return 'ok';});await p.clock.runFor(700);
+  ok(tag+': botão Pose continua funcionando (balão aparece)',pz==='ok'&&await p.evaluate(()=>!!document.querySelector('#heroAv .hrsay')),pz);
   ok(tag+': moldura da Torre bloqueada na Coleção diz o andar',await p.evaluate(()=>{return [...document.querySelectorAll('#bxCol .bxfr')].some(x=>x.textContent==='🗼 andar 50')&&![...document.querySelectorAll('#bxCol .bxfr')].some(x=>/torre itens/.test(x.textContent));}));
   await p.setViewportSize({width:320,height:700});await p.clock.runFor(300);await p.waitForTimeout(1500);
   const ov=await p.evaluate(()=>{const a=document.getElementById('arPanel'),r=a.getBoundingClientRect();return 'arPanel L'+Math.round(r.left)+' W'+Math.round(r.width)+' anim:'+getComputedStyle(a).animationName+' tf:'+getComputedStyle(a).transform+' sw:'+document.documentElement.scrollWidth;});
