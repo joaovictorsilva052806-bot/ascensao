@@ -32,6 +32,8 @@ svg.avbig .aveye{animation:aveye 2.4s ease-in-out infinite}
 @keyframes aveye{0%,100%{opacity:.55}50%{opacity:1}}
 svg.avbig .avorb{transform-box:fill-box;transform-origin:center;animation:avorb 1.6s ease-in-out infinite alternate}
 @keyframes avorb{to{transform:scale(1.25);opacity:.6}}
+svg.avbig .avrune{animation:avrune 2.4s ease-in-out infinite alternate}
+@keyframes avrune{to{opacity:.55}}
 svg.avbig .avzap{animation:avzap 1.1s steps(2) infinite}
 @keyframes avzap{50%{opacity:.15}}
 .avpv{filter:drop-shadow(0 0 12px rgba(111,177,255,.4))}

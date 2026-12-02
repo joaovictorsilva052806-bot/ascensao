@@ -116,6 +116,10 @@ Grava só `prog.ouro` (inteiro), `prog.ouroX` (com `mig`) e `prog.f30`. Teste: `
 
 Teste: `node qa/cm.test.js`.
 
+## Personalização do avatar
+
+`tools/avatar.js`: +4 cortes (Tranças, Undercut, Ondulado, Franja lateral), +4 cores de cabelo, +4 cores de aura/roupa, +3 roupas sem classe (Techwear, Quimono, Jaqueta bomber, com selo 🆕), +3 molduras (Engrenagem nv 8, Anel duplo nv 20, Círculo rúnico nv 30), +2 acessórios (Halo nv 22, Runas flutuantes nv 28) e **Pose** (Firme, Cabeça inclinada, Queixo erguido, Olhar de lado) em Extras. Toda lista só cresce no FIM e a pose é o campo `po`, o último do código público: códigos e saves antigos ficam iguais, e um aparelho com versão velha lê o código novo (até 24 campos) mostrando o item mais próximo que ele tem. Molduras e acessórios aparecem em ordem de nível. Teste: `node qa/avatar-personaliza.test.js`.
+
 ## Reinstalação do app pessoal
 
 Na 1ª ligação da planilha num aparelho (link `#s=` ou colar o endereço), a planilha vence e o progresso local vira backup em `ascensao-prog-prelink`. Teste: `node qa/religar.test.js`.

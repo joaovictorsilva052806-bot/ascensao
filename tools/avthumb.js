@@ -1,7 +1,7 @@
 // ---- Miniaturas no criador de avatar (tools/avthumb.js): cada opção mostra como VOCÊ fica com ela ----
 // Só visual: lê prog.avatar, troca um campo por um instante para desenhar e devolve o valor na hora (nada é salvo aqui).
-const AVT_K={"Formato do rosto":"r","Olhos":"es","Sobrancelha":"bw","Expressão":"mo","Barba":"bd","Corte":"h","Roupa":"o","Na cabeça":"hw","Na mão":"it","Corpo":"bt","Óculos":"gl","Brinco e piercing":"er","Acessório do Sistema":"a","Moldura":"f"};
-const AVT_HEAD={r:1,es:1,bw:1,mo:1,bd:1,h:1,hw:1,gl:1,er:1};
+const AVT_K={"Formato do rosto":"r","Olhos":"es","Sobrancelha":"bw","Expressão":"mo","Barba":"bd","Corte":"h","Roupa":"o","Na cabeça":"hw","Na mão":"it","Corpo":"bt","Óculos":"gl","Brinco e piercing":"er","Acessório do Sistema":"a","Moldura":"f","Pose":"po"};
+const AVT_HEAD={r:1,es:1,bw:1,mo:1,bd:1,h:1,hw:1,gl:1,er:1,po:1};
 function avtDraw(row){const k=row.dataset.avk;if(!k)return;let st;try{st=avSt();}catch(e){return;}const old=st[k],oh=st.hw;
   try{if(k==="h")st.hw=1; // corte: mostra sem chapéu para dar para ver o cabelo
     for(const b of row.querySelectorAll("button.avchip[data-i]")){if(b.closest("details:not([open])"))continue;const i=+b.dataset.i;st[k]=i;let th=b.querySelector(".avth");
