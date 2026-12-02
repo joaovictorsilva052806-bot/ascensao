@@ -1,4 +1,6 @@
 // Modo Sistema: a recompensa (atributo/nível) aparece sozinha, antes do "Embalou?", e não fica escondida atrás do Sistema.
+// 02/12: XP de ontem 20 (era 30) para que o atributo suba com o MÍNIMO de hoje. Com 30, quem subia era a escolha da classe,
+// e desde qa/atributo-na-hora esse aviso sai na hora (depois do check-in), não mais preso até a 1ª missão.
 // Rode com: python3 -m http.server 8000 & node qa/sistema-recompensa.test.js
 const {chromium,devices}=require('playwright');const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const vis=p=>p.evaluate(()=>[...document.querySelectorAll('.sysmodal:not([hidden]),.smsheet:not([hidden]),.levelup:not([hidden])')].map(e=>(e.id||e.className)+':'+(e.innerText||'').slice(0,60).replace(/\n/g,' / ')));
@@ -8,7 +10,7 @@ for(const [nome,dev] of [['iPhone',devices['iPhone 13']],['Android',devices['Pix
   await p.clock.install({time:new Date('2026-11-26T08:10:00-03:00')});
   await p.addInitScript(()=>{if(sessionStorage.s)return;sessionStorage.s=1;localStorage.setItem('asc-sm-qa','1');
     localStorage.setItem('asc-u-cfg',JSON.stringify({version:1,startDate:'2026-11-20',profile:{name:'Ana',age:'18 a 29'},quests:[{id:'m1',title:'Estudar 25 min para a prova',minTitle:'Abrir o caderno',xp:30,stat:'mente',main:true},{id:'m2',title:'Treinar 30 min',minTitle:'Pôr o tênis',xp:30,stat:'corpo',main:true}]}));
-    localStorage.setItem('asc-u-prog',JSON.stringify({log:{'2026-11-25':[{q:'m1',kind:'full',xp:30,stat:'mente'}]},extra:{},energy:{'2026-11-26':'media'},rest:{}}));
+    localStorage.setItem('asc-u-prog',JSON.stringify({log:{'2026-11-25':[{q:'m1',kind:'full',xp:20,stat:'mente'}]},extra:{},energy:{'2026-11-26':'media'},rest:{}}));
     for(const k of ['asc-u-intro','asc-u-news','asc-u-perm','asc-u-tip','asc-u-guide'])localStorage.setItem(k,'1');localStorage.setItem('asc-u-season','2');localStorage.setItem('asc-u-tele','{"asked":1}');});
   await p.route(/fonts\.(googleapis|gstatic)|docs\.google\.com/,r=>r.abort());
   await p.goto('http://localhost:8000/comecar/');
