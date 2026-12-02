@@ -65,8 +65,9 @@ footer p{margin:0 0 8px}
   <div class="brand"><i>◈</i>Caravana · perfume árabe</div>
   <h1>Cheiro de importado, preço de árabe</h1>
   <p class="lead">Os árabes mais vendidos no Brasil, descritos pelas notas. O preço você confere direto na loja. Antes de fechar, veja quem vende: prefira "Enviado pela Amazon" ou loja oficial, e peça nota fiscal.</p>
+  <div class="bf" id="pv" hidden><span class="dot"></span><div><b>Entrega em mão em <span id="pvc"></span>:</b> original com nota fiscal, Pix na encomenda e 7 dias pra desistir com o lacre fechado. Toque em "Pedir com entrega em mão".</div></div>
   <div class="bf" id="natal" hidden><span class="dot"></span><div><b>Presente de Natal?</b> Confira o prazo de entrega na página da loja antes de fechar. Perto do dia 24, prefira "enviado pela Amazon" ou entrega rápida.</div></div>
-  <p class="lead" style="margin-top:10px"><a class="volta" href="../">← Ver os outros achados</a></p>
+  <p class="lead" style="margin-top:10px"><a href="presente/">🎁 Não sabe qual dar? Guia de presente em 1 minuto</a> · <a class="volta" href="../">outros achados</a></p>
 </header>
 <div class="bar">
   <input class="search" id="q" type="search" placeholder="Buscar: baunilha, oud, café..." aria-label="Buscar perfume">
@@ -85,7 +86,10 @@ footer p{margin:0 0 8px}
    Mercado Livre / Magalu: cole o link de afiliado no campo ml / mg. Campo ml vazio = busca normal do ML (sem comissão). */
 let AMAZON_TAG = "";
 const NATAL_ATE = "2026-12-25";
-const REVISADO_EM = "01/12/2026";
+/* PRÉ-VENDA LOCAL: liga quando o preço do distribuidor estiver fechado (on:true).
+   Botão abre o WhatsApp com a mensagem pronta. Sem preço na página: o preço vai na conversa. */
+const PRE_VENDA = {on:false, wa:"5537991972904", cidades:"Divinópolis e Oliveira", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW"]};
+const REVISADO_EM = "02/12/2026";
 const itens = [
  // c = público · n = nome · w = notas · a = ASIN Amazon (conferido 01/12/2026) · v = avaliações na Amazon · fba = enviado pela Amazon · ml/mg = link de afiliado
  {c:"Unissex",i:"☕",n:"Lattafa Khamrah EDP 100 ml",w:"Canela, tâmara e baunilha. Doce e quente, o mais famoso da leva árabe.",a:"B0B92Y18GT",v:"39 mil",fba:1},
@@ -106,7 +110,12 @@ const cats = ["Tudo", ...new Set(itens.map(i => i.c))];
 let cur = "Tudo", termo = "";
 const $ = id => document.getElementById(id);
 $("rev").textContent = REVISADO_EM;
-$("natal").hidden = !(new Date() < new Date(NATAL_ATE + "T00:00:00-03:00"));
+$("pv").hidden = !PRE_VENDA.on; $("pvc").textContent = PRE_VENDA.cidades;
+$("natal").hidden = PRE_VENDA.on || !(new Date() < new Date(NATAL_ATE + "T00:00:00-03:00"));
+const pvOn = i => PRE_VENDA.on && PRE_VENDA.itens.includes(i.a);
+function pv(i){ if(!pvOn(i)) return "";
+  const t = "Oi! Vim pela Caravana e quero o " + i.n + " com entrega em mão. Qual o valor?";
+  return `<a class="amz" style="background:var(--ok);border-color:var(--ok);color:#06231a" href="https://wa.me/${PRE_VENDA.wa}?text=${encodeURIComponent(t)}" rel="noopener" target="_blank">Pedir com entrega em mão</a>`; }
 function btn(href, cls, label){ return href ? `<a class="${cls}" href="${esc(href)}" rel="sponsored noopener" target="_blank">${label}</a>` : ""; }
 function draw(){
   $("f").innerHTML = cats.map(c => `<button class="${c===cur?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
@@ -118,7 +127,7 @@ function draw(){
        <div><h2>${esc(i.n)}</h2><div class="tags"><span class="tag">${esc(i.c)}</span></div></div></div>
      <p class="why">${esc(i.w)}</p>
      <div class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</div>
-     <div class="btns">${btn(amz(i.a),"amz","Ver preço na Amazon")}${btn(i.ml || busca(i.n),"","Mercado Livre")}${btn(i.mg,"","Magalu")}</div>
+     <div class="btns">${pv(i)}${btn(amz(i.a),pvOn(i)?"":"amz","Ver preço na Amazon")}${btn(i.ml || busca(i.n),"","Mercado Livre")}${btn(i.mg,"","Magalu")}</div>
    </article>`).join("");
   $("empty").style.display = lista.length ? "none" : "block";
 }
