@@ -56,7 +56,7 @@ const TP_L=[
   s:["Criar a SUA conta na Cuponomia ou no Méliuz.",
      "Achar a loja no app de cashback e ativar o cashback antes de comprar.",
      "Comprar nesse mesmo acesso e conferir o cashback pendente no app."]},
- {id:"prolific",acc:1,ja:"Já tem conta? Ative as notificações de estudo: as vagas somem em minutos.",tier:"r",t:"🔬 Pesquisas acadêmicas (Prolific)",pay:"Estudos pagos em libra ou dólar. Saque quando o saldo aprovado somar £6 ou US$ 6.",when:"⏳ Saque no PayPal; entre os 4 primeiros saques há 72 h de espera (regra conferida em 02/12/2026 na central do Prolific). Pode ter fila para entrar.",
+ {id:"prolific",acc:1,ja:"Já tem conta? Ative as notificações de estudo: as vagas somem em minutos.",tier:"r",t:"🔬 Pesquisas acadêmicas (Prolific)",pay:"Estudos pagos em libra ou dólar. Saque a partir de £6 / US$ 6 de saldo aprovado (somado).",when:"⏳ Saque no PayPal; entre os 4 primeiros saques há 72 h de espera (regra conferida em 02/12/2026 na central do Prolific). Pode ter fila para entrar.",
   warn:"Precisa de PayPal e de verificação de identidade. Responda com atenção: resposta apressada é rejeitada e não paga.",links:[["Prolific","https://www.prolific.com/"]],
   s:["Criar a conta de participante e fazer a verificação de identidade.",
      "Completar o perfil inteiro (mais estudos aparecem para quem tem perfil completo).",
