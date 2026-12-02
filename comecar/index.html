@@ -9253,6 +9253,8 @@ function twPoseFx(){const w=$("heroAv");const s=w&&w.querySelector(".hrsay");if(
   s.dataset.tw="1";s.classList.add("twpose");const rk=twBand(Math.min(n,TW_MAX))[3];s.style.setProperty("--rk",rk);
   const ring=twEl("span","twring");ring.setAttribute("aria-hidden","true");ring.style.setProperty("--rk",rk);w.append(ring);setTimeout(()=>{try{ring.remove();}catch(e){}},1300);return true;}
 if(typeof hrPose==="function"){const _p=hrPose;hrPose=function(){twPoseSync();const r=_p.apply(this,arguments);try{if(!twPoseFx())setTimeout(()=>{try{twPoseFx();}catch(e){}},500);}catch(e){}return r;};}
+// a pose em si roda no hrPoseGo (depois de rolar até o avatar): o efeito da Torre vem logo atrás, sem esperar
+if(typeof hrPoseGo==="function"){const _g=hrPoseGo;hrPoseGo=function(){const r=_g.apply(this,arguments);try{twPoseFx();}catch(e){}return r;};}
 
 // ---------- Missões do Mestre (só 18+): spec da EVA 7205176627, trava de idade de 7216423824 ----------
 // Cartões de parceiros com regulamento próprio. A lista vem de missoes-mestre.json (na raiz do site), para trocar parceiro,
