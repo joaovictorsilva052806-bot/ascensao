@@ -1,5 +1,5 @@
 // Caravana (/achados/perfumes/ e /achados/perfumes/presente/): desde o #302 (02/12) a vitrine mora em
-// caravanaperfumes.github.io e estes endereços só redirecionam. O teste antigo (contraste da vitrine, #294) media
+// caravanaperfumes.github.io e, desde o #322, bellardiparfum.github.io; estes endereços só redirecionam. O teste antigo (contraste da vitrine, #294) media
 // uma página que não existe mais e ficou vermelho na main. Agora confere o que importa no endereço velho:
 // 1) leva para o endereço novo certo (com JS e, sem JS, pelo meta refresh), mantendo o #âncora;
 // 2) sem loop (chega e para no host novo) e sem erro de console;
