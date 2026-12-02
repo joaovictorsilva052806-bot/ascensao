@@ -4694,6 +4694,25 @@ function ntDodgeSoon(){if(!ntDgRaf)ntDgRaf=requestAnimationFrame(ntDodge);}
   new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.id==="muChip")))ntDodgeSoon();}).observe(document.body,{childList:true});
   addEventListener("scroll",()=>{const t=$("toast");if((t&&!t.hidden)||$("muChip"))ntDodgeSoon();},{passive:true});addEventListener("resize",ntDodgeSoon);}catch(e){}})();
 
+// Uma janela de personalização por vez (revisão horária 02/12 8h23). Antes, quem tocava "Escolher depois" na galeria de classes
+// via a galeria de novo em TODA abertura do app, e no dia 2 o "Monte seu avatar" vinha logo atrás dela: 5 janelas seguidas
+// (classe, avatar, missão, check-in, habilidade) antes de ver a lista. Agora "Escolher depois" vale por 3 dias (só a abertura
+// automática descansa; a pílula "Escolher classe" abre na hora), o convite do avatar não abre na mesma abertura que a galeria
+// e o check-in do dia aparece logo depois que a galeria fecha.
+// Guardado fora do progresso, numa chave só de tela: nada do jogo muda.
+const NT_CLK=(location.pathname.indexOf("/comecar/")>=0?"asc-u":"ascensao")+"-clsdepois",NT_CLD=3;
+let ntGalAuto=false;
+function ntClsRest(){try{const d=localStorage.getItem(NT_CLK);if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;
+  const n=Math.round((new Date(todayKey()+"T12:00:00")-new Date(d+"T12:00:00"))/864e5);return n>=0&&n<NT_CLD;}catch(e){return false;}}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#clsModal button.link");
+  if(b&&/Escolher depois/.test(b.textContent)){try{localStorage.setItem(NT_CLK,todayKey());}catch(x){}
+    // o check-in desiste enquanto a galeria está aberta e só voltava no próximo toque: depois de fechá-la, ele vem sozinho
+    setTimeout(()=>{try{if(!document.getElementById("clsModal")&&typeof dailyCheckin==="function")dailyCheckin();}catch(x){}},600);}},true);
+setTimeout(()=>{if(typeof openCls==="function"){const _oc=openCls;openCls=function(){let auto=false,had=true;try{
+    auto=!openCls.force&&!(rpgState().cls);if(auto&&ntClsRest())return;had=!!document.getElementById("clsModal");}catch(e){}
+    const r=_oc.apply(this,arguments);if(auto&&!had&&document.getElementById("clsModal"))ntGalAuto=true;return r;};}
+  if(typeof avAskNow==="function"){const _aa=avAskNow;avAskNow=function(){try{if(ntGalAuto&&!avSt().ok&&!prog.avAsk)return;}catch(e){}return _aa.apply(this,arguments);};}},0);
+
 // ---------- Convite de Esquadrão: tocar no nome chama o amigo; o aviso aparece no app dele ----------
 // Usa o mesmo formulário do ranking: I|de|para|esquadrão|data (convite) e J|quem|de|esquadrão|data (aceite).
 // A lista pública do ranking traz esses convites (colunas E a I). Só apelidos do ranking; quem tem até 13 anos não participa.
