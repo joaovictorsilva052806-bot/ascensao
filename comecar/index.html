@@ -6959,11 +6959,14 @@ setInterval(fdTick,5000);setTimeout(()=>{fdTick();fdBadge();},1500);
     setTimeout(()=>{const ae=document.activeElement;if(open().length||(ae&&ae!==document.body&&ae.isConnected))return;
       if(a&&a.isConnected&&a.getClientRects().length)try{a.focus({preventScroll:true});}catch(e){}},0);}
   function scan(){document.querySelectorAll(SEL).forEach(m=>vis(m)?arm(m):disarm(m));}
+  // desempenho (03/12): medir janela (getClientRects) no meio de uma mutação força o navegador a montar a tela inteira na hora.
+  // Na abertura isso acontecia dezenas de vezes (~360 ms num celular lento). Agora junta tudo e mede 1x, no próximo quadro.
+  let sq=0;function scanSoon(){if(sq)return;sq=1;const go=()=>{if(!sq)return;sq=0;scan();};try{requestAnimationFrame(go);}catch(e){}setTimeout(go,50);}
   if(window.MutationObserver)new MutationObserver(ms=>{let go=false;for(const r of ms){
       if(r.type==="attributes"){if(r.target.matches&&r.target.matches(SEL))go=true;continue;}
       for(const x of r.addedNodes)if(x.nodeType===1&&(x.matches(SEL)||x.querySelector&&x.querySelector(SEL)))go=true;
       for(const x of r.removedNodes)if(x.nodeType===1&&x.dataset&&x.dataset.dlg)disarm(x);}
-    if(go)scan();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+    if(go)scanSoon();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   // Tab dá a volta dentro da janela de cima
   document.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const o=open();if(!o.length)return;const m=o[o.length-1];
     const f=focaveis(m);if(!f.length)return;const i=f.indexOf(document.activeElement);
@@ -9215,7 +9218,7 @@ function twVault(){const mk=twMkObj();const v=twEl("div","twvault");const ns=Obj
   const d0=Math.floor((Math.min(n,TW_MAX+9)-1)/10)*10;const stp=twEl("div","twsteps");stp.setAttribute("role","img");
   stp.setAttribute("aria-label","Andares "+(d0+1)+" a "+(d0+10)+": "+Math.max(0,Math.min(10,Math.max(a.best,n-1)-d0))+" vencidos");
   for(let i=1;i<=10;i++){const f=d0+i;const s=twEl("span","twst"+(f<n||f<=a.best?" done":"")+(f===n?" cur":"")+(i===10?" guard":i===5?" elite":""));
-    s.append(twEl("b",null,String(f)),twEl("i",null,i===10?(mk[f]?"🏆":"👑"):i===5?"⚔️":f<n||f<=a.best?"✓":""));stp.append(s);}
+    s.append(twEl("b",null,String(f)),twEl("i",null,i===10&&f<=TW_MAX?(mk[f]?"🏆":"👑"):i===10||i===5?"⚔️":f<n||f<=a.best?"✓":""));stp.append(s);}
   hero.after(stp);
   // explicação longa vai para dentro do "Como cada atributo luta"
   const how=p.querySelector(".arhow");for(const d of p.querySelectorAll(":scope>.sm.muted"))if(/^Batalha por turnos/.test(d.textContent)&&how){d.classList.add("twhowtx");how.querySelector("summary").after(d);}

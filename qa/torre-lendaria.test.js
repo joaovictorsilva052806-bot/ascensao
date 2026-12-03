@@ -71,5 +71,6 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   ({ctx,p,errs}=await abre(b,base({arena:{fl:101,best:100,w:120,l:9,day:{}}}),route,pre));await p.clock.runFor(1500);
   ok(tag+': topo: 10 relíquias e 5 fundos',(await p.evaluate(()=>twQA.relics())).length===10&&(await p.evaluate(()=>twQA.bgs())).length===5);
   ok(tag+': topo: Andares do Infinito e sem Tesouro',await p.evaluate(()=>/Andares do Infinito/i.test(document.querySelector('#arPanel .twhero').textContent)&&!document.querySelector('#arPanel .twprize')&&/Topo alcançado/.test(document.getElementById('arPanel').textContent)));
+  ok(tag+': Infinito: Guardião do 110 sem coroa de prêmio (não tem tesouro)',await p.evaluate(()=>{const s=[...document.querySelectorAll('#arPanel .twst')];return s.length===10&&s[9].querySelector('i').textContent==='⚔️';}));
   ok(tag+': console limpo (topo)',!errs.length,errs.join(' | '));await ctx.close();}
 await b.close();console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log((R.length-f)+'/'+R.length);process.exit(f?1:0);})().catch(e=>{console.error(e);process.exit(1)});
