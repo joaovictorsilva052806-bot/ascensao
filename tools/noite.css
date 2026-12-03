@@ -1,6 +1,8 @@
 /* revisão noturna: criar card com área de toque de 44px (campos tinham 24px, "+ Criar cards" 32px) */
 .msadd input{min-height:44px}
 .msadd summary{min-height:44px;line-height:44px}
+/* Mais › Minhas tarefas: "+ Nova" tinha 41px de largura (alvo de toque abaixo de 44px) */
+#edNew{min-width:44px;text-align:center}
 /* atalho "⭐ Colar figurinha" (8 s depois de concluir) ficava em cima do "✓ Concluir missão" da próxima missão */
 body.inmission .much{display:none}
 /* barra de abas: em telas abaixo de 390px (Android 360, iPhone SE/mini 375) "PROGRESSO" passava da aba e encostava em "AMIGOS" */
@@ -27,3 +29,5 @@ body:has(#muChip) .toast{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
 #ntVolta:not([hidden])~.panel.tip{display:none!important}
 /* aviso e "Colar figurinha" sobem acima da barra [ SISTEMA ] quando cairiam em cima dela (tools/noite.js ntDodge) */
 .toast,.much{margin-bottom:var(--ntdg,0px)}
+/* Mais › Ajustes e backup (e outros <details> simples de painel): resumo com 22px virava alvo difícil no celular. Agora 44px de toque; a margem negativa usa o respiro que já existia, então nada sai do lugar e a seta continua */
+.panel>details:not([class])>summary{padding-block:11px;margin-block:-11px;line-height:22px}
