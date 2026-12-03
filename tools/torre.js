@@ -24,7 +24,7 @@ const TW_MK={// andar: [xp, ouro, tipo, id, nome, raridade, cor1, cor2]
  40:[30,20,"t","tw_vento","Contra o Vento"],50:[50,30,"f","tw_f_meio","Meio da Torre",2,"#00d4ff","#7af3ff"],60:[30,20,"t","tw_galeria","Andarilho da Galeria"],
  70:[30,20,"f","tw_f_galeria","Galeria Escura",2,"#7b2cff","#c4b5fd"],80:[30,20,"t","tw_dourada","Torre Dourada"],90:[30,20,"f","tw_f_ouro","Coroa Dourada da Torre",3,"#f2c14e","#fff2b0"],
  100:[100,100,"tf","tw_topo","Mais Forte que Ontem","tw_f_topo","Topo do Véu",3,"#0b0b10","#ff3d6e"]};
-function twMk(n){if(TW_MK[n])return TW_MK[n];if(n%5===0&&n<TW_MAX)return [10,0,"",""];return null;}
+function twMk(n){if(TW_MK[n])return TW_MK[n];if(n%5===0&&n<TW_MAX)return [10,0,"",""];if(n>TW_MAX&&n%50===0)return [50,50,"t","tw_inf_"+n,"Além do Véu · "+n];return null;}
 // marcos de moldura entram na lista de molduras (fora do baú: 6º campo marcado)
 function twFrames(){try{for(const n in TW_MK){const m=TW_MK[n];if(m[2]==="f"&&!BX_FR.some(f=>f[0]===m[3]))BX_FR.push([m[3],m[4],m[5],m[6],m[7],"torre"]);
   if(m[2]==="tf"&&!BX_FR.some(f=>f[0]===m[5]))BX_FR.push([m[5],m[6],m[7],m[8],m[9],"torre"]);}}catch(e){}}
@@ -48,7 +48,7 @@ function twGive(n,quiet){const a=arSt();a.mk=a.mk&&typeof a.mk==="object"?a.mk:{
     (n===TW_MAX?"“Então é isso. Você de hoje é mais forte que eu.” ":"")+"+"+m[0]+" XP"+(g?" · +"+g+" Ouro":"")+(got.length?" · "+got.join(" · "):"")+".");
   return {xp:m[0],g};}
 function twCatchUp(){const a=arSt();if(!a.best)return;const had=a.mk&&typeof a.mk==="object";a.mk=had?a.mk:{};let n=0;
-  for(let k=5;k<=Math.min(a.best,TW_MAX);k+=5)if(!a.mk[k]&&twGive(k,true))n++;
+  for(let k=5;k<=a.best;k+=5)if(!a.mk[k]&&twMk(k)&&twGive(k,true))n++;
   if(n&&!had){save();toast("🗼 Marcos da Torre reconhecidos: "+n+".");}}
 {const _e=arEnd;arEnd=function(win){const B=arB_;const n=B&&B.foe?B.foe.n:0;const r=_e.apply(this,arguments);
   try{if(win&&n){const a=arSt();if(a.best>=n){const res=twGive(n);if(res){const m=$("arModal");const p=m&&m.querySelector(".arres p");if(p)p.textContent+=" Marco do andar "+n+": +"+res.xp+" XP"+(res.g?" e +"+res.g+" Ouro":"")+".";}}}}catch(e){}
@@ -128,12 +128,12 @@ function twTowerSvg(fl,best,rk){const d0=Math.floor((Math.min(fl,TW_MAX+9)-1)/10
    '<circle class="twbeacon" cx="60" cy="6" r="3.2" fill="'+rk+'"/></svg>';}
 function twEl(t,cl,x){return arEl(t,cl,x);}
 let twSel=0;
-function twItemsOf(n){const m=TW_MK[n];const it=[];if(!m)return it;
+function twItemsOf(n){const m=twMk(n);const it=[];if(!m||!m[2])return it;
   if(TW_RL[n])it.push(["r",TW_RL[n][0]]);
   if(m[2]==="t"||m[2]==="tf")it.push(["t",m[4]]);
   if(m[2]==="f")it.push(["f",m[4],m[3]]);if(m[2]==="tf")it.push(["f",m[6],m[5]]);
   if(TW_BGS[n])it.push(["b",TW_BGS[n][0],TW_BGS[n][2]]);if(TW_POSE[n])it.push(["p",TW_POSE[n]]);return it;}
-function twPrize(n,a){const box=twEl("div","twprize");const r=TW_RL[n];const rar=twRar(r?r[2]:1);box.style.setProperty("--rc",rar[1]);
+function twPrize(n,a){const box=twEl("div","twprize");const r=TW_RL[n];const rar=twRar(r?r[2]:n>TW_MAX?3:1);box.style.setProperty("--rc",rar[1]);
   const hd=twEl("div","twph");hd.append(twEl("span","twpk","🎁 TESOURO DO ANDAR "+n),twEl("span","twex",n===TW_MAX?"LENDÁRIO · SÓ NA TORRE":"SÓ NA TORRE"));box.append(hd);
   const row=twEl("div","twpi");
   for(const [k,nm,x] of twItemsOf(n)){const c=twEl("div","twit twit-"+k);const v=twEl("span","twiv");
@@ -144,7 +144,7 @@ function twPrize(n,a){const box=twEl("div","twprize");const r=TW_RL[n];const rar
     else v.append(twEl("span","twtt","« "+nm+" »"));
     c.append(v,twEl("small",null,{r:"Relíquia",f:"Moldura",b:"Fundo do cartão",t:"Título",p:"Pose"}[k]));if(k!=="t")c.append(twEl("b",null,k==="p"?nm.replace(/^\S+\s/,""):nm));row.append(c);}
   box.append(row);
-  const d0=n-10,left=Math.max(0,n-a.fl+1),pct=Math.max(0,Math.min(100,(a.fl-1-d0)/10*100));
+  const d0=n-(n>TW_MAX?50:10),left=Math.max(0,n-a.fl+1),pct=Math.max(0,Math.min(100,(a.fl-1-d0)/(n>TW_MAX?50:10)*100));
   const pb=twEl("div","twpb");pb.setAttribute("role","img");pb.setAttribute("aria-label","Faltam "+left+" andares");const fi=twEl("i");fi.style.transform="scaleX("+(pct/100).toFixed(3)+")";pb.append(fi);
   box.append(pb,twEl("div","twleft",left<=1?"⚔️ O Guardião é a sua próxima luta.":"Faltam "+left+" andares. Cada tarefa feita hoje é +1 luta."));
   return box;}
@@ -165,7 +165,7 @@ function twVault(){const mk=twMkObj();const v=twEl("div","twvault");const ns=Obj
 // --- painel: monta a cena e reordena (inimigo e botão de luta sobem, explicação desce para "Como cada atributo luta") ---
 {const _u=arUI;arUI=function(){_u.apply(this,arguments);try{const p=$("arPanel");if(!p||p.hidden||!cfg||cfg.blank)return;
   const a=arSt(),n=a.fl,bd=twBand(n),mk=a.mk||{};const hd=p.querySelector(".arhd");if(!hd)return;
-  let nextK=0;if(!a.top){let k=Math.ceil(n/10)*10;if(k<n)k+=10;for(;k<=TW_MAX&&mk[k];k+=10);if(k<=TW_MAX)nextK=k;}
+  let nextK=0;if(!a.top){let k=Math.ceil(n/10)*10;if(k<n)k+=10;for(;k<=TW_MAX&&mk[k];k+=10);if(k<=TW_MAX)nextK=k;}else{let k=Math.max(150,Math.ceil(n/50)*50);for(;mk[k];k+=50);nextK=k;}
   const sm=hd.querySelector(".mono");if(sm&&nextK&&!/🎁/.test(sm.textContent))sm.textContent+=" · 🎁 andar "+nextK;
   // cena
   const hero=twEl("div","twhero"+(n>TW_MAX?" inf":""));hero.style.setProperty("--rk",bd[3]);
@@ -179,7 +179,7 @@ function twVault(){const mk=twMkObj();const v=twEl("div","twvault");const ns=Obj
   const d0=Math.floor((Math.min(n,TW_MAX+9)-1)/10)*10;const stp=twEl("div","twsteps");stp.setAttribute("role","img");
   stp.setAttribute("aria-label","Andares "+(d0+1)+" a "+(d0+10)+": "+Math.max(0,Math.min(10,Math.max(a.best,n-1)-d0))+" vencidos");
   for(let i=1;i<=10;i++){const f=d0+i;const s=twEl("span","twst"+(f<n||f<=a.best?" done":"")+(f===n?" cur":"")+(i===10?" guard":i===5?" elite":""));
-    s.append(twEl("b",null,String(f)),twEl("i",null,i===10?(mk[f]?"🏆":"👑"):i===5?"⚔️":f<n||f<=a.best?"✓":""));stp.append(s);}
+    s.append(twEl("b",null,String(f)),twEl("i",null,i===10&&(f<=TW_MAX||f%50===0)?(mk[f]?"🏆":"👑"):i===10||i===5?"⚔️":f<n||f<=a.best?"✓":""));stp.append(s);}
   hero.after(stp);
   // explicação longa vai para dentro do "Como cada atributo luta"
   const how=p.querySelector(".arhow");for(const d of p.querySelectorAll(":scope>.sm.muted"))if(/^Batalha por turnos/.test(d.textContent)&&how){d.classList.add("twhowtx");how.querySelector("summary").after(d);}
