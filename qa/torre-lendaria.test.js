@@ -48,7 +48,7 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   ok(tag+': vitória revela a relíquia',/RELÍQUIA OBTIDA · ÉPICO/.test(await p.textContent('#arModal .twreveal'))&&/Ampulheta de Vaelgor/.test(await p.textContent('#arModal .twreveal')));
   let s=await st(p,pre);
   ok(tag+': marco 40 salvo, título e fundo do 40',!!s.arena.mk['40']&&s.chest.titles.some(t=>t.id==='tw_vento')&&JSON.stringify(await p.evaluate(()=>twQA.bgs()))==='["tw_b_eco","tw_b_vento"]');
-  ok(tag+': nada novo no save da Torre (só fl, best, w, l, day, mk)',Object.keys(s.arena).sort().join()==='best,day,fl,l,mk,w',Object.keys(s.arena).join());
+  ok(tag+': save da Torre só com fl, best, w, l, day, mk (+ Engrenagem: gear, eq)',/^best,day,(eq,)?fl,(gear,)?l,mk,w$/.test(Object.keys(s.arena).sort().join()),Object.keys(s.arena).join());
   ok(tag+': Tesouro do 50 mostra a pose como prêmio',/POSE|Pose/.test(await p.textContent('#arPanel .twprize'))&&/Meio caminho, zero volta/.test(await p.textContent('#arPanel .twprize')));
   await p.evaluate(()=>{document.querySelector('#arModal .arres .ghost, #arModal .arres button:last-child').click();});await p.clock.runFor(400);
   // ficha: o fundo da Torre aparece e dá para usar
@@ -70,7 +70,7 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   // topo
   ({ctx,p,errs}=await abre(b,base({arena:{fl:101,best:100,w:120,l:9,day:{}}}),route,pre));await p.clock.runFor(1500);
   ok(tag+': topo: 10 relíquias e 5 fundos',(await p.evaluate(()=>twQA.relics())).length===10&&(await p.evaluate(()=>twQA.bgs())).length===5);
-  ok(tag+': topo: Andares do Infinito e sem Tesouro',await p.evaluate(()=>/Andares do Infinito/i.test(document.querySelector('#arPanel .twhero').textContent)&&!document.querySelector('#arPanel .twprize')&&/Topo alcançado/.test(document.getElementById('arPanel').textContent)));
+  ok(tag+': topo: Andares do Infinito e o próximo Tesouro é o do andar 150',await p.evaluate(()=>/Andares do Infinito/i.test(document.querySelector('#arPanel .twhero').textContent)&&/TESOURO DO ANDAR 150/.test(document.getElementById('arPanel').textContent)&&/Topo alcançado/.test(document.getElementById('arPanel').textContent)));
   ok(tag+': Infinito: Guardião do 110 sem coroa de prêmio (não tem tesouro)',await p.evaluate(()=>{const s=[...document.querySelectorAll('#arPanel .twst')];return s.length===10&&s[9].querySelector('i').textContent==='⚔️';}));
   ok(tag+': console limpo (topo)',!errs.length,errs.join(' | '));await ctx.close();}
 await b.close();console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log((R.length-f)+'/'+R.length);process.exit(f?1:0);})().catch(e=>{console.error(e);process.exit(1)});
