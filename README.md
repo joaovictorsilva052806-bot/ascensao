@@ -116,6 +116,12 @@ Grava só `prog.ouro` (inteiro), `prog.ouroX` (com `mig`) e `prog.f30`. Teste: `
 
 Teste: `node qa/cm.test.js`.
 
+## Raízes: a árvore que sobe de nível com você
+
+`tools/raizes.js` e `tools/raizes.css` (entram nos dois geradores, no topo da cadeia): painel **🌱 Raízes** em Progresso. O jogador planta uma muda de verdade e ela evolui no app com uma foto nova em D7, D30 e D90 (janela abre 3 dias antes). +50 Ouro 1x na 1ª árvore (`rz:1`), XP por estágio em `ach:rz:<id>:<estágio>`. Até 3 vivas; "Minha muda morreu" não tira nada. Lembrete e anúncio único em Hoje (`*-rz-novo`). O texto é sempre "Você plantou": o app não planta, não compra árvore e não compensa carbono.
+
+Grava só `prog.rz` (`t` com `id`, `nome`, `esp`, `d`, `st`, `ck`, `morta`; `seq`). Foto em miniatura (≤320 px, sem EXIF) em `*-rz-foto`, nunca no progresso nem na planilha. Teste: `node qa/raizes.test.js`.
+
 ## Reinstalação do app pessoal
 
 Na 1ª ligação da planilha num aparelho (link `#s=` ou colar o endereço), a planilha vence e o progresso local vira backup em `ascensao-prog-prelink`. Teste: `node qa/religar.test.js`.

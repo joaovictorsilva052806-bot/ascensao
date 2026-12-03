@@ -3,6 +3,15 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Raízes: a árvore que sobe de nível com você (03/12/2026, "pode publicar" do JV)
+
+### Adicionado
+- Painel 🌱 Raízes em Progresso: o jogador planta uma muda de verdade (quintal, vaso ou ação autorizada), registra com apelido e foto, e ela vira a Árvore-Gêmea. Evolui só com foto nova: Semente → Broto (D7) → Muda (D30) → Árvore Jovem (D90); a janela abre 3 dias antes.
+- Recompensas: +40 XP na Semente, +15/+25/+40 por estágio (chave `ach:rz:*`, não conta sequência) e +50 Ouro 1 vez na 1ª árvore (`rz:1`, pelo teto do dia). Até 3 árvores vivas; "Minha muda morreu" vai para a Saudade sem perder nada e libera Replantar.
+- Em Hoje: anúncio único da missão e lembrete quando uma árvore pede foto. Botão Compartilhar (texto + link do convite, sem foto).
+- Texto sempre "Você plantou": o app não compra árvore nem compensa carbono. Plantar em área pública exige autorização da prefeitura (aviso fixo). Até 13 anos: confirma que plantou com um adulto.
+- Só adiciona `prog.rz` (sem foto, sem local). A foto vira miniatura ≤320 px, sem EXIF, e fica em `*-rz-foto`, só no aparelho. Caches `ascensao-v453` / `ascensao-u-v465`. Teste: `node qa/raizes.test.js`.
+
 ## 1.2.0: Provas Lendárias (29/11/2026, esperando o "pode publicar" do JV)
 
 ### Adicionado
