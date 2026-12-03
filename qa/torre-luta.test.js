@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');const U='http://localhost:8000/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const CFG={version:3,name:'Teste Silva',startDate:'2026-11-01',profile:{age:'18 a 29'},quests:[{id:'q1',title:'Treino de 20 min',xp:20,stat:'corpo',main:true}]};
-const base=x=>Object.assign({log:{'2026-11-24':[{q:'q1',kind:'full',xp:20,stat:'corpo',bonus:0,t:'x'}]},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{a_first:'2026-11-01'},rpg:{cls:{id:'guerreiro',style:'fant',name:'Guerreiro',stat:'corpo'},seen:{foco:1,vendas:1,mente:1,corpo:1}},simple:{off:'2026-11-01'},rank:{nick:'Lyra'}},x||{});
+const base=(x,xp)=>Object.assign({log:{'2026-11-24':[{q:'q1',kind:'full',xp:xp||20,stat:'corpo',bonus:0,t:'x'}]},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{a_first:'2026-11-01'},rpg:{cls:{id:'guerreiro',style:'fant',name:'Guerreiro',stat:'corpo'},seen:{foco:1,vendas:1,mente:1,corpo:1}},simple:{off:'2026-11-01'},rank:{nick:'Lyra'}},x||{});
 async function abre(b,prog,route,pre){const ctx=await b.newContext({viewport:{width:390,height:844}});const p=await ctx.newPage();const errs=[];
   p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|navigator.vibrate/.test(m.text()))errs.push(m.text())});
   await ctx.route(/fonts|docs\.google|script\.google/,r=>r.fulfill({status:200,body:''}));
@@ -21,7 +21,8 @@ const mkTo=n=>{const m={};for(let k=5;k<=n;k+=5)m[k]='2026-11-'+String(Math.min(
 (async()=>{const b=await chromium.launch();
 for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','raiz']]){
   // andar 10: Guardião com dica (até o 20)
-  let {ctx,p,errs}=await abre(b,base({arena:{fl:10,best:9,w:9,l:0,day:{}}}),route,pre);
+  let {ctx,p,errs}=await abre(b,base({arena:{fl:10,best:9,w:9,l:0,day:{}}},700),route,pre);
+  ok(tag+': no nível (rec. 4, você 4): sem pressão do Véu',await p.evaluate(()=>{const l=twQA2.lvl(10);return l.rec===4&&l.me===4&&l.gap===0&&/Nível recomendado 4/.test(document.querySelector('#arPanel .twlvl').textContent)&&document.querySelector('#arPanel .twlvl').classList.contains('ok');}),await p.evaluate(()=>JSON.stringify(twQA2.lvl(10))));
   await p.evaluate(()=>document.getElementById('arGo').click());await p.clock.runFor(3000);
   ok(tag+': Guardião anuncia o próximo movimento',await p.evaluate(()=>!!document.querySelector('#arModal #twInt')&&/PRÓXIMO:/.test(document.getElementById('twInt').textContent)));
   await p.evaluate(()=>twQA2.set('heavy'));
@@ -34,7 +35,7 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   await p.evaluate(()=>twQA2.set('curse'));
   ok(tag+': Cura liberada contra a maldição mesmo com vida cheia',await p.evaluate(()=>!document.querySelector('#arActs [data-k="c"]').disabled));
   await p.evaluate(()=>document.querySelector('#arActs [data-k="c"]').click());await p.clock.runFor(2600);
-  ok(tag+': Cura purifica: a maldição não pega',await p.evaluate(()=>twQA2.tw().curse===0)&&/purificad/i.test(await p.textContent('#arModal')),await p.textContent('#arRoll'));
+  ok(tag+': Cura purifica: a maldição não pega',await p.evaluate(()=>twQA2.tw().curse===0)&&/purificad|não pegou/i.test(await p.textContent('#arModal')),await p.textContent('#arRoll'));
   // escudo + Arcano com d20 alto: dano extra
   await p.evaluate(()=>{twQA2.hp(arQA.foe(10).hp);twQA2.set('shield');window.__r=Math.random;Math.random=()=>0.8;});
   await p.evaluate(()=>document.querySelector('#arActs [data-k="a"]').click());await p.clock.runFor(300);
@@ -68,8 +69,18 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   for(let i=0;i<7;i++){await p.evaluate(()=>twQA2.beacon());await p.clock.runFor(100);}
   ok(tag+': 7 toques no farol revelam o Fragmento do Véu',(await p.evaluate(()=>twQA2.gear().some(g=>g.id==='g_veu'))));
   ok(tag+': console limpo (luta)',!errs.length,errs.join(' | '));await ctx.close();
+  // abaixo do nível: aviso no painel, inimigo mais forte e alerta na luta
+  ({ctx,p,errs}=await abre(b,base({arena:{fl:20,best:19,w:19,l:0,day:{}}},700),route,pre));
+  const lv=await p.evaluate(()=>twQA2.lvl(20));
+  ok(tag+': andar 20 pede nível 7; nível 4 = 3 de pressão',lv.rec===7&&lv.me===4&&lv.gap===3,JSON.stringify(lv));
+  ok(tag+': painel avisa que está muito abaixo do nível',await p.evaluate(()=>{const e=document.querySelector('#arPanel .twlvl');return e.classList.contains('under')&&/Muito abaixo/.test(e.textContent)&&/você: nível 4/.test(e.textContent);}));
+  const f20=await p.evaluate(()=>arQA.foe(20));
+  ok(tag+': o Véu deixa o Guardião mais forte (48→91 de vida, defesa 16→19)',f20.gap===3&&f20.hp===91&&f20.ac===19,JSON.stringify(f20));
+  await p.evaluate(()=>document.getElementById('arGo').click());await p.clock.runFor(2500);
+  ok(tag+': a luta abre com o alerta ABAIXO DO NÍVEL',/ABAIXO DO NÍVEL 7/.test(await p.textContent('#arModal .twpress')));
+  ok(tag+': console limpo (nível)',!errs.length,errs.join(' | '));await ctx.close();
   // quem já tinha marcos ganha peças da memória; Infinito
-  ({ctx,p,errs}=await abre(b,base({arena:{fl:150,best:149,w:150,l:2,day:{},mk:mkTo(140),top:'2026-11-20'}}),route,pre));await p.clock.runFor(1500);
+  ({ctx,p,errs}=await abre(b,base({arena:{fl:150,best:149,w:150,l:2,day:{},mk:mkTo(140),top:'2026-11-20'}},110000),route,pre));await p.clock.runFor(1500);
   const gs=await p.evaluate(()=>twQA2.gear());
   ok(tag+': 10 peças forjadas da memória (1 estrela) para os Guardiões 10 a 100',gs.filter(g=>g.fl>=10&&g.fl<=100).length===10&&gs.every(g=>g.st===1),JSON.stringify(gs));
   ok(tag+': Tesouro do Infinito: andar 150, « Além do Véu · 150 »',/TESOURO DO ANDAR 150/.test(await p.textContent('#arPanel'))&&/Além do Véu · 150/.test(await p.textContent('#arPanel')));
