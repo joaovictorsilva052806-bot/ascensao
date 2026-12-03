@@ -274,6 +274,50 @@ input,select,textarea{font-size:16px!important}
 .stpanel select{min-height:44px}
 .stpanel .stcardx{flex-wrap:wrap;margin-top:8px}.stpanel .stcardx button{min-height:44px}.stpanel .stcardx .stx{padding:0 12px}
 .stpanel .stlist li.sthc{flex-wrap:wrap}.stpanel .stlist li.sthc>span:first-child{flex:1 1 100%}.stpanel .stlist li.sthc select{flex:1;max-width:none}
+/* ---- Raízes (tools/raizes.*) ---- */
+.rzp{border-left:3px solid var(--good)}
+.rzintro{display:grid;gap:8px}
+.rzlead{font-size:1rem;line-height:1.35}
+.rzsteps{margin:0;padding-left:20px;display:grid;gap:4px}
+.rzgold{color:var(--gold)}
+.rzlist{display:grid;gap:10px}
+.rztree{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0a1222}
+.rztree.st3{border-color:var(--good)}
+.rztree.morta{opacity:.6}
+.rztop{display:flex;gap:12px;align-items:center}
+.rzav{position:relative;flex:0 0 auto;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#060b16;border:1px solid var(--line);display:grid;place-items:center}
+.rzav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rzem{position:relative;font-size:1.7rem;line-height:1;filter:drop-shadow(0 1px 2px #000)}
+.rzav img+.rzem{position:absolute;right:2px;bottom:2px;font-size:1.15rem}
+.rztx{display:grid;gap:2px;min-width:0}
+.rztx b{overflow-wrap:anywhere}
+.rzbar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.rzbar span{height:6px;border-radius:3px;background:var(--line)}
+.rzbar span.on{background:var(--good)}
+.rzwait{color:var(--fg);opacity:.85}
+.rzrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rzrow button,.rznovo,.rzform .go,.rzmorre button{min-height:44px}
+.rzform{display:grid;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:10px}
+.rzh{margin:0;font-size:.95rem}
+.rzin{width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:#060b16;border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+.rzfile{display:grid;gap:8px}
+.rzpick{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.rzpick input{max-width:100%;font:inherit;color:var(--muted)}
+.rzprev{max-width:160px;border-radius:8px;border:1px solid var(--line)}
+.rzck{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:6px;cursor:pointer}
+.rzck input{width:20px;height:20px;flex:0 0 auto;margin:0}
+.rzerr{color:var(--bad);font-size:.9rem}
+.rzmorre{display:grid;gap:8px}
+.rzaviso{margin-top:10px;color:var(--muted)}
+.rzhoje{display:grid;gap:8px;border-left:3px solid var(--good)}
+/* celular (qa/raizes-celular): ação principal em linha própria, nada vaza nem empurra a tela para o lado */
+.rzp,.rzlist,.rztree,.rzform,.rzform>*,.rzfile>*{min-width:0}
+.rzp .rzrow>button{flex:1 1 auto;min-width:0;white-space:normal}
+.rzp .rzrow>.go{flex:1 1 100%}
+.rzp .rzrow>.link{flex:0 1 auto}
+.rzpick{flex-wrap:wrap}
+.rzpick>span{white-space:nowrap}
+.rzpick input{flex:1 1 0;min-width:0;width:100%}
 .onboarding .wrap>section:not(#onb){display:none!important}
 .onb label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;color:var(--muted);margin-top:10px}
 .onb label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--fg)}
@@ -386,9 +430,13 @@ body.enter .quest{animation:qIn .35s ease-out backwards}
 .dun>div b{font-size:1rem}
 .dun>.ok{border-color:var(--good,#35d49a);color:var(--good,#35d49a);background:rgba(53,212,154,.08)}
 .dun>.miss{opacity:.45}
-.dun>.now{border-color:var(--acc,var(--accent));color:var(--glow);box-shadow:0 0 12px rgba(0,212,255,.35);animation:lvPulse 2s ease-in-out infinite}
+.dun>.now{border-color:var(--acc,var(--accent));color:var(--glow);box-shadow:0 0 12px rgba(0,212,255,.35);position:relative}
+/* desempenho (03/12): o brilho pulsava em text-shadow (repinta a tela toda a cada quadro: ~75% da CPU num celular lento parado em Progresso).
+   Agora é uma camada por cima que só muda a opacidade (compositor). */
+.dun>.now::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 14px var(--glow);opacity:0;will-change:opacity;animation:dunNow 2s ease-in-out infinite}
+@keyframes dunNow{50%{opacity:1}}
 .dun>.rest{border-style:dashed}
-@media (prefers-reduced-motion:reduce){.dun>.now{animation:none}}
+@media (prefers-reduced-motion:reduce){.dun>.now,.dun>.now::after{animation:none}}
 .dun>.pre{opacity:.25}
 .clspill{cursor:pointer}
 .crhide{display:none!important}
@@ -1537,7 +1585,7 @@ section[data-hbg]>:not(.hrbg){position:relative;z-index:1}
 .artop{display:flex;align-items:center;gap:8px}
 .artag{font-family:var(--f-hud,inherit);font-size:.7rem;letter-spacing:.1em;padding:3px 8px;border-radius:6px;border:1px solid var(--line,#1f2e4d);color:var(--glow,#7cf4ff)}
 .arname{flex:1;min-width:0;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.arflee{min-height:44px}
+.arflee{min-height:44px;min-width:44px}
 .arstage{height:min(34vh,230px);display:flex;justify-content:center}.arstage svg{height:100%;width:auto;max-width:100%}
 .arstage.hit,.arbar.hit{animation:arHit .35s linear}
 @keyframes arHit{20%{opacity:.45}40%{opacity:1}60%{opacity:.6}100%{opacity:1}}
@@ -1833,6 +1881,178 @@ body.asc-fresh #mqPanel{display:none!important}
 .artx.twg b{color:var(--rk,#f2c14e);letter-spacing:.02em}
 .artx.twm b{color:#ffd166}
 .twnext{margin:4px 0 8px}
+/* 🗼 Torre lendária (02/12): cena, escada do decênio, tesouro do Guardião, relicário, abertura e revelação.
+   Animação infinita só com transform/opacity (regra de desempenho do app); tudo para com prefers-reduced-motion. */
+.twhero{position:relative;contain:paint;display:grid;grid-template-columns:1fr 112px;align-items:end;gap:6px;margin:6px 0 8px;padding:12px 10px 10px 14px;border-radius:14px;overflow:hidden;isolation:isolate;
+  border:1px solid color-mix(in srgb,var(--rk,#9fb0c8) 45%,transparent);
+  background:radial-gradient(90% 80% at 80% 100%,color-mix(in srgb,var(--rk,#9fb0c8) 26%,transparent),transparent 70%),linear-gradient(180deg,#050912,#0a1324)}
+.twfog{position:absolute;inset:auto -40% 0 -40%;height:55%;z-index:-1;pointer-events:none;opacity:.55;
+  background:radial-gradient(40% 60% at 30% 100%,color-mix(in srgb,var(--rk,#9fb0c8) 30%,transparent),transparent 70%),radial-gradient(35% 50% at 75% 100%,rgba(255,255,255,.08),transparent 70%);animation:twFog 14s ease-in-out infinite alternate}
+@keyframes twFog{to{transform:translateX(18%)}}
+.twht{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.twseal{font-family:var(--f-display,inherit);font-size:.68rem;letter-spacing:.14em;padding:2px 8px;border-radius:5px;color:#05080f;background:var(--rk,#9fb0c8);font-weight:700}
+.twband{font-family:var(--f-display,inherit);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--rk,#9fb0c8);margin-top:4px}
+.twfl{display:flex;align-items:baseline;gap:6px;line-height:1}
+.twnum{font-family:var(--f-display,inherit);font-size:2.7rem;font-weight:800;color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--rk,#9fb0c8) 70%,transparent)}
+.twof{font-family:var(--f-display,inherit);font-size:.95rem;color:var(--muted,#9fb0c8)}
+.twsub{font-size:.8rem;color:#c9d6ea}
+.twgl{display:flex;flex-direction:column;gap:3px;width:100%;margin-top:6px}
+.twgl>span{font-size:.72rem;color:var(--muted,#9fb0c8);letter-spacing:.04em}
+.twhero .twbar{margin:0}
+.twtower{align-self:stretch;display:flex;align-items:flex-end;justify-content:center}
+.twtsv{width:112px;height:140px;display:block}
+.tww{fill:#13203a}.tww.on{fill:var(--rk,#9fb0c8);opacity:.85}.tww.e{stroke:#ffd166;stroke-width:.8}
+.tww.g{fill:#1b2944;stroke:var(--rk,#9fb0c8);stroke-width:1}.tww.g.on{fill:var(--rk,#9fb0c8)}
+.tww.cur{fill:#fff;animation:twBlink 1.6s ease-in-out infinite}
+@keyframes twBlink{50%{opacity:.35}}
+.twbeacon{animation:twBlink 2.4s ease-in-out infinite;transform-origin:60px 6px}
+.twhero.inf .twnum{color:#ff3d6e}
+/* escada do decênio */
+.twsteps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:0 0 10px}
+.twst{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:40px;border-radius:7px;border:1px solid var(--line,#1f2e4d);background:#0a1222;color:var(--muted,#9fb0c8)}
+.twst b{font-size:.66rem;font-weight:600;font-variant-numeric:tabular-nums}
+.twst i{font-style:normal;font-size:.7rem;line-height:1;min-height:.8rem}
+.twst.done{background:color-mix(in srgb,var(--rk,#9fb0c8) 14%,#0a1222);border-color:color-mix(in srgb,var(--rk,#9fb0c8) 40%,transparent);color:#dfe8f7}
+.twst.cur{border-color:#fff;color:#fff;box-shadow:0 0 0 1px #fff inset,0 0 12px color-mix(in srgb,var(--rk,#9fb0c8) 70%,transparent)}
+.twst.guard{border-color:color-mix(in srgb,var(--rk,#f2c14e) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--rk,#f2c14e) 22%,transparent),#0a1222)}
+.twst.elite:not(.done){border-color:rgba(255,209,102,.5)}
+.arnext.twguard{border-color:var(--rk,#f2c14e);box-shadow:0 0 16px color-mix(in srgb,var(--rk,#f2c14e) 30%,transparent)}
+/* tesouro do próximo Guardião */
+.twprize{position:relative;margin:12px 0 10px;padding:10px 10px 8px;border-radius:14px;border:1px solid color-mix(in srgb,var(--rc,#f2c14e) 55%,transparent);
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--rc,#f2c14e) 18%,transparent),transparent 70%),#08101e;overflow:hidden}
+.twprize::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);animation:twShine 5.5s ease-in-out infinite}
+@keyframes twShine{0%,60%{transform:translateX(0)}100%{transform:translateX(420%)}}
+.twph{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.twpk{font-family:var(--f-display,inherit);font-size:.74rem;letter-spacing:.08em;color:var(--rc,#f2c14e)}
+.twex{font-size:.62rem;letter-spacing:.1em;padding:2px 6px;border-radius:5px;border:1px solid color-mix(in srgb,var(--rc,#f2c14e) 60%,transparent);color:var(--rc,#f2c14e)}
+.twpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:8px 0}
+.twit{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line,#1f2e4d);min-width:0}
+.twit small{font-size:.62rem;color:var(--muted,#9fb0c8);letter-spacing:.04em;text-transform:uppercase}
+.twit b{font-size:.72rem;line-height:1.2;overflow-wrap:anywhere}
+.twiv{height:48px;display:flex;align-items:center;justify-content:center}
+.twiv .twrl{width:46px;height:46px}
+.twiv .bxring{padding:3px}
+.twsw{display:block;width:58px;height:40px;border-radius:7px;border:1px solid rgba(255,255,255,.18);background-color:#0b1426}
+.twtt{font-size:.78rem;font-weight:600;color:#fff;padding:0 2px}
+.twit-t{justify-content:center}
+.twpb{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.twpb i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,var(--rk,#9fb0c8),var(--rc,#f2c14e))}
+.twleft{font-size:.78rem;color:#c9d6ea;margin-top:5px}
+.twprize .twnext{margin:2px 0 0;font-size:.74rem}
+.twtop{color:var(--gold,#f2c14e)}
+.twrl{display:block}
+.twglow{filter:drop-shadow(0 0 6px var(--rc,#f2c14e))}
+/* relicário */
+.twvault{margin:12px 0 4px;padding:10px;border-radius:14px;border:1px solid var(--line,#1f2e4d);background:#070d19}
+.twvh{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.twvh b{font-size:.92rem}
+.twvg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.twrel{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:6px 2px 4px;border-radius:10px;border:1px solid var(--line,#1f2e4d);background:#0a1222;color:var(--muted,#9fb0c8);font:inherit;cursor:pointer}
+.twrel .twrl{width:34px;height:34px}
+.twrel span{font-size:.62rem;white-space:nowrap}
+.twrel.own{border-color:color-mix(in srgb,var(--rc) 60%,transparent);background:radial-gradient(80% 70% at 50% 35%,color-mix(in srgb,var(--rc) 22%,transparent),#0a1222);color:#fff}
+.twrel.own .twrl{filter:drop-shadow(0 0 5px var(--rc))}
+.twrel.sel{outline:2px solid var(--rc,#7cf4ff);outline-offset:1px}
+.twvd{margin-top:8px;padding:8px 10px;border-radius:10px;border-left:3px solid var(--rc,#7cf4ff);background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:2px}
+.twvd b{color:#fff}.twvd .twvr{font-size:.72rem;color:var(--rc,#7cf4ff);letter-spacing:.04em}.twvd p{margin:2px 0;font-style:italic;color:#c9d6ea;font-size:.85rem}
+.twhowtx{margin:6px 0 4px}
+/* luta: prêmio em jogo + abertura */
+.twfight{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--rk,#f2c14e) 60%,transparent);background:color-mix(in srgb,var(--rk,#f2c14e) 8%,transparent);font-size:.8rem;color:#e7eefb}
+.twfight .twrl{width:34px;height:34px;flex:none}
+.arcard{position:relative}
+.twintro{position:absolute;left:0;right:0;top:0;height:min(48vh,330px);z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 18px;
+  background:radial-gradient(70% 60% at 50% 50%,rgba(2,7,13,.92),rgba(2,7,13,.75) 60%,transparent);animation:twIntro 2.6s ease both}
+.twintro .twik{font-family:var(--f-display,inherit);font-size:.74rem;letter-spacing:.22em;color:var(--rk,#f2c14e)}
+.twintro b{font-family:var(--f-display,inherit);font-size:1.35rem;color:#fff;text-shadow:0 0 20px var(--rk,#f2c14e)}
+.twintro i{font-size:.85rem;color:#c9d6ea}
+.twintro.g b{font-size:1.5rem}
+@keyframes twIntro{0%{opacity:0}12%{opacity:1}70%{opacity:1}100%{opacity:0}}
+/* vitória: relíquia revelada */
+.twreveal{display:flex;align-items:center;gap:12px;margin:8px 0;padding:10px;border-radius:12px;border:1px solid var(--rc,#f2c14e);background:radial-gradient(90% 90% at 15% 50%,color-mix(in srgb,var(--rc,#f2c14e) 26%,transparent),#08101e 70%);text-align:left}
+.twra{flex:none;width:68px;height:68px;animation:twPop .7s cubic-bezier(.2,1.6,.4,1) both}
+.twra .twrl{width:68px;height:68px}
+@keyframes twPop{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+.twrt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.twrt small{font-family:var(--f-display,inherit);font-size:.64rem;letter-spacing:.12em;color:var(--rc,#f2c14e)}
+.twrt b{font-size:1.02rem;color:#fff}
+.twrt>span:not(.sm){font-style:italic;font-size:.82rem;color:#c9d6ea}
+@media (prefers-reduced-motion:reduce){.twfog,.tww.cur,.twbeacon,.twprize::after,.twra{animation:none}.twintro{animation:none}}
+#arPanel .arhd>.mono{min-width:0;flex:1 1 0;white-space:normal;overflow-wrap:anywhere}
+/* poses da Torre (ficha): balão na cor do rank + anel de energia */
+.twposev{font-size:1.9rem;line-height:1}
+.heroav .hrsay.twpose{border-color:var(--rk,#f2c14e);color:#fff;background:color-mix(in srgb,var(--rk,#f2c14e) 28%,#0b1626);box-shadow:0 0 14px color-mix(in srgb,var(--rk,#f2c14e) 60%,transparent)}
+.twring{position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;border-radius:50%;pointer-events:none;border:3px solid var(--rk,#f2c14e);box-shadow:0 0 18px var(--rk,#f2c14e),inset 0 0 18px var(--rk,#f2c14e);
+  transform:translate(-50%,-50%) scale(.4);opacity:0;animation:twRing 1.2s ease-out forwards}
+@keyframes twRing{20%{opacity:1}100%{transform:translate(-50%,-50%) scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){.twring{display:none}}
+/* ⚔️ Torre 2.0 (tools/torre2.js): leitura do movimento, fase 2, portal, Engrenagem. Loop infinito só com transform/opacity. */
+.twint{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:8px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--rk,#7cf4ff) 55%,transparent);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--rk,#7cf4ff) 14%,#07101f),#07101f)}
+.twint .twik{grid-row:span 2;font-size:1.6rem;line-height:1}
+.twint b{font-family:var(--f-display,inherit);font-size:.8rem;letter-spacing:.08em;color:#fff}
+.twint small{font-size:.78rem;color:#c9d6ea}
+.twint em{grid-column:1/-1;font-style:normal;font-size:.74rem;color:#c4b5fd;margin-top:3px}
+.twint.twi-heavy{border-color:#ff6b4a;background:linear-gradient(90deg,rgba(255,107,74,.22),#07101f)}
+.twint.twi-shield{border-color:#4dabf7;background:linear-gradient(90deg,rgba(77,171,247,.2),#07101f)}
+.twint.twi-curse{border-color:#b388ff;background:linear-gradient(90deg,rgba(179,136,255,.22),#07101f)}
+.twint.twi-heavy .twik{animation:twWarn 1s ease-in-out infinite}
+@keyframes twWarn{50%{transform:scale(1.18)}}
+.twx{display:inline}
+/* portal: anéis girando atrás do Guardião (camadas separadas, só transform) */
+#arModal .arstage.twgate{position:relative}
+#arModal .arstage.twgate::before,#arModal .arstage.twgate::after{content:"";position:absolute;left:50%;top:50%;width:min(62vw,250px);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:-1;
+  border:2px dashed color-mix(in srgb,var(--rk,#7cf4ff) 65%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--rk,#7cf4ff) 35%,transparent),inset 0 0 30px color-mix(in srgb,var(--rk,#7cf4ff) 25%,transparent);
+  transform:translate(-50%,-50%);animation:twGate 18s linear infinite}
+#arModal .arstage.twgate::after{width:min(48vw,190px);border-style:solid;border-width:1px;animation-duration:11s;animation-direction:reverse}
+@keyframes twGate{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#arModal .arstage{isolation:isolate}
+/* fase 2: aura vermelha e Guardião mais escuro (filtro fixo, sem animar filtro) */
+#arModal.twp2{--rk:#ff3d6e}
+#arModal .arstage.twp2 svg{filter:saturate(1.4) brightness(.9) drop-shadow(0 0 14px rgba(255,61,110,.7))}
+#arModal .arstage.twp2::before{border-color:rgba(255,61,110,.7);box-shadow:0 0 40px rgba(255,61,110,.5),inset 0 0 40px rgba(255,61,110,.35);animation-duration:7s}
+#arModal.twp2 .arcard{border-top-color:#ff3d6e}
+.twalert{position:absolute;left:0;right:0;top:0;height:min(48vh,330px);z-index:4;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 18px;
+  background:radial-gradient(70% 60% at 50% 50%,rgba(40,4,14,.92),rgba(2,7,13,.7) 65%,transparent);animation:twIntro 2.6s ease both}
+.twalert span{font-family:var(--f-display,inherit);font-size:.72rem;letter-spacing:.24em;color:#ff3d6e}
+.twalert b{font-family:var(--f-display,inherit);font-size:1.15rem;color:#fff;text-shadow:0 0 18px #ff3d6e}
+.twalert i{font-size:.88rem;color:#ffd6df}
+.twlast{font-style:italic;color:#e7eefb;margin:6px 0}
+.twreads{color:var(--gold,#f2c14e)}
+/* farol secreto: área de toque sobre o topo da torre */
+.twtower{position:relative}
+.twbcn{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:44px;height:44px;border:0;background:transparent;border-radius:50%;cursor:pointer;padding:0}
+.twbcn:focus-visible{outline:2px solid var(--rk,#7cf4ff)}
+/* Engrenagem */
+.twgear{margin:12px 0 4px;padding:10px;border-radius:14px;border:1px solid var(--line,#1f2e4d);background:#070d19}
+.twslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.twslot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1px dashed var(--line,#1f2e4d);background:#0a1222;color:var(--muted,#9fb0c8);text-align:center}
+.twslot.on{border-style:solid;border-color:rgba(255,255,255,.25);color:#fff}
+.twslot .twse{font-size:1.5rem;opacity:.35;height:40px;display:flex;align-items:center}
+.twslot small{font-size:.64rem;letter-spacing:.06em;text-transform:uppercase}
+.twslot span:last-child{font-size:.7rem;color:var(--gold,#f2c14e)}
+.twslot .twga{height:40px}
+.twglist{display:flex;flex-direction:column;gap:8px}
+.twgc{display:flex;gap:10px;padding:10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gc,#7cf4ff) 40%,transparent);background:radial-gradient(80% 100% at 0% 50%,color-mix(in srgb,var(--gc,#7cf4ff) 14%,transparent),#08101e 70%)}
+.twgc.on{border-color:var(--gc,#7cf4ff);box-shadow:0 0 14px color-mix(in srgb,var(--gc,#7cf4ff) 30%,transparent)}
+.twga{flex:none;display:flex;align-items:center;justify-content:center}
+.twgsv{display:block;filter:drop-shadow(0 0 6px rgba(0,0,0,.6))}
+.twgt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.twgt small{font-size:.64rem;letter-spacing:.08em;color:var(--gc,#7cf4ff)}
+.twgt b{font-size:.95rem;color:#fff;overflow-wrap:anywhere}
+.twgi{font-size:.74rem;color:#c9d6ea;font-style:italic;overflow-wrap:anywhere}
+.twgb{font-size:.74rem;color:var(--good,#35d49a)}
+.twgs{font-family:var(--f-display,inherit);font-size:.6rem;letter-spacing:.1em;color:var(--muted,#9fb0c8)}
+.twgt button{align-self:flex-start;margin-top:4px;min-height:44px;padding:0 14px}
+.twhint{margin-top:8px;font-style:italic;opacity:.75}
+@media (prefers-reduced-motion:reduce){.twint .twik,#arModal .arstage.twgate::before,#arModal .arstage.twgate::after,.twalert{animation:none}}
+/* 🎚️ Nível da Torre */
+#arPanel .twlvl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:10px 0 8px;padding:9px 12px;border-radius:12px;border:1px solid rgba(61,220,151,.45);background:rgba(61,220,151,.07);font-size:14px}
+#arPanel .twlvl small{flex:1 1 100%;opacity:.85;font-size:12.5px;line-height:1.35}
+#arPanel .twlvl.under{border-color:rgba(255,77,109,.6);background:rgba(255,61,110,.09)}
+#arPanel .twlvl.under b{color:#ff8fa3}
+#arPanel .twlvl.over{border-color:rgba(77,163,255,.45);background:rgba(77,163,255,.07)}
+#arModal .twpress{margin:0 0 8px;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,61,110,.55);background:rgba(255,61,110,.1);font-size:12.5px;line-height:1.35}
+#arModal .twpress b{color:#ff8fa3;letter-spacing:.04em}
 /* ---- Missões do Mestre 18+ (tools/mestre.*) ---- */
 .mmpanel{display:grid;gap:10px}
 .mmcard{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0a1222}
@@ -3092,6 +3312,143 @@ function slotSort(L,cur){cur=cur||slotNow();return L.map((q,i)=>[q,i]).sort((a,b
 // 1ª hora depois de acordar: o Sistema não abre com estudo ou trabalho pesado
 function slotHeavy(q){return !!q&&(/^(s_rev|s_bloco|s_foco|s_carr|s_meta|q_estudo)$/.test(q.id)||((q.stat==="mente"||q.stat==="vendas")&&(q.xp||0)>=30));}
 function slotWakeHour(d){d=d||new Date();const r=slotRoutine(),m=d.getHours()*60+d.getMinutes();return m>=r.wake&&m<r.wake+60;}
+
+// ---------- Raízes: a árvore que sobe de nível com o jogador (spec da EVA, #22 comentário 7363349139) ----------
+// O jogador planta uma muda DE VERDADE (quintal, vaso ou ação autorizada). Ela vira a Árvore-Gêmea no app e só sobe de estágio
+// com uma foto nova: Semente (registro) → Broto (D7) → Muda (D30) → Árvore Jovem (D90). Cada janela abre 3 dias antes; atrasou, espera.
+// Texto sempre "Você plantou": o app NÃO planta árvore, NÃO compra árvore e NÃO compensa carbono.
+// Recompensas: 1ª árvore registrada +50 Ouro (rz:1, uma vez, pelo orGive) e XP por etapa (ach:rz:<id>:<estágio>, não conta sequência).
+// "Minha muda morreu": a árvore vai para a Saudade, sem perder nada, e libera "Replantar". Até 3 árvores vivas.
+// Dados: só ADICIONA prog.rz (sem foto, sem local). Foto vira miniatura (≤320 px, sem EXIF pelo canvas) e fica em asc-u-rz-foto,
+// só no aparelho: nunca entra no prog, logo nunca vai para a planilha.
+const RZ_KEY_IMG="asc-u-rz-foto",RZ_MAX=3,RZ_OURO=50,RZ_WIN=3;
+const RZ_ST=[// [emoji, nome, dia-alvo desde o plantio, XP ao chegar]
+ ["🌰","Semente",0,40],["🌱","Broto",7,15],["🌿","Muda",30,25],["🌳","Árvore Jovem",90,40]];
+const RZ_FALA=["Você plantou. O Sistema registrou: há uma vida nova sob o seu nome.","Primeiras folhas. A constância também brota.","Trinta dias de cuidado. Poucos chegam aqui.","Noventa dias. Ela agora cresce sozinha, como você."];
+const RZ_LINK="https://joaovictorsilva052806-bot.github.io/ascensao/convite/";
+function rzEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function rzBtn(c,x,fn){const b=rzEl("button",c,x);b.type="button";b.addEventListener("click",fn);return b;}
+function rzKid(){try{return typeof ageNow==="function"&&ageNow()==="kid";}catch(e){return false;}}
+function rzDays(a,b){const p=k=>{const [y,m,d]=String(k).split("-").map(Number);return Date.UTC(y,m-1,d);};return Math.round((p(b)-p(a))/864e5);}
+function rzIdade(n){return n<=0?"plantada hoje":"plantada há "+n+(n===1?" dia":" dias");}
+function rzClean(t,max){return String(t||"").replace(/[\u0000-\u001f<>]/g,"").replace(/\s+/g," ").trim().slice(0,max);}
+// estado: cria prog.rz só quando a pessoa registra a 1ª árvore
+function rzSt(){let r=prog.rz;if(!r||typeof r!=="object"||Array.isArray(r))r={t:[],seq:0};if(!Array.isArray(r.t))r.t=[];r.seq=+r.seq||0;return r;}
+function rzLive(r){return r.t.filter(x=>!x.morta);}
+function rzImgs(){try{const o=JSON.parse(localStorage.getItem(RZ_KEY_IMG)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{};}catch(e){return {};}}
+function rzImgsSet(o){try{localStorage.setItem(RZ_KEY_IMG,JSON.stringify(o));return true;}catch(e){return false;}}
+// miniatura leve (a foto grande nunca é guardada)
+function rzThumb(file){return new Promise(async(ok,no)=>{try{let src;try{src=await createImageBitmap(file,{imageOrientation:"from-image"});}catch(e){src=await new Promise((a,b)=>{const i=new Image();i.onload=()=>a(i);i.onerror=b;i.src=URL.createObjectURL(file);});}
+  const s=Math.min(1,320/Math.max(src.width,src.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(src.width*s));c.height=Math.max(1,Math.round(src.height*s));
+  const g=c.getContext("2d");g.fillStyle="#000";g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.62));}catch(e){no(e);}});}
+// próxima etapa de uma árvore: {n, abre (data), ok (já pode)}
+function rzNext(x){const n=(+x.st||0)+1;if(n>3)return null;const d=Math.max(0,RZ_ST[n][2]-RZ_WIN);const dias=rzDays(x.d,todayKey());return {n,falta:d-dias,ok:dias>=d};}
+function rzDue(){if(!prog.rz)return [];return rzLive(rzSt()).filter(x=>{const n=rzNext(x);return n&&n.ok;});}
+function rzAnon(s){try{if(typeof anon==="function")anon(s);}catch(e){}}
+function rzXP(x,n){try{addXP({q:"ach:rz:"+x.id+":"+n,kind:"full",xp:RZ_ST[n][3],stat:"corpo",bonus:0,t:new Date().toISOString()},"Raízes · "+RZ_ST[n][0]+" "+RZ_ST[n][1]+". +"+RZ_ST[n][3]+" XP");}catch(e){}}
+// Ouro da 1ª árvore: chave única; sem espaço no teto de hoje, tenta de novo na próxima abertura
+function rzPay(){const r=prog.rz;if(!r||!r.t.length||typeof orGive!=="function")return;try{orGive("rz:1",RZ_OURO,"Raízes: 1ª árvore");}catch(e){}}
+function rzOuroOk(){const g=prog.ouroX&&prog.ouroX.got||{};return !!g["rz:1"];}
+// ---------- ações ----------
+let rzPhoto="",rzErr="";const rzUI={novo:false,ck:"",morre:""};
+function rzFail(t){const f=document.querySelector("#rzPanel form");if(!f){rzErr=t;rzRender();return;}let e=f.querySelector(".rzerr");if(!e){e=rzEl("div","rzerr");e.setAttribute("role","alert");f.querySelector(".rzgo").before(e);}e.textContent=t;}
+function rzPlant(f){const g=id=>{const e=f.querySelector("#"+id);return e?(e.type==="checkbox"?e.checked:e.value):"";};
+  const nome=rzClean(g("rzNome"),24),esp=rzClean(g("rzEsp"),30);const r=rzSt();
+  if(rzLive(r).length>=RZ_MAX)return rzFail("Você já cuida de "+RZ_MAX+" árvores. Cuide delas primeiro.");
+  if(!nome)return rzFail("Dê um apelido para a sua árvore.");
+  if(!rzPhoto)return rzFail("Tire ou escolha uma foto da muda plantada.");
+  if(!g("rzSafe"))return rzFail("Confirme que a foto não tem rosto nem número da casa.");
+  if(!g("rzLugar"))return rzFail("Confirme onde você plantou.");
+  if(rzKid()&&!g("rzAdulto"))return rzFail("Plante com um adulto junto e marque a caixinha.");
+  const id="t"+(++r.seq),tk=todayKey(),o=rzImgs();o[id+":0"]=rzPhoto;if(!rzImgsSet(o))return rzFail("Sem espaço no aparelho para a foto. Libere espaço e tente de novo.");
+  const x={id,nome,d:tk,st:0,ck:{0:tk}};if(esp)x.esp=esp;r.t.push(x);prog.rz=r;rzPhoto="";rzErr="";rzUI.novo=false;save();
+  rzXP(x,0);rzAnon(r.t.length===1?"rz1":"rzN");rzPay();rzRender();
+  try{sysPop("RAÍZES",RZ_ST[0][0]+" "+nome,RZ_FALA[0]+" Volte em 7 dias com uma foto nova para ela virar Broto.");}catch(e){}}
+function rzCheck(id,f){const r=rzSt(),x=r.t.find(t=>t.id===id);if(!x||x.morta)return;const nx=rzNext(x);if(!nx||!nx.ok)return;
+  if(!rzPhoto)return rzFail("Tire uma foto nova da árvore hoje.");const s=f.querySelector("#rzSafe");if(s&&!s.checked)return rzFail("Confirme que a foto não tem rosto nem número da casa.");
+  const o=rzImgs();o[id+":"+nx.n]=rzPhoto;if(!rzImgsSet(o)){// sem espaço: guarda só a mais nova desta árvore
+    for(const k in o)if(k.indexOf(id+":")===0&&k!==id+":"+nx.n)delete o[k];if(!rzImgsSet(o))return rzFail("Sem espaço no aparelho para a foto.");}
+  x.st=nx.n;x.ck=x.ck||{};x.ck[nx.n]=todayKey();rzPhoto="";rzErr="";rzUI.ck="";save();rzXP(x,nx.n);rzAnon("rz"+nx.n);rzRender();
+  try{sysPop("RAÍZES",RZ_ST[nx.n][0]+" "+x.nome+" virou "+RZ_ST[nx.n][1],RZ_FALA[nx.n]);}catch(e){}}
+function rzDie(id){const r=rzSt(),x=r.t.find(t=>t.id===id);if(!x)return;x.morta=todayKey();rzUI.morre="";save();rzRender();
+  toast("🍂 "+x.nome+" foi para a Saudade. Nada se perdeu: você pode replantar.");}
+async function rzShare(x){const txt="Plantei uma árvore de verdade e ela evolui no meu jogo: "+x.nome+" já é "+RZ_ST[x.st][1]+" "+RZ_ST[x.st][0]+" no Ascension.";
+  try{if(navigator.share){await navigator.share({title:"Ascension · Raízes",text:txt,url:RZ_LINK});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+  try{await navigator.clipboard.writeText(txt+" "+RZ_LINK);toast("Texto copiado. Cole no status ou para um amigo.");}catch(e){toast(txt);}}
+// ---------- tela ----------
+function rzCheckbox(id,txt){const l=rzEl("label","rzck");const i=rzEl("input");i.type="checkbox";i.id=id;l.append(i,rzEl("span",null,txt));return l;}
+function rzFile(){const w=rzEl("div","rzfile");const l=rzEl("label","rzpick");const i=rzEl("input");i.type="file";i.accept="image/*";i.setAttribute("capture","environment");
+  const pv=rzEl("img","rzprev");pv.alt="Prévia da foto";pv.hidden=!rzPhoto;if(rzPhoto)pv.src=rzPhoto;
+  i.addEventListener("change",async()=>{const fi=i.files&&i.files[0];if(!fi)return;try{rzPhoto=await rzThumb(fi);pv.src=rzPhoto;pv.hidden=false;}catch(e){rzPhoto="";pv.hidden=true;toast("Não deu para usar essa foto. Tente outra.");}});
+  l.append(rzEl("span",null,"📷 Foto da árvore"),i);w.append(l,pv);return w;}
+function rzFormNovo(){const f=rzEl("form","rzform");f.noValidate=true;
+  f.append(rzEl("h3","rzh","Registrar a muda que você plantou"));
+  const n=rzEl("input","rzin");n.id="rzNome";n.maxLength=24;n.placeholder="Apelido da árvore (ex.: Ipê do quintal)";n.setAttribute("aria-label","Apelido da árvore");
+  const e=rzEl("input","rzin");e.id="rzEsp";e.maxLength=30;e.placeholder="Espécie, se souber (opcional)";e.setAttribute("aria-label","Espécie");
+  f.append(n,e,rzFile(),rzCheckbox("rzSafe","Sem rosto e sem número da casa na foto"),rzCheckbox("rzLugar","Plantei no quintal, num vaso ou numa ação autorizada"));
+  if(rzKid())f.append(rzCheckbox("rzAdulto","Plantei com um adulto junto"));
+  if(rzErr){const er=rzEl("div","rzerr",rzErr);er.setAttribute("role","alert");f.append(er);}
+  const b=rzEl("button","go rzgo","🌰 Registrar · +"+RZ_ST[0][3]+" XP"+(rzOuroOk()?"":" e +"+RZ_OURO+" 🪙"));b.type="submit";
+  f.append(b,rzBtn("link","Cancelar",()=>{rzUI.novo=false;rzPhoto="";rzErr="";rzRender();}));
+  f.addEventListener("submit",ev=>{ev.preventDefault();rzPlant(f);});return f;}
+function rzFormCk(x,n){const f=rzEl("form","rzform");f.noValidate=true;
+  f.append(rzEl("div","sm","Tire uma foto de "+x.nome+" hoje. Ela vira "+RZ_ST[n][0]+" "+RZ_ST[n][1]+"."),rzFile(),rzCheckbox("rzSafe","Sem rosto e sem número da casa na foto"));
+  if(rzErr){const er=rzEl("div","rzerr",rzErr);er.setAttribute("role","alert");f.append(er);}
+  const b=rzEl("button","go rzgo",RZ_ST[n][0]+" Evoluir · +"+RZ_ST[n][3]+" XP");b.type="submit";
+  f.append(b,rzBtn("link","Agora não",()=>{rzUI.ck="";rzPhoto="";rzErr="";rzRender();}));
+  f.addEventListener("submit",ev=>{ev.preventDefault();rzCheck(x.id,f);});return f;}
+function rzCard(x,im){const c=rzEl("div","rztree st"+x.st+(x.morta?" morta":""));const top=rzEl("div","rztop");
+  const pic=im[x.id+":"+x.st]||im[x.id+":0"];const av=rzEl("div","rzav");if(pic){const i=rzEl("img");i.src=pic;i.alt="";av.append(i);}av.append(rzEl("span","rzem",x.morta?"🍂":RZ_ST[x.st][0]));
+  const tx=rzEl("div","rztx");tx.append(rzEl("b",null,x.nome),rzEl("div","sm muted",(x.esp?x.esp+" · ":"")+(x.morta?"Saudade":RZ_ST[x.st][1])+" · "+rzIdade(rzDays(x.d,todayKey()))));
+  top.append(av,tx);c.append(top);
+  const bar=rzEl("div","rzbar");bar.setAttribute("aria-hidden","true");for(let i=0;i<4;i++)bar.append(rzEl("span",i<=x.st?"on":""));c.append(bar);
+  if(x.morta){c.append(rzEl("div","sm muted","Faz parte do seu bosque mesmo assim. Toda árvore ensina."));return c;}
+  const nx=rzNext(x);
+  if(rzUI.ck===x.id&&nx&&nx.ok)c.append(rzFormCk(x,nx.n));
+  else if(rzUI.morre===x.id){const w=rzEl("div","rzmorre");w.append(rzEl("div","sm","Acontece. A árvore vai para a Saudade, você não perde XP nem Ouro e pode plantar outra."),
+    rzBtn("ghost","Sim, ela morreu",()=>rzDie(x.id)),rzBtn("link","Não, voltar",()=>{rzUI.morre="";rzRender();}));c.append(w);}
+  else{const row=rzEl("div","row rzrow");
+    if(nx&&nx.ok)row.append(rzBtn("go","📷 Foto de hoje: virar "+RZ_ST[nx.n][1],()=>{rzUI.ck=x.id;rzUI.novo=false;rzPhoto="";rzErr="";rzRender();}));
+    else if(nx)c.append(rzEl("div","sm rzwait","Próxima foto em "+nx.falta+" dia"+(nx.falta===1?"":"s")+": ela vira "+RZ_ST[nx.n][0]+" "+RZ_ST[nx.n][1]+"."));
+    else c.append(rzEl("div","sm rzwait","🌳 Ciclo completo. Ela cresce sozinha agora."));
+    row.append(rzBtn("ghost","Compartilhar",()=>rzShare(x)),rzBtn("link","Minha muda morreu",()=>{rzUI.morre=x.id;rzRender();}));c.append(row);}
+  return c;}
+function rzPanel(){let p=$("rzPanel");if(p)return p;const ref=$("bossPanel");if(!ref)return null;p=rzEl("section","panel rzp");p.id="rzPanel";p.dataset.tab="prog";ref.after(p);return p;}
+function rzRender(){rzLast=rzSig();const p=rzPanel();if(!p)return;if(!cfg||cfg.blank){p.hidden=true;return;}p.hidden=false;p.textContent="";
+  const r=rzSt(),live=rzLive(r),im=rzImgs();
+  const hd=rzEl("div","qhead");hd.append(rzEl("h2",null,"🌱 Raízes"),rzEl("span","sm mono",r.t.length?"Bosque: "+r.t.length+" plantada"+(r.t.length===1?"":"s"):"novo"));p.append(hd);
+  if(!r.t.length&&!rzUI.novo){const box=rzEl("div","rzintro");
+    box.append(rzEl("b","rzlead","Plante uma muda de verdade. Ela vai crescer aqui também."),
+      rzEl("ol","sm rzsteps"));const ol=box.lastChild;for(const t of ["Consiga 1 muda (viveiro da prefeitura, vizinho ou semente).","Plante no quintal, num vaso ou numa ação autorizada.","Tire 1 foto e registre. Em 7, 30 e 90 dias, uma foto nova faz ela evoluir."])ol.append(rzEl("li",null,t));
+    box.append(rzEl("div","sm rzgold","Missão lendária: +"+RZ_OURO+" 🪙 na 1ª árvore e XP a cada estágio."),rzBtn("go","🌰 Já plantei: registrar",()=>{rzUI.novo=true;rzUI.ck="";rzPhoto="";rzErr="";rzRender();}));
+    p.append(box);}
+  else{const list=rzEl("div","rzlist");for(const x of r.t.slice().sort((a,b)=>(!!a.morta)-(!!b.morta)))list.append(rzCard(x,im));if(r.t.length)p.append(list);
+    if(rzUI.novo)p.append(rzFormNovo());
+    else if(live.length<RZ_MAX)p.append(rzBtn("ghost rznovo",live.length<r.t.length&&!live.length?"🌰 Replantar":"🌰 Plantei outra: registrar",()=>{rzUI.novo=true;rzUI.ck="";rzPhoto="";rzErr="";rzRender();}));
+    if(r.t.length&&!rzOuroOk())p.append(rzEl("div","sm muted","+"+RZ_OURO+" 🪙 da 1ª árvore entra quando couber no teto de Ouro do dia."));}
+  p.append(rzEl("div","sm rzaviso","Quem planta é você: o Ascension não compra árvores nem compensa carbono. Plantar em calçada ou área pública precisa de autorização da prefeitura. A foto fica só neste aparelho."));
+  rzHoje();}
+// abre o painel em Progresso (ele é dobrável: tools/simple.js) e rola até ele
+function rzOpen(){try{const t=document.querySelector('#tabbar [data-go="prog"]');if(t)t.click();}catch(e){}rzRender();
+  setTimeout(()=>{const p=$("rzPanel");if(!p)return;if(p.classList.contains("fold")&&!p.classList.contains("open")){const h=p.querySelector(":scope>.fhd");if(h)h.click();}p.scrollIntoView({block:"start"});},60);}
+const RZ_NEWS_KEY="asc-u-rz-novo";
+function rzNewsSeen(){try{return !!localStorage.getItem(RZ_NEWS_KEY);}catch(e){return true;}}
+function rzNewsSet(){try{localStorage.setItem(RZ_NEWS_KEY,todayKey());}catch(e){}}
+// lembrete em Hoje: árvore pedindo foto; ou, 1 vez, o anúncio da missão para quem ainda não plantou
+function rzHoje(){const due=rzDue();let c=$("rzHoje");const news=!due.length&&!(prog.rz&&prog.rz.t&&prog.rz.t.length)&&!rzNewsSeen();
+  if((!due.length&&!news)||!cfg||cfg.blank){if(c)c.hidden=true;return;}
+  if(!c){const L=[...document.querySelectorAll(".wrap>section[data-tab=hoje]")];const last=L[L.length-1];if(!last)return;c=rzEl("section","panel rzhoje");c.id="rzHoje";c.dataset.tab="hoje";last.after(c);}
+  c.hidden=false;c.textContent="";
+  if(news){c.append(rzEl("b",null,"🌱 Novo: Raízes"),rzEl("div","sm","Plante uma muda de verdade e ela evolui aqui com você. Missão lendária: +"+RZ_OURO+" 🪙."));
+    const row=rzEl("div","row rzrow");row.append(rzBtn("go","Ver a missão",()=>{rzNewsSet();c.hidden=true;rzOpen();}),rzBtn("link","Agora não",()=>{rzNewsSet();c.hidden=true;}));c.append(row);return;}
+  const x=due[0],n=rzNext(x).n;
+  c.append(rzEl("div",null,RZ_ST[n][0]+" "+x.nome+" pede uma foto hoje para virar "+RZ_ST[n][1]+"."),
+    rzBtn("go","Abrir Raízes",()=>{rzUI.ck=x.id;rzUI.novo=false;rzPhoto="";rzErr="";rzOpen();}));}
+// render() do app roda toda hora: só redesenha quando o estado muda (senão apagaria a foto escolhida no formulário)
+function rzSig(){const r=prog.rz||{};return [!!(cfg&&!cfg.blank),todayKey(),JSON.stringify(r.t||[]).length,(r.t||[]).map(x=>x.st+(x.morta?"m":"")).join(""),rzUI.novo,rzUI.ck,rzUI.morre,rzOuroOk(),rzNewsSeen()].join("|");}
+let rzLast="";
+{const _r=render;render=function(){_r.apply(this,arguments);try{if(prog.rz)rzPay();if(rzSig()!==rzLast||!$("rzPanel"))rzRender();}catch(e){}};}
+setTimeout(()=>{try{if(prog.rz)rzPay();rzRender();}catch(e){}},120);
 // ---------- Perfil e geração de quests (onboarding) ----------
 const DN=["seg","ter","qua","qui","sex","sáb","dom"];
 const FOCI=[["estudos","Estudos"],["sono","Dormir melhor"],["corpo","Saúde e corpo"],["carreira","Carreira"],["dinheiro","Dinheiro"],["relac","Família"],["casa","Casa em ordem"],["remedio","Remédios"],["agua","Beber água"],["tela","Menos tempo de tela"],["leitura","Ler mais"]];
@@ -4588,6 +4945,25 @@ function ntDodgeSoon(){if(!ntDgRaf)ntDgRaf=requestAnimationFrame(ntDodge);}
   new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.id==="muChip")))ntDodgeSoon();}).observe(document.body,{childList:true});
   addEventListener("scroll",()=>{const t=$("toast");if((t&&!t.hidden)||$("muChip"))ntDodgeSoon();},{passive:true});addEventListener("resize",ntDodgeSoon);}catch(e){}})();
 
+// Uma janela de personalização por vez (revisão horária 02/12 8h23). Antes, quem tocava "Escolher depois" na galeria de classes
+// via a galeria de novo em TODA abertura do app, e no dia 2 o "Monte seu avatar" vinha logo atrás dela: 5 janelas seguidas
+// (classe, avatar, missão, check-in, habilidade) antes de ver a lista. Agora "Escolher depois" vale por 3 dias (só a abertura
+// automática descansa; a pílula "Escolher classe" abre na hora), o convite do avatar não abre na mesma abertura que a galeria
+// e o check-in do dia aparece logo depois que a galeria fecha.
+// Guardado fora do progresso, numa chave só de tela: nada do jogo muda.
+const NT_CLK=(location.pathname.indexOf("/comecar/")>=0?"asc-u":"ascensao")+"-clsdepois",NT_CLD=3;
+let ntGalAuto=false;
+function ntClsRest(){try{const d=localStorage.getItem(NT_CLK);if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;
+  const n=Math.round((new Date(todayKey()+"T12:00:00")-new Date(d+"T12:00:00"))/864e5);return n>=0&&n<NT_CLD;}catch(e){return false;}}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#clsModal button.link");
+  if(b&&/Escolher depois/.test(b.textContent)){try{localStorage.setItem(NT_CLK,todayKey());}catch(x){}
+    // o check-in desiste enquanto a galeria está aberta e só voltava no próximo toque: depois de fechá-la, ele vem sozinho
+    setTimeout(()=>{try{if(!document.getElementById("clsModal")&&typeof dailyCheckin==="function")dailyCheckin();}catch(x){}},600);}},true);
+setTimeout(()=>{if(typeof openCls==="function"){const _oc=openCls;openCls=function(){let auto=false,had=true;try{
+    auto=!openCls.force&&!(rpgState().cls);if(auto&&ntClsRest())return;had=!!document.getElementById("clsModal");}catch(e){}
+    const r=_oc.apply(this,arguments);if(auto&&!had&&document.getElementById("clsModal"))ntGalAuto=true;return r;};}
+  if(typeof avAskNow==="function"){const _aa=avAskNow;avAskNow=function(){try{if(ntGalAuto&&!avSt().ok&&!prog.avAsk)return;}catch(e){}return _aa.apply(this,arguments);};}},0);
+
 // ---------- Convite de Esquadrão: tocar no nome chama o amigo; o aviso aparece no app dele ----------
 // Usa o mesmo formulário do ranking: I|de|para|esquadrão|data (convite) e J|quem|de|esquadrão|data (aceite).
 // A lista pública do ranking traz esses convites (colunas E a I). Só apelidos do ranking; quem tem até 13 anos não participa.
@@ -5277,7 +5653,7 @@ function qtTidy(){const box=$("quests");if(!box)return;let nextMoved=false;
 if(typeof sysLine==="function"){const _sl=sysLine;sysLine=function(){const t=_sl();try{const dt=new Date();const done=prog.log[todayKey()]||[];
   const left=mainsFor(dt).filter(q=>!done.some(e=>e.q===q.id));if(!left.length)return t;const nx=left[0];const ok=(typeof slotSort==="function"?slotSort(left):left).find(q=>qtLocked(q)==null);
   const nm=q=>qtShort(q)||q.title;
-  if(t.includes("Próxima missão: "+nx.title)){if(ok)return t.replace("Próxima missão: "+nx.title,"Próxima missão: "+nm(ok));const lk=qtLocked(nx);return t.replace("Próxima missão: "+nx.title+".","Próxima missão libera às "+lk+"h: "+nm(nx)+".");}
+  if(t.includes("Próxima missão: "+nx.title)){if(ok)return t.replace("Próxima missão: "+nx.title,"Próxima missão: "+nm(ok));/* tudo trancado: anuncia a que libera primeiro (Fechar o dia às 20h antes de Deitar às 21h) */const sn=left.slice().sort((a,b)=>(qtLocked(a)||0)-(qtLocked(b)||0))[0]||nx;const lk=qtLocked(sn);return t.replace("Próxima missão: "+nx.title+".","Próxima missão libera às "+lk+"h: "+nm(sn)+".");}
   if(t.includes("Sugestão: "+(nx.minTitle||nx.title))&&ok&&ok!==nx)return t.replace("Sugestão: "+(nx.minTitle||nx.title),"Sugestão: "+(ok.minTitle||nm(ok)));}catch(e){}return t;};}
 setTimeout(()=>{try{qtTidy();}catch(e){}},0);
 // vira a hora com o app aberto: libera sozinho
@@ -6856,11 +7232,14 @@ setInterval(fdTick,5000);setTimeout(()=>{fdTick();fdBadge();},1500);
     setTimeout(()=>{const ae=document.activeElement;if(open().length||(ae&&ae!==document.body&&ae.isConnected))return;
       if(a&&a.isConnected&&a.getClientRects().length)try{a.focus({preventScroll:true});}catch(e){}},0);}
   function scan(){document.querySelectorAll(SEL).forEach(m=>vis(m)?arm(m):disarm(m));}
+  // desempenho (03/12): medir janela (getClientRects) no meio de uma mutação força o navegador a montar a tela inteira na hora.
+  // Na abertura isso acontecia dezenas de vezes (~360 ms num celular lento). Agora junta tudo e mede 1x, no próximo quadro.
+  let sq=0;function scanSoon(){if(sq)return;sq=1;const go=()=>{if(!sq)return;sq=0;scan();};try{requestAnimationFrame(go);}catch(e){}setTimeout(go,50);}
   if(window.MutationObserver)new MutationObserver(ms=>{let go=false;for(const r of ms){
       if(r.type==="attributes"){if(r.target.matches&&r.target.matches(SEL))go=true;continue;}
       for(const x of r.addedNodes)if(x.nodeType===1&&(x.matches(SEL)||x.querySelector&&x.querySelector(SEL)))go=true;
       for(const x of r.removedNodes)if(x.nodeType===1&&x.dataset&&x.dataset.dlg)disarm(x);}
-    if(go)scan();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+    if(go)scanSoon();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   // Tab dá a volta dentro da janela de cima
   document.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const o=open();if(!o.length)return;const m=o[o.length-1];
     const f=focaveis(m);if(!f.length)return;const i=f.indexOf(document.activeElement);
@@ -7346,8 +7725,12 @@ function hrApplyBg(sec){const h=hrSt();const lv=hrLv();let b=HR_BG.find(x=>x[0]=
 function hrMotto(){const h1=$("titleName");if(!h1)return;let m=$("heroMotto");const t=hrSt().motto.trim();
   if(!m){m=hrEl("div","hrmotto");m.id="heroMotto";const after=$("bxTitle")||$("secTitle")||h1;after.after(m);}m.hidden=!t;m.textContent=t?"“"+t+"”":"";}
 function hrPose(){const w=$("heroAv");if(!w)return;const av=w.querySelector(".hav");if(!av)return;
-  const old=w.querySelector(".hrsay");if(old)old.remove();const s=hrEl("span","hrsay",HR_POSE[Math.floor(Math.random()*HR_POSE.length)]);s.setAttribute("aria-hidden","true");w.append(s);
-  av.classList.remove("hrhop");void av.offsetWidth;av.classList.add("hrhop");try{haptic([12,40,12]);}catch(e){}setTimeout(()=>{s.remove();av.classList.remove("hrhop");},1400);}
+  /* o avatar fica no topo do cartão e o botão no fim da ficha: sem rolar, a pose acontecia fora da tela e parecia que o botão não fazia nada */
+  const r=w.getBoundingClientRect(),top=(document.querySelector(".hudtop")||{}).offsetHeight||60;
+  if(r.top<top||r.bottom>innerHeight-90){let rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+    w.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"});setTimeout(()=>hrPoseGo(w,av),rm?0:450);}else hrPoseGo(w,av);}
+function hrPoseGo(w,av){const old=w.querySelector(".hrsay");if(old)old.remove();const s=hrEl("span","hrsay",HR_POSE[Math.floor(Math.random()*HR_POSE.length)]);s.setAttribute("aria-hidden","true");w.append(s);
+  av.classList.remove("hrhop");void av.offsetWidth;av.classList.add("hrhop");try{haptic([12,40,12]);}catch(e){}clearTimeout(hrPoseGo.t);hrPoseGo.t=setTimeout(()=>{s.remove();av.classList.remove("hrhop");},1400);}
 // --- a ficha ---
 function hrBody(box){box.textContent="";const lv=hrLv();let xp=0;try{xp=totalXP();}catch(e){}const need=Math.max(0,xpFor(lv+1)-xp);const nx=hrNext(lv);
   // 1. próximo nível
@@ -7431,9 +7814,12 @@ function hrPh(){const i=$("addInput");if(!i||!i.clientWidth||!/^(Quest rápida|N
   const box=i.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;const opts=["Quest rápida (vale 10 XP)","Quest rápida (+10 XP)","Quest rápida +10","Quest rápida"];
   const want=opts.find(t=>c.measureText(t).width<=box)||opts[opts.length-1];if(i.placeholder!==want)i.placeholder=want;}
 // desempenho: medir o campo força o navegador a recalcular o layout da tela inteira. Antes isso rodava a cada render()
-// (8x só na abertura, ~150 ms de trava num celular rápido). Agora junta tudo em 1 medida por quadro, logo antes de pintar.
+// (8x na abertura) e depois 1x por quadro (ainda 6x na abertura). Agora o ResizeObserver entrega a largura já medida pelo
+// navegador, só quando ela muda (abrir, girar, redimensionar, aba aparecer); medir dentro dele não força recálculo,
+// porque o layout acabou de ser feito. Sem ResizeObserver: 1x por quadro.
 let hrPhQ=0;function hrPhSoon(){if(hrPhQ)return;hrPhQ=1;const go=()=>{hrPhQ=0;try{hrPh();}catch(e){}};try{requestAnimationFrame(go);}catch(e){setTimeout(go,16);}}
-addEventListener("resize",hrPhSoon);hrPhSoon();{const _r5=render;render=function(){_r5.apply(this,arguments);hrPhSoon();};}
+{const _i=$("addInput");if(_i&&typeof ResizeObserver==="function"){let _w=-1;new ResizeObserver(es=>{const e=es[es.length-1];const w=Math.round(e.contentRect.width*10)/10;if(w===_w)return;_w=w;try{hrPh();}catch(x){}}).observe(_i);try{document.fonts&&document.fonts.ready.then(hrPhSoon);}catch(x){}}
+ else{addEventListener("resize",hrPhSoon);hrPhSoon();{const _r5=render;render=function(){_r5.apply(this,arguments);hrPhSoon();};}}}
 
 // ---------- Arena do Sistema: batalha por turnos com d20, movida pelos 8 atributos ----------
 // O herói é a própria pessoa: os números saem de atLevels() (atributos que sobem com tarefas reais).
@@ -7542,10 +7928,13 @@ function arEnd(win,fled){const B=arB_;if(!B||B.over)return;B.over=true;B.busy=tr
     if(!win&&!fled)r.append(arEl("p","sm muted","Sua força na arena vem das tarefas reais. Volte mais forte."));
     const f=arFolego();const row=arEl("div","row");
     if(f.left){const again=arEl("button","go",win?"Próximo andar ("+f.left+" fôlego)":"Tentar de novo ("+f.left+" fôlego)");again.type="button";again.onclick=()=>{m.remove();arStart();};row.append(again);}
-    const ok=arEl("button",f.left?"ghost":"go","Voltar");ok.type="button";ok.onclick=()=>{m.remove();arB_=null;try{arUI();}catch(e){}};row.append(ok);r.append(row);
+    const ok=arEl("button",f.left?"ghost":"go","Voltar");ok.type="button";ok.onclick=arBack;row.append(ok);r.append(row);
     const acts=$("arActs");if(acts)acts.remove();const fl=m.querySelector(".arflee");if(fl)fl.remove();c.append(r);setTimeout(()=>{try{(row.querySelector("button")).focus();}catch(e){}},50);}
   try{arUI();}catch(e){}}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("arModal")&&arB_){if(arB_.over){$("arModal").remove();arB_=null;}}});
+// Fechar a luta devolve o foco ao botão "Lutar" (ou ao painel, se acabou o fôlego): antes o foco caía no topo da página
+function arBack(){const m=$("arModal");if(m)m.remove();arB_=null;try{arUI();}catch(e){}
+  try{const g=$("arGo"),p=$("arPanel");if(g&&!g.disabled&&g.getClientRects().length)g.focus();else if(p){if(!p.hasAttribute("tabindex"))p.setAttribute("tabindex","-1");p.focus();}}catch(e){}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("arModal")&&arB_){if(arB_.over)arBack();}});
 {const _r=render;render=function(){_r.apply(this,arguments);try{if(document.body.dataset.tab==="prog"||!$("arPanel"))arUI();}catch(e){}};}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#tabbar [data-go="prog"]');if(b)setTimeout(()=>{try{arUI();}catch(x){}},0);},true);
 setTimeout(()=>{try{arUI();}catch(e){}},0);
@@ -8492,8 +8881,9 @@ function tpRender(keepW){try{tpTab();}catch(e){}let p=$("tpPanel");if(!tpOn()){i
     // requisito com marca desenhada (o "○" virava a letra O na fonte) e status falado ao leitor de tela
     const rq=(ok,t)=>{const li=tpEl("li",ok?"ok":"tpfalta");const mk=tpEl("span","tpmk",ok?"✓":"");mk.setAttribute("aria-hidden","true");li.append(mk,tpEl("span","tpsr",ok?"Feito: ":"Falta: "),t);return li;};
     const ul=tpEl("ul","tpreq");ul.append(rq(1,"18+ confirmado"),rq(0,"Conclua 1 missão de hoje (um desafio relâmpago já vale)"));v.append(ul);
+    // sem "agora" repetido no rótulo ("Abrir agora: Beber 1 copo d'água")
     // caminho mais curto até o que paga: 1 desafio relâmpago (tools/zap.js) já conta como missão (tpMission)
-    const z=tpZap();if(z){const q=tpEl("button","go tpzap","⚡ Abrir agora: "+z.t);q.type="button";q.addEventListener("click",()=>{tpZapBack=z.id;goTab("hoje");zapOpen(z);});v.append(q);}
+    const z=tpZap();if(z){const q=tpEl("button","go tpzap","⚡ Abrir agora: "+z.t.replace(/\s+agora$/i,""));q.type="button";q.addEventListener("click",()=>{tpZapBack=z.id;goTab("hoje");zapOpen(z);});v.append(q);}
     const go=tpEl("button",z?"ghost":"go","Ir para as missões de hoje");go.type="button";go.addEventListener("click",()=>goTab("hoje"));v.append(go);p.append(v);return;}
   p.classList.remove("tplock");
   const dn=tpDone(),vis=tpVis();
@@ -8952,7 +9342,7 @@ const TW_MK={// andar: [xp, ouro, tipo, id, nome, raridade, cor1, cor2]
  40:[30,20,"t","tw_vento","Contra o Vento"],50:[50,30,"f","tw_f_meio","Meio da Torre",2,"#00d4ff","#7af3ff"],60:[30,20,"t","tw_galeria","Andarilho da Galeria"],
  70:[30,20,"f","tw_f_galeria","Galeria Escura",2,"#7b2cff","#c4b5fd"],80:[30,20,"t","tw_dourada","Torre Dourada"],90:[30,20,"f","tw_f_ouro","Coroa Dourada da Torre",3,"#f2c14e","#fff2b0"],
  100:[100,100,"tf","tw_topo","Mais Forte que Ontem","tw_f_topo","Topo do Véu",3,"#0b0b10","#ff3d6e"]};
-function twMk(n){if(TW_MK[n])return TW_MK[n];if(n%5===0&&n<TW_MAX)return [10,0,"",""];return null;}
+function twMk(n){if(TW_MK[n])return TW_MK[n];if(n%5===0&&n<TW_MAX)return [10,0,"",""];if(n>TW_MAX&&n%50===0)return [50,50,"t","tw_inf_"+n,"Além do Véu · "+n];return null;}
 // marcos de moldura entram na lista de molduras (fora do baú: 6º campo marcado)
 function twFrames(){try{for(const n in TW_MK){const m=TW_MK[n];if(m[2]==="f"&&!BX_FR.some(f=>f[0]===m[3]))BX_FR.push([m[3],m[4],m[5],m[6],m[7],"torre"]);
   if(m[2]==="tf"&&!BX_FR.some(f=>f[0]===m[5]))BX_FR.push([m[5],m[6],m[7],m[8],m[9],"torre"]);}}catch(e){}}
@@ -8970,12 +9360,13 @@ function twGive(n,quiet){const a=arSt();a.mk=a.mk&&typeof a.mk==="object"?a.mk:{
   let g=0;if(m[1])try{g=orGive("tw:"+n,m[1],"Torre do Véu, andar "+n);}catch(e){}
   const got=[];try{if(m[2]==="t"||m[2]==="tf"){if(bxGiveTitle(m[3],m[4],"torre"))got.push("título « "+m[4]+" »");}
     if(m[2]==="f"||m[2]==="tf"){twFrames();const id=m[2]==="f"?m[3]:m[5],nm=m[2]==="f"?m[4]:m[6];const c=bxSt();if(!c.frames.includes(id)){c.frames.push(id);got.push("moldura « "+nm+" »");}try{bxColUI();}catch(e){}}}catch(e){}
+  try{const r=TW_RL[n];if(r)got.push("relíquia « "+r[0]+" »");const bg=TW_BGS[n];if(bg){twBgSync();got.push("fundo de cartão « "+bg[0]+" »");}}catch(e){}
   if(n===TW_MAX)a.top=todayKey();save();
   if(!quiet&&(m[0]||g||got.length))sysPop(n===TW_MAX?"TOPO DA TORRE":"MARCO DA TORRE",n===TW_MAX?"👑 Andar 100 · Mais Forte que Ontem":"🗼 Andar "+n,
     (n===TW_MAX?"“Então é isso. Você de hoje é mais forte que eu.” ":"")+"+"+m[0]+" XP"+(g?" · +"+g+" Ouro":"")+(got.length?" · "+got.join(" · "):"")+".");
   return {xp:m[0],g};}
 function twCatchUp(){const a=arSt();if(!a.best)return;const had=a.mk&&typeof a.mk==="object";a.mk=had?a.mk:{};let n=0;
-  for(let k=5;k<=Math.min(a.best,TW_MAX);k+=5)if(!a.mk[k]&&twGive(k,true))n++;
+  for(let k=5;k<=a.best;k+=5)if(!a.mk[k]&&twMk(k)&&twGive(k,true))n++;
   if(n&&!had){save();toast("🗼 Marcos da Torre reconhecidos: "+n+".");}}
 {const _e=arEnd;arEnd=function(win){const B=arB_;const n=B&&B.foe?B.foe.n:0;const r=_e.apply(this,arguments);
   try{if(win&&n){const a=arSt();if(a.best>=n){const res=twGive(n);if(res){const m=$("arModal");const p=m&&m.querySelector(".arres p");if(p)p.textContent+=" Marco do andar "+n+": +"+res.xp+" XP"+(res.g?" e +"+res.g+" Ouro":"")+".";}}}}catch(e){}
@@ -8996,6 +9387,336 @@ function twCatchUp(){const a=arSt();if(!a.best)return;const had=a.mk&&typeof a.m
   p.style.setProperty("--rk",bd[3]);for(const r of "EDCBAS")p.classList.toggle("tbrk-"+r,r===bd[1]);
   const mo=$("arModal");if(mo){mo.style.setProperty("--rk",bd[3]);for(const r of "EDCBAS")mo.classList.toggle("tbrk-"+r,r===bd[1]);}}catch(e){}};}
 setTimeout(()=>{try{twCatchUp();}catch(e){}},1500);
+// ---------- 🗼 Torre lendária (02/12, pedido do JV: "instigar o usuário a querer jogar a Torre") ----------
+// Tudo aqui é visual + recompensa derivada dos marcos que JÁ existem (prog.arena.mk). Nenhum campo novo no save:
+// quem já venceu um Guardião recebe a Relíquia e o fundo daquele andar na hora (inclusive quem subiu antes desta versão).
+// Relíquias e fundos da Torre nunca saem no baú nem na Loja do Ouro: só vencendo o Guardião. Nada aqui vale dinheiro.
+// Peças: cena da Torre (andar atual, rank, janelas acesas), escada do decênio, Tesouro do próximo Guardião (prévia do prêmio),
+// Relicário (10 relíquias, silhueta até vencer), abertura do Guardião na luta e revelação da relíquia na vitória.
+const TW_RL={// andar: [nome, forma, raridade 1-3, lenda]
+ 10:["Engrenagem do Golem","gear",1,"Arrancada do peito do Golem. Ainda gira quando você foca."],
+ 20:["Escama do Scroll","scale",1,"Reflete só o que importa. O resto escorrega."],
+ 30:["Olho da Quimera","eye",1,"Vê as três coisas que você começou. Escolhe uma e termina."],
+ 40:["Ampulheta de Vaelgor","glass",2,"A areia parou de cair para amanhã."],
+ 50:["Falange do Ossário","bone",2,"Toda desculpa vira pó quando você levanta."],
+ 60:["Brasa de Mórdax","ember",2,"Continua quente mesmo quando você está cansado."],
+ 70:["Lua da Umbra","moon",2,"Marca a hora de dormir. Desta vez você obedeceu."],
+ 80:["Martelo de Grummok","hammer",2,"Bate uma vez só. Feito é melhor que perfeito."],
+ 90:["Coração de Talos","heart",3,"Batia devagar, quase parando. Agora bate de novo."],
+ 100:["Espelho do Véu","mirror",3,"Mostra você de ontem. Pela primeira vez, ele perdeu."]};
+const TW_BGS={// andar: [nome, id, camada] (fundos do cartão da ficha; entram na lista do heroi.js só para quem venceu)
+ 20:["Névoa do Eco","tw_b_eco","repeating-radial-gradient(circle at 82% 18%,rgba(61,220,151,.10) 0 2px,transparent 2px 15px),radial-gradient(100% 80% at 82% 18%,rgba(61,220,151,.26),transparent 62%)"],
+ 40:["Vento da Escadaria","tw_b_vento","repeating-linear-gradient(160deg,rgba(77,163,255,.10) 0 1px,transparent 1px 11px),linear-gradient(200deg,rgba(77,163,255,.30),transparent 58%)"],
+ 60:["Galeria Escura","tw_b_galeria","radial-gradient(60% 55% at 50% 0%,rgba(199,125,255,.36),transparent 72%),repeating-linear-gradient(90deg,rgba(199,125,255,.08) 0 2px,transparent 2px 22px)"],
+ 80:["Raios da Torre Dourada","tw_b_ouro","repeating-conic-gradient(from 0deg at 50% 112%,rgba(242,193,78,.13) 0 4deg,transparent 4deg 12deg),radial-gradient(90% 70% at 50% 112%,rgba(242,193,78,.36),transparent 70%)"],
+ 100:["Véu Carmesim","tw_b_veu","radial-gradient(70% 60% at 50% 38%,rgba(255,61,110,.32),transparent 70%),repeating-linear-gradient(0deg,rgba(255,61,110,.06) 0 1px,transparent 1px 6px),linear-gradient(180deg,rgba(11,11,16,.55),rgba(40,6,18,.5))"]};
+const TW_POSE={30:"👁️ Eu vi.",50:"🗼 Meio caminho, zero volta.",70:"🌙 Nem o escuro me para.",90:"💛 Bate de novo.",100:"👑 Mais forte que ontem."};
+const twRar=r=>{try{return [BX_RAR[r],BX_RCOL[r]];}catch(e){return [["","Raro","Épico","Lendário"][r],["#9fb0c8","#4da3ff","#c77dff","#f2c14e"][r]];}};
+function twMkObj(){const a=prog&&prog.arena;return a&&a.mk&&typeof a.mk==="object"?a.mk:{};}
+function twBgSync(){try{if(typeof HR_BG==="undefined")return;const mk=twMkObj();for(const n in TW_BGS){const b=TW_BGS[n];if(mk[n]&&!HR_BG.some(x=>x[0]===b[1]))HR_BG.push([b[1],"🗼 "+b[0],1,b[2]]);}}catch(e){}}
+{const _r=render;render=function(){twBgSync();return _r.apply(this,arguments);};}
+// --- arte das relíquias (SVG próprio, 64x64). Bloqueada = silhueta escura com "?" ---
+let twGid=0;
+function twGear(){let d="";for(let i=0;i<32;i++){const a=i/32*Math.PI*2-Math.PI/2,r=[27,27,20,20][i%4];d+=(i?"L":"M")+(32+r*Math.cos(a)).toFixed(1)+" "+(32+r*Math.sin(a)).toFixed(1);}return '<path d="'+d+'Z"/><circle cx="32" cy="32" r="8" fill="#060a14"/>';}
+const TW_SHAPE={gear:twGear,
+ scale:()=>'<path d="M32 5C47 13 55 29 32 59C9 29 17 13 32 5Z"/><path d="M32 13V51M22 24C27 28 37 28 42 24M20 34C26 39 38 39 44 34" fill="none" stroke="#060a14" stroke-opacity=".45" stroke-width="2"/>',
+ eye:()=>'<path d="M3 32Q32 4 61 32Q32 60 3 32Z"/><circle cx="32" cy="32" r="11" fill="#060a14"/><path d="M32 23Q36 32 32 41Q28 32 32 23Z" fill="#fff" fill-opacity=".85"/>',
+ glass:()=>'<path d="M14 5H50V11L37 32L50 53V59H14V53L27 32L14 11Z"/><path d="M22 14H42L32 29Z M24 54L32 42L40 54Z" fill="#060a14" fill-opacity=".55"/>',
+ bone:()=>'<path d="M17 10A7 7 0 0 1 27 17L47 37A7 7 0 0 1 54 47A7 7 0 0 1 47 54A7 7 0 0 1 37 47L17 27A7 7 0 0 1 10 17A7 7 0 0 1 17 10Z"/>',
+ ember:()=>'<path d="M32 3C40 17 51 24 51 39A19 19 0 0 1 13 39C13 29 21 23 24 14C28 22 30 24 32 3Z"/><path d="M32 30C36 37 40 40 40 46A8 8 0 0 1 24 46C24 41 28 37 32 30Z" fill="#fff" fill-opacity=".7"/>',
+ moon:()=>'<path d="M41 5A27 27 0 1 0 59 41A21 21 0 1 1 41 5Z"/><circle cx="50" cy="14" r="2" fill="#fff"/><circle cx="56" cy="24" r="1.3" fill="#fff"/>',
+ hammer:()=>'<path d="M8 10H50L56 16V26H8Z"/><path d="M27 26H37V60H27Z"/>',
+ heart:()=>'<path d="M32 58L7 31A13 13 0 0 1 32 13A13 13 0 0 1 57 31Z"/><path d="M32 13L24 31L32 58L40 31Z" fill="#fff" fill-opacity=".22"/>',
+ mirror:()=>'<ellipse cx="32" cy="25" rx="19" ry="22"/><ellipse cx="32" cy="25" rx="13" ry="16" fill="#060a14"/><path d="M26 18Q30 12 36 13" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.5" stroke-linecap="round"/><path d="M28 46H36V60H28Z"/>'};
+function twRelicSvg(n,own,cls){const r=TW_RL[n];if(!r)return "";const g=TW_GUARD[n]||["","","","#7b2cff","#ff4fd8"];const sh=(TW_SHAPE[r[1]]||TW_SHAPE.gear)();
+  if(!own)return '<svg class="twrl lock'+(cls?" "+cls:"")+'" viewBox="0 0 64 64" aria-hidden="true"><g fill="#0f1a2e" stroke="#2b3c5e" stroke-width="1.5">'+sh+'</g><text x="32" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#5d7096">?</text></svg>';
+  const id="twg"+(++twGid),c1=n===100?"#ff3d6e":g[3],c2=g[4];
+  return '<svg class="twrl'+(cls?" "+cls:"")+'" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c2+'"/><stop offset="1" stop-color="'+c1+'"/></linearGradient></defs><g fill="url(#'+id+')" stroke="'+c2+'" stroke-width="1.2">'+sh+'</g></svg>';}
+// --- cena da Torre: janelas do decênio atual (de baixo para cima), Guardião no topo, farol na cor do rank ---
+function twTowerSvg(fl,best,rk){const d0=Math.floor((Math.min(fl,TW_MAX+9)-1)/10)*10;let w="";
+  for(let i=0;i<10;i++){const f=d0+i+1,y=134-i*10,st=f<fl||f<=best?"on":f===fl?"cur":"",gd=i===9,el=i===4;
+    if(gd)w+='<rect class="tww '+st+' g" x="50" y="'+(y-1)+'" width="20" height="7" rx="1.5"/>';
+    else w+='<rect class="tww '+st+(el?" e":"")+'" x="50" y="'+y+'" width="7" height="5" rx="1"/><rect class="tww '+st+(el?" e":"")+'" x="63" y="'+y+'" width="7" height="5" rx="1"/>';}
+  return '<svg class="twtsv" viewBox="0 0 120 150" aria-hidden="true">'+
+   '<circle cx="14" cy="18" r="1" fill="#fff" opacity=".7"/><circle cx="102" cy="30" r="1.2" fill="#fff" opacity=".6"/><circle cx="24" cy="62" r=".8" fill="#fff" opacity=".5"/><circle cx="108" cy="78" r=".9" fill="#fff" opacity=".5"/><circle cx="92" cy="10" r=".8" fill="#fff" opacity=".8"/>'+
+   '<path class="twbeam" d="M60 6L30 150H90Z" fill="'+rk+'" opacity=".10"/>'+
+   '<path d="M38 150L44 32H76L82 150Z" fill="#0a1222" stroke="'+rk+'" stroke-opacity=".55" stroke-width="1.2"/>'+
+   '<path d="M41 33V24H47V28H52V24H58V28H62V24H68V28H73V24H79V33Z" fill="#0a1222" stroke="'+rk+'" stroke-opacity=".55" stroke-width="1.2"/>'+
+   '<path d="M52 24L60 4L68 24Z" fill="#0d1830" stroke="'+rk+'" stroke-opacity=".7" stroke-width="1.2"/>'+w+
+   '<circle class="twbeacon" cx="60" cy="6" r="3.2" fill="'+rk+'"/></svg>';}
+function twEl(t,cl,x){return arEl(t,cl,x);}
+let twSel=0;
+function twItemsOf(n){const m=twMk(n);const it=[];if(!m||!m[2])return it;
+  if(TW_RL[n])it.push(["r",TW_RL[n][0]]);
+  if(m[2]==="t"||m[2]==="tf")it.push(["t",m[4]]);
+  if(m[2]==="f")it.push(["f",m[4],m[3]]);if(m[2]==="tf")it.push(["f",m[6],m[5]]);
+  if(TW_BGS[n])it.push(["b",TW_BGS[n][0],TW_BGS[n][2]]);if(TW_POSE[n])it.push(["p",TW_POSE[n]]);return it;}
+function twPrize(n,a){const box=twEl("div","twprize");const r=TW_RL[n];const rar=twRar(r?r[2]:n>TW_MAX?3:1);box.style.setProperty("--rc",rar[1]);
+  const hd=twEl("div","twph");hd.append(twEl("span","twpk","🎁 TESOURO DO ANDAR "+n),twEl("span","twex",n===TW_MAX?"LENDÁRIO · SÓ NA TORRE":"SÓ NA TORRE"));box.append(hd);
+  const row=twEl("div","twpi");
+  for(const [k,nm,x] of twItemsOf(n)){const c=twEl("div","twit twit-"+k);const v=twEl("span","twiv");
+    if(k==="r")v.innerHTML=twRelicSvg(n,true,"twglow");
+    else if(k==="f"){const ring=twEl("span","bxring");ring.style.cssText=typeof bxFrameCss==="function"?bxFrameCss(x):"";try{ring.innerHTML=avMine(34);}catch(e){ring.textContent="🙂";}v.append(ring);}
+    else if(k==="b"){const sw=twEl("span","twsw");sw.style.backgroundImage=x;v.append(sw);}
+    else if(k==="p")v.append(twEl("span","twposev",nm.split(" ")[0]));
+    else v.append(twEl("span","twtt","« "+nm+" »"));
+    c.append(v,twEl("small",null,{r:"Relíquia",f:"Moldura",b:"Fundo do cartão",t:"Título",p:"Pose"}[k]));if(k!=="t")c.append(twEl("b",null,k==="p"?nm.replace(/^\S+\s/,""):nm));row.append(c);}
+  box.append(row);
+  const d0=n-(n>TW_MAX?50:10),left=Math.max(0,n-a.fl+1),pct=Math.max(0,Math.min(100,(a.fl-1-d0)/(n>TW_MAX?50:10)*100));
+  const pb=twEl("div","twpb");pb.setAttribute("role","img");pb.setAttribute("aria-label","Faltam "+left+" andares");const fi=twEl("i");fi.style.transform="scaleX("+(pct/100).toFixed(3)+")";pb.append(fi);
+  box.append(pb,twEl("div","twleft",left<=1?"⚔️ O Guardião é a sua próxima luta.":"Faltam "+left+" andares. Cada tarefa feita hoje é +1 luta."));
+  return box;}
+function twVault(){const mk=twMkObj();const v=twEl("div","twvault");const ns=Object.keys(TW_RL).map(Number);const got=ns.filter(n=>mk[n]).length;
+  const hd=twEl("div","twvh");hd.append(twEl("b",null,"🏛️ Relicário da Torre"),twEl("span","sm mono",got+"/"+ns.length));v.append(hd);
+  v.append(twEl("div","sm muted","Cada Guardião guarda uma relíquia. Ela não sai no baú, nem na Loja: só vencendo a luta."));
+  const g=twEl("div","twvg");
+  for(const n of ns){const own=!!mk[n];const b=twEl("button","twrel"+(own?" own":"")+(twSel===n?" sel":""));b.type="button";b.style.setProperty("--rc",twRar(TW_RL[n][2])[1]);
+    b.innerHTML=twRelicSvg(n,own);b.append(twEl("span",null,own?String(n):"🔒 "+n));
+    b.setAttribute("aria-label",(own?TW_RL[n][0]+", "+twRar(TW_RL[n][2])[0]:"Relíquia bloqueada")+", andar "+n);b.setAttribute("aria-pressed",twSel===n?"true":"false");
+    b.addEventListener("click",()=>{twSel=twSel===n?0:n;try{arUI();}catch(e){}const p=$("arPanel");const nb=p&&p.querySelector('.twrel[aria-pressed="true"]');if(nb)nb.focus();});g.append(b);}
+  v.append(g);const det=twEl("div","twvd");det.setAttribute("aria-live","polite");
+  if(twSel&&TW_RL[twSel]){const n=twSel,r=TW_RL[n],own=!!mk[n],rar=twRar(r[2]);det.style.setProperty("--rc",rar[1]);
+    det.append(twEl("b",null,own?r[0]:"??? · andar "+n),twEl("span","twvr",own?rar[0]+" · conquistada em "+String(mk[n]).split("-").reverse().slice(0,2).join("/"):"Raridade: "+rar[0]));
+    det.append(twEl("p",null,own?"“"+r[3]+"”":"Vença o "+(TW_GUARD[n]?TW_GUARD[n][0]:"Guardião")+" no andar "+n+" para revelar."));
+    const its=twItemsOf(n).filter(x=>x[0]!=="r").map(x=>({t:"título",f:"moldura",b:"fundo",p:"pose"}[x[0]]+" « "+x[1]+" »"));if(its.length)det.append(twEl("span","sm muted",(own?"Também deu: ":"Também dá: ")+its.join(" · ")+"."));}
+  else det.hidden=true;v.append(det);return v;}
+// --- painel: monta a cena e reordena (inimigo e botão de luta sobem, explicação desce para "Como cada atributo luta") ---
+{const _u=arUI;arUI=function(){_u.apply(this,arguments);try{const p=$("arPanel");if(!p||p.hidden||!cfg||cfg.blank)return;
+  const a=arSt(),n=a.fl,bd=twBand(n),mk=a.mk||{};const hd=p.querySelector(".arhd");if(!hd)return;
+  let nextK=0;if(!a.top){let k=Math.ceil(n/10)*10;if(k<n)k+=10;for(;k<=TW_MAX&&mk[k];k+=10);if(k<=TW_MAX)nextK=k;}else{let k=Math.max(150,Math.ceil(n/50)*50);for(;mk[k];k+=50);nextK=k;}
+  const sm=hd.querySelector(".mono");if(sm&&nextK&&!/🎁/.test(sm.textContent))sm.textContent+=" · 🎁 andar "+nextK;
+  // cena
+  const hero=twEl("div","twhero"+(n>TW_MAX?" inf":""));hero.style.setProperty("--rk",bd[3]);
+  const ht=twEl("div","twht");const lit=Object.keys(mk).filter(k=>+k%10===0&&+k<=TW_MAX).length;
+  ht.append(twEl("span","twseal","RANK "+bd[1]),twEl("b","twband",n>TW_MAX?"Andares do Infinito":bd[2]));
+  const fl=twEl("div","twfl");fl.append(twEl("span","twnum",String(n)),twEl("span","twof",n<=TW_MAX?"/ "+TW_MAX:"∞"));ht.append(fl);
+  const g10=Math.ceil(n/10)*10;ht.append(twEl("span","twsub",n>TW_MAX?"Além do topo. Só você e o Véu.":n%10===0?"Andar do Guardião":n%5===0?"Andar de Elite · prêmio dobrado":"Guardião no andar "+g10));
+  const bar=p.querySelector(".twbar");const gl=twEl("div","twgl");gl.append(twEl("span",null,"Guardiões "+lit+"/10"));if(bar)gl.append(bar);ht.append(gl);
+  const tw=twEl("div","twtower");tw.innerHTML=twTowerSvg(n,a.best,bd[3]);hero.append(twEl("div","twfog"),ht,tw);hd.after(hero);
+  // escada do decênio
+  const d0=Math.floor((Math.min(n,TW_MAX+9)-1)/10)*10;const stp=twEl("div","twsteps");stp.setAttribute("role","img");
+  stp.setAttribute("aria-label","Andares "+(d0+1)+" a "+(d0+10)+": "+Math.max(0,Math.min(10,Math.max(a.best,n-1)-d0))+" vencidos");
+  for(let i=1;i<=10;i++){const f=d0+i;const s=twEl("span","twst"+(f<n||f<=a.best?" done":"")+(f===n?" cur":"")+(i===10?" guard":i===5?" elite":""));
+    s.append(twEl("b",null,String(f)),twEl("i",null,i===10&&(f<=TW_MAX||f%50===0)?(mk[f]?"🏆":"👑"):i===10||i===5?"⚔️":f<n||f<=a.best?"✓":""));stp.append(s);}
+  hero.after(stp);
+  // explicação longa vai para dentro do "Como cada atributo luta"
+  const how=p.querySelector(".arhow");for(const d of p.querySelectorAll(":scope>.sm.muted"))if(/^Batalha por turnos/.test(d.textContent)&&how){d.classList.add("twhowtx");how.querySelector("summary").after(d);}
+  // inimigo, fôlego e botão logo abaixo da escada
+  const nx=p.querySelector(".arnext"),st=p.querySelector(".arstats"),fo=p.querySelector(".arfol"),go=$("arGo");
+  let at=stp;for(const e of [nx,fo,go]){if(e&&e.parentNode===p){at.after(e);at=e;}}
+  let w=go&&go.nextElementSibling;while(w&&w.classList&&(w.classList.contains("arwarn")||w.classList.contains("arok")||(w.classList.contains("muted")&&/fôlego|tarefa feita hoje/i.test(w.textContent)))){const nw=w.nextElementSibling;at.after(w);at=w;w=nw;}
+  // tesouro do próximo Guardião (com a linha "Próximo marco" que já existia)
+  const nm=p.querySelector(".twnext");
+  if(nextK){const pr=twPrize(nextK,a);if(nm)pr.append(nm);at.after(pr);at=pr;}else if(nm){nm.classList.add("twtop");at.after(nm);at=nm;}
+  if(st){st.classList.add("twme");at.after(st);at=st;}
+  at.after(twVault());
+  if(nx){nx.classList.toggle("twguard",!!arFoe(n).guard);}}catch(e){}};}
+// --- luta: abertura do Guardião/Elite e o prêmio em jogo (camada sem toque: nunca bloqueia os botões) ---
+{const _o=arOpen;arOpen=function(){_o.apply(this,arguments);try{const B=arB_;const m=$("arModal");if(!B||!m)return;const f=B.foe,n=f.n,mk=arSt().mk||{};const c=m.querySelector(".arcard");if(!c)return;
+  m.style.setProperty("--rk",twBand(n)[3]);
+  const say=c.querySelector(".arsay");
+  if(f.guard&&TW_RL[n]&&!mk[n]){const pz=twEl("div","twfight");pz.innerHTML=twRelicSvg(n,true);pz.append(twEl("span",null,"Se vencer: relíquia « "+TW_RL[n][0]+" »"+(twItemsOf(n).length>1?" + "+(twItemsOf(n).length-1)+" prêmio"+(twItemsOf(n).length>2?"s":""):"")+". Só existe aqui."));if(say)say.after(pz);else c.append(pz);}
+  if(f.guard||f.mini){const it=twEl("div","twintro"+(f.guard?" g":""));it.setAttribute("aria-hidden","true");
+    it.append(twEl("span","twik",n===TW_MAX?"O FIM DA TORRE":f.guard?"GUARDIÃO DO ANDAR "+n:"ELITE DO ANDAR "+n),twEl("b",null,f.b[0]),twEl("i",null,"“"+(f.b[5]||"")+"”"));
+    c.append(it);setTimeout(()=>{try{it.remove();}catch(e){}},arRM()?900:2600);}}catch(e){}};}
+// --- vitória sobre o Guardião: a relíquia aparece na própria tela do resultado ---
+{const _e=arEnd;arEnd=function(win){const B=arB_;const n=B&&B.foe?B.foe.n:0;const had=!!(arSt().mk||{})[n];const r=_e.apply(this,arguments);
+  try{if(win&&n&&!had&&(arSt().mk||{})[n]&&TW_RL[n]){const m=$("arModal");const res=m&&m.querySelector(".arres");if(res){const rv=twEl("div","twreveal");const rl=TW_RL[n],rar=twRar(rl[2]);rv.style.setProperty("--rc",rar[1]);
+    const art=twEl("span","twra");art.innerHTML=twRelicSvg(n,true,"twglow");rv.append(art);const tx=twEl("div","twrt");tx.append(twEl("small",null,"RELÍQUIA OBTIDA · "+rar[0].toUpperCase()),twEl("b",null,rl[0]),twEl("span",null,"“"+rl[3]+"”"));
+    const its=twItemsOf(n).filter(x=>x[0]!=="r").map(x=>({t:"título",f:"moldura",b:"fundo do cartão",p:"pose"}[x[0]]+" « "+x[1]+" »"));if(its.length)tx.append(twEl("span","sm muted","+ "+its.join(" · ")));rv.append(tx);
+    const h=res.querySelector("b");if(h)h.after(rv);else res.prepend(rv);try{haptic([20,60,20,60,40]);}catch(e){}}}}catch(e){}return r;};}
+// --- Coleção do baú: moldura da Torre bloqueada dizia "aos torre itens"; agora diz o andar ---
+if(typeof bxColUI==="function"){const _c=bxColUI;bxColUI=function(){_c.apply(this,arguments);try{const bs=document.querySelectorAll("#bxCol .bxgrid .bxf");const own=bxSt().frames;
+  BX_FR.forEach((f,i)=>{if(f[5]!=="torre"||own.includes(f[0])||!bs[i])return;let k=0;for(const n in TW_MK){const m=TW_MK[n];if(m[3]===f[0]||m[5]===f[0])k=n;}
+    const s=bs[i].querySelector(".bxfr");if(s)s.textContent="🗼 andar "+k;bs[i].setAttribute("aria-label","Moldura bloqueada, só na Torre do Véu, andar "+k);});}catch(e){}};}
+// gancho de teste (como o arQA): vence a luta aberta sem depender do d20
+try{window.twQA={win:()=>{if(arB_){arB_.fh=0;arEnd(true);}},relics:()=>Object.keys(TW_RL).map(Number).filter(n=>twMkObj()[n]),poses:()=>{twPoseSync();return typeof HR_POSE!=="undefined"?HR_POSE.filter(x=>Object.values(TW_POSE).includes(x)):[];},fx:()=>twPoseFx(),bgs:()=>typeof HR_BG!=="undefined"?HR_BG.filter(b=>/^tw_b_/.test(b[0])).map(b=>b[0]):[]};}catch(e){}
+// --- poses da Torre (andares 30, 50, 70, 90 e 100): entram na lista do botão ✨ Pose da ficha só para quem venceu o Guardião.
+// Quando sai uma pose da Torre, o balão ganha a cor do rank e um anel de energia passa pelo avatar (só transform/opacity).
+function twPoseSync(){try{if(typeof HR_POSE==="undefined"||!Array.isArray(HR_POSE))return;const mk=twMkObj();for(const n in TW_POSE)if(mk[n]&&!HR_POSE.includes(TW_POSE[n]))HR_POSE.push(TW_POSE[n]);}catch(e){}}
+{const _r=render;render=function(){twPoseSync();return _r.apply(this,arguments);};}
+function twPoseFx(){const w=$("heroAv");const s=w&&w.querySelector(".hrsay");if(!s||s.dataset.tw)return false;const tx=s.textContent;let n=0;for(const k in TW_POSE)if(TW_POSE[k]===tx)n=+k;if(!n)return false;
+  s.dataset.tw="1";s.classList.add("twpose");const rk=twBand(Math.min(n,TW_MAX))[3];s.style.setProperty("--rk",rk);
+  const ring=twEl("span","twring");ring.setAttribute("aria-hidden","true");ring.style.setProperty("--rk",rk);w.append(ring);setTimeout(()=>{try{ring.remove();}catch(e){}},1300);return true;}
+if(typeof hrPose==="function"){const _p=hrPose;hrPose=function(){twPoseSync();const r=_p.apply(this,arguments);try{if(!twPoseFx())setTimeout(()=>{try{twPoseFx();}catch(e){}},500);}catch(e){}return r;};}
+// a pose em si roda no hrPoseGo (depois de rolar até o avatar): o efeito da Torre vem logo atrás, sem esperar
+if(typeof hrPoseGo==="function"){const _g=hrPoseGo;hrPoseGo=function(){const r=_g.apply(this,arguments);try{twPoseFx();}catch(e){}return r;};}
+
+// ---------- ⚔️ Torre 2.0: Guardiões que se leem + Engrenagem única (03/12, pedidos do JV) ----------
+// 1) COMBATE DE LEITURA (Guardiões e Elites): antes de cada turno o inimigo ANUNCIA o próximo movimento
+//    (💥 Golpe pesado · 🛡️ Escudo · 🌀 Maldição · ⚔️ Ataque). Ler e responder certo vira vantagem:
+//    Postura segura o golpe pesado e devolve em dobro · Arcano atravessa o escudo (+50% de dano) · Cura purifica a maldição.
+//    Até o andar 20 o Sistema dá a dica; depois, só o nome do movimento. Guardião abaixo de 50% de vida entra na FASE 2
+//    (alerta do Sistema, fala nova, aura vermelha, guarda baixa e golpes mais fortes). Ao cair, ele diz a última fala.
+//    Clima de portal e rank E→S; vilões, nomes, falas e arte 100% originais.
+// 2) ENGRENAGEM: cada Guardião vencido forja 1 peça (arma, armadura ou amuleto) a partir da SUA luta: seu apelido, a data,
+//    os turnos e as leituras certas viram nome, arte, inscrição e selo. Ninguém mais tem a mesma peça (não há servidor que
+//    copie: ela nasce e fica só no seu jogo). Bônus pequenos e só na Torre. Mais 1 peça secreta (o farol responde a quem insiste).
+// Só ADICIONA prog.arena.gear = [{id,s,fl,d,t,r,o,st,sd,nk,g}] e prog.arena.eq = {w,a,m}. Nada vale dinheiro; nada é sorteio pago.
+const TW_INT={heavy:["💥","GOLPE PESADO","🎯 Postura segura o golpe e devolve em dobro."],shield:["🛡️","ESCUDO","📘 Arcano atravessa o escudo."],
+ curse:["🌀","MALDIÇÃO","🦉 Cura purifica antes de pegar."],atk:["⚔️","ATAQUE","Qualquer ação serve."]};
+const TW_ANS={heavy:"d",shield:"a",curse:"c"};
+const TW_TALK={// andar: [fala da fase 2, última fala]
+ 10:["Notificação nova. Só uma olhadinha…","…a tela apagou. E você ainda está aqui."],
+ 20:["Rola. Rola. Não para de rolar!","O feed acabou. Você venceu o infinito."],
+ 30:["Mais uma aba! Mais uma coisa pela metade!","Uma coisa terminada. Era isso que eu temia."],
+ 40:["Ainda dá tempo… amanhã, amanhã, AMANHÃ!","Hoje. Você escolheu hoje."],
+ 50:["Tenho mil desculpas. Escolha uma!","Nenhuma desculpa ficou de pé."],
+ 60:["Deita. Só cinco minutos. Só cinco…","Cansado, e mesmo assim veio. Impossível."],
+ 70:["A tela brilha mais que o sono. Fica comigo.","Você apagou a luz. Eu sumo no escuro."],
+ 80:["Refaz! Ainda não está perfeito! REFAZ!","Feito… e bem feito. Não perfeito. Feito."],
+ 90:["Lembra da última vez que você desistiu?","Você caiu e levantou. Eu nunca aprendi isso."],
+ 100:["Eu sei cada passo seu. Eu SOU você.","Então é isso. Você de hoje é mais forte que eu."]};
+const TW_TALK_INF=["O Véu se rasga. Eu também.","Mais um andar. O Véu recua."];
+function twTalk(n){return TW_TALK[n]||TW_TALK_INF;}
+function twPick(T){const w=T.phase===2?{atk:2,heavy:3,shield:1,curse:3}:{atk:3,heavy:2,shield:2,curse:2};
+  const keys=Object.keys(w).filter(k=>k==="atk"||k!==T.int);let t=0;for(const k of keys)t+=w[k];let r=Math.random()*t;for(const k of keys){r-=w[k];if(r<0)return k;}return "atk";}
+function twIntUI(){const B=arB_;const m=$("arModal");if(!B||!B.tw||!m)return;let e=$("twInt");const acts=$("arActs");
+  if(!acts||B.over){if(e)e.remove();return;}
+  if(!e){e=arEl("div","twint");e.id="twInt";e.setAttribute("aria-live","polite");acts.before(e);}
+  const T=B.tw,i=TW_INT[T.int]||TW_INT.atk;e.className="twint twi-"+T.int+(T.phase===2?" p2":"");e.textContent="";
+  const hint=B.foe.n<=20||T.int==="atk";e.append(arEl("span","twik",i[0]),arEl("b",null,"PRÓXIMO: "+i[1]),arEl("small",null,hint?i[2]:"Leia o movimento e responda."));
+  if(T.curse)e.append(arEl("em",null,"🌀 Amaldiçoado: −2 de defesa ("+T.curse+" turno"+(T.curse>1?"s":"")+")"));
+  // Cura fica disponível contra a maldição mesmo com a vida cheia (purificar é o que importa)
+  const c=acts.querySelector('[data-k="c"]');if(c&&T.int==="curse"&&B.heal&&!B.busy)c.disabled=false;}
+{const _d=arDraw;arDraw=function(){_d.apply(this,arguments);try{twIntUI();}catch(e){}};}
+function twRollAdd(html){const r=$("arRoll");if(!r)return;const sp=[...r.children].filter(x=>x.tagName==="SPAN"&&!x.classList.contains("ard20")).pop();if(sp)sp.insertAdjacentHTML("beforeend",html);else r.innerHTML="<span>"+r.innerHTML+html+"</span>";}
+function twPhase(B){const T=B.tw;if(!T||T.phase===2||!B.foe.guard||B.fh<=0||B.fh>B.foe.hp/2)return;T.phase=2;B.foe.ac=Math.max(8,B.foe.ac-1);
+  const m=$("arModal"),st=$("arStage");if(m)m.classList.add("twp2");if(st)st.classList.add("twp2");
+  const c=m&&m.querySelector(".arcard");if(c){const a=arEl("div","twalert");a.setAttribute("aria-hidden","true");a.append(arEl("span",null,"[ SISTEMA ] ALERTA"),arEl("b",null,"FASE 2 · "+B.foe.b[1].toUpperCase()+" DESPERTOU"),arEl("i",null,"“"+twTalk(B.foe.n)[0]+"”"));c.append(a);setTimeout(()=>{try{a.remove();}catch(e){}},arRM()?900:2600);}
+  const say=m&&m.querySelector(".arsay");if(say)say.textContent="“"+twTalk(B.foe.n)[0]+"”";
+  twRollAdd("<br><b>⚠️ FASE 2:</b> guarda baixa (defesa −1), golpes mais fortes.");try{haptic([40,60,40]);}catch(e){}}
+// --- turno do jogador: escudo, maldição e quem leu certo ---
+{const _t=arTurn;arTurn=function(k){const B=arB_;if(!B||!B.tw||B.busy||B.over)return _t.apply(this,arguments);
+  const T=B.tw,it=T.int;T.k=k;if(it!=="atk"){T.o++;if(TW_ANS[it]===k)T.r++;}
+  const fh0=B.fh,ac0=B.foe.ac;if(it==="shield"&&k==="g")B.foe.ac+=3;
+  let cleanse=false;if(k==="c"&&(it==="curse"||T.curse))cleanse=true;
+  const r=_t.apply(this,arguments);B.foe.ac=ac0;
+  try{const dealt=fh0-B.fh;
+    if(it==="shield"&&k==="a"&&dealt>0){const ex=Math.ceil(dealt*.5);B.fh-=ex;twRollAdd("<br>📘 O Arcano atravessou o escudo: <b>+"+ex+" de dano</b>.");}
+    else if(it==="shield"&&k==="g")twRollAdd("<br>🛡️ O escudo segurou parte do Golpe (defesa +3).");
+    if(cleanse){const was=B.hp;B.hp=Math.min(B.h.hp,B.hp+3);T.curse=0;T.pure=1;twRollAdd("<br>✨ Purificado"+(B.hp>was?": +"+(B.hp-was)+" de vida":"")+". A maldição não pega neste turno.");}
+    twPhase(B);arDraw();}catch(e){}
+  return r;};}
+// --- turno do Guardião/Elite (substitui o ataque comum só nessas lutas) ---
+{const _f=arFoeTurn;arFoeTurn=function(){const B=arB_;if(!B||!B.tw)return _f.apply(this,arguments);if(B.over)return;
+  if(B.fh<=0){B.busy=true;arDraw();setTimeout(()=>arEnd(true),arRM()?200:900);return;}
+  const T=B.tw,f=B.foe,it=T.int,p2=T.phase===2;const ac=B.h.ac-(T.curse?2:0);let txt="",cl="good";
+  if(it==="shield"){txt="🛡️ "+f.b[1]+" se fechou no escudo e ficou só olhando você.";}
+  else if(it!=="heavy"&&Math.random()<B.h.hes){txt="🗣️ "+f.b[1]+" hesitou. Seu Carisma pesou.";}
+  else if(it==="heavy"&&B.guard){const c=(arB(B.h.L.disc)+1)*2;B.fh-=c;txt="🎯 Você leu o GOLPE PESADO. A Postura segurou tudo. <b>Contra-ataque: "+c+" de dano</b>.";try{haptic([15,30,15]);}catch(e){}}
+  else{let d=arD(20);if(B.guard)d=Math.min(d,arD(20));const th=f.th+(p2?1:0);const hit=d===20||(d!==1&&d+th>=ac);
+    if(hit){let dm=arD(6)+f.dmg+(d===20?arD(6):0)+(p2?1:0);if(it==="heavy")dm=Math.round(dm*1.6);B.hp-=dm;cl="bad";
+      txt=(it==="heavy"?"💥 GOLPE PESADO! ":"")+f.b[1]+" atacou: "+d+" + "+th+" vs sua defesa "+ac+". <b>−"+dm+" de vida</b>";
+      if(it==="curse"){if(T.pure)txt+=" · A maldição escorregou: você estava purificado.";else{T.curse=3;txt+=" · 🌀 Maldição: −2 de defesa por 2 turnos.";}}
+      arShake("arHeroBar");try{haptic(30);}catch(e){}}
+    else{let ex="";if(B.guard){const c=arB(B.h.L.disc)+1;B.fh-=c;ex=" Contra-ataque: "+c+" de dano.";}txt=f.b[1]+" errou ("+d+" + "+th+" vs "+ac+")."+ex+(it==="curse"?" A maldição não pegou.":"");}}
+  arSay("<span>"+txt+"</span>",cl);if(T.curse)T.curse--;T.pure=0;B.guard=false;B.turn++;T.int=twPick(T);B.busy=false;twPhase(B);arDraw();
+  if(B.fh<=0){B.busy=true;arDraw();setTimeout(()=>arEnd(true),arRM()?200:900);return;}
+  if(B.hp<=0){B.busy=true;arDraw();setTimeout(()=>arEnd(false),arRM()?200:900);}};}
+{const _o=arOpen;arOpen=function(){const B=arB_;if(B&&(B.foe.guard||B.foe.mini)&&!B.tw){B.tw={int:"atk",phase:1,curse:0,r:0,o:0,k:"",pure:0};B.tw.int=twPick(B.tw);}
+  const r=_o.apply(this,arguments);try{const m=$("arModal");if(m&&B&&B.tw){m.classList.add("twboss");const st=$("arStage");if(st)st.classList.add("twgate");twIntUI();}}catch(e){}return r;};}
+// --- Engrenagem: peças forjadas da sua luta ---
+const TW_SLOT={w:["Arma","🗡️",["Lâmina","Espada","Lança","Foice","Adaga"],"f"],a:["Armadura","🛡️",["Couraça","Carapaça","Armadura","Guarda","Égide"],"f"],m:["Amuleto","🔮",["Amuleto","Anel","Talismã","Colar","Selo"],"m"]};
+const TW_ADJ={f:["Rubra","Silenciosa","Partida","Eterna","Sombria","Desperta","Vigilante","Indomável","Faminta","Serena","Insone","Teimosa"],
+ m:["Rubro","Silencioso","Partido","Eterno","Sombrio","Desperto","Vigilante","Indomável","Faminto","Sereno","Insone","Teimoso"]};
+function twHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function twNick(){try{const n=rankName();if(n)return n;}catch(e){}try{return (cfg&&cfg.name||"Você").split(" ")[0];}catch(e){return "Você";}}
+function twGearSt(){const a=arSt();if(!Array.isArray(a.gear))a.gear=[];if(!a.eq||typeof a.eq!=="object")a.eq={};return a;}
+function twSlotOf(fl){if(fl>TW_MAX)return ["w","a","m"][(fl/50)%3];return ["w","a","m"][((fl/10)-1)%3];}
+function twGearFloor(fl){return fl%10===0&&(fl<=TW_MAX||fl%50===0);}
+function twForge(fl,info,quiet){const a=twGearSt();if(a.gear.some(g=>g.fl===fl))return null;const s=twSlotOf(fl),nk=twNick();
+  const d=info&&info.d||todayKey(),t=info&&info.t!=null?info.t:null,r=info?info.r|0:0,o=info?info.o|0:0;
+  let at="";try{const L=atLevels();at=AT_IDS.map(k=>L[k]).join(".");}catch(e){}
+  const sd=twHash([nk,fl,d,t,r,o,at,Date.now()].join("|")).toString(16).padStart(8,"0");
+  const st=t==null?1:o===0?2:r===o?3:r/o>=.5?2:1;const g={id:"g"+fl,s,fl,d,t,r,o,st,sd,nk};a.gear.push(g);if(!a.eq[s])a.eq[s]=g.id;save();return g;}
+function twGearName(g){if(g.id==="g_veu")return "Fragmento do Véu de "+g.nk;const S=TW_SLOT[g.s],h=parseInt(g.sd,16);return S[2][h%S[2].length]+" "+TW_ADJ[S[3]][(h>>>4)%12]+" de "+g.nk;}
+function twGearBonus(g){if(g.id==="g_veu")return {crit:1,txt:"Crítico 1 número mais fácil"};
+  if(g.s==="w"){const v=g.st+1;return {lv:v,txt:"+"+v+" níveis de Força e Intelecto na luta"};}
+  if(g.s==="a"){const v=2+2*g.st;return {hp:v,ac:g.st===3?1:0,txt:"+"+v+" de vida"+(g.st===3?" e +1 de defesa":"")};}
+  return {heal:1,arc:g.st===3?1:0,txt:"+1 Cura"+(g.st===3?" e +1 Arcano":"")};}
+function twGearFoe(fl){if(fl===TW_MAX)return "O Reflexo";try{const g=TW_GUARD[fl];if(g)return g[0];}catch(e){}return "o Guardião do andar "+fl;}
+function twGearInscr(g){const dd=String(g.d).split("-").reverse().join("/");if(g.id==="g_veu")return g.nk+" · achado no farol da Torre em "+dd+(g.h?" às "+g.h:"");
+  return g.nk+" · andar "+g.fl+" · "+dd+(g.t!=null?" · "+g.t+" turnos · leituras "+g.r+"/"+g.o:" · forjada da memória da Torre");}
+function twGearSvg(g,sz){const h=parseInt(g.sd,16),hu=h%360,hu2=(hu+60+(h>>>9)%120)%360,v=(h>>>3)%3,id="tgr"+g.id+(++twGid);sz=sz||64;
+  const c1="hsl("+hu+" 85% 62%)",c2="hsl("+hu2+" 80% 45%)",ini=(g.nk||"?").charAt(0).toUpperCase();let body="";
+  if(g.id==="g_veu")body='<path d="M32 4L54 32L32 60L10 32Z" fill="url(#'+id+')" stroke="#ff3d6e" stroke-width="2"/><path d="M32 14L44 32L32 50L20 32Z" fill="#0b0b10"/><circle cx="32" cy="32" r="5" fill="#ff3d6e"/>';
+  else if(g.s==="w"){const bl=["M32 4L39 14V44H25V14Z","M32 3L41 16L36 44H28L23 16Z","M30 4H34L40 12L34 44H30L24 12Z"][v];
+    body='<path d="'+bl+'" fill="url(#'+id+')" stroke="'+c1+'" stroke-width="1.2"/><path d="M16 44H48V49H16Z" fill="'+c2+'"/><path d="M29 49H35V60H29Z" fill="#2a2f3d"/><circle cx="32" cy="46.5" r="3.2" fill="'+c1+'"/>';
+    for(let i=0;i<2+(h>>>7)%3;i++)body+='<path d="M30 '+(18+i*7)+'h4" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>';}
+  else if(g.s==="a"){const sh=["M32 4L54 12V30C54 44 44 54 32 60C20 54 10 44 10 30V12Z","M12 8H52V30C52 46 32 60 32 60C32 60 12 46 12 30Z","M32 4L56 18L50 46L32 60L14 46L8 18Z"][v];
+    const em=["<circle cx='32' cy='30' r='8'","<path d='M32 20L40 30L32 40L24 30Z'","<path d='M32 20L35 28H43L36 33L39 41L32 36L25 41L28 33L21 28H29Z'"][(h>>>5)%3];
+    body='<path d="'+sh+'" fill="url(#'+id+')" stroke="'+c1+'" stroke-width="1.5"/>'+em+' fill="#0b1426" stroke="'+c1+'" stroke-width="1.5"/>';}
+  else{const pe=["<circle cx='32' cy='38' r='15'","<path d='M32 22L47 38L32 56L17 38Z'","<path d='M32 22L46 30V46L32 54L18 46V30Z'"][v];
+    body='<path d="M18 6Q32 22 46 6" fill="none" stroke="'+c2+'" stroke-width="2"/>'+pe+' fill="url(#'+id+')" stroke="'+c1+'" stroke-width="1.5"/><circle cx="32" cy="38" r="5.5" fill="#0b1426" stroke="#fff" stroke-opacity=".7"/>';}
+  return '<svg class="twgsv" width="'+sz+'" height="'+sz+'" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs>'+body+
+   '<text x="'+(g.s==="w"?32:32)+'" y="'+(g.s==="w"?32:g.s==="a"?34:41)+'" text-anchor="middle" font-size="'+(g.s==="w"?7:9)+'" font-weight="800" fill="#fff" fill-opacity=".9">'+(g.s==="w"?"":ini)+'</text></svg>';}
+function twGearEq(){const a=twGearSt();return ["w","a","m"].map(s=>a.gear.find(g=>g.id===a.eq[s])).filter(Boolean);}
+// bônus da Engrenagem entram só no herói da Torre
+{const _h=arHero;arHero=function(){const h=_h.apply(this,arguments);try{const eq=twGearEq();if(!eq.length)return h;h.L=Object.assign({},h.L);
+  for(const g of eq){const b=twGearBonus(g);if(b.lv){h.L.forca=(h.L.forca||1)+b.lv;h.L.intel=(h.L.intel||1)+b.lv;}if(b.hp)h.hp+=b.hp;if(b.ac)h.ac+=b.ac;if(b.heal)h.heal+=b.heal;if(b.arc)h.arc+=b.arc;if(b.crit)h.crit=Math.max(17,h.crit-1);}
+  h.gear=eq.length;}catch(e){}return h;};}
+function twGearCard(g,a){const own=a.eq[g.s]===g.id;const c=arEl("div","twgc"+(own?" on":""));c.style.setProperty("--gc","hsl("+(parseInt(g.sd,16)%360)+" 85% 62%)");
+  const art=arEl("span","twga");art.innerHTML=twGearSvg(g,56);const tx=arEl("div","twgt");
+  tx.append(arEl("small",null,(g.id==="g_veu"?"🔮 SECRETO":TW_SLOT[g.s][1]+" "+TW_SLOT[g.s][0].toUpperCase())+" · "+"★".repeat(g.st||1)+"☆".repeat(3-(g.st||1))),arEl("b",null,twGearName(g)),
+    arEl("span","twgi",twGearInscr(g)),arEl("span","twgb","Na Torre: "+twGearBonus(g).txt+"."),arEl("span","twgs","ÚNICA · Nº 1 de 1 · #"+g.sd.slice(0,4).toUpperCase()+"-"+g.sd.slice(4,8).toUpperCase()));
+  const b=arEl("button",own?"ghost":"go",own?"Em uso · tirar":"Equipar");b.type="button";b.setAttribute("aria-label",(own?"Tirar ":"Equipar ")+twGearName(g));
+  b.addEventListener("click",()=>{const A=twGearSt();if(A.eq[g.s]===g.id)delete A.eq[g.s];else A.eq[g.s]=g.id;save();try{arUI();}catch(e){}toast(A.eq[g.s]===g.id?"Equipado: "+twGearName(g):"Peça guardada.");});
+  tx.append(b);c.append(art,tx);return c;}
+function twGearPanel(){const a=twGearSt();const box=arEl("div","twgear");const hd=arEl("div","twvh");hd.append(arEl("b",null,"⚙️ Engrenagem"),arEl("span","sm mono",a.gear.length+(a.gear.length===1?" peça":" peças")));box.append(hd);
+  box.append(arEl("div","sm muted","Cada Guardião vencido forja uma peça com o SEU nome, a data e como foi a luta (turnos e leituras certas). A arte e o selo saem dessa história: ninguém mais tem uma igual. Vale só na Torre."));
+  const sl=arEl("div","twslots");for(const s of ["w","a","m"]){const g=a.gear.find(x=>x.id===a.eq[s]);const e=arEl("div","twslot"+(g?" on":""));
+    if(g){const i=arEl("span","twga");i.innerHTML=twGearSvg(g,40);e.append(i);}else e.append(arEl("span","twse",TW_SLOT[s][1]));
+    let nx=0;for(let f=10;f<=TW_MAX;f+=10)if(twSlotOf(f)===s&&!a.gear.some(x=>x.fl===f)){nx=f;break;}
+    e.append(arEl("small",null,TW_SLOT[s][0]),arEl("span",null,g?"★".repeat(g.st):nx?"andar "+nx:"—"));sl.append(e);}
+  box.append(sl);const list=arEl("div","twglist");const order=a.gear.slice().sort((x,y)=>(a.eq[y.s]===y.id)-(a.eq[x.s]===x.id)||y.fl-x.fl);
+  for(const g of order)list.append(twGearCard(g,a));if(!a.gear.length)list.append(arEl("div","sm muted","Nenhuma peça ainda. O Guardião do andar 10 forja a primeira."));
+  box.append(list);box.append(arEl("div","sm muted twhint","Dizem que o farol no topo da Torre responde a quem insiste."));return box;}
+// segredo: tocar 7 vezes no farol da Torre (em menos de 4 s) revela o Fragmento do Véu, com a hora exata gravada
+let twBc=0,twBt=0;function twBeacon(){const now=Date.now();if(now-twBt>4000)twBc=0;twBt=now;twBc++;try{haptic(8);}catch(e){}
+  const a=twGearSt();if(twBc<7||a.gear.some(g=>g.id==="g_veu"))return;twBc=0;const d=new Date();
+  const g={id:"g_veu",s:"m",fl:0,d:todayKey(),h:String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),t:null,r:0,o:0,st:3,sd:twHash(twNick()+"|veu|"+d.toISOString()).toString(16).padStart(8,"0"),nk:twNick()};
+  a.gear.push(g);save();try{arUI();}catch(e){}sysPop("SEGREDO DA TORRE","🔮 Fragmento do Véu","O farol piscou de volta. Uma peça que só existe no seu jogo, gravada com o seu nome e a hora em que você insistiu. Equipe na Engrenagem.");}
+// painel: Engrenagem depois do Relicário + farol clicável na cena
+{const _u=arUI;arUI=function(){_u.apply(this,arguments);try{const p=$("arPanel");if(!p||p.hidden||!cfg||cfg.blank)return;
+  const v=p.querySelector(".twvault");const gp=twGearPanel();if(v)v.after(gp);else p.append(gp);
+  const tw=p.querySelector(".twtower");if(tw&&!tw.querySelector(".twbcn")){const b=arEl("button","twbcn");b.type="button";b.setAttribute("aria-label","Farol da Torre");b.addEventListener("click",twBeacon);tw.append(b);}}catch(e){}};}
+// fim da luta: última fala, placar de leituras e a peça forjada
+{const _e=arEnd;arEnd=function(win,fled){const B=arB_;const n=B&&B.foe?B.foe.n:0;const T=B&&B.tw;const turns=B?B.turn:0;
+  const a0=twGearSt();const had=a0.gear.some(g=>g.fl===n);const r=_e.apply(this,arguments);
+  try{if(!T)return r;const m=$("arModal");const res=m&&m.querySelector(".arres");if(!res)return r;const h=res.querySelector("b");
+    if(win&&B.foe.guard){const q=arEl("p","twlast","“"+twTalk(n)[1]+"”");(h||res.firstChild).after(q);}
+    if(T.o){const sc=arEl("p","sm twreads","🧠 Leituras certas: "+T.r+" de "+T.o+(T.r===T.o?" · leitura perfeita":""));res.querySelector(".row")?res.querySelector(".row").before(sc):res.append(sc);}
+    if(win&&B.foe.guard&&twGearFloor(n)&&!had){const g=twForge(n,{d:todayKey(),t:turns,r:T.r,o:T.o});if(g){const rv=arEl("div","twreveal twgreveal");rv.style.setProperty("--rc","hsl("+(parseInt(g.sd,16)%360)+" 85% 62%)");
+      const art=arEl("span","twra");art.innerHTML=twGearSvg(g,68);const tx=arEl("div","twrt");tx.append(arEl("small",null,"PEÇA FORJADA · ÚNICA · "+"★".repeat(g.st)),arEl("b",null,twGearName(g)),arEl("span",null,twGearInscr(g)),arEl("span","sm muted",twGearBonus(g).txt+" · equipada na Engrenagem"));
+      rv.append(art,tx);const row=res.querySelector(".row");if(row)row.before(rv);else res.append(rv);}}}catch(e){}return r;};}
+// quem já venceu Guardiões antes desta versão recebe as peças "forjadas da memória" (1 estrela), em silêncio
+setTimeout(()=>{try{const a=arSt();const mk=a.mk||{};let n=0;for(const k in mk){const f=+k;if(twGearFloor(f)&&twForge(f,{d:mk[k],t:null},true))n++;}if(n){try{arUI();}catch(e){}toast("⚙️ "+n+(n===1?" peça forjada":" peças forjadas")+" da memória da Torre. Veja na Engrenagem.");}}catch(e){}},1900);
+try{window.twQA2={int:()=>arB_&&arB_.tw&&arB_.tw.int,set:k=>{if(arB_&&arB_.tw){arB_.tw.int=k;twIntUI();}},tw:()=>arB_&&arB_.tw&&Object.assign({},arB_.tw),hp:v=>{if(arB_){if(v!=null)arB_.fh=v;return arB_.fh;}},
+  gear:()=>twGearSt().gear.map(g=>({id:g.id,s:g.s,st:g.st,n:twGearName(g),fl:g.fl})),beacon:()=>twBeacon(),hero:()=>arHero()};}catch(e){}
+// ---------- 🎚️ Nível da Torre (02/12, JV: "a Torre precisa ter um nível; abaixo dele, só passa com sorte") ----------
+// Cada andar tem um NÍVEL RECOMENDADO = o nível do jogador que acompanha a curva do inimigo (twLe: nível 31 no andar 100).
+// Abaixo dele, o Véu pressiona: por nível que falta, o inimigo ganha +30% de vida, +1 de defesa, +3 no acerto (+1 a cada 30 andares)
+// e +25% +2 de dano (teto de 6 níveis). Calibrado com lutas simuladas (veja a nota no fim do bloco). No nível, quem lê os golpes vence; acima, fica confortável. Calibrado com lutas simuladas.
+// Nada no save: o nível vem do XP (levelOf(totalXP())) e a pressão é recalculada a cada luta.
+const TW_GAPMAX=6;
+function twRec(n){return Math.max(1,Math.round(twLe(n)));}
+function twMyLv(){try{return levelOf(totalXP());}catch(e){return 1;}}
+let twNoGap=0;
+function twGap(n){if(twNoGap)return 0;return Math.max(0,Math.min(TW_GAPMAX,twRec(n)-twMyLv()));}
+{const _f=arFoe;arFoe=function(n){const f=_f.apply(this,arguments);const g=twGap(n);f.rec=twRec(n);f.gap=g;
+  if(g){f.hp=Math.round(f.hp*(1+.3*g));f.ac+=g;f.th+=3*g+Math.floor(g*n/30);f.dmg=Math.round(f.dmg*(1+.25*g))+2*g;}return f;};}
+{const _u=arUI;arUI=function(){_u.apply(this,arguments);try{const p=$("arPanel");if(!p||p.hidden)return;const n=arSt().fl,r=twRec(n),me=twMyLv(),g=r-me;
+  let e=p.querySelector(".twlvl");if(!e){e=arEl("div","twlvl");const go=$("arGo");if(go)go.before(e);else p.append(e);}
+  e.className="twlvl "+(g>0?"under":g<=-3?"over":"ok");e.textContent="";
+  e.append(arEl("b",null,"🎚️ Nível recomendado "+r),arEl("span","mono"," · você: nível "+me));
+  e.append(arEl("small",null,g>=3?"⚠️ Muito abaixo: o Véu pressiona com força. Só passa com muita sorte. Suba de nível com tarefas reais.":
+    g>0?"⚠️ Abaixo do nível: o inimigo fica mais forte ("+g+(g===1?" nível":" níveis")+" de pressão). Arriscado.":
+    g<=-3?"Acima do nível: luta confortável.":"No nível: quem lê os golpes vence."));}catch(e){}};}
+{const _o=arOpen;arOpen=function(){const r=_o.apply(this,arguments);try{const B=arB_,m=$("arModal");if(m&&B&&B.foe&&B.foe.gap){
+  const w=arEl("div","twpress");w.setAttribute("role","status");w.append(arEl("b",null,"⚠️ [ SISTEMA ] ABAIXO DO NÍVEL "+B.foe.rec),arEl("span",null," O Véu pressiona: inimigo +"+B.foe.gap*30+"% de vida, mais acerto e mais dano."));
+  const st=m.querySelector(".arstage");if(st)st.before(w);}}catch(e){}return r;};}
+try{window.twQA2.lvl=n=>({rec:twRec(n),me:twMyLv(),gap:twGap(n)});window.twQA2.base=n=>{twNoGap=1;try{return arFoe(n);}finally{twNoGap=0;}};}catch(e){}
 
 // ---------- Missões do Mestre (só 18+): spec da EVA 7205176627, trava de idade de 7216423824 ----------
 // Cartões de parceiros com regulamento próprio. A lista vem de missoes-mestre.json (na raiz do site), para trocar parceiro,

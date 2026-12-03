@@ -1,0 +1,68 @@
+/* ⚔️ Torre 2.0 (tools/torre2.js): leitura do movimento, fase 2, portal, Engrenagem. Loop infinito só com transform/opacity. */
+.twint{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:8px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--rk,#7cf4ff) 55%,transparent);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--rk,#7cf4ff) 14%,#07101f),#07101f)}
+.twint .twik{grid-row:span 2;font-size:1.6rem;line-height:1}
+.twint b{font-family:var(--f-display,inherit);font-size:.8rem;letter-spacing:.08em;color:#fff}
+.twint small{font-size:.78rem;color:#c9d6ea}
+.twint em{grid-column:1/-1;font-style:normal;font-size:.74rem;color:#c4b5fd;margin-top:3px}
+.twint.twi-heavy{border-color:#ff6b4a;background:linear-gradient(90deg,rgba(255,107,74,.22),#07101f)}
+.twint.twi-shield{border-color:#4dabf7;background:linear-gradient(90deg,rgba(77,171,247,.2),#07101f)}
+.twint.twi-curse{border-color:#b388ff;background:linear-gradient(90deg,rgba(179,136,255,.22),#07101f)}
+.twint.twi-heavy .twik{animation:twWarn 1s ease-in-out infinite}
+@keyframes twWarn{50%{transform:scale(1.18)}}
+.twx{display:inline}
+/* portal: anéis girando atrás do Guardião (camadas separadas, só transform) */
+#arModal .arstage.twgate{position:relative}
+#arModal .arstage.twgate::before,#arModal .arstage.twgate::after{content:"";position:absolute;left:50%;top:50%;width:min(62vw,250px);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:-1;
+  border:2px dashed color-mix(in srgb,var(--rk,#7cf4ff) 65%,transparent);box-shadow:0 0 30px color-mix(in srgb,var(--rk,#7cf4ff) 35%,transparent),inset 0 0 30px color-mix(in srgb,var(--rk,#7cf4ff) 25%,transparent);
+  transform:translate(-50%,-50%);animation:twGate 18s linear infinite}
+#arModal .arstage.twgate::after{width:min(48vw,190px);border-style:solid;border-width:1px;animation-duration:11s;animation-direction:reverse}
+@keyframes twGate{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#arModal .arstage{isolation:isolate}
+/* fase 2: aura vermelha e Guardião mais escuro (filtro fixo, sem animar filtro) */
+#arModal.twp2{--rk:#ff3d6e}
+#arModal .arstage.twp2 svg{filter:saturate(1.4) brightness(.9) drop-shadow(0 0 14px rgba(255,61,110,.7))}
+#arModal .arstage.twp2::before{border-color:rgba(255,61,110,.7);box-shadow:0 0 40px rgba(255,61,110,.5),inset 0 0 40px rgba(255,61,110,.35);animation-duration:7s}
+#arModal.twp2 .arcard{border-top-color:#ff3d6e}
+.twalert{position:absolute;left:0;right:0;top:0;height:min(48vh,330px);z-index:4;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 18px;
+  background:radial-gradient(70% 60% at 50% 50%,rgba(40,4,14,.92),rgba(2,7,13,.7) 65%,transparent);animation:twIntro 2.6s ease both}
+.twalert span{font-family:var(--f-display,inherit);font-size:.72rem;letter-spacing:.24em;color:#ff3d6e}
+.twalert b{font-family:var(--f-display,inherit);font-size:1.15rem;color:#fff;text-shadow:0 0 18px #ff3d6e}
+.twalert i{font-size:.88rem;color:#ffd6df}
+.twlast{font-style:italic;color:#e7eefb;margin:6px 0}
+.twreads{color:var(--gold,#f2c14e)}
+/* farol secreto: área de toque sobre o topo da torre */
+.twtower{position:relative}
+.twbcn{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:44px;height:44px;border:0;background:transparent;border-radius:50%;cursor:pointer;padding:0}
+.twbcn:focus-visible{outline:2px solid var(--rk,#7cf4ff)}
+/* Engrenagem */
+.twgear{margin:12px 0 4px;padding:10px;border-radius:14px;border:1px solid var(--line,#1f2e4d);background:#070d19}
+.twslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.twslot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1px dashed var(--line,#1f2e4d);background:#0a1222;color:var(--muted,#9fb0c8);text-align:center}
+.twslot.on{border-style:solid;border-color:rgba(255,255,255,.25);color:#fff}
+.twslot .twse{font-size:1.5rem;opacity:.35;height:40px;display:flex;align-items:center}
+.twslot small{font-size:.64rem;letter-spacing:.06em;text-transform:uppercase}
+.twslot span:last-child{font-size:.7rem;color:var(--gold,#f2c14e)}
+.twslot .twga{height:40px}
+.twglist{display:flex;flex-direction:column;gap:8px}
+.twgc{display:flex;gap:10px;padding:10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gc,#7cf4ff) 40%,transparent);background:radial-gradient(80% 100% at 0% 50%,color-mix(in srgb,var(--gc,#7cf4ff) 14%,transparent),#08101e 70%)}
+.twgc.on{border-color:var(--gc,#7cf4ff);box-shadow:0 0 14px color-mix(in srgb,var(--gc,#7cf4ff) 30%,transparent)}
+.twga{flex:none;display:flex;align-items:center;justify-content:center}
+.twgsv{display:block;filter:drop-shadow(0 0 6px rgba(0,0,0,.6))}
+.twgt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.twgt small{font-size:.64rem;letter-spacing:.08em;color:var(--gc,#7cf4ff)}
+.twgt b{font-size:.95rem;color:#fff;overflow-wrap:anywhere}
+.twgi{font-size:.74rem;color:#c9d6ea;font-style:italic;overflow-wrap:anywhere}
+.twgb{font-size:.74rem;color:var(--good,#35d49a)}
+.twgs{font-family:var(--f-display,inherit);font-size:.6rem;letter-spacing:.1em;color:var(--muted,#9fb0c8)}
+.twgt button{align-self:flex-start;margin-top:4px;min-height:44px;padding:0 14px}
+.twhint{margin-top:8px;font-style:italic;opacity:.75}
+@media (prefers-reduced-motion:reduce){.twint .twik,#arModal .arstage.twgate::before,#arModal .arstage.twgate::after,.twalert{animation:none}}
+/* 🎚️ Nível da Torre */
+#arPanel .twlvl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:10px 0 8px;padding:9px 12px;border-radius:12px;border:1px solid rgba(61,220,151,.45);background:rgba(61,220,151,.07);font-size:14px}
+#arPanel .twlvl small{flex:1 1 100%;opacity:.85;font-size:12.5px;line-height:1.35}
+#arPanel .twlvl.under{border-color:rgba(255,77,109,.6);background:rgba(255,61,110,.09)}
+#arPanel .twlvl.under b{color:#ff8fa3}
+#arPanel .twlvl.over{border-color:rgba(77,163,255,.45);background:rgba(77,163,255,.07)}
+#arModal .twpress{margin:0 0 8px;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,61,110,.55);background:rgba(255,61,110,.1);font-size:12.5px;line-height:1.35}
+#arModal .twpress b{color:#ff8fa3;letter-spacing:.04em}

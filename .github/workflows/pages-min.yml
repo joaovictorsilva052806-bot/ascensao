@@ -1,0 +1,45 @@
+# Publica o site no GitHub Pages com o app ~20% menor (JS e CSS minificados por tools/minify.mjs).
+# O código do repo NÃO muda: a minificação acontece só na cópia que vai para o ar.
+# Fica DESLIGADO até o dono ligar (2 passos, ambos reversíveis):
+#   1. Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#   2. Settings → Secrets and variables → Actions → Variables → New: PAGES_MIN = 1
+# Para voltar ao jeito antigo: Source de volta para "Deploy from a branch" (main, /root).
+name: "Pages: publicar app minificado"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: vars.PAGES_MIN == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar minificadores (fora do repo)
+        run: npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/min" terser@5.31.0 csso@5.0.5 && cp tools/minify.mjs "$RUNNER_TEMP/min/"
+      - name: Minificar index.html e comecar/index.html
+        run: node "$RUNNER_TEMP/min/minify.mjs" "$RUNNER_TEMP/site"
+      - name: Conferir que a cópia tem o essencial
+        run: |
+          cd "$RUNNER_TEMP/site"
+          for f in index.html comecar/index.html sw.js comecar/sw.js manifest.webmanifest privacidade/index.html; do test -s "$f" || { echo "faltou $f"; exit 1; }; done
+          grep -q "</html>" index.html && grep -q "</html>" comecar/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deployment
+        uses: actions/deploy-pages@v4
