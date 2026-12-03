@@ -556,8 +556,13 @@ body[data-tab=foco] #focusNote{font-size:.8rem;color:var(--muted)}
 .fcard{display:grid;gap:8px;min-height:130px;place-content:center;text-align:center;padding:16px;border-radius:12px;border:1px solid var(--glow);background:linear-gradient(160deg,#0f1d38,#0a1222);color:var(--fg);font:inherit;cursor:pointer}
 .fcard.back{border-color:var(--gold)}
 .fcard .fq{font-size:1.1rem;line-height:1.35;white-space:pre-wrap}
-.msadd{display:grid;gap:8px}.msadd[open]{display:grid}.msadd summary{cursor:pointer;color:var(--glow);min-height:32px}
-.msadd input,.msadd textarea{width:100%;margin-top:6px}
+.msadd{display:grid;gap:8px}.msadd[open]{display:grid}.msadd summary{cursor:pointer;color:var(--glow);min-height:44px;display:flex;align-items:center;gap:6px}
+.msadd summary::before{content:"▸";transition:transform .15s}.msadd[open] summary::before{transform:rotate(90deg)}.msadd summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){.msadd summary::before{transition:none}}
+/* campos dos cards no mesmo HUD do resto (antes: cinza padrão do navegador e exemplo a 2,3:1) */
+.msadd input,.msadd textarea{width:100%;margin-top:6px;min-height:44px;font:inherit;background:rgba(0,212,255,.04);border:1px solid var(--line);color:var(--fg);border-radius:3px;padding:9px 10px;box-sizing:border-box}
+.msadd textarea{resize:vertical}
+.msadd input::placeholder,.msadd textarea::placeholder{color:var(--muted);opacity:1}
 .msadd button{margin-top:6px}
 .mstool .add .msv{max-width:90px}
 .msl{margin:0;padding-left:18px}
