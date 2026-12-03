@@ -1574,7 +1574,7 @@ section[data-hbg]>:not(.hrbg){position:relative;z-index:1}
 .artop{display:flex;align-items:center;gap:8px}
 .artag{font-family:var(--f-hud,inherit);font-size:.7rem;letter-spacing:.1em;padding:3px 8px;border-radius:6px;border:1px solid var(--line,#1f2e4d);color:var(--glow,#7cf4ff)}
 .arname{flex:1;min-width:0;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.arflee{min-height:44px}
+.arflee{min-height:44px;min-width:44px}
 .arstage{height:min(34vh,230px);display:flex;justify-content:center}.arstage svg{height:100%;width:auto;max-width:100%}
 .arstage.hit,.arbar.hit{animation:arHit .35s linear}
 @keyframes arHit{20%{opacity:.45}40%{opacity:1}60%{opacity:.6}100%{opacity:1}}
@@ -7939,10 +7939,13 @@ function arEnd(win,fled){const B=arB_;if(!B||B.over)return;B.over=true;B.busy=tr
     if(!win&&!fled)r.append(arEl("p","sm muted","Sua força na arena vem das tarefas reais. Volte mais forte."));
     const f=arFolego();const row=arEl("div","row");
     if(f.left){const again=arEl("button","go",win?"Próximo andar ("+f.left+" fôlego)":"Tentar de novo ("+f.left+" fôlego)");again.type="button";again.onclick=()=>{m.remove();arStart();};row.append(again);}
-    const ok=arEl("button",f.left?"ghost":"go","Voltar");ok.type="button";ok.onclick=()=>{m.remove();arB_=null;try{arUI();}catch(e){}};row.append(ok);r.append(row);
+    const ok=arEl("button",f.left?"ghost":"go","Voltar");ok.type="button";ok.onclick=arBack;row.append(ok);r.append(row);
     const acts=$("arActs");if(acts)acts.remove();const fl=m.querySelector(".arflee");if(fl)fl.remove();c.append(r);setTimeout(()=>{try{(row.querySelector("button")).focus();}catch(e){}},50);}
   try{arUI();}catch(e){}}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("arModal")&&arB_){if(arB_.over){$("arModal").remove();arB_=null;}}});
+// Fechar a luta devolve o foco ao botão "Lutar" (ou ao painel, se acabou o fôlego): antes o foco caía no topo da página
+function arBack(){const m=$("arModal");if(m)m.remove();arB_=null;try{arUI();}catch(e){}
+  try{const g=$("arGo"),p=$("arPanel");if(g&&!g.disabled&&g.getClientRects().length)g.focus();else if(p){if(!p.hasAttribute("tabindex"))p.setAttribute("tabindex","-1");p.focus();}}catch(e){}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("arModal")&&arB_){if(arB_.over)arBack();}});
 {const _r=render;render=function(){_r.apply(this,arguments);try{if(document.body.dataset.tab==="prog"||!$("arPanel"))arUI();}catch(e){}};}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#tabbar [data-go="prog"]');if(b)setTimeout(()=>{try{arUI();}catch(x){}},0);},true);
 setTimeout(()=>{try{arUI();}catch(e){}},0);
