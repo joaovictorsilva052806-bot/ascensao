@@ -1,6 +1,8 @@
 /* revisão noturna: criar card com área de toque de 44px (campos tinham 24px, "+ Criar cards" 32px) */
 .msadd input{min-height:44px}
 .msadd summary{min-height:44px;line-height:44px}
+/* Mais › Minhas tarefas: "+ Nova" tinha 41px de largura (alvo de toque abaixo de 44px) */
+#edNew{min-width:44px;text-align:center}
 /* atalho "⭐ Colar figurinha" (8 s depois de concluir) ficava em cima do "✓ Concluir missão" da próxima missão */
 body.inmission .much{display:none}
 /* barra de abas: em telas abaixo de 390px (Android 360, iPhone SE/mini 375) "PROGRESSO" passava da aba e encostava em "AMIGOS" */
