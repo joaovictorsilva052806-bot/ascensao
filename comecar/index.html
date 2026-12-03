@@ -3895,8 +3895,9 @@ function rpgTip(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYea
 let sysQ=[];function sysPop(tag,title,text,cb,lbl){sysQ.push([tag,title,text,cb,lbl]);if(sysQ.length===1)sysNext();}
 let sysShown=null;function sysNext(){if(!sysQ.length||(sysShown&&sysShown.isConnected))return;
   // uma janela por vez: espera o criador de avatar fechar (ele abre sozinho no 1º acesso)
+  // e o BAÚ DO DIA: marco ou dia perfeito que chegava no meio dos toques abria POR CIMA do baú (revisão 02/12 20h23)
   // e a galeria de classes: aviso que chega com ela aberta (marco, atributo) espera ela fechar, nunca abre por cima (revisão 02/12)
-  if(document.querySelector(".avmk")||(()=>{const g=document.getElementById("clsModal");return g&&!g.hidden&&g.getClientRects().length;})()||(()=>{const r=document.getElementById("fzRef");return r&&!r.hidden&&r.getClientRects().length;})()){clearTimeout(sysNext._t);sysNext._t=setTimeout(sysNext,1000);return;}// uma janela por vez também com o LEVEL UP: a mensagem do Sistema (a causa: "Tempo cumprido", "Masmorra vencida")
+  if(document.querySelector(".avmk")||(()=>{const g=document.getElementById("clsModal");return g&&!g.hidden&&g.getClientRects().length;})()||(()=>{const r=document.getElementById("fzRef");return r&&!r.hidden&&r.getClientRects().length;})()||document.getElementById("bxModal")){clearTimeout(sysNext._t);sysNext._t=setTimeout(sysNext,1000);return;}// uma janela por vez também com o LEVEL UP: a mensagem do Sistema (a causa: "Tempo cumprido", "Masmorra vencida")
   // vem primeiro e o LEVEL UP (a comemoração) volta logo depois. Antes as duas abriam uma por cima da outra (2 "Continuar")
   // e a do Sistema roubava o toque do Continuar do LEVEL UP.
   const lu=document.getElementById("levelup");if(lu&&!lu.hidden){lu.hidden=true;sysNext._lu=1;}
