@@ -17,14 +17,19 @@ async function open(route,pre,cfg,prog,ctxo={}){const b=open.b;const ctx=await b
   await p.goto(U+route);await p.waitForTimeout(1500);
   for(let i=0;i<8;i++){const m=p.locator('.sysmodal:visible button.go');if(!(await m.count()))break;await m.first().dispatchEvent('click');await p.waitForTimeout(250);}
   return {ctx,p,errs,posts};}
-async function amigos(p){await p.evaluate(()=>{const t=document.querySelector('#tabbar [data-go="amigos"]');if(t)t.click();});await p.waitForTimeout(400);
+// janelas do Sistema que chegam alguns segundos depois da abertura (ex.: aviso de ATRIBUTO logo depois do check-in, #313)
+// fecham pelo próprio botão antes de usar a aba; sem isso o "Entrar" do convite fica coberto e o teste oscila
+async function calm(p){let quiet=0;for(let i=0;i<24&&quiet<4;i++){const m=p.locator('.sysmodal:visible:not(#tlModal) button.go');
+  if(await m.count()){quiet=0;await m.first().dispatchEvent('click');}else quiet++;await p.waitForTimeout(250);}}
+async function entrar(p){await calm(p);await p.locator('.clpaste button.go').click();}
+async function amigos(p){await calm(p);await p.evaluate(()=>{const t=document.querySelector('#tabbar [data-go="amigos"]');if(t)t.click();});await p.waitForTimeout(400);
   await p.evaluate(()=>{const d=document.querySelector('.clpaste');if(d){d.open=true;d.scrollIntoView({block:'center'});}});await p.waitForTimeout(200);}
 (async()=>{const b=await chromium.launch();open.b=b;
 for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','/']]){
   // A: Larissa já joga (ranking ligado, apelido Lari), cola a mensagem do WhatsApp inteira
   let {ctx,p,errs,posts}=await open(route,pre,CFG('adult'),PROG({rank:{on:true,asked:true,uid:'lari1234',nick:'Lari'}}));
   await amigos(p);ok(tag+' A: "Recebeu um convite?" aparece em Amigos',await p.locator('.clpaste').count()===1);
-  await p.fill('#clIn','Bora jogar comigo no Ascension? Entra pelo meu link: '+LINK);await p.locator('.clpaste button.go').click();await p.waitForTimeout(1200);
+  await p.fill('#clIn','Bora jogar comigo no Ascension? Entra pelo meu link: '+LINK);await entrar(p);await p.waitForTimeout(1200);
   let st=await p.evaluate(pre=>JSON.parse(localStorage.getItem(pre+'-prog')),pre);
   ok(tag+' A: virou amiga de JV',((st.friends&&st.friends.l)||[]).includes('JV'),JSON.stringify(st.friends));
   ok(tag+' A: entrou na turma do link (Família, com JV)',((st.turmas&&st.turmas.l)||[]).some(t=>/Fam/.test(t.n)&&t.m.includes('JV')),JSON.stringify(st.turmas));
@@ -34,20 +39,20 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','/
   ok(tag+' A: console limpo',!errs.length,errs.join(' | '));await ctx.close();
   // B: texto sem convite e convite próprio
   ({ctx,p,errs}=await open(route,pre,CFG('adult'),PROG({rank:{on:true,asked:true,uid:'jv123456',nick:'JV'}})));await amigos(p);
-  await p.fill('#clIn','oi tudo bem');await p.locator('.clpaste button.go').click();ok(tag+' B: texto sem convite avisa',/Não achei/.test(await p.textContent('.clmsg')));
-  await p.fill('#clIn',LINK);await p.locator('.clpaste button.go').click();ok(tag+' B: o próprio convite não vira amizade',/é seu/.test(await p.textContent('.clmsg')));
+  await p.fill('#clIn','oi tudo bem');await entrar(p);ok(tag+' B: texto sem convite avisa',/Não achei/.test(await p.textContent('.clmsg')));
+  await p.fill('#clIn',LINK);await entrar(p);ok(tag+' B: o próprio convite não vira amizade',/é seu/.test(await p.textContent('.clmsg')));
   ok(tag+' B: console limpo',!errs.length,errs.join(' | '));await ctx.close();
   // F: pontuação colada no fim do link (achado 1 da EVA/QA 7204805292): não cria turma "Família." / "Família)" / "Família!"
   for(const [nome,txt] of [['ponto',LINK+'.'],['parênteses','('+LINK+')'],['exclamação','entra aí '+LINK+'!'],['aspas','"'+LINK+'"']]){
     ({ctx,p,errs}=await open(route,pre,CFG('adult'),PROG({rank:{on:true,asked:true,uid:'lari1234',nick:'Lari'}})));await amigos(p);
-    await p.fill('#clIn',txt);await p.locator('.clpaste button.go').click();await p.waitForTimeout(1200);
+    await p.fill('#clIn',txt);await entrar(p);await p.waitForTimeout(1200);
     const s=await p.evaluate(pre=>JSON.parse(localStorage.getItem(pre+'-prog')),pre);const ts=((s.turmas&&s.turmas.l)||[]).map(t=>t.n);
     ok(tag+' F '+nome+': turma "Família" sem pontuação, com JV',((s.turmas&&s.turmas.l)||[]).some(t=>t.n==='Família'&&t.m.includes('JV'))&&!ts.some(n=>/Família\W/.test(n)),JSON.stringify(ts));
     ok(tag+' F '+nome+': amigo "JV" sem pontuação',((s.friends&&s.friends.l)||[]).includes('JV'),JSON.stringify(s.friends&&s.friends.l));
     ok(tag+' F '+nome+': console limpo',!errs.length,errs.join(' | '));await ctx.close();}
   // G: JV já é amigo e está em "Minha turma"; o link da Família põe ele também na Família (achado 2)
   ({ctx,p,errs}=await open(route,pre,CFG('adult'),PROG({rank:{on:true,asked:true,uid:'lari1234',nick:'Lari'},friends:{l:['JV'],pend:{},seen:{}},turmas:{l:[{id:'t0',n:'Minha turma',e:'⭐',c:'',m:['JV']}],cur:'t0'}})));await amigos(p);
-  await p.fill('#clIn',LINK);await p.locator('.clpaste button.go').click();await p.waitForTimeout(1200);
+  await p.fill('#clIn',LINK);await entrar(p);await p.waitForTimeout(1200);
   st=await p.evaluate(pre=>JSON.parse(localStorage.getItem(pre+'-prog')),pre);
   ok(tag+' G: amigo antigo entra na turma do link',((st.turmas&&st.turmas.l)||[]).some(t=>t.n==='Família'&&t.m.includes('JV')),JSON.stringify(st.turmas));
   ok(tag+' G: e continua na turma antiga',((st.turmas&&st.turmas.l)||[]).some(t=>t.n==='Minha guilda'&&t.m.includes('JV')),JSON.stringify(st.turmas));
@@ -62,7 +67,7 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','/
   await p.screenshot({path:'/tmp/cola-320-'+pre+'.png'});await ctx.close();
   // C: sem ranking ainda: guarda e pede o apelido
   ({ctx,p,errs}=await open(route,pre,CFG('adult'),PROG()));await amigos(p);
-  if(await p.locator('#clIn').count()){await p.fill('#clIn',LINK);await p.locator('.clpaste button.go').click();await p.waitForTimeout(300);
+  if(await p.locator('#clIn').count()){await p.fill('#clIn',LINK);await entrar(p);await p.waitForTimeout(300);
     ok(tag+' C: sem ranking: guarda e pede o apelido',/Entre no ranking/.test(await p.textContent('.clmsg'))&&await p.evaluate(()=>localStorage.getItem('asc-amigo')==='JV'),await p.textContent('.clmsg'));}
   else ok(tag+' C: sem ranking: guarda e pede o apelido',false,'sem caixa');
   ok(tag+' C: console limpo',!errs.length,errs.join(' | '));await ctx.close();
@@ -70,13 +75,13 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','/
 // G: pontuação colada no fim do link não cria turma "Família." (achado do QA, Trem 14)
 for(const txt of [LINK+'.','('+LINK+')','entra aí '+LINK+'!','"'+LINK+'"']){
   const {ctx,p,errs}=await open('comecar/','asc-u',CFG('adult'),PROG({rank:{on:true,asked:true,uid:'lari1234',nick:'Lari'}}));await amigos(p);
-  await p.fill('#clIn',txt);await p.locator('.clpaste button.go').click();await p.waitForTimeout(1200);
+  await p.fill('#clIn',txt);await entrar(p);await p.waitForTimeout(1200);
   const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('asc-u-prog')));const ns=((st.turmas&&st.turmas.l)||[]).map(t=>t.n);
   ok('G: '+JSON.stringify(txt.replace(LINK,'LINK'))+' cai em "Família" e não em turma nova',ns.includes('Família')&&!ns.some(n=>/Família./.test(n)),JSON.stringify(ns));
   ok('G: '+JSON.stringify(txt.replace(LINK,'LINK'))+' console limpo',!errs.length,errs.join(' | '));await ctx.close();}
 // H: já é amiga de JV e já está numa turma: colar o link da Família põe JV na Família (a mensagem não mente)
 {const {ctx,p,errs}=await open('comecar/','asc-u',CFG('adult'),PROG({rank:{on:true,asked:true,uid:'lari1234',nick:'Lari'},friends:{l:['JV'],pend:{}},turmas:{cur:'t0',l:[{id:'t0',n:'Minha turma',e:'⭐',c:'',m:['JV']}]}}));await amigos(p);
-  await p.fill('#clIn',LINK);await p.locator('.clpaste button.go').click();await p.waitForTimeout(1200);
+  await p.fill('#clIn',LINK);await entrar(p);await p.waitForTimeout(1200);
   const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('asc-u-prog')));
   ok('H: amigo antigo entra na turma do link',((st.turmas&&st.turmas.l)||[]).some(t=>t.n==='Família'&&t.m.includes('JV')),JSON.stringify(st.turmas));
   ok('H: continua na turma antiga e sem amigo duplicado',st.turmas.l.find(t=>t.id==='t0').m.includes('JV')&&st.friends.l.filter(x=>x==='JV').length===1,JSON.stringify(st.friends));
