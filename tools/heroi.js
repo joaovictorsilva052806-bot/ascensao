@@ -121,6 +121,9 @@ function hrPh(){const i=$("addInput");if(!i||!i.clientWidth||!/^(Quest rápida|N
   const box=i.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;const opts=["Quest rápida (vale 10 XP)","Quest rápida (+10 XP)","Quest rápida +10","Quest rápida"];
   const want=opts.find(t=>c.measureText(t).width<=box)||opts[opts.length-1];if(i.placeholder!==want)i.placeholder=want;}
 // desempenho: medir o campo força o navegador a recalcular o layout da tela inteira. Antes isso rodava a cada render()
-// (8x só na abertura, ~150 ms de trava num celular rápido). Agora junta tudo em 1 medida por quadro, logo antes de pintar.
+// (8x na abertura) e depois 1x por quadro (ainda 6x na abertura). Agora o ResizeObserver entrega a largura já medida pelo
+// navegador, só quando ela muda (abrir, girar, redimensionar, aba aparecer); medir dentro dele não força recálculo,
+// porque o layout acabou de ser feito. Sem ResizeObserver: 1x por quadro.
 let hrPhQ=0;function hrPhSoon(){if(hrPhQ)return;hrPhQ=1;const go=()=>{hrPhQ=0;try{hrPh();}catch(e){}};try{requestAnimationFrame(go);}catch(e){setTimeout(go,16);}}
-addEventListener("resize",hrPhSoon);hrPhSoon();{const _r5=render;render=function(){_r5.apply(this,arguments);hrPhSoon();};}
+{const _i=$("addInput");if(_i&&typeof ResizeObserver==="function"){let _w=-1;new ResizeObserver(es=>{const e=es[es.length-1];const w=Math.round(e.contentRect.width*10)/10;if(w===_w)return;_w=w;try{hrPh();}catch(x){}}).observe(_i);try{document.fonts&&document.fonts.ready.then(hrPhSoon);}catch(x){}}
+ else{addEventListener("resize",hrPhSoon);hrPhSoon();{const _r5=render;render=function(){_r5.apply(this,arguments);hrPhSoon();};}}}
