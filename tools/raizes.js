@@ -15,6 +15,7 @@ function rzEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=
 function rzBtn(c,x,fn){const b=rzEl("button",c,x);b.type="button";b.addEventListener("click",fn);return b;}
 function rzKid(){try{return typeof ageNow==="function"&&ageNow()==="kid";}catch(e){return false;}}
 function rzDays(a,b){const p=k=>{const [y,m,d]=String(k).split("-").map(Number);return Date.UTC(y,m-1,d);};return Math.round((p(b)-p(a))/864e5);}
+function rzIdade(n){return n<=0?"plantada hoje":"plantada há "+n+(n===1?" dia":" dias");}
 function rzClean(t,max){return String(t||"").replace(/[\u0000-\u001f<>]/g,"").replace(/\s+/g," ").trim().slice(0,max);}
 // estado: cria prog.rz só quando a pessoa registra a 1ª árvore
 function rzSt(){let r=prog.rz;if(!r||typeof r!=="object"||Array.isArray(r))r={t:[],seq:0};if(!Array.isArray(r.t))r.t=[];r.seq=+r.seq||0;return r;}
@@ -83,7 +84,7 @@ function rzFormCk(x,n){const f=rzEl("form","rzform");f.noValidate=true;
   f.addEventListener("submit",ev=>{ev.preventDefault();rzCheck(x.id,f);});return f;}
 function rzCard(x,im){const c=rzEl("div","rztree st"+x.st+(x.morta?" morta":""));const top=rzEl("div","rztop");
   const pic=im[x.id+":"+x.st]||im[x.id+":0"];const av=rzEl("div","rzav");if(pic){const i=rzEl("img");i.src=pic;i.alt="";av.append(i);}av.append(rzEl("span","rzem",x.morta?"🍂":RZ_ST[x.st][0]));
-  const tx=rzEl("div","rztx");tx.append(rzEl("b",null,x.nome),rzEl("div","sm muted",(x.esp?x.esp+" · ":"")+(x.morta?"Saudade":RZ_ST[x.st][1])+" · plantada há "+rzDays(x.d,todayKey())+" dias"));
+  const tx=rzEl("div","rztx");tx.append(rzEl("b",null,x.nome),rzEl("div","sm muted",(x.esp?x.esp+" · ":"")+(x.morta?"Saudade":RZ_ST[x.st][1])+" · "+rzIdade(rzDays(x.d,todayKey()))));
   top.append(av,tx);c.append(top);
   const bar=rzEl("div","rzbar");bar.setAttribute("aria-hidden","true");for(let i=0;i<4;i++)bar.append(rzEl("span",i<=x.st?"on":""));c.append(bar);
   if(x.morta){c.append(rzEl("div","sm muted","Faz parte do seu bosque mesmo assim. Toda árvore ensina."));return c;}
