@@ -56,9 +56,13 @@ body.enter .quest{animation:qIn .35s ease-out backwards}
 .dun>div b{font-size:1rem}
 .dun>.ok{border-color:var(--good,#35d49a);color:var(--good,#35d49a);background:rgba(53,212,154,.08)}
 .dun>.miss{opacity:.45}
-.dun>.now{border-color:var(--acc,var(--accent));color:var(--glow);box-shadow:0 0 12px rgba(0,212,255,.35);animation:lvPulse 2s ease-in-out infinite}
+.dun>.now{border-color:var(--acc,var(--accent));color:var(--glow);box-shadow:0 0 12px rgba(0,212,255,.35);position:relative}
+/* desempenho (03/12): o brilho pulsava em text-shadow (repinta a tela toda a cada quadro: ~75% da CPU num celular lento parado em Progresso).
+   Agora é uma camada por cima que só muda a opacidade (compositor). */
+.dun>.now::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 14px var(--glow);opacity:0;will-change:opacity;animation:dunNow 2s ease-in-out infinite}
+@keyframes dunNow{50%{opacity:1}}
 .dun>.rest{border-style:dashed}
-@media (prefers-reduced-motion:reduce){.dun>.now{animation:none}}
+@media (prefers-reduced-motion:reduce){.dun>.now,.dun>.now::after{animation:none}}
 .dun>.pre{opacity:.25}
 .clspill{cursor:pointer}
 .crhide{display:none!important}

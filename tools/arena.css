@@ -21,7 +21,7 @@
 .artop{display:flex;align-items:center;gap:8px}
 .artag{font-family:var(--f-hud,inherit);font-size:.7rem;letter-spacing:.1em;padding:3px 8px;border-radius:6px;border:1px solid var(--line,#1f2e4d);color:var(--glow,#7cf4ff)}
 .arname{flex:1;min-width:0;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.arflee{min-height:44px}
+.arflee{min-height:44px;min-width:44px}
 .arstage{height:min(34vh,230px);display:flex;justify-content:center}.arstage svg{height:100%;width:auto;max-width:100%}
 .arstage.hit,.arbar.hit{animation:arHit .35s linear}
 @keyframes arHit{20%{opacity:.45}40%{opacity:1}60%{opacity:.6}100%{opacity:1}}
