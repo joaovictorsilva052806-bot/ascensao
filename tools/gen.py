@@ -17,6 +17,9 @@ rep('</style></head>',R('estudo.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('estudo.js')+'\nlet saveTimer=null, SYNC="";')
 # ordem pela hora do dia e pela rotina (tools/slot.js; usado no render() e no smCands() do Modo Sistema)
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('slot.js')+'\nlet saveTimer=null, SYNC="";')
+# Raízes: o jogador planta uma muda de verdade e ela evolui no app com fotos em D7/D30/D90 (tools/raizes.*; aqui em cima para não colidir com os PRs do fim); só adiciona prog.rz, foto fica no aparelho
+rep('</style></head>',R('raizes.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('raizes.js')+'\nlet saveTimer=null, SYNC="";')
 rep('<title>Ascension</title>','<title>Ascension</title>')
 rep('<h2>Quests de hoje</h2>','<h2>Tarefas de hoje</h2>')
 # prévia do link no WhatsApp/Instagram (só /comecar/, o link que os testadores mandam): dinheiro na frente, 18+, sem promessa de valor
