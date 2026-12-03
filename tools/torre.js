@@ -179,7 +179,7 @@ function twVault(){const mk=twMkObj();const v=twEl("div","twvault");const ns=Obj
   const d0=Math.floor((Math.min(n,TW_MAX+9)-1)/10)*10;const stp=twEl("div","twsteps");stp.setAttribute("role","img");
   stp.setAttribute("aria-label","Andares "+(d0+1)+" a "+(d0+10)+": "+Math.max(0,Math.min(10,Math.max(a.best,n-1)-d0))+" vencidos");
   for(let i=1;i<=10;i++){const f=d0+i;const s=twEl("span","twst"+(f<n||f<=a.best?" done":"")+(f===n?" cur":"")+(i===10?" guard":i===5?" elite":""));
-    s.append(twEl("b",null,String(f)),twEl("i",null,i===10?(mk[f]?"🏆":"👑"):i===5?"⚔️":f<n||f<=a.best?"✓":""));stp.append(s);}
+    s.append(twEl("b",null,String(f)),twEl("i",null,i===10&&f<=TW_MAX?(mk[f]?"🏆":"👑"):i===10||i===5?"⚔️":f<n||f<=a.best?"✓":""));stp.append(s);}
   hero.after(stp);
   // explicação longa vai para dentro do "Como cada atributo luta"
   const how=p.querySelector(".arhow");for(const d of p.querySelectorAll(":scope>.sm.muted"))if(/^Batalha por turnos/.test(d.textContent)&&how){d.classList.add("twhowtx");how.querySelector("summary").after(d);}

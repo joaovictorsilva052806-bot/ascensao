@@ -19,11 +19,14 @@
     setTimeout(()=>{const ae=document.activeElement;if(open().length||(ae&&ae!==document.body&&ae.isConnected))return;
       if(a&&a.isConnected&&a.getClientRects().length)try{a.focus({preventScroll:true});}catch(e){}},0);}
   function scan(){document.querySelectorAll(SEL).forEach(m=>vis(m)?arm(m):disarm(m));}
+  // desempenho (03/12): medir janela (getClientRects) no meio de uma mutação força o navegador a montar a tela inteira na hora.
+  // Na abertura isso acontecia dezenas de vezes (~360 ms num celular lento). Agora junta tudo e mede 1x, no próximo quadro.
+  let sq=0;function scanSoon(){if(sq)return;sq=1;const go=()=>{if(!sq)return;sq=0;scan();};try{requestAnimationFrame(go);}catch(e){}setTimeout(go,50);}
   if(window.MutationObserver)new MutationObserver(ms=>{let go=false;for(const r of ms){
       if(r.type==="attributes"){if(r.target.matches&&r.target.matches(SEL))go=true;continue;}
       for(const x of r.addedNodes)if(x.nodeType===1&&(x.matches(SEL)||x.querySelector&&x.querySelector(SEL)))go=true;
       for(const x of r.removedNodes)if(x.nodeType===1&&x.dataset&&x.dataset.dlg)disarm(x);}
-    if(go)scan();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+    if(go)scanSoon();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   // Tab dá a volta dentro da janela de cima
   document.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const o=open();if(!o.length)return;const m=o[o.length-1];
     const f=focaveis(m);if(!f.length)return;const i=f.indexOf(document.activeElement);
