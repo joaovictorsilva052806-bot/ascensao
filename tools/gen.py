@@ -230,6 +230,9 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('chaves.js')+'\nlet saveTimer=null, 
 # Torre do Véu: Arena com 100 andares, curva atrelada ao nível de referência, marcos fixos 1 vez (tools/torre.*)
 rep('</style></head>',R('torre.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('torre.js')+'\nlet saveTimer=null, SYNC="";')
+# Torre 2.0: Guardiões que anunciam o golpe (leitura), fase 2, falas e Engrenagem única (tools/torre2.*)
+rep('</style></head>',R('torre2.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('torre2.js')+'\nlet saveTimer=null, SYNC="";')
 # Missões do Mestre 18+ na aba Progresso (tools/mestre.*; lista em missoes-mestre.json): só adiciona prog.mestre
 rep('</style></head>',R('mestre.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('mestre.js')+'\nlet saveTimer=null, SYNC="";')
