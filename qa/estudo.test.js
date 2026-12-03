@@ -60,6 +60,8 @@ for(const [nome,dev] of [['iPhone',devices['iPhone 13']],['Android',devices['Pix
   // 6) flashcards: novo acerta → 1 dia; caixa 0 acerta → 3 dias; errou → 1 dia
   await p.evaluate(()=>{const d=document.querySelector('#stPanel details[data-k="cards"]');d.open=true;});
   ok(nome+': 2 cards para hoje',/2 para revisar hoje/.test(await p.textContent('#stPanel details[data-k="cards"] summary')));
+  // o marco de sequência (tools/streak.js) abre 700 ms depois do render que acendeu o fogo: deixa ele abrir e fecha antes de revisar
+  await p.clock.runFor(1500);await clean(p);await tab(p,'foco');await p.evaluate(()=>{const d=document.querySelector('#stPanel details[data-k="cards"]');if(d)d.open=true;});
   await clickTxt(p,'Revisar 2 agora');await p.focus('#stPanel button[data-fk="Mostrar resposta"]');await p.keyboard.press('Enter');await p.waitForTimeout(50);
   ok(nome+': foco do teclado volta para o painel depois de refazer',await p.evaluate(()=>{const a=document.activeElement;return !!(a&&a.closest('#stPanel')&&a.tagName==='BUTTON');}));ok(nome+': verso aparece',/Resposta 1/.test(await p.textContent('#stPanel .stback')));
   await clickTxt(p,'Acertei');await clickTxt(p,'Mostrar resposta');await clickTxt(p,'Acertei');pr=await P(p);
