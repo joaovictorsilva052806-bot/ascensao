@@ -2034,6 +2034,14 @@ body.asc-fresh #mqPanel{display:none!important}
 .twgt button{align-self:flex-start;margin-top:4px;min-height:44px;padding:0 14px}
 .twhint{margin-top:8px;font-style:italic;opacity:.75}
 @media (prefers-reduced-motion:reduce){.twint .twik,#arModal .arstage.twgate::before,#arModal .arstage.twgate::after,.twalert{animation:none}}
+/* 🎚️ Nível da Torre */
+#arPanel .twlvl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:10px 0 8px;padding:9px 12px;border-radius:12px;border:1px solid rgba(61,220,151,.45);background:rgba(61,220,151,.07);font-size:14px}
+#arPanel .twlvl small{flex:1 1 100%;opacity:.85;font-size:12.5px;line-height:1.35}
+#arPanel .twlvl.under{border-color:rgba(255,77,109,.6);background:rgba(255,61,110,.09)}
+#arPanel .twlvl.under b{color:#ff8fa3}
+#arPanel .twlvl.over{border-color:rgba(77,163,255,.45);background:rgba(77,163,255,.07)}
+#arModal .twpress{margin:0 0 8px;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,61,110,.55);background:rgba(255,61,110,.1);font-size:12.5px;line-height:1.35}
+#arModal .twpress b{color:#ff8fa3;letter-spacing:.04em}
 /* ---- Missões do Mestre 18+ (tools/mestre.*) ---- */
 .mmpanel{display:grid;gap:10px}
 .mmcard{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0a1222}
@@ -9765,6 +9773,29 @@ let twBc=0,twBt=0;function twBeacon(){const now=Date.now();if(now-twBt>4000)twBc
 setTimeout(()=>{try{const a=arSt();const mk=a.mk||{};let n=0;for(const k in mk){const f=+k;if(twGearFloor(f)&&twForge(f,{d:mk[k],t:null},true))n++;}if(n){try{arUI();}catch(e){}toast("⚙️ "+n+(n===1?" peça forjada":" peças forjadas")+" da memória da Torre. Veja na Engrenagem.");}}catch(e){}},1900);
 try{window.twQA2={int:()=>arB_&&arB_.tw&&arB_.tw.int,set:k=>{if(arB_&&arB_.tw){arB_.tw.int=k;twIntUI();}},tw:()=>arB_&&arB_.tw&&Object.assign({},arB_.tw),hp:v=>{if(arB_){if(v!=null)arB_.fh=v;return arB_.fh;}},
   gear:()=>twGearSt().gear.map(g=>({id:g.id,s:g.s,st:g.st,n:twGearName(g),fl:g.fl})),beacon:()=>twBeacon(),hero:()=>arHero()};}catch(e){}
+// ---------- 🎚️ Nível da Torre (02/12, JV: "a Torre precisa ter um nível; abaixo dele, só passa com sorte") ----------
+// Cada andar tem um NÍVEL RECOMENDADO = o nível do jogador que acompanha a curva do inimigo (twLe: nível 31 no andar 100).
+// Abaixo dele, o Véu pressiona: por nível que falta, o inimigo ganha +30% de vida, +1 de defesa, +3 no acerto (+1 a cada 30 andares)
+// e +25% +2 de dano (teto de 6 níveis). Calibrado com lutas simuladas (veja a nota no fim do bloco). No nível, quem lê os golpes vence; acima, fica confortável. Calibrado com lutas simuladas.
+// Nada no save: o nível vem do XP (levelOf(totalXP())) e a pressão é recalculada a cada luta.
+const TW_GAPMAX=6;
+function twRec(n){return Math.max(1,Math.round(twLe(n)));}
+function twMyLv(){try{return levelOf(totalXP());}catch(e){return 1;}}
+let twNoGap=0;
+function twGap(n){if(twNoGap)return 0;return Math.max(0,Math.min(TW_GAPMAX,twRec(n)-twMyLv()));}
+{const _f=arFoe;arFoe=function(n){const f=_f.apply(this,arguments);const g=twGap(n);f.rec=twRec(n);f.gap=g;
+  if(g){f.hp=Math.round(f.hp*(1+.3*g));f.ac+=g;f.th+=3*g+Math.floor(g*n/30);f.dmg=Math.round(f.dmg*(1+.25*g))+2*g;}return f;};}
+{const _u=arUI;arUI=function(){_u.apply(this,arguments);try{const p=$("arPanel");if(!p||p.hidden)return;const n=arSt().fl,r=twRec(n),me=twMyLv(),g=r-me;
+  let e=p.querySelector(".twlvl");if(!e){e=arEl("div","twlvl");const go=$("arGo");if(go)go.before(e);else p.append(e);}
+  e.className="twlvl "+(g>0?"under":g<=-3?"over":"ok");e.textContent="";
+  e.append(arEl("b",null,"🎚️ Nível recomendado "+r),arEl("span","mono"," · você: nível "+me));
+  e.append(arEl("small",null,g>=3?"⚠️ Muito abaixo: o Véu pressiona com força. Só passa com muita sorte. Suba de nível com tarefas reais.":
+    g>0?"⚠️ Abaixo do nível: o inimigo fica mais forte ("+g+(g===1?" nível":" níveis")+" de pressão). Arriscado.":
+    g<=-3?"Acima do nível: luta confortável.":"No nível: quem lê os golpes vence."));}catch(e){}};}
+{const _o=arOpen;arOpen=function(){const r=_o.apply(this,arguments);try{const B=arB_,m=$("arModal");if(m&&B&&B.foe&&B.foe.gap){
+  const w=arEl("div","twpress");w.setAttribute("role","status");w.append(arEl("b",null,"⚠️ [ SISTEMA ] ABAIXO DO NÍVEL "+B.foe.rec),arEl("span",null," O Véu pressiona: inimigo +"+B.foe.gap*30+"% de vida, mais acerto e mais dano."));
+  const st=m.querySelector(".arstage");if(st)st.before(w);}}catch(e){}return r;};}
+try{window.twQA2.lvl=n=>({rec:twRec(n),me:twMyLv(),gap:twGap(n)});window.twQA2.base=n=>{twNoGap=1;try{return arFoe(n);}finally{twNoGap=0;}};}catch(e){}
 
 // ---------- Missões do Mestre (só 18+): spec da EVA 7205176627, trava de idade de 7216423824 ----------
 // Cartões de parceiros com regulamento próprio. A lista vem de missoes-mestre.json (na raiz do site), para trocar parceiro,

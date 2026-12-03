@@ -18,7 +18,8 @@ const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k+'-prog')),k);
 (async()=>{const b=await chromium.launch();
 for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','raiz']]){
   let {ctx,p,errs}=await abre(b,base(),route,pre);
-  const F=await p.evaluate(()=>{const f=n=>arQA.foe(n);return {a100:f(100).ac,g10:f(10).guard,m15:f(15).mini,b15:f(15).boss,n1:f(1).name,n10:f(10).name,n100:f(100).name,hp1:f(1).hp,ac1:f(1).ac,hp100:f(100).hp,ac50:f(50).ac,n101:f(110).ac};});
+  const F=await p.evaluate(()=>{const f=n=>(window.twQA2&&twQA2.base?twQA2.base(n):arQA.foe(n));return {a100:f(100).ac,g10:f(10).guard,m15:f(15).mini,b15:f(15).boss,n1:f(1).name,n10:f(10).name,n100:f(100).name,hp1:f(1).hp,ac1:f(1).ac,hp100:f(100).hp,ac50:f(50).ac,n101:f(110).ac};});
+  ok(tag+': curva base sem pressão; abaixo do nível o andar 100 fica bem mais duro',await p.evaluate(()=>{const g=twQA2.lvl(100).gap;return g===6&&arQA.foe(100).ac===32+6&&arQA.foe(100).hp>twQA2.base(100).hp*2;}));
   ok(tag+': andar 100 com defesa 32 (antes era 42, impossível)',F.a100===32,JSON.stringify(F));
   ok(tag+': andar 10 é Guardião, 15 é Elite (prêmio dobrado)',F.g10&&F.m15&&F.b15,JSON.stringify(F));
   ok(tag+': nomes (Eco, Guardião, O Reflexo)',/^Eco de /.test(F.n1)&&/^GUARDIÃO · Golem da Distração/.test(F.n10)&&F.n100==='O Reflexo',JSON.stringify(F));

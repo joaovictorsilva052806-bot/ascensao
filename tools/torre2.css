@@ -58,3 +58,11 @@
 .twgt button{align-self:flex-start;margin-top:4px;min-height:44px;padding:0 14px}
 .twhint{margin-top:8px;font-style:italic;opacity:.75}
 @media (prefers-reduced-motion:reduce){.twint .twik,#arModal .arstage.twgate::before,#arModal .arstage.twgate::after,.twalert{animation:none}}
+/* 🎚️ Nível da Torre */
+#arPanel .twlvl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:10px 0 8px;padding:9px 12px;border-radius:12px;border:1px solid rgba(61,220,151,.45);background:rgba(61,220,151,.07);font-size:14px}
+#arPanel .twlvl small{flex:1 1 100%;opacity:.85;font-size:12.5px;line-height:1.35}
+#arPanel .twlvl.under{border-color:rgba(255,77,109,.6);background:rgba(255,61,110,.09)}
+#arPanel .twlvl.under b{color:#ff8fa3}
+#arPanel .twlvl.over{border-color:rgba(77,163,255,.45);background:rgba(77,163,255,.07)}
+#arModal .twpress{margin:0 0 8px;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,61,110,.55);background:rgba(255,61,110,.1);font-size:12.5px;line-height:1.35}
+#arModal .twpress b{color:#ff8fa3;letter-spacing:.04em}
