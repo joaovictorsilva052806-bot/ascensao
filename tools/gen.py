@@ -17,6 +17,9 @@ rep('</style></head>',R('estudo.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('estudo.js')+'\nlet saveTimer=null, SYNC="";')
 # ordem pela hora do dia e pela rotina (tools/slot.js; usado no render() e no smCands() do Modo Sistema)
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('slot.js')+'\nlet saveTimer=null, SYNC="";')
+# Raízes: o jogador planta uma muda de verdade e ela evolui no app com fotos em D7/D30/D90 (tools/raizes.*; aqui em cima para não colidir com os PRs do fim); só adiciona prog.rz, foto fica no aparelho
+rep('</style></head>',R('raizes.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('raizes.js')+'\nlet saveTimer=null, SYNC="";')
 rep('<title>Ascension</title>','<title>Ascension</title>')
 rep('<h2>Quests de hoje</h2>','<h2>Tarefas de hoje</h2>')
 # prévia do link no WhatsApp/Instagram (só /comecar/, o link que os testadores mandam): dinheiro na frente, 18+, sem promessa de valor
@@ -227,6 +230,9 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('chaves.js')+'\nlet saveTimer=null, 
 # Torre do Véu: Arena com 100 andares, curva atrelada ao nível de referência, marcos fixos 1 vez (tools/torre.*)
 rep('</style></head>',R('torre.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('torre.js')+'\nlet saveTimer=null, SYNC="";')
+# Torre 2.0: Guardiões que anunciam o golpe (leitura), fase 2, falas e Engrenagem única (tools/torre2.*)
+rep('</style></head>',R('torre2.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('torre2.js')+'\nlet saveTimer=null, SYNC="";')
 # Missões do Mestre 18+ na aba Progresso (tools/mestre.*; lista em missoes-mestre.json): só adiciona prog.mestre
 rep('</style></head>',R('mestre.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('mestre.js')+'\nlet saveTimer=null, SYNC="";')
