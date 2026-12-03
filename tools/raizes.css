@@ -34,3 +34,11 @@
 .rzmorre{display:grid;gap:8px}
 .rzaviso{margin-top:10px;color:var(--muted)}
 .rzhoje{display:grid;gap:8px;border-left:3px solid var(--good)}
+/* celular (qa/raizes-celular): ação principal em linha própria, nada vaza nem empurra a tela para o lado */
+.rzp,.rzlist,.rztree,.rzform,.rzform>*,.rzfile>*{min-width:0}
+.rzp .rzrow>button{flex:1 1 auto;min-width:0;white-space:normal}
+.rzp .rzrow>.go{flex:1 1 100%}
+.rzp .rzrow>.link{flex:0 1 auto}
+.rzpick{flex-wrap:wrap}
+.rzpick>span{white-space:nowrap}
+.rzpick input{flex:1 1 0;min-width:0;width:100%}
