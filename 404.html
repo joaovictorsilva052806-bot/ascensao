@@ -1,0 +1,47 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><title>Link quebrado · Ascension</title><meta name="theme-color" content="#070c17"><meta name="color-scheme" content="dark">
+<!-- Página de erro do GitHub Pages (vale para qualquer endereço que não existe dentro de /ascensao/).
+     1) Endereço quase certo (maiúscula, acento, "começar", "Convite", "comecar/algo"): leva sozinho para a página certa,
+        guardando o ?código e o #código do convite. 2) Sem palpite: mostra 1 botão grande para abrir o app.
+     Não lê nem grava nada do aparelho. Arquivo único, sem CSS/JS externos (o caminho do link quebrado varia). -->
+<style>
+:root{--bg:#070c17;--panel:#0d1526;--line:#1f2e4d;--fg:#e6ecf7;--muted:#a3b3d1;--glow:#6fb1ff}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+main{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 20px}
+.kick{font:600 12px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.25em;color:var(--glow);text-transform:uppercase;margin:0}
+h1{font-size:24px;line-height:1.25;margin:10px 0 6px}
+p{margin:0 0 20px;color:var(--muted)}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#3d8bff;color:#04101f;font-weight:700;font-size:18px;text-decoration:none}
+.alt{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;color:var(--glow);font-size:15px}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style></head><body><main role="main">
+<p class="kick">[ Sistema ] Portal não encontrado</p>
+<h1 id="h">Esse link está quebrado.</h1>
+<p>Sem problema: seu progresso continua salvo. Toque para entrar.</p>
+<a class="go" id="abrir" href="/ascensao/comecar/">Abrir o Ascension</a>
+<a class="alt" id="convite" href="/ascensao/convite/">Ver como instalar</a>
+</main>
+<script>
+(function(){
+  // Rotas que existem (com index.html) e apelidos que a gente digita errado. Tudo comparado sem acento e em minúsculas.
+  var ROTAS={comecar:"comecar",comeca:"comecar",iniciar:"comecar",inicio:"comecar",entrar:"comecar",jogar:"comecar",app:"comecar",
+    convite:"convite",convites:"convite",convidar:"convite",instalar:"convite",x:"x",
+    privacidade:"privacidade",termos:"termos",termo:"termos",lancamento:"lancamento",achados:"achados"};
+  var COM_SUB={cardapio:1,achados:1}; // pastas com subpáginas próprias: só corrige maiúscula/acento
+  function limpa(s){try{s=decodeURIComponent(s);}catch(e){}
+    return String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim().replace(/\s+/g,"-");}
+  var path=location.pathname,base=/^\/ascensao(\/|$)/i.test(path)?"/ascensao/":"/";
+  document.getElementById("abrir").href=base+"comecar/";document.getElementById("convite").href=base+"convite/";
+  var resto=path.slice(base.length-1).split("/").filter(function(s){return s&&!/^index\.html?$/i.test(s);});
+  var segs=resto.map(limpa).filter(Boolean),alvo=null;
+  if(segs.length){var r=ROTAS[segs[0]]||(COM_SUB[segs[0]]?segs[0]:null);
+    if(r){var norm=base+[r].concat(segs.slice(1)).join("/")+"/";
+      // 1º palpite: o mesmo caminho só com letra/acento corrigido; se esse também não existe, a página principal da rota
+      if(norm!==path&&segs.length>1&&COM_SUB[r])alvo=norm;else if(ROTAS[segs[0]])alvo=base+r+"/";}}
+  if(alvo&&alvo!==path){document.getElementById("h").textContent="Abrindo a página certa…";location.replace(alvo+location.search+location.hash);}
+})();
+</script>
+</body></html>
