@@ -50,7 +50,7 @@ function ntUndo(q,kind){ntPend={q,kind,until:Date.now()+5000};setTimeout(()=>{tr
 // pelo CSS e só começa a contar os 2,6 s quando a janela fecha: primeiro a janela, depois o aviso. O do "Desfazer" já tem o ntTick.
 let ntHeld=0;
 function ntHold(){const t=$("toast");if(!t||t.hidden||t.querySelector(".ntundo")){ntHeld=0;return;}
-  if(ntCovered()){ntHeld=1;clearTimeout(toast._t);toast._t=setTimeout(ntHold,400);return;}
+  if(ntCovered()&&ntHeld<150){ntHeld++;clearTimeout(toast._t);toast._t=setTimeout(ntHold,400);return;} // no máximo ~1 min esperando
   if(ntHeld){ntHeld=0;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;},2600);}}
 setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntHeld=0;ntHold();}catch(e){}return r;};},0);
 // outro aviso no meio dos 5 s (conquista, baú, check-in) não some com o "Desfazer"
