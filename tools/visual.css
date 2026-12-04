@@ -91,3 +91,33 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 @media (max-width:420px){:root:root .panel h2{letter-spacing:.1em}:root:root .fhd{gap:6px}
   :root:root .fhd>:not(h2):not(.muted){font-size:var(--fs-cap);letter-spacing:0}}
 @media (max-width:360px){:root:root .panel h2{letter-spacing:.07em}:root:root .fhd{gap:6px}}
+
+/* 17. Títulos em frase (perguntas da entrada, título da missão de 2 min) em Chakra Petch: Orbitron só serve para CAIXA ALTA e números;
+   em minúscula ele embaralha ("Ana, o que vamos melhorar?"). Chakra mantém o tom de jogo e lê como frase. */
+:root:root :is(.qstep h2,.smh){font-family:"Chakra Petch",var(--f-body);font-weight:700;letter-spacing:-.005em}
+:root:root .fhd button.link{font-family:var(--f-body);letter-spacing:normal}
+/* 18. Orbe da abertura (Despertar): o brilho pulsava animando box-shadow, o que repinta a tela inteira a cada quadro e,
+   no recorte da camada, deixava um QUADRADO escuro em volta do anel. Agora o brilho é uma camada própria que só muda opacidade. */
+:root:root .qorb{animation:qbreath 3.2s ease-in-out infinite;box-shadow:0 0 30px rgba(0,212,255,.35),inset 0 0 24px rgba(0,212,255,.25)}
+.qorb::before{content:"";position:absolute;inset:-70px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(closest-side,rgba(0,212,255,.34),rgba(0,212,255,.1) 55%,rgba(0,212,255,0));opacity:.55;animation:qglow 3.2s ease-in-out infinite}
+@keyframes qbreath{50%{transform:scale(1.05)}}
+@keyframes qglow{50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){:root:root .qorb,.qorb::before{animation:none}}
+/* 19. Cartão do herói compacto: avatar ao lado de nome, nível e XP; selos e a linha do [SISTEMA] na largura toda.
+   Antes os selos se espremiam numa coluna de 218 px e viravam 3 linhas: a 1ª tarefa ficava abaixo da dobra. */
+:root:root .status{grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:5px;align-items:center}
+:root:root .status>.who{display:contents}
+:root:root .status>#heroAv{grid-column:1;grid-row:1/span 4;align-self:center;margin-bottom:12px}
+:root:root .status>.who>*{grid-column:2;min-width:0}
+:root:root .status>.who>:is(.pills,.sysline){grid-column:1/-1}
+:root:root .status>.who>.pills{margin-top:8px;row-gap:16px}
+:root:root .status>.who>.sysline{margin-top:4px}
+/* nível e título em 2 linhas limpas: "NÍVEL 1" e embaixo "RANK E · APRENDIZ" (antes quebrava com um "·" solto no começo da linha) */
+:root:root .status .lvl{font-size:0;line-height:1.2}
+:root:root .status .lvl #lvl{font-size:.8rem}
+:root:root .status .lvl #ptitle{display:block;margin-top:3px;font-size:var(--fs-cap);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 20. Campo "Ou escreva a sua": o texto de exemplo no tamanho dos botões (não estoura a largura); o campo continua 16 px (sem zoom no iPhone) */
+#quick input::placeholder{font-size:.8125rem;letter-spacing:normal}
+/* 21. Fonte do HUD servida pelo site (fonts/hud.woff2): Orbitron com til de verdade em Ã/Õ ("MISSÃO", não "MISSÀO") */
+:root:root{--f-hud:"Ascension HUD","Chakra Petch",ui-sans-serif,sans-serif}
