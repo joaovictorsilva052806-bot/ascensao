@@ -18,7 +18,8 @@ function cr(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,
 for(const [nome,vp,rm] of [['celular',{width:390,height:844},null],['desktop',{width:1280,height:800},null],['reduce-motion',{width:390,height:844},'reduce']]){
   const c=await b.newContext({viewport:vp,timezoneId:'America/Sao_Paulo',reducedMotion:rm||'no-preference'});
   await c.addInitScript(()=>{if(!localStorage.getItem('asc-u-tele'))localStorage.setItem('asc-u-tele','{"asked":1}');localStorage.setItem('asc-d1-qa','1');});
-  const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  const p=await c.newPage();await p.clock.install({time:new Date('2026-12-04T10:00:00-03:00')});const errs=[];// 10h fixo: de madrugada a Revisão ativa fica trancada até 5h e o teste caía por causa do relógio
+  p.on('pageerror',e=>errs.push(e.message));
   p.on('console',m=>{if(m.type()==='error'&&!/ERR_TUNNEL|ERR_PROXY|Failed to load resource|fonts\.googleapis/.test(m.text()))errs.push(m.text());});
   await p.goto(B+'/comecar/');await p.waitForTimeout(800);await onboard(p);
   const s=await p.$('.s3off:visible');if(s){await s.click();await p.waitForTimeout(600);}await fecha(p);
