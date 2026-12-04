@@ -3697,7 +3697,7 @@ function buildCfg(a){const Q=[];let n=0;const add=q=>{q.id=q.id||("g"+(++n));Q.p
   const rk=q=>q.id==="s_remed"?0:q.id==="s_fech"?2:1;Q.sort((x,y)=>rk(x)-rk(y));
   // período do dia de cada tarefa (campo novo `slot`; tools/slot.js): manhã/tarde/noite pelo gatilho "quando/depois"
   for(const q of Q)if(!q.slot&&typeof slotGuessText==="function"){const g=slotGuessText(q.ifThen)||slotGuessText(q.title);if(g)q.slot=g;}
-  const c={version:1,name:a.name||"Você",startDate:todayKey(),profile:a,faith:!!a.faith,quests:Q};
+  const c={version:(DEFAULT_CFG&&DEFAULT_CFG.version)||1,name:a.name||"Você",startDate:todayKey(),profile:a,faith:!!a.faith,quests:Q};
   if(studyIds.length)c.boss={name:"Constância nos estudos",deadline:"Renasce toda segunda",hp:10,fullHit:3,minHit:1,reward:80,questIds:studyIds,hint:"Cada revisão ou bloco de estudo tira 3 de vida; o mínimo tira 1."};
   else{const mi=Q.filter(q=>q.main&&q.id!=="s_fech").map(q=>q.id);if(mi.length)c.boss={name:"Constância da semana",deadline:"Renasce toda segunda",hp:30,fullHit:3,minHit:1,reward:80,questIds:mi,hint:"Cada tarefa principal feita tira 3 de vida; o mínimo tira 1."};}
   const mv=parseFloat(String(a.money||"").replace(/\./g,"").replace(",","."));
@@ -10619,7 +10619,7 @@ try{const m=location.hash.match(/[#&]c=([^&]+)/);if(m){const c=JSON.parse(decode
   history.replaceState(null,"",location.pathname);let had=null;try{had=JSON.parse(localStorage.getItem("ascensao-cfg")||"null");}catch(e){}
   if(c&&c.quests&&c.quests.length&&confirm((had&&had.quests&&had.quests.length?"Este link substitui as tarefas deste app":"Este link configura este app")+" com "+c.quests.length+" tarefa"+(c.quests.length>1?"s":"")+(c.name?" de "+String(c.name).slice(0,30):"")+". Só aceite se foi você quem pediu. Continuar?")){delete c.painel;localStorage.setItem("ascensao-cfg",JSON.stringify(c));}}}catch(e){}
 addEventListener("hashchange",()=>{if(/[#&][csk]=/.test(location.hash))location.reload();});
-try{const c=sanCfg(JSON.parse(localStorage.getItem("ascensao-cfg")||"null"));cfg=(c&&(c.version||1)>=DEFAULT_CFG.version)?c:DEFAULT_CFG;}catch(e){cfg=DEFAULT_CFG;}
+try{const c=sanCfg(JSON.parse(localStorage.getItem("ascensao-cfg")||"null"));if(c&&(c.version||1)<DEFAULT_CFG.version&&c.profile&&!c.blank&&Array.isArray(c.quests)&&c.quests.length)c.version=DEFAULT_CFG.version;cfg=(c&&(c.version||1)>=DEFAULT_CFG.version)?c:DEFAULT_CFG;}catch(e){cfg=DEFAULT_CFG;}
 if(cfg.name)$("titleName").textContent=cfg.name;
 try{const s=sanProg(JSON.parse(localStorage.getItem("ascensao-prog")||"null"));if(s&&s.log)prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{}},s);}catch(e){}
 // ---------- Nova temporada: zera XP uma vez por aparelho, com cópia de segurança local ----------
