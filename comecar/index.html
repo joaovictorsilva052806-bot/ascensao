@@ -6380,7 +6380,7 @@ function bxOpen(){if($("bxModal"))return;const c=bxSt();const tk=todayKey();if(c
     else out.append(bxEl("b","bxname bxxp","+"+rw.xp+" XP"),bxEl("span","sm muted",c.dry>=3?"Item garantido em até "+Math.max(1,5-c.dry)+" baú(s).":"Amanhã tem outro."));
     row.hidden=false;row.textContent="";
     if(rw.k==="f"||rw.k==="t"){const eq=bxEl("button","go","Usar agora");eq.type="button";eq.addEventListener("click",()=>{if(rw.k==="f"){c.frame=rw.id;save();bxApplyFrame();}else bxEquipTitle(rw.id);toast("Equipado: "+rw.n);close();});row.append(eq);}
-    const ok=bxEl("button",rw.k==="x"?"go":"ghost","Fechar");ok.type="button";ok.addEventListener("click",close);row.append(ok);setTimeout(()=>(row.querySelector("button")||ok).focus(),50);
+    const ok=bxEl("button",rw.k==="x"?"go":"ghost","Fechar");ok.type="button";ok.dataset.esc="1";ok.addEventListener("click",close);row.append(ok);setTimeout(()=>(row.querySelector("button")||ok).focus(),50);
     try{if(typeof sparks==="function")sparks(true);}catch(e){}
     bxColUI();bxPill();}
   function close(){m.remove();bxPill();try{render();}catch(e){}}
@@ -6513,7 +6513,7 @@ function muSticker(q){const m=muEl("div","sysmodal mumodal");m.setAttribute("rol
   const g=muEl("div","mustk");for(const e of MU_STK){const b=muEl("button","mus",e);b.type="button";b.setAttribute("aria-label","Figurinha "+e);
     b.addEventListener("click",()=>{const s=muSt();const tk=todayKey();s.stk[tk]=(s.stk[tk]||[]).filter(x=>x.q!==title).concat([{q:title,e}]).slice(-12);
       const keys=Object.keys(s.stk).sort();while(keys.length>60)delete s.stk[keys.shift()];save();m.remove();try{haptic([10,30,10]);}catch(e){}toast(e+" Figurinha colada no álbum.");muAlbumUI();});g.append(b);}
-  const no=muEl("button","link","Agora não");no.type="button";no.addEventListener("click",()=>m.remove());c.append(g,no);m.append(c);document.body.append(m);}
+  const no=muEl("button","link","Agora não");no.type="button";no.dataset.esc="1";no.addEventListener("click",()=>m.remove());c.append(g,no);m.append(c);document.body.append(m);}
 function muAlbumUI(){let p=$("muAlbum");const anchor=$("bxCol")||$("avPanel")||document.querySelector('.wrap>section[data-tab="prog"]');if(!anchor)return;
   if(!p){p=muEl("section","panel mualb");p.id="muAlbum";p.dataset.tab="prog";anchor.after(p);}
   const s=muSt();const days=Object.keys(s.stk).sort().reverse().filter(d=>(s.stk[d]||[]).length);if(!cfg||cfg.blank){p.hidden=true;return;}p.hidden=false;
@@ -6530,7 +6530,7 @@ function muConsent(done){const s=muSt();const teen=muBand()==="teen";
   const l1=muEl("label","chk sm");const c1=muEl("input");c1.type="checkbox";l1.append(c1,document.createTextNode(" Entendi as regras"));c.append(l1);
   let c2=null;if(teen){const l2=muEl("label","chk sm");c2=muEl("input");c2.type="checkbox";l2.append(c2,document.createTextNode(" Meu responsável autorizou eu postar fotos para meus amigos"));c.append(l2);}
   const msg=muEl("div","sm mumsg");c.append(msg);
-  const row=muEl("div","row");const ok=muEl("button","go","Continuar");ok.type="button";const no=muEl("button","ghost","Agora não");no.type="button";row.append(ok,no);c.append(row);
+  const row=muEl("div","row");const ok=muEl("button","go","Continuar");ok.type="button";const no=muEl("button","ghost","Agora não");no.type="button";no.dataset.esc="1";row.append(ok,no);c.append(row);
   no.addEventListener("click",()=>m.remove());
   ok.addEventListener("click",async()=>{if(!c1.checked){msg.textContent="Marque que entendeu as regras.";return;}if(teen&&!(c2&&c2.checked)){msg.textContent="Para quem tem 14 a 17 anos, o responsável precisa autorizar.";return;}
     ok.disabled=true;msg.textContent="Ligando…";try{await muApi("reg",{band:muBand(),par:teen?1:0});s.ok=1;s.reg=muBand();if(teen)s.par=1;save();m.remove();done();}
@@ -6547,7 +6547,7 @@ function muPreview(q,url){const title=String(q.title||"Tarefa").slice(0,40);let 
   const caps=muEl("div","mucaps");for(const t of MU_CAPS){const b=muEl("button","chip"+(t===cap?" on":""),t||"Sem legenda");b.type="button";b.addEventListener("click",()=>{cap=t;for(const x of caps.children)x.classList.toggle("on",x===b);});caps.append(b);}caps.firstChild.classList.add("on");c.append(caps);
   c.append(muEl("p","sm muwarn","⚠ Sem rosto, escola, endereço ou documento. Só amigos veem, some em 7 dias."));
   const msg=muEl("div","sm mumsg");c.append(msg);
-  const row=muEl("div","row");const ok=muEl("button","go","Postar para amigos");ok.type="button";const no=muEl("button","ghost","Cancelar");no.type="button";row.append(ok,no);c.append(row);
+  const row=muEl("div","row");const ok=muEl("button","go","Postar para amigos");ok.type="button";const no=muEl("button","ghost","Cancelar");no.type="button";no.dataset.esc="1";row.append(ok,no);c.append(row);
   no.addEventListener("click",()=>m.remove());
   ok.addEventListener("click",async()=>{ok.disabled=true;msg.textContent="Enviando…";try{await muApi("post",{q:title,cap,img:url});m.remove();try{haptic([15,40,15]);}catch(e){}toast("📸 Prova no mural. Seus amigos já podem reagir.");muAt=0;muLoad();}
     catch(e){ok.disabled=false;const er=String(e.message||"");msg.textContent=/limite/.test(er)?"Hoje já foram 3 fotos. Amanhã tem mais.":/amigo/.test(er)?"Adicione um amigo antes de postar.":"Não deu para enviar agora. Tente de novo.";}});
@@ -6568,7 +6568,7 @@ function muUI(){let p=$("muPanel");const wrap=document.querySelector(".wrap");if
     const qs=((cfg&&cfg.quests)||[]).concat(prog.extra[tk]||[]).filter(q=>done.includes(q.id));if(!qs.length){toast("Conclua uma tarefa primeiro.");return;}
     if(qs.length===1)return muCompose(qs[0]);const m=muEl("div","sysmodal mumodal");const c=muEl("div","card");c.append(muEl("h3",null,"Qual tarefa?"));
     for(const q of qs.slice(0,10)){const b=muEl("button","ghost mupick",q.title);b.type="button";b.addEventListener("click",()=>{m.remove();muCompose(q);});c.append(b);}
-    const no=muEl("button","link","Cancelar");no.type="button";no.addEventListener("click",()=>m.remove());c.append(no);m.append(c);document.body.append(m);});p.append(add);
+    const no=muEl("button","link","Cancelar");no.type="button";no.dataset.esc="1";no.addEventListener("click",()=>m.remove());c.append(no);m.append(c);document.body.append(m);});p.append(add);
   if(muPosts===null){p.append(muEl("div","sm muted","Carregando o mural…"));return;}
   const muVis=muPosts.filter(x=>!muIsBlk(x.a));
   if(!muVis.length){p.append(muEl("div","sm muted mu0","Nenhuma foto nos últimos 7 dias. Seja o primeiro a provar uma tarefa."));muUnblk(p);return;}
