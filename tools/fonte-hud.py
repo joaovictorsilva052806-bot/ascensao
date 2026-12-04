@@ -3,6 +3,21 @@
 from fontTools.ttLib import TTFont
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 import sys
+# zero sem o risco diagonal (lia "Ø": 25:ØØ no Foco, ROLOU 1Ø no baú): contorno de fora do zero + miolo do "O" (1 buraco só), com a variação de peso de cada parte
+def zero_sem_risco(f):
+    from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
+    gt=f['glyf'];z=gt['zero'];o=gt['O']
+    if z.numberOfContours!=3: return
+    zv=f['gvar'].variations['zero'];ov=f['gvar'].variations['O']  # ler antes de mexer no glifo (gvar é lido sob demanda)
+    zc,ze,zf=z.getCoordinates(gt);oc,oe,of=o.getCoordinates(gt)
+    n0=ze[0]+1;i0=oe[0]+1;dx=3
+    z.coordinates=GlyphCoordinates(list(zc[:n0])+[(x+dx,y) for x,y in oc[i0:]])
+    z.flags=bytearray(list(zf[:n0])+list(of[i0:]))
+    z.endPtsOfContours=[ze[0],ze[0]+len(oc)-i0]
+    z.numberOfContours=2
+    z.recalcBounds(gt)
+    assert len(zv)==len(ov)==1 and zv[0].axes==ov[0].axes
+    zv[0].coordinates=list(zv[0].coordinates[:n0])+list(ov[0].coordinates[i0:len(oc)])+list(zv[0].coordinates[-4:])
 src,dst=sys.argv[1],sys.argv[2]
 f=TTFont(src)
 # linha-guia em ziguezague (baixo, alto, baixo, alto) com espessura vertical 76 e pontas retas curtas, no estilo reto do Orbitron
@@ -25,6 +40,7 @@ if 'tildecomb' in f['gvar'].variations: del f['gvar'].variations['tildecomb']
 for c in ['Atilde','atilde','Otilde','otilde','Ntilde','ntilde']:
     gl=f['glyf'][c]
     if gl.isComposite(): gl.recalcBounds(f['glyf'])
+zero_sem_risco(f)
 # nome reservado (RFN "Orbitron"): a versão modificada tem outro nome
 for r in f['name'].names:
     if r.nameID in (1,16,21): r.string='Ascension HUD'
