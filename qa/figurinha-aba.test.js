@@ -1,6 +1,7 @@
 // ⭐ "Colar figurinha" não segue o jogador para outra aba (revisão horária 30/11 12h23).
 // Antes: depois de um "Feito" na aba Hoje, o atalho fixo no rodapé ficava 8 s na tela mesmo trocando de aba e tampava
 // as tarefas/cartões dela (ex.: a 1ª carta selada das Lendárias). Agora ele sai ao trocar de aba pela barra; na mesma aba segue igual.
+// Desde 04/12 (#348) o atalho só aparece depois que o aviso do Feito some (um efeito por vez): o teste espera o aviso sair.
 // Rode com: python3 -m http.server 8000 & node qa/figurinha-aba.test.js
 const {chromium}=require('playwright');const U=process.env.QA_URL||'http://localhost:8000/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
@@ -17,7 +18,10 @@ async function abre(b,route,pre,vp,rm){const ctx=await b.newContext({viewport:vp
 async function fecha(p){for(let i=0;i<10;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal:not([hidden]):not(#clsModal) button.go, #levelup:not([hidden]) #luClose')].find(x=>x.getClientRects().length);if(m){m.click();return 1;}return 0;});if(!n)break;await p.clock.runFor(300);}}
 const chip=p=>p.evaluate(()=>{const c=document.getElementById('muChip');return !!(c&&c.getClientRects().length);});
 const feito=async p=>{await p.evaluate(()=>{const c=document.querySelector('#quests .quest[data-q="q1"]');const bt=c&&[...c.querySelectorAll('button')].find(x=>/^Feito/.test(x.textContent.trim())&&x.getClientRects().length);if(bt)bt.click();});
-  await p.clock.runFor(900);await fecha(p);await p.clock.runFor(300);};
+  await p.clock.runFor(900);await fecha(p);await p.clock.runFor(300);
+  // desde 04/12 (#348) o atalho espera o aviso (+XP · Desfazer) sumir: um efeito por vez
+  for(let i=0;i<40&&await p.evaluate(()=>{const t=document.getElementById('toast');return !!(t&&!t.hidden);});i++){await p.clock.runFor(250);await fecha(p);}
+  await p.clock.runFor(800);};
 const tab=(p,t)=>p.evaluate(t=>{const b=document.querySelector('#tabbar button[data-go="'+t+'"]');if(!b)return 0;b.click();return 1;},t);
 (async()=>{const b=await chromium.launch();
 for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','raiz']]){
