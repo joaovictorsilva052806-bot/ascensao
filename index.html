@@ -10660,6 +10660,8 @@ if((!cfg||cfg.blank||!cfg.quests||!cfg.quests.length)&&!(()=>{try{return localSt
 render();
 setTimeout(betaDaily,3000);setInterval(()=>{betaDaily();if($("today").dataset.k!==todayKey()){$("today").dataset.k=todayKey();render();pull(true);}},60000);
 $("today").dataset.k=todayKey();
+// voltar ao app depois da meia-noite (celular acordando de manhã): vira o dia na hora, sem esperar o relógio de 1 min
+{const dayWake=()=>{try{if(!document.hidden&&$("today").dataset.k!==todayKey()){$("today").dataset.k=todayKey();render();pull(true);}}catch(e){}};document.addEventListener("visibilitychange",dayWake);addEventListener("pageshow",dayWake);addEventListener("focus",dayWake);}
 focusUI();
 function goTab(t){document.body.dataset.tab=t;for(const b of document.querySelectorAll("#tabbar button")){const on=b.dataset.go===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}window.scrollTo(0,0);try{sessionStorage.setItem("asc-tab",t);}catch(e){}}
 for(const b of document.querySelectorAll("#tabbar button"))b.addEventListener("click",()=>goTab(b.dataset.go));
