@@ -34,6 +34,11 @@ for(const [nm,dev] of [['iphone',devices['iPhone 13']],['android',devices['Pixel
   ok(nm+': "Rank · título" numa linha própria, abaixo do nível',h.ptBlock&&h.ptBelow&&h.ptOne,JSON.stringify(h));
   ok(nm+': selos usam a largura toda do cartão (começam na coluna do avatar)',h.pillsWide,JSON.stringify(h));
   if(nm==='android')ok(nm+': 1ª tarefa aparece sem rolar (acima da barra de abas)',h.qTop<h.tbTop-40,JSON.stringify(h));
+  // 5) nenhuma frase em minúscula na fonte do HUD, em nenhuma aba (painéis abertos, tela inteira)
+  const bad=new Set();
+  for(const t of ['hoje','foco','prog','amigos','lenda','mais']){await p.evaluate(t=>{const x=document.querySelector('#tabbar [data-go="'+t+'"]');x&&x.click();scrollTo(0,0);document.querySelectorAll('details').forEach(d=>d.open=true)},t);await p.waitForTimeout(500);
+    for(const x of await p.evaluate(()=>{const o=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.data.trim();if(!/[a-zà-ú]/.test(t))continue;const e=n.parentElement;if(e.closest('.srlive'))continue;const r=e.getBoundingClientRect();if(r.width<2)continue;const s=getComputedStyle(e);if(s.visibility==='hidden'||s.textTransform==='uppercase')continue;if(/Orbitron|Ascension HUD/.test(s.fontFamily.split(',')[0]))o.push((e.id?'#'+e.id:'.'+e.className)+' «'+t.slice(0,24)+'»')}return o}))bad.add(t+' '+x);}
+  ok(nm+': nenhuma frase em minúscula na fonte do HUD (todas as abas)',bad.size===0,[...bad].slice(0,4).join(' | '));
   ok(nm+': nenhum pedido ao Google Fonts',ext.length===0,ext.slice(0,2).join(' '));
   ok(nm+': console limpo',errs.length===0,errs.slice(0,2).join(' | '));
   await ctx.close();}
