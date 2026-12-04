@@ -117,13 +117,21 @@ function hrGuide(){const p=$("gdPanel");if(!p)return;const ok=p.querySelectorAll
 {const _r4=render;render=function(){_r4.apply(this,arguments);try{hrGuide();}catch(e){}};}
 setTimeout(()=>{try{hrGuide();}catch(e){}},80);
 // placeholder da quest rápida cortava em telas de 320-360px
-function hrPh(){const i=$("addInput");if(!i||!i.clientWidth||!/^(Quest rápida|Nova quest)/.test(i.placeholder))return;const cs=getComputedStyle(i);const c=document.createElement("canvas").getContext("2d");c.font=cs.fontSize+" "+cs.fontFamily;
-  const box=i.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;const opts=["Quest rápida (vale 10 XP)","Quest rápida (+10 XP)","Quest rápida +10","Quest rápida"];
+function hrPh(reuse){const i=$("addInput");if(!i||!/^(Quest rápida|Nova quest)/.test(i.placeholder))return;
+  // fonte e margens do campo: lidas 1x (e de novo se a janela mudar de tamanho), não a cada medida
+  if(!hrPhF){const cs=getComputedStyle(i);hrPhF=[cs.fontSize+" "+cs.fontFamily,parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)];}
+  // reuse: as fontes do site acabaram de carregar; a largura do campo é a mesma (se mudar, o ResizeObserver avisa), então só remede o texto
+  const w=reuse&&hrPhW?hrPhW:i.clientWidth;if(!w)return;hrPhW=w;
+  const c=document.createElement("canvas").getContext("2d");c.font=hrPhF[0];
+  const box=w-hrPhF[1]-2;const opts=["Quest rápida (vale 10 XP)","Quest rápida (+10 XP)","Quest rápida +10","Quest rápida"];
   const want=opts.find(t=>c.measureText(t).width<=box)||opts[opts.length-1];if(i.placeholder!==want)i.placeholder=want;}
+let hrPhF="",hrPhW=0;
 // desempenho: medir o campo força o navegador a recalcular o layout da tela inteira. Antes isso rodava a cada render()
 // (8x na abertura) e depois 1x por quadro (ainda 6x na abertura). Agora o ResizeObserver entrega a largura já medida pelo
 // navegador, só quando ela muda (abrir, girar, redimensionar, aba aparecer); medir dentro dele não força recálculo,
 // porque o layout acabou de ser feito. Sem ResizeObserver: 1x por quadro.
 let hrPhQ=0;function hrPhSoon(){if(hrPhQ)return;hrPhQ=1;const go=()=>{hrPhQ=0;try{hrPh();}catch(e){}};try{requestAnimationFrame(go);}catch(e){setTimeout(go,16);}}
-{const _i=$("addInput");if(_i&&typeof ResizeObserver==="function"){let _w=-1;new ResizeObserver(es=>{const e=es[es.length-1];const w=Math.round(e.contentRect.width*10)/10;if(w===_w)return;_w=w;try{hrPh();}catch(x){}}).observe(_i);try{document.fonts&&document.fonts.ready.then(hrPhSoon);}catch(x){}}
+{const _i=$("addInput");if(_i&&typeof ResizeObserver==="function"){let _w=-1;new ResizeObserver(es=>{const e=es[es.length-1];const w=Math.round(e.contentRect.width*10)/10;if(w===_w)return;_w=w;try{hrPh();}catch(x){}}).observe(_i);
+   // a fonte do campo só é lida 1x (e de novo se a janela mudar de tamanho); quando as fontes do site terminam de carregar, remede o texto sem medir a tela de novo
+   addEventListener("resize",()=>{hrPhF="";});try{document.fonts&&document.fonts.ready.then(()=>{try{hrPh(1);}catch(x){}});}catch(x){}}
  else{addEventListener("resize",hrPhSoon);hrPhSoon();{const _r5=render;render=function(){_r5.apply(this,arguments);hrPhSoon();};}}}
