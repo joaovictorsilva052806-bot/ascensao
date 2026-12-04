@@ -2418,7 +2418,7 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
       <div class="rank" id="rank">E</div>
       <div class="who">
         <h1 id="titleName">Você</h1>
-        <div class="lvl"><span id="lvl">Nível 1</span> · <span class="muted sm" id="ptitle">Aprendiz</span></div>
+        <div class="lvl"><span id="lvl">Nível 1</span> ·&nbsp;<span class="muted sm" id="ptitle">Aprendiz</span></div>
         <div class="bar" id="xpbarBox" role="progressbar" aria-label="Progresso de XP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="xpbar" style="width:0%"></i></div>
         <div class="sm muted mono" id="xptext">0 / 100 XP</div>
         <div class="pills"><span class="pill fire" id="streak">🔥 0</span><span class="pill" id="dayPill">0/0 hoje</span><span class="pill clspill" id="clsPill" hidden></span></div>
@@ -2809,7 +2809,7 @@ function questById(id){return (cfg&&cfg.quests||[]).find(q=>q.id===id)||((prog.e
 function render(){
   if(typeof ACH!=="undefined"&&checkAch())return;renderAch();fillRest();renderMoney();fillFaith();fillMorning();if(typeof appBadge==="function")appBadge();fillFocusSelect();renderReview();
   const xp=totalXP(), l=levelOf(xp), r=rankOf(l);
-  $("rank").textContent=r[1]; $("lvl").textContent="Nível "+l; $("ptitle").textContent="Rank "+r[1]+" · "+r[2];
+  $("rank").textContent=r[1]; $("lvl").textContent="Nível "+l; $("ptitle").textContent="Rank\u00a0"+r[1]+" ·\u00a0"+r[2];
   const a=xpFor(l), b=xpFor(l+1);
   $("xpbar").style.width=Math.min(100,(xp-a)/(b-a)*100)+"%";{const bx=$("xpbarBox");if(bx){bx.setAttribute("aria-valuenow",String(Math.round(Math.min(100,(xp-a)/(b-a)*100))));bx.setAttribute("aria-valuetext",(xp-a)+" de "+(b-a)+" XP para o nível "+(l+1));}}renderPills();renderCal();$("rank").style.setProperty("--p",Math.min(100,(xp-a)/(b-a)*100).toFixed(1));
   $("xptext").textContent=(xp-a)+" / "+(b-a)+" XP · total "+xp;
