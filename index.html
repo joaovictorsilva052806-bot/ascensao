@@ -2238,9 +2238,10 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 :root:root .status>.who>.pills{margin-top:8px;row-gap:16px}
 :root:root .status>.who>.sysline{margin-top:4px}
 /* nível e título em 2 linhas limpas: "NÍVEL 1" e embaixo "RANK E · APRENDIZ" (antes quebrava com um "·" solto no começo da linha) */
-:root:root .status .lvl{font-size:0;line-height:1.2}
-:root:root .status .lvl #lvl{font-size:.8rem}
-:root:root .status .lvl #ptitle{display:block;margin-top:3px;font-size:var(--fs-cap);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* em coluna: o " · " entre os dois vira um item de altura zero colado no começo da 2ª linha (some da tela, o leitor de tela continua lendo "Nível 1 · Rank E · Aprendiz") */
+:root:root .status .lvl{display:flex;flex-direction:column;font-size:0;line-height:1.2}
+:root:root .status .lvl #lvl{font-size:.8rem;padding-bottom:3px}
+:root:root .status .lvl #ptitle{display:block;font-size:var(--fs-cap);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 20. Campo "Ou escreva a sua": o texto de exemplo no tamanho dos botões (não estoura a largura); o campo continua 16 px (sem zoom no iPhone) */
 #quick input::placeholder{font-size:.8125rem;letter-spacing:normal}
 /* 21. Fonte do HUD servida pelo site (fonts/hud.woff2): Orbitron com til de verdade em Ã/Õ ("MISSÃO", não "MISSÀO") */
