@@ -1,4 +1,6 @@
-# Ícones do Ascension 1.0
+# Ícones do Ascension
+
+**Desenho atual (04/12/2026):** emblema de HUD (anel com marcas + "A" na fonte do HUD, ciano sobre o fundo do app #02070d), o mesmo idioma visual do orbe da abertura. Fonte: `tools/icones/icone.html`; para refazer TODOS os PNG (icons/, icon-*.png da raiz, maskable, monocromático e telas de abertura do iPhone): `python3 -m http.server 8000 &` na raiz e `node tools/icones/gerar.js`. Os SVG abaixo são do desenho antigo (1.0).
 
 Fonte: `icon.svg` (normal), `icon-maskable.svg` (sangra até a borda; o "A" fica dentro dos 80% seguros) e `icon-monochrome.svg` (ícone temático do Android). Mesmo desenho dos `icon-*.png` da raiz, que continuam lá porque os service workers e as páginas antigas apontam para eles.
 

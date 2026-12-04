@@ -2246,6 +2246,23 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 #quick input::placeholder{font-size:.8125rem;letter-spacing:normal}
 /* 21. Fonte do HUD servida pelo site (fonts/hud.woff2): Orbitron com til de verdade em Ã/Õ ("MISSÃO", não "MISSÀO") */
 :root:root{--f-hud:"Ascension HUD","Chakra Petch",ui-sans-serif,sans-serif}
+/* 22. Cantos da película holográfica (.hxfx, holo.js) nas janelas: eram cantoneiras retas coladas na borda e o arredondado
+   da janela (14 px) cortava a ponta delas (sobrava um tracinho torto). Agora ficam 6 px para dentro: miras de HUD inteiras. */
+:root:root .hxfx{background:
+  linear-gradient(var(--accent),var(--accent)) left 6px top 6px/12px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) left 6px top 6px/2px 12px no-repeat,
+  linear-gradient(var(--accent),var(--accent)) right 6px top 6px/12px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) right 6px top 6px/2px 12px no-repeat,
+  linear-gradient(var(--accent),var(--accent)) left 6px bottom 6px/12px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) left 6px bottom 6px/2px 12px no-repeat,
+  linear-gradient(var(--accent),var(--accent)) right 6px bottom 6px/12px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) right 6px bottom 6px/2px 12px no-repeat,
+  repeating-linear-gradient(180deg,rgba(124,244,255,.05) 0 1px,transparent 1px 3px)}
+/* 23. Títulos de painel dobrado (Forja, IA de 1 toque, Lembretes…): o texto (.fhdb) herdava 12 px sem espaçamento e ficava mais
+   grosso e apertado que os outros títulos. Agora todo título de painel tem o mesmo tamanho, peso e espaçamento. */
+:root:root:root .fhd>.fhdb,:root:root:root h2 .fhdb{font-size:inherit;letter-spacing:inherit;font-weight:inherit}
+/* 24. "???" das Lendárias e do Mapa das chaves: o "?" da fonte do HUD parece um S invertido ("ᘔᘔᘔ"); em Chakra Petch lê como mistério */
+:root:root :is(.tpq,.pvq){font-family:"Chakra Petch",var(--f-body);font-weight:700;letter-spacing:.18em}
+/* 25. Mais 2 frases que ainda saíam na fonte do HUD em minúscula: o título conquistado no cartão ("« Sobrevivente do 11º Dia »") e "Provas Lendárias" */
+:root:root :is(#secTitle,.sectitle,.pvh){font-family:"Chakra Petch",var(--f-body);letter-spacing:.02em}
+:root:root .sectitle{font-weight:600;font-size:var(--fs-cap)}
+:root:root .pvh{font-weight:700}
 </style></head><body>
 
 <div class="hudtop"><span>ASCENSION<i>//</i>SISTEMA ONLINE</span><span class="mono" id="clock">--:--</span></div>
