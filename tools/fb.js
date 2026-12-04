@@ -43,7 +43,7 @@ function sendRank(ev,force){const r=prog.rank;if(!r||!r.on)return;const xp=weekX
 function rkAutoNick(){const w=String((cfg&&cfg.name)||"").trim().split(/\s+/).map(x=>x.replace(/[|,;"<>.]/g,"")).filter(Boolean);let b=cleanNick((w[0]||"Jogador").slice(0,12)+(w.length>1?" "+w[w.length-1][0].toUpperCase()+".":""));
   const taken=new Set((rankRows||[]).map(r=>String(r.n).trim().toLowerCase()));let n=b,i=2;if(!rankRows&&w.length<2)n=b+" "+(10+Math.floor(Math.random()*90));while(taken.has(n.toLowerCase())&&i<100)n=b+i++;return n;}
 function joinRank(ev){if(ageNow()==="kid"){toast("O ranking é a partir de 14 anos.");return;}
-  if(isMinor()&&!cleanNick(prog.rank&&prog.rank.nick)){const n=cleanNick($("rkNick").value);if(!n){goTab("prog");$("rkNote").textContent="Escolha um apelido primeiro (não use seu nome real).";setTimeout(()=>$("rkNick").focus(),60);return;}prog.rank=Object.assign(prog.rank||{},{nick:n});}if(!isMinor()&&!cleanNick(prog.rank&&prog.rank.nick)){const n=rkAutoNick();prog.rank=Object.assign(prog.rank||{},{nick:n});setTimeout(()=>toast("No ranking você aparece como "+n+"."),1200);}prog.rank=Object.assign({uid:Math.random().toString(36).slice(2,10)},prog.rank||{},{on:true,asked:true});sendRank(ev||"entrou",true);loadRank();renderRankUI();}
+  if(isMinor()&&!cleanNick(prog.rank&&prog.rank.nick)){const n=cleanNick($("rkNick").value);if(!n){goTab("prog");$("rkNote").textContent="Escolha um apelido primeiro (não use seu nome real).";setTimeout(()=>$("rkNick").focus(),60);return;}prog.rank=Object.assign(prog.rank||{},{nick:n});}if(!isMinor()&&!cleanNick(prog.rank&&prog.rank.nick)){const n=rkAutoNick();prog.rank=Object.assign(prog.rank||{},{nick:n});setTimeout(()=>toast("No ranking você aparece como "+n+(/\.$/.test(n)?"":".")),1200);}prog.rank=Object.assign({uid:Math.random().toString(36).slice(2,10)},prog.rank||{},{on:true,asked:true});sendRank(ev||"entrou",true);loadRank();renderRankUI();}
 function leaveRank(){prog.rank=Object.assign(prog.rank||{},{on:false,asked:true});save();renderRankUI();toast("Você saiu do ranking. Seu nome some na próxima semana.");}
 let rankRows=null,rankErr=false;const RK_CACHE="rkcache:"+location.pathname;
 // última lista boa fica no aparelho: servidor fora do ar não deixa o ranking/turma em "Carregando…" para sempre
@@ -57,7 +57,7 @@ function rkShadow(){const r=prog.rank;if(!r||!r.on||isMinor()||cleanNick(r.nick)
   const me=rankRows.find(x=>String(x.n).trim().toLowerCase()===firstName().toLowerCase());
   // o ranking mostra um XP que eu mandei (mesmo atrasado)? então sou eu mesmo
   if(me&&r.sent.includes(me.xp)){if(r.shSince){delete r.shSince;save();}return;}
-  if(!r.shSince){r.shSince=Date.now();save();return;}if(Date.now()-r.shSince<15*60e3)return;delete r.shSince;  const n=rkAutoNick();r.nick=n;save();sendRank("apelido",true);setTimeout(()=>toast("Tem outra pessoa com o seu nome no ranking. Agora você aparece como "+n+"."),1500);}
+  if(!r.shSince){r.shSince=Date.now();save();return;}if(Date.now()-r.shSince<15*60e3)return;delete r.shSince;  const n=rkAutoNick();r.nick=n;save();sendRank("apelido",true);setTimeout(()=>toast("Tem outra pessoa com o seu nome no ranking. Agora você aparece como "+n+(/\.$/.test(n)?"":".")),1500);}
 function renderRankUI(){const on=!!(prog.rank&&prog.rank.on);const asked=!!(prog.rank&&prog.rank.asked)||!!(prog.ping&&prog.ping.asked&&prog.rank);
   $("pingCard").hidden=!(cfg&&!cfg.blank&&!prog.rank)||isMinor();
   const kid=ageNow()==="kid";$("rkJoin").hidden=on||kid;$("rkLeave").hidden=!on;$("rkNickRow").hidden=kid;
