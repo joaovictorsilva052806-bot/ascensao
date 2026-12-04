@@ -14,7 +14,7 @@ async function semear(p,pre){await p.goto(U+'privacidade/');
   await p.evaluate(([c,o,k])=>{localStorage.setItem(k+'-cfg',JSON.stringify(c));localStorage.setItem(k+'-prog',JSON.stringify(o));localStorage.setItem(k+'-season','2');localStorage.setItem(k+'-tele','{"asked":1}');},[CFG,PROG,pre]);}
 async function ctxPage(b,vp,rm){const ctx=await b.newContext({viewport:vp,reducedMotion:rm?'reduce':'no-preference'});const p=await ctx.newPage();const errs=[];
   p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|navigator.vibrate/.test(m.text()))errs.push(m.text())});
-  await ctx.route(/fonts|docs\.google|script\.google/,r=>r.fulfill({status:200,body:''}));return {ctx,p,errs};}
+  await ctx.route(/fonts\.(googleapis|gstatic)|docs\.google|script\.google/,r=>r.fulfill({status:200,body:''}));return {ctx,p,errs};}
 (async()=>{const b=await chromium.launch();
 for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','raiz']]){
   // 1) recálculos forçados na abertura (trace do Chrome, com a pilha de quem pediu)
