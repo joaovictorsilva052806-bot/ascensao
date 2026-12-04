@@ -2273,6 +2273,13 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 :root:root #bxModal .bxrow>button{flex:1 1 0;min-width:0;white-space:nowrap;min-height:46px}
 /* 29. Janelas do Sistema com fundo firme: o texto da tela de trás aparecia "fantasma" dentro da janela (fundo era 82% opaco) */
 :root:root .sysmodal .card{background-color:#091c28}
+/* 30. Zero do HUD sem risco diagonal (lia 25:ØØ no Foco e "ROLOU 1Ø"): fonts/hud.woff2 regerado (tools/fonte-hud.py, zero_sem_risco). Nada a mudar aqui. */
+/* 31. Foco: os 2 botões com o XP na 2ª linha (antes só "Começar 25 min" quebrava e os botões ficavam diferentes) */
+:root:root #focusStart .fzxp,:root:root #focusShort .fzxp{display:block;margin-top:2px}
+:root:root :is(#focusStart,#focusShort){white-space:nowrap;padding-inline:8px}
+/* 32. Progresso > Seu avatar: "Editar avatar" e "Classe ⇄" lado a lado, sem quebrar */
+:root:root #avPanel .avtop .row{display:flex;flex-wrap:wrap;gap:8px}
+:root:root #avPanel .avtop .row>button{flex:1 1 auto;white-space:nowrap;padding-inline:12px}
 </style></head><body>
 
 <div class="hudtop"><span>ASCENSION<i>//</i>SISTEMA ONLINE</span><span class="mono" id="clock">--:--</span></div>
