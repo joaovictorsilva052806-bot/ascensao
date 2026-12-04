@@ -93,6 +93,7 @@ body.ios{padding-bottom:max(64px,calc(env(safe-area-inset-bottom) + 52px))}.wait
 @keyframes bob{50%{transform:translateY(8px)}}
 .foot{font-size:11px;letter-spacing:.35em;color:var(--m);padding-left:.35em;transition:opacity .8s}
 [hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}.lid{transform:none}.glow,svg.hud{opacity:1;transform:none}}
 </style></head><body class="wait">
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -146,8 +147,8 @@ body.ios{padding-bottom:max(64px,calc(env(safe-area-inset-bottom) + 52px))}.wait
   <i class="wave"></i><i class="wave b"></i>
 </div>
 
-<h1 id="t">&nbsp;</h1>
-<p id="why" aria-live="polite"></p>
+<h1 id="t" aria-label="Você foi escolhido(a)">&nbsp;</h1>
+<p id="why" aria-hidden="true"></p><p class="sr" id="whySr" aria-live="polite"></p>
 
 <main class="how" id="how" aria-labelledby="t">
   <div id="v-prompt" hidden><button type="button" id="inst">Aceitar</button></div>
@@ -229,7 +230,8 @@ if(!RM){size();seed();requestAnimationFrame(frame);addEventListener("resize",()=
 
 // Texto que se decodifica
 const GL="!<>-_\\/[]{}=+*^?#ΛΣΞΨΩ01";
-function decode(el,txt,ms){if(RM){el.textContent=txt;return Promise.resolve();}
+// o leitor de tela ouve só o texto final (aria-label no título; #whySr para a frase), nunca as letras embaralhadas
+function decode(el,txt,ms){if(el.id==="t")el.setAttribute("aria-label",txt);if(RM){el.textContent=txt;return Promise.resolve();}
   return new Promise(res=>{const n=txt.length,t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/ms);let o="";
     for(let i=0;i<n;i++){const ch=txt[i];o+=(ch===" "||i/n<k)?ch:GL[(Math.random()*GL.length)|0];}
     el.textContent=o;k<1?requestAnimationFrame(f):res();})(t0);});}
@@ -248,7 +250,7 @@ async function reveal(){if(stage===2)return;stage=2;B.classList.remove("tap");bu
   B.classList.add("dil","flash","go");burst=1.4;pull=0;
   setTimeout(()=>B.classList.remove("flash","go"),1100);setTimeout(()=>B.classList.remove("dil"),1400);
   await decode(h,"Aceite a missão",600);B.classList.remove("wait");
-  const w=$("why");w.classList.add("on");decode(w,"Seu dia vira um jogo: missões, XP e um sistema que te guia.",900);}
+  const w=$("why"),FR="Seu dia vira um jogo: missões, XP e um sistema que te guia.";w.classList.add("on");$("whySr").textContent=FR;decode(w,FR,900);}
 intro();
 // sem envio aqui: o convite não tem como pedir consentimento antes (beta anônimo só com opt-in)
 
