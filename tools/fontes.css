@@ -1,0 +1,8 @@
+/* Fontes servidas pelo próprio site (pasta fonts/, só o alfabeto latino): sem ida ao Google, a fonte certa já chega no 1º desenho da tela */
+/* HUD = Orbitron (OFL) com o til do Ã/Õ redesenhado (no original lia como crase: MISSÀO); renomeada por causa do nome reservado. Fonte: fonts/LICENCAS.txt */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(@F@fonts/inter.woff2) format("woff2")}
+@font-face{font-family:"Ascension HUD";font-style:normal;font-weight:400 900;font-display:swap;src:url(@F@fonts/hud.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:500;font-display:swap;src:url(@F@fonts/chakra-500.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:600;font-display:swap;src:url(@F@fonts/chakra-600.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-style:normal;font-weight:700;font-display:swap;src:url(@F@fonts/chakra-700.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(@F@fonts/jbmono.woff2) format("woff2")}

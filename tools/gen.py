@@ -244,6 +244,11 @@ rep('</style></head>',R('indique.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('indique.js')+'\nlet saveTimer=null, SYNC="";')
 # marcos para leitor de tela: banner, main e h1 invisível com o nome da aba (tools/marcos.js): só tela
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('marcos.js')+'\nlet saveTimer=null, SYNC="";')
+# fontes no próprio site (fonts/ + tools/fontes.css): sai o Google Fonts; as 3 que pintam a 1ª tela vêm com preload
+_GF='https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap'
+_FP='' if ROOT else '../'
+rep('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="'+_GF+'" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="'+_GF+'"></noscript>',
+    ''.join('<link rel="preload" href="'+_FP+'fonts/'+f+'.woff2" as="font" type="font/woff2" crossorigin>' for f in ('inter','hud','chakra-600','chakra-700'))+'<style>'+R('fontes.css').replace('@F@',_FP)+'</style>')
 # acabamento visual (tools/visual.css): só CSS, por último para valer sobre os módulos
 rep('</style></head>',R('visual.css')+'</style></head>')
 if not ROOT: open('comecar/index.html','w').write(s)
