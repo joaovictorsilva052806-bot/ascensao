@@ -5093,7 +5093,7 @@ function chCheck(c){const tk=chDk();if(c.last===tk||c.rday===tk)return;const run
   try{haptic([12,30,12]);}catch(e){}try{if(typeof sendRank==="function")sendRank("corrente",true);}catch(e){}
   if(ms)sysPop("CORRENTE",ms+" dias: um elo quebrado","\""+c.n+"\": "+ms+" dias seguidos. O cofre abriu: +"+pay+" XP. Próximo marco: "+(chNext(run)||"você decide")+" dias.",null,"Continuar");
   chUI();}
-function chRestart(c){if(!confirm("Registrar um recomeço em \""+c.n+"\"? A sequência volta para o dia 1 e metade do cofre vira XP agora."))return;
+function chRestart(c){if(c.rday===chDk()||(!chRun(c)&&!(c.bank>0)))return;if(!confirm("Registrar um recomeço em \""+c.n+"\"? A sequência volta para o dia 1 e metade do cofre vira XP agora."))return;
   const keep=Math.floor((c.bank||0)/2);c.restarts=(c.restarts||0)+1;c.run=0;c.last=null;c.bank=0;c.since=chDk();c.rday=chDk();save();
   if(keep>0)addXP({q:"ch:"+c.id+":r"+c.restarts+":"+chDk(),kind:"chain",xp:keep,stat:"mente",bonus:0,t:new Date().toISOString()},"Recomeço: +"+keep+" XP guardados");
   sysPop("RECOMEÇO","Recomeçar também conta","Você manteve "+keep+" XP do cofre e o seu recorde de "+(c.best||0)+(c.best===1?" dia":" dias")+". Amanhã começa o dia 1. Uma queda não apaga o caminho.",null,"Bora");chUI();}
@@ -5113,14 +5113,16 @@ function chUI(){let p=$("chPanel");const anchor=$("quests")&&$("quests").closest
     const links=chEl("div","chlinks");const pct=nx?Math.round(run/nx*100):100;for(let i=0;i<10;i++){const k=chEl("i",i<Math.round(pct/10)?"on":"");links.append(k);}card.append(links);
     card.append(chEl("div","sm muted",(nx?"Marco de "+nx+" dias: faltam "+dd(nx-run)+". ":"")+"Cofre: "+(c.bank||0)+" XP. Recorde: "+dd(c.best||0)+(c.restarts?" · "+c.restarts+" recomeço(s)":"")+"."));
     const row=chEl("div","row");const ok=chEl("button",done||rd?"ghost":"go",done?"✓ Limpo hoje":rd?"Recomeço hoje · dia 1 amanhã":"Fiquei limpo hoje · +"+CH_DAY+" XP");ok.type="button";ok.disabled=done||rd;ok.addEventListener("click",()=>chCheck(c));
-    const rs=chEl("button","link","Recomeçar");rs.type="button";rs.addEventListener("click",()=>chRestart(c));
+    // Recomeçar só aparece quando há o que recomeçar (sequência ou cofre) e ainda não houve recomeço hoje:
+    // na corrente recém-criada ele travava o check-in de hoje ("dia 1 amanhã") e contava um recomeço à toa.
+    const rs=chEl("button","link","Recomeçar");rs.type="button";rs.hidden=rd||(!run&&!(c.bank>0));rs.addEventListener("click",()=>chRestart(c));
     const rm=chEl("button","link","Remover");rm.type="button";rm.addEventListener("click",()=>{if(!confirm("Remover a corrente \""+c.n+"\"? O XP que você ganhou continua."))return;prog.chains=chSt().filter(x=>x!==c);save();chUI();});
     row.append(ok,rs,rm);card.append(row);
     if(it.apoio)card.append(chEl("div","chapoio","Quer apoio para parar? Disque Saúde 136 (gratuito)."));
     p.append(card);}
   if(L.length<CH_MAX){if(!chOpen){const b=chEl("button","ghost",L.length?"+ Outra corrente":"Escolher um hábito");b.type="button";b.addEventListener("click",()=>{chOpen=true;chUI();});p.append(b);}
     else{const g=chEl("div","chpick");for(const x of chList()){if(L.some(c=>c.h===x.h&&x.h!=="outro"))continue;const b=chEl("button","chip",x.ic+" "+x.n);b.type="button";
-        b.addEventListener("click",()=>{if(x.h!=="outro"){chAdd(x);return;}const r=chEl("div","add");const inp=chEl("input");inp.maxLength=40;inp.placeholder="Qual hábito?";const s=chEl("button","go","Criar");s.type="button";s.addEventListener("click",()=>chAdd(x,inp.value));r.append(inp,s);g.after(r);inp.focus();});g.append(b);}
+        b.addEventListener("click",()=>{if(x.h!=="outro"){chAdd(x);return;}const r=chEl("div","add");const inp=chEl("input");inp.maxLength=40;inp.placeholder="Qual hábito?";inp.setAttribute("aria-label","Qual hábito você quer largar?");const s=chEl("button","go","Criar");s.type="button";s.addEventListener("click",()=>chAdd(x,inp.value));r.append(inp,s);g.after(r);inp.focus();});g.append(b);}
       const cx=chEl("button","link","Cancelar");cx.type="button";cx.addEventListener("click",()=>{chOpen=false;chUI();});p.append(g,cx);}}}
 {const _r=render;render=function(){_r.apply(this,arguments);try{if(!$("chPanel")||!$("chPanel").contains(document.activeElement))chUI();}catch(e){}};}
 setTimeout(()=>{try{chUI();}catch(e){}},0);
