@@ -13,7 +13,7 @@ async function abre(b,prog,route='comecar/',pre='asc-u',vp){const ctx=await b.ne
     for(const x of ['asc-u-intro','asc-u-news','asc-u-perm','asc-u-tip','asc-u-guide','ascensao-news'])localStorage.setItem(x,'9');},[CFG,prog,pre]);
   await p.goto(U+route);await p.clock.runFor(3500);
   for(let i=0;i<8;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal:not([hidden]):not(#clsModal) button, #levelup:not([hidden]) #luClose')].find(x=>x.getClientRects().length);if(m){m.click();return 1;}return 0;});if(!n)break;await p.clock.runFor(300);}
-  await p.evaluate(()=>{const t=document.querySelector('#tabbar [data-go="prog"]');if(t)t.click();});await p.clock.runFor(500);return {ctx,p,errs};}
+  await p.evaluate(()=>{const t=document.querySelector('#tabbar [data-go="foco"]');if(t)t.click();});await p.clock.runFor(500);return {ctx,p,errs};}
 const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k+'-prog')),k);
 (async()=>{const b=await chromium.launch();
 for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','raiz']]){

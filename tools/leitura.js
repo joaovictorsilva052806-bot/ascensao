@@ -27,7 +27,7 @@ function lrFinish(){const r=lrSt();if(!r.book||!r.book.t)return;r.books.push({t:
   if(!entries().some(e=>e.q==="ler:livro:"+i))try{addXP({q:"ler:livro:"+i,kind:"full",xp:LR_BOOK,stat:"mente",bonus:0,t:new Date().toISOString()},"");}catch(e){}
   save();try{sysPop("LIVRO CONCLUÍDO","Livro nº "+i+" na estante","+"+LR_BOOK+" XP em Intelecto e Sabedoria. Qual é o próximo?");}catch(e){}lrUI();try{render();}catch(e){}}
 function lrMonth(){const r=lrSt();const m=todayKey().slice(0,7);let p=0,d=0;for(const k in r.d)if(k.slice(0,7)===m&&r.d[k]>0){p+=r.d[k];d++;}return {p,d};}
-function lrUI(){let p=$("lrPanel");const anchor=$("arPanel")||$("atPanel")||$("avPanel");
+function lrUI(){let p=$("lrPanel");const anchor=$("atPanel")||$("avPanel"); // a Torre (arPanel) foi para a aba Foco
   if(!p){if(!anchor)return;p=lrEl("section","panel lrp");p.id="lrPanel";p.dataset.tab="prog";anchor.after(p);}
   if(!cfg||cfg.blank){p.hidden=true;return;}p.hidden=false;p.textContent="";const r=lrSt();
   const hd=lrEl("div","lrhd");hd.append(lrEl("h2",null,"📖 Meta de leitura"));p.append(hd);

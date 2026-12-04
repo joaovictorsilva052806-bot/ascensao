@@ -13,7 +13,7 @@ async function abre(b,prog,route,pre,vp,rm){const ctx=await b.newContext({viewpo
     for(const x of ['asc-u-intro','asc-u-news','asc-u-perm','asc-u-tip','asc-u-guide','ascensao-news','asc-d1-qa'])localStorage.setItem(x,'9');},[CFG,prog,pre]);
   await p.goto(U+route);await p.clock.runFor(3500);
   const drain=async()=>{for(let i=0;i<10;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal:not([hidden]):not(#clsModal):not(#tlModal) button, #levelup:not([hidden]) #luClose')].find(x=>x.getClientRects().length);if(m){m.click();return 1;}return 0;});if(!n)break;await p.clock.runFor(300);}};
-  await drain();await p.evaluate(()=>{const t=document.querySelector('#tabbar [data-go="prog"]');if(t)t.click();});await p.clock.runFor(1800);await drain();
+  await drain();await p.evaluate(()=>{const t=document.querySelector('#tabbar [data-go="foco"]');if(t)t.click();});await p.clock.runFor(1800);await drain();
   await p.evaluate(()=>{const s=document.getElementById('arPanel');if(s&&s.classList.contains('fold')&&!s.classList.contains('open'))s.querySelector('.fhd').click();});await p.clock.runFor(400);return {ctx,p,errs,drain};}
 // luta até acabar só com Golpe (o Golem do andar 10 derrota o herói nível 1)
 async function luta(p){await p.evaluate(()=>document.getElementById('arGo').click());await p.clock.runFor(800);

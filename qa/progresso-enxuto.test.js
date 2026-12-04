@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const BASE=process.env.BASE||'http://loca
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const CFG={version:3,name:'Teste Silva',startDate:'2026-11-20',profile:{age:'adult'},quests:[{id:'q1',title:'Ler 10 páginas',xp:10,stat:'mente',main:true},{id:'q2',title:'Caminhar',xp:10,stat:'corpo'}]};
 const PROG=()=>({log:{'2026-11-26':[{q:'q1',kind:'full',xp:40,stat:'mente',bonus:0,t:'x'}]},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{},rpg:{cls:{id:'mago',style:'fant',name:'Mago',stat:'mente'},cg:1,ct0:Date.parse('2026-11-27T19:00:00')},simple:{off:'2026-11-21'}});
-const IDS=['atPanel','arPanel','lrPanel'];
+const IDS=['atPanel','lrPanel']; // a Torre (arPanel) saiu de Progresso: mora na aba Foco, sempre aberta (04/12)
 (async()=>{const b=await chromium.launch();
 for(const [nome,url,P] of [['comecar',BASE+'/comecar/','asc-u-'],['raiz',BASE+'/','ascensao-']])for(const rm of ['no-preference','reduce']){const tag=nome+' '+rm;
   const ctx=await b.newContext({viewport:{width:390,height:844},reducedMotion:rm});
@@ -38,14 +38,15 @@ for(const [nome,url,P] of [['comecar',BASE+'/comecar/','asc-u-'],['raiz',BASE+'/
   await p.keyboard.press('Enter');await p.waitForTimeout(400);
   e=await est();ok(`${tag}: Enter abre Atributos`,e[0].open&&e[0].corpo&&e[0].exp==='true',JSON.stringify(e[0]));
   ok(`${tag}: radar dos atributos aparece aberto`,await p.evaluate(()=>[...document.querySelectorAll('#atPanel .atrow')].some(x=>x.getClientRects().length)));
-  // toque: abrir a Arena fecha Atributos (uma coisa por vez)
-  await p.evaluate(()=>document.querySelector('#arPanel>.fhd')?.click());await p.waitForTimeout(400);
-  e=await est();ok(`${tag}: toque abre a Arena e fecha Atributos`,e[1].open&&e[1].corpo&&!e[0].open&&e[0].exp==='false',JSON.stringify([e[0],e[1]]));
-  ok(`${tag}: botão Lutar visível com a Arena aberta`,await p.evaluate(()=>{const g=document.getElementById('arGo');return !!g&&g.getClientRects().length>0;}));
+  ok(`${tag}: a Torre não fica mais em Progresso`,await p.evaluate(()=>{const a=document.getElementById('arPanel');return !a||!a.getClientRects().length;}));
+  await p.evaluate(()=>document.querySelector('#tabbar [data-go="foco"]').click());await p.waitForTimeout(600);await drain();
+  {const tz=await p.evaluate(()=>{const a=document.getElementById('arPanel');return a?[a.dataset.tab,a.className,a.previousElementSibling&&a.previousElementSibling.id].join('|'):'sem'});ok(`${tag}: Torre na aba Foco, aberta, logo depois do relógio`,tz.startsWith('foco|')&&!/\bfold\b/.test(tz)&&tz.endsWith('|focusPanel'),tz);}
+  ok(`${tag}: botão Lutar visível na aba Foco`,await p.evaluate(()=>{const g=document.getElementById('arGo');return !!g&&g.getClientRects().length>0;}));
+  await p.evaluate(()=>document.querySelector('#tabbar [data-go="prog"]').click());await p.waitForTimeout(600);await drain();
   await p.evaluate(()=>document.querySelector('#lrPanel>.fhd')?.click());await p.waitForTimeout(400);
-  e=await est();ok(`${tag}: Meta de leitura abre e mostra as metas`,e[2].open&&await p.evaluate(()=>[...document.querySelectorAll('#lrPanel .lrgoals button')].some(x=>x.getClientRects().length)),JSON.stringify(e[2]));
+  e=await est();ok(`${tag}: Meta de leitura abre e mostra as metas`,e[1].open&&await p.evaluate(()=>[...document.querySelectorAll('#lrPanel .lrgoals button')].some(x=>x.getClientRects().length)),JSON.stringify(e[1]));
   await p.evaluate(()=>document.querySelector('#lrPanel>.fhd')?.click());await p.waitForTimeout(400);
-  e=await est();ok(`${tag}: toque de novo recolhe`,!e[2].open&&!e[2].corpo,JSON.stringify(e[2]));
+  e=await est();ok(`${tag}: toque de novo recolhe`,!e[1].open&&!e[1].corpo,JSON.stringify(e[1]));
   // "Ver todos ›" dos atributos (cartão do herói em Hoje) abre o painel em Progresso
   await p.evaluate(()=>document.querySelector('#tabbar [data-go="hoje"]').click());await p.waitForTimeout(400);
   if(!(await p.evaluate(()=>!!document.querySelector('.hrat')&&document.querySelector('.hrat').getClientRects().length>0)))await p.evaluate(()=>{const t=document.querySelector('.hrtog');if(t)t.click();});
