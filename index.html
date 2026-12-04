@@ -652,7 +652,11 @@ body.inmission .much{display:none}
 @media (max-width:389px){.tabbar button{letter-spacing:.02em}}
 @media (max-width:340px){.tabbar button{letter-spacing:0;font-size:.5rem}}
 /* aviso (toast) e atalho "⭐ Colar figurinha" ficavam no mesmo lugar (84px e 86px do rodapé): o aviso sobe quando o atalho aparece */
-body:has(#muChip) .toast{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+/* 1º "Feito" (04/12, pedido da EVA): um efeito por vez. O atalho "Colar figurinha" espera o aviso sumir (tools/mural.js muBlocked)
+   e, se um aviso novo chega com ele na tela, ele se esconde até o aviso sair. Assim o aviso fica no lugar dele, logo acima da
+   barra de abas, e não sobe mais para cima do cartão da próxima tarefa. Janela do Sistema aberta: o aviso espera ela fechar. */
+body:has(#toast:not([hidden]),.sysmodal:not([hidden]),#levelup:not([hidden])) #muChip{visibility:hidden}
+body:has(.sysmodal:not([hidden]),#levelup:not([hidden])) #toast{visibility:hidden}
 /* aviso (toast) com left:50% só podia ocupar metade da tela (195px no celular): quebrava em 3-4 linhas e o "Desfazer" ficava espremido */
 .toast{width:max-content}
 .toast .ntrow{display:block;margin-top:2px;font-size:.92em;opacity:.95}
@@ -5002,6 +5006,13 @@ function ntTick(){const t=$("toast");if(!t||t.hidden||!ntPend||!t.querySelector(
   const left=ntPend.until-Date.now();if(left>50){toast._t=setTimeout(ntTick,left);return;}t.hidden=true;}
 function ntUndo(q,kind){ntPend={q,kind,until:Date.now()+5000};setTimeout(()=>{try{const t=$("toast");if(!t)return;
   if(t.hidden||!t.textContent.trim())toast("Feito!");else ntAttach();}catch(e){}},120);}
+// Aviso que chega com uma janela do Sistema aberta (ex.: "Conquista" junto de "Sequência iniciada" no 1º Feito) fica escondido
+// pelo CSS e só começa a contar os 2,6 s quando a janela fecha: primeiro a janela, depois o aviso. O do "Desfazer" já tem o ntTick.
+let ntHeld=0;
+function ntHold(){const t=$("toast");if(!t||t.hidden||t.querySelector(".ntundo")){ntHeld=0;return;}
+  if(ntCovered()){ntHeld=1;clearTimeout(toast._t);toast._t=setTimeout(ntHold,400);return;}
+  if(ntHeld){ntHeld=0;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;},2600);}}
+setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntHeld=0;ntHold();}catch(e){}return r;};},0);
 // outro aviso no meio dos 5 s (conquista, baú, check-in) não some com o "Desfazer"
 setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntAttach();}catch(e){}return r;};},0);
 setTimeout(()=>{if(typeof toggle!=="function")return;const _t=toggle;toggle=function(q,kind){let had=true;try{had=(prog.log[todayKey()]||[]).some(e=>e.q===q.id);}catch(e){}
@@ -6582,7 +6593,7 @@ async function muShrink(file){if(!file||!/^image\//.test(file.type||"image/"))th
     if(url.length*.75<=MU_MAXB)return url;if(q>.45)q-=.12;else side=Math.round(side*.8);}
   if(url.length*.75<=MU_MAXB)return url;throw new Error("grande");}
 // --- depois de concluir uma tarefa: atalho por 8 s ---
-function muBlocked(){return [...document.querySelectorAll(".sysmodal,#levelup:not([hidden]),#bxModal")].some(x=>x.getClientRects().length);}
+function muBlocked(){return [...document.querySelectorAll(".sysmodal,#levelup:not([hidden]),#bxModal,#toast:not([hidden])")].some(x=>x.getClientRects().length);}
 function muChip(q,tries){if(!q||!cfg||cfg.blank)return;tries=tries||0;if(muBlocked()){if(tries<40)setTimeout(()=>muChip(q,tries+1),500);return;}const old=$("muChip");if(old)old.remove();const photo=muPhotoOn();
   const b=muEl("button","much",photo?"📸 Provar no mural":"⭐ Colar figurinha");b.type="button";b.id="muChip";
   b.addEventListener("click",()=>{b.remove();photo?muCompose(q):muSticker(q);});document.body.append(b);setTimeout(()=>{if(b.isConnected)b.remove();},8000);}

@@ -46,6 +46,13 @@ function ntTick(){const t=$("toast");if(!t||t.hidden||!ntPend||!t.querySelector(
   const left=ntPend.until-Date.now();if(left>50){toast._t=setTimeout(ntTick,left);return;}t.hidden=true;}
 function ntUndo(q,kind){ntPend={q,kind,until:Date.now()+5000};setTimeout(()=>{try{const t=$("toast");if(!t)return;
   if(t.hidden||!t.textContent.trim())toast("Feito!");else ntAttach();}catch(e){}},120);}
+// Aviso que chega com uma janela do Sistema aberta (ex.: "Conquista" junto de "Sequência iniciada" no 1º Feito) fica escondido
+// pelo CSS e só começa a contar os 2,6 s quando a janela fecha: primeiro a janela, depois o aviso. O do "Desfazer" já tem o ntTick.
+let ntHeld=0;
+function ntHold(){const t=$("toast");if(!t||t.hidden||t.querySelector(".ntundo")){ntHeld=0;return;}
+  if(ntCovered()){ntHeld=1;clearTimeout(toast._t);toast._t=setTimeout(ntHold,400);return;}
+  if(ntHeld){ntHeld=0;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;},2600);}}
+setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntHeld=0;ntHold();}catch(e){}return r;};},0);
 // outro aviso no meio dos 5 s (conquista, baú, check-in) não some com o "Desfazer"
 setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntAttach();}catch(e){}return r;};},0);
 setTimeout(()=>{if(typeof toggle!=="function")return;const _t=toggle;toggle=function(q,kind){let had=true;try{had=(prog.log[todayKey()]||[]).some(e=>e.q===q.id);}catch(e){}

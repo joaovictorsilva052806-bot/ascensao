@@ -9,7 +9,11 @@ body.inmission .much{display:none}
 @media (max-width:389px){.tabbar button{letter-spacing:.02em}}
 @media (max-width:340px){.tabbar button{letter-spacing:0;font-size:.5rem}}
 /* aviso (toast) e atalho "⭐ Colar figurinha" ficavam no mesmo lugar (84px e 86px do rodapé): o aviso sobe quando o atalho aparece */
-body:has(#muChip) .toast{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+/* 1º "Feito" (04/12, pedido da EVA): um efeito por vez. O atalho "Colar figurinha" espera o aviso sumir (tools/mural.js muBlocked)
+   e, se um aviso novo chega com ele na tela, ele se esconde até o aviso sair. Assim o aviso fica no lugar dele, logo acima da
+   barra de abas, e não sobe mais para cima do cartão da próxima tarefa. Janela do Sistema aberta: o aviso espera ela fechar. */
+body:has(#toast:not([hidden]),.sysmodal:not([hidden]),#levelup:not([hidden])) #muChip{visibility:hidden}
+body:has(.sysmodal:not([hidden]),#levelup:not([hidden])) #toast{visibility:hidden}
 /* aviso (toast) com left:50% só podia ocupar metade da tela (195px no celular): quebrava em 3-4 linhas e o "Desfazer" ficava espremido */
 .toast{width:max-content}
 .toast .ntrow{display:block;margin-top:2px;font-size:.92em;opacity:.95}
