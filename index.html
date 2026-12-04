@@ -652,7 +652,11 @@ body.inmission .much{display:none}
 @media (max-width:389px){.tabbar button{letter-spacing:.02em}}
 @media (max-width:340px){.tabbar button{letter-spacing:0;font-size:.5rem}}
 /* aviso (toast) e atalho "⭐ Colar figurinha" ficavam no mesmo lugar (84px e 86px do rodapé): o aviso sobe quando o atalho aparece */
-body:has(#muChip) .toast{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+/* 1º "Feito" (04/12, pedido da EVA): um efeito por vez. O atalho "Colar figurinha" espera o aviso sumir (tools/mural.js muBlocked)
+   e, se um aviso novo chega com ele na tela, ele se esconde até o aviso sair. Assim o aviso fica no lugar dele, logo acima da
+   barra de abas, e não sobe mais para cima do cartão da próxima tarefa. Janela do Sistema aberta: o aviso espera ela fechar. */
+body:has(#toast:not([hidden]),.sysmodal:not([hidden]),#levelup:not([hidden])) #muChip{visibility:hidden}
+body:has(.sysmodal:not([hidden]),#levelup:not([hidden])) #toast{visibility:hidden}
 /* aviso (toast) com left:50% só podia ocupar metade da tela (195px no celular): quebrava em 3-4 linhas e o "Desfazer" ficava espremido */
 .toast{width:max-content}
 .toast .ntrow{display:block;margin-top:2px;font-size:.92em;opacity:.95}
@@ -2419,7 +2423,7 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
       <div class="rank" id="rank">E</div>
       <div class="who">
         <h1 id="titleName">Você</h1>
-        <div class="lvl"><span id="lvl">Nível 1</span> · <span class="muted sm" id="ptitle">Aprendiz</span></div>
+        <div class="lvl"><span id="lvl">Nível 1</span> ·&nbsp;<span class="muted sm" id="ptitle">Aprendiz</span></div>
         <div class="bar" id="xpbarBox" role="progressbar" aria-label="Progresso de XP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="xpbar" style="width:0%"></i></div>
         <div class="sm muted mono" id="xptext">0 / 100 XP</div>
         <div class="pills"><span class="pill fire" id="streak">🔥 0</span><span class="pill" id="dayPill">0/0 hoje</span><span class="pill clspill" id="clsPill" hidden></span></div>
@@ -2810,7 +2814,7 @@ function questById(id){return (cfg&&cfg.quests||[]).find(q=>q.id===id)||((prog.e
 function render(){
   if(typeof ACH!=="undefined"&&checkAch())return;renderAch();fillRest();renderMoney();fillFaith();fillMorning();if(typeof appBadge==="function")appBadge();fillFocusSelect();renderReview();
   const xp=totalXP(), l=levelOf(xp), r=rankOf(l);
-  $("rank").textContent=r[1]; $("lvl").textContent="Nível "+l; $("ptitle").textContent="Rank "+r[1]+" · "+r[2];
+  $("rank").textContent=r[1]; $("lvl").textContent="Nível "+l; $("ptitle").textContent="Rank\u00a0"+r[1]+" ·\u00a0"+r[2];
   const a=xpFor(l), b=xpFor(l+1);
   $("xpbar").style.width=Math.min(100,(xp-a)/(b-a)*100)+"%";{const bx=$("xpbarBox");if(bx){bx.setAttribute("aria-valuenow",String(Math.round(Math.min(100,(xp-a)/(b-a)*100))));bx.setAttribute("aria-valuetext",(xp-a)+" de "+(b-a)+" XP para o nível "+(l+1));}}renderPills();renderCal();$("rank").style.setProperty("--p",Math.min(100,(xp-a)/(b-a)*100).toFixed(1));
   $("xptext").textContent=(xp-a)+" / "+(b-a)+" XP · total "+xp;
@@ -3698,7 +3702,7 @@ function buildCfg(a){const Q=[];let n=0;const add=q=>{q.id=q.id||("g"+(++n));Q.p
   const rk=q=>q.id==="s_remed"?0:q.id==="s_fech"?2:1;Q.sort((x,y)=>rk(x)-rk(y));
   // período do dia de cada tarefa (campo novo `slot`; tools/slot.js): manhã/tarde/noite pelo gatilho "quando/depois"
   for(const q of Q)if(!q.slot&&typeof slotGuessText==="function"){const g=slotGuessText(q.ifThen)||slotGuessText(q.title);if(g)q.slot=g;}
-  const c={version:1,name:a.name||"Você",startDate:todayKey(),profile:a,faith:!!a.faith,quests:Q};
+  const c={version:(DEFAULT_CFG&&DEFAULT_CFG.version)||1,name:a.name||"Você",startDate:todayKey(),profile:a,faith:!!a.faith,quests:Q};
   if(studyIds.length)c.boss={name:"Constância nos estudos",deadline:"Renasce toda segunda",hp:10,fullHit:3,minHit:1,reward:80,questIds:studyIds,hint:"Cada revisão ou bloco de estudo tira 3 de vida; o mínimo tira 1."};
   else{const mi=Q.filter(q=>q.main&&q.id!=="s_fech").map(q=>q.id);if(mi.length)c.boss={name:"Constância da semana",deadline:"Renasce toda segunda",hp:30,fullHit:3,minHit:1,reward:80,questIds:mi,hint:"Cada tarefa principal feita tira 3 de vida; o mínimo tira 1."};}
   const mv=parseFloat(String(a.money||"").replace(/\./g,"").replace(",","."));
@@ -5003,6 +5007,13 @@ function ntTick(){const t=$("toast");if(!t||t.hidden||!ntPend||!t.querySelector(
   const left=ntPend.until-Date.now();if(left>50){toast._t=setTimeout(ntTick,left);return;}t.hidden=true;}
 function ntUndo(q,kind){ntPend={q,kind,until:Date.now()+5000};setTimeout(()=>{try{const t=$("toast");if(!t)return;
   if(t.hidden||!t.textContent.trim())toast("Feito!");else ntAttach();}catch(e){}},120);}
+// Aviso que chega com uma janela do Sistema aberta (ex.: "Conquista" junto de "Sequência iniciada" no 1º Feito) fica escondido
+// pelo CSS e só começa a contar os 2,6 s quando a janela fecha: primeiro a janela, depois o aviso. O do "Desfazer" já tem o ntTick.
+let ntHeld=0;
+function ntHold(){const t=$("toast");if(!t||t.hidden||t.querySelector(".ntundo")){ntHeld=0;return;}
+  if(ntCovered()&&ntHeld<150){ntHeld++;clearTimeout(toast._t);toast._t=setTimeout(ntHold,400);return;} // no máximo ~1 min esperando
+  if(ntHeld){ntHeld=0;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;},2600);}}
+setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntHeld=0;ntHold();}catch(e){}return r;};},0);
 // outro aviso no meio dos 5 s (conquista, baú, check-in) não some com o "Desfazer"
 setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntAttach();}catch(e){}return r;};},0);
 setTimeout(()=>{if(typeof toggle!=="function")return;const _t=toggle;toggle=function(q,kind){let had=true;try{had=(prog.log[todayKey()]||[]).some(e=>e.q===q.id);}catch(e){}
@@ -6583,8 +6594,11 @@ async function muShrink(file){if(!file||!/^image\//.test(file.type||"image/"))th
     if(url.length*.75<=MU_MAXB)return url;if(q>.45)q-=.12;else side=Math.round(side*.8);}
   if(url.length*.75<=MU_MAXB)return url;throw new Error("grande");}
 // --- depois de concluir uma tarefa: atalho por 8 s ---
-function muBlocked(){return [...document.querySelectorAll(".sysmodal,#levelup:not([hidden]),#bxModal")].some(x=>x.getClientRects().length);}
-function muChip(q,tries){if(!q||!cfg||cfg.blank)return;tries=tries||0;if(muBlocked()){if(tries<40)setTimeout(()=>muChip(q,tries+1),500);return;}const old=$("muChip");if(old)old.remove();const photo=muPhotoOn();
+function muBlocked(){return [...document.querySelectorAll(".sysmodal,#levelup:not([hidden]),#bxModal,#toast:not([hidden])")].some(x=>x.getClientRects().length);}
+function muChip(q,tries){if(!q||!cfg||cfg.blank)return;tries=tries||0;
+  // esperando o aviso sumir: se a tarefa foi desfeita nesse meio-tempo, o atalho não aparece
+  try{if(!(prog.log[todayKey()]||[]).some(e=>e.q===q.id))return;}catch(e){}
+  if(muBlocked()){if(tries<40)setTimeout(()=>muChip(q,tries+1),500);return;}const old=$("muChip");if(old)old.remove();const photo=muPhotoOn();
   const b=muEl("button","much",photo?"📸 Provar no mural":"⭐ Colar figurinha");b.type="button";b.id="muChip";
   b.addEventListener("click",()=>{b.remove();photo?muCompose(q):muSticker(q);});document.body.append(b);setTimeout(()=>{if(b.isConnected)b.remove();},8000);}
 {const _tg=toggle;toggle=function(q,kind){const tk=todayKey();const had=(prog.log[tk]||[]).some(e=>e.q===q.id);_tg.apply(this,arguments);
@@ -10620,7 +10634,7 @@ try{const m=location.hash.match(/[#&]c=([^&]+)/);if(m){const c=JSON.parse(decode
   history.replaceState(null,"",location.pathname);let had=null;try{had=JSON.parse(localStorage.getItem("ascensao-cfg")||"null");}catch(e){}
   if(c&&c.quests&&c.quests.length&&confirm((had&&had.quests&&had.quests.length?"Este link substitui as tarefas deste app":"Este link configura este app")+" com "+c.quests.length+" tarefa"+(c.quests.length>1?"s":"")+(c.name?" de "+String(c.name).slice(0,30):"")+". Só aceite se foi você quem pediu. Continuar?")){delete c.painel;localStorage.setItem("ascensao-cfg",JSON.stringify(c));}}}catch(e){}
 addEventListener("hashchange",()=>{if(/[#&][csk]=/.test(location.hash))location.reload();});
-try{const c=sanCfg(JSON.parse(localStorage.getItem("ascensao-cfg")||"null"));cfg=(c&&(c.version||1)>=DEFAULT_CFG.version)?c:DEFAULT_CFG;}catch(e){cfg=DEFAULT_CFG;}
+try{const c=sanCfg(JSON.parse(localStorage.getItem("ascensao-cfg")||"null"));if(c&&(c.version||1)<DEFAULT_CFG.version&&c.profile&&!c.blank&&Array.isArray(c.quests)&&c.quests.length)c.version=DEFAULT_CFG.version;cfg=(c&&(c.version||1)>=DEFAULT_CFG.version)?c:DEFAULT_CFG;}catch(e){cfg=DEFAULT_CFG;}
 if(cfg.name)$("titleName").textContent=cfg.name;
 try{const s=sanProg(JSON.parse(localStorage.getItem("ascensao-prog")||"null"));if(s&&s.log)prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{}},s);}catch(e){}
 // ---------- Nova temporada: zera XP uma vez por aparelho, com cópia de segurança local ----------

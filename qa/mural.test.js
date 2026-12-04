@@ -5,6 +5,8 @@ const EXEC='https://script.google.com/macros/s/AKfycbTESTE123/exec';
 const CSV='nome,xp,nivel\nAna,240,5\nBia,180,4\nTeste,40,1\n';
 const mk=age=>({version:3,name:'Teste Silva',startDate:'2026-11-20',profile:{age},quests:[{id:'q1',title:'Treino de 20 min',xp:20,stat:'corpo',main:true},{id:'s_fech',title:'Antes de dormir: marcar o que fiz hoje',xp:15,stat:'foco',main:true}]});
 const base=(x={})=>Object.assign({log:{},extra:{},faith:{},energy:{'2026-11-25':'media'},mit:{},reviews:{},money:[],rest:{},ach:{},rpg:{cls:{id:'mago',style:'fant',name:'Mago'}},rank:{on:true,asked:true,uid:'abc12345',nick:'Teste',par:'2026-11-20'},friends:{l:['Ana'],pend:{},seen:{}}},x);
+// desde 04/12 (#348) o atalho só aparece depois das janelas e do aviso do Feito (um efeito por vez): fecha as janelas e espera
+async function chipTxt(p){for(let i=0;i<40;i++){await drain(p);const t=await p.evaluate(()=>{const c=document.getElementById('muChip');return c&&getComputedStyle(c).visibility!=='hidden'?c.textContent:'';});if(t)return t;await p.waitForTimeout(400);}return '';}
 async function drain(p){for(let i=0;i<10;i++){const m=p.locator('.sysmodal:not(.mumodal):visible');if(!(await m.count()))return;const t=await m.first().textContent();const bt=m.first().locator('button.go, button.ghost, button').first();await bt.dispatchEvent('click');await p.waitForTimeout(250);}}
 (async()=>{const b=await chromium.launch();
 async function open(prog,age){const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});
@@ -23,7 +25,7 @@ async function open(prog,age){const ctx=await b.newContext({viewport:{width:390,
 // 1: 14-17 anos: precisa do responsável; posta foto sem EXIF e até 70 KB; vê post de amigo
 let {ctx,p,errs,calls}=await open(base(),'teen');
 await p.locator('#quests .quest[data-q="q1"] button.go').first().dispatchEvent('click');await p.waitForTimeout(500);
-ok('chip de foto depois da tarefa',(await p.textContent('#muChip').catch(()=>''))==='📸 Provar no mural');
+ok('chip de foto depois da tarefa',(await chipTxt(p))==='📸 Provar no mural');
 await drain(p);await p.waitForTimeout(800);await drain(p);await p.locator('#muChip').click();await p.waitForTimeout(300);
 ok('consentimento pede responsável (14-17)',(await p.textContent('.mumodal')).includes('responsável'));
 await p.locator('.mumodal input[type=checkbox]').first().check();await p.locator('.mumodal button.go').click();await p.waitForTimeout(200);
@@ -63,7 +65,7 @@ ok('console limpo (1)',errs.length===0,errs.join(' | '));await ctx.close();
 // 2: até 13: nada de foto, figurinha no álbum local, nenhuma chamada ao servidor
 ({ctx,p,errs,calls}=await open(base({rank:undefined,friends:undefined}),'kid'));
 await p.locator('#quests .quest[data-q="q1"] button.go').first().dispatchEvent('click');await p.waitForTimeout(500);
-ok('≤13: chip de figurinha',(await p.textContent('#muChip').catch(()=>''))==='⭐ Colar figurinha');
+ok('≤13: chip de figurinha',(await chipTxt(p))==='⭐ Colar figurinha');
 await drain(p);await p.waitForTimeout(800);await drain(p);await p.locator('#muChip').click();await p.waitForTimeout(200);await p.locator('.mus',{hasText:'🏆'}).click();await p.waitForTimeout(300);
 const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('asc-u-prog')));
 ok('≤13: figurinha no álbum local',st.mural.stk['2026-11-25'].some(x=>x.e==='🏆'));

@@ -35,8 +35,11 @@ async function muShrink(file){if(!file||!/^image\//.test(file.type||"image/"))th
     if(url.length*.75<=MU_MAXB)return url;if(q>.45)q-=.12;else side=Math.round(side*.8);}
   if(url.length*.75<=MU_MAXB)return url;throw new Error("grande");}
 // --- depois de concluir uma tarefa: atalho por 8 s ---
-function muBlocked(){return [...document.querySelectorAll(".sysmodal,#levelup:not([hidden]),#bxModal")].some(x=>x.getClientRects().length);}
-function muChip(q,tries){if(!q||!cfg||cfg.blank)return;tries=tries||0;if(muBlocked()){if(tries<40)setTimeout(()=>muChip(q,tries+1),500);return;}const old=$("muChip");if(old)old.remove();const photo=muPhotoOn();
+function muBlocked(){return [...document.querySelectorAll(".sysmodal,#levelup:not([hidden]),#bxModal,#toast:not([hidden])")].some(x=>x.getClientRects().length);}
+function muChip(q,tries){if(!q||!cfg||cfg.blank)return;tries=tries||0;
+  // esperando o aviso sumir: se a tarefa foi desfeita nesse meio-tempo, o atalho não aparece
+  try{if(!(prog.log[todayKey()]||[]).some(e=>e.q===q.id))return;}catch(e){}
+  if(muBlocked()){if(tries<40)setTimeout(()=>muChip(q,tries+1),500);return;}const old=$("muChip");if(old)old.remove();const photo=muPhotoOn();
   const b=muEl("button","much",photo?"📸 Provar no mural":"⭐ Colar figurinha");b.type="button";b.id="muChip";
   b.addEventListener("click",()=>{b.remove();photo?muCompose(q):muSticker(q);});document.body.append(b);setTimeout(()=>{if(b.isConnected)b.remove();},8000);}
 {const _tg=toggle;toggle=function(q,kind){const tk=todayKey();const had=(prog.log[tk]||[]).some(e=>e.q===q.id);_tg.apply(this,arguments);
