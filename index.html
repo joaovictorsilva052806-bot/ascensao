@@ -191,7 +191,7 @@ button:active{transform:scale(.96)}
 .tabbar button::before{content:"";position:absolute;top:-7px;left:30%;right:30%;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);transform:scaleX(0);transition:transform .3s var(--ease)}
 .tabbar button.on::before{transform:scaleX(1)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(0,212,255,.15),0 0 14px rgba(0,212,255,.25)}
-::placeholder{color:#557684}
+::placeholder{color:var(--muted,#93b6c4);opacity:1}
 .empty{text-align:center;padding:18px 14px;border-color:rgba(53,212,154,.4);color:var(--fg);background:rgba(53,212,154,.05);border-radius:3px}
 .empty::before{content:"✓";display:block;margin:0 auto 6px;width:34px;height:34px;line-height:32px;border-radius:50%;border:1px solid var(--good);color:var(--good);box-shadow:0 0 14px rgba(53,212,154,.45);font-weight:700}
 #quests details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:10px 2px;font-family:var(--f-hud);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase}
@@ -244,6 +244,7 @@ input,select,textarea{font-size:16px!important}
 .froom-black{position:absolute;inset:0;background:#000;color:#222;display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px;font-size:.75rem}
 @keyframes froomIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.froom{animation:none}}
+#timer[role=button]{cursor:pointer;border-radius:12px}#timer[role=button]:focus-visible{outline:2px solid var(--glow);outline-offset:4px}
 .stpanel .stbox{border:1px solid rgba(120,220,255,.22);border-radius:12px;padding:10px 12px;margin:8px 0;background:rgba(10,30,45,.35)}
 .stpanel .stask{border-color:rgba(80,220,150,.55)}.stpanel .stblock{border-color:rgba(255,190,80,.5)}
 .stpanel .sttimer{font-size:2.2rem;margin:6px 0}
@@ -882,7 +883,7 @@ body[data-tab=amigos] #frPanel .frlist{display:none}
 /* ---- Ranking do dia (tools/daily.js) ---- */
 .dybox{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 .dyriv{font-family:var(--f-mono);font-size:.8rem;color:var(--glow);padding:8px 10px;border:1px dashed rgba(111,177,255,.35);border-radius:8px;background:rgba(0,212,255,.04)}
-.dybox .dyntf{align-self:flex-start;min-height:40px;padding:0 4px}
+.dybox .dyntf{align-self:flex-start;min-height:44px;padding:0 4px}
 .tmlist li{position:relative}
 .dyup{position:absolute;top:-9px;right:10px;padding:1px 8px;border-radius:999px;border:1px solid var(--good);background:#0a1222;font-family:var(--f-mono);font-size:.72rem;color:var(--good);letter-spacing:.06em}
 .zaprival{margin-top:6px}
@@ -906,7 +907,7 @@ body[data-tab=amigos] #frPanel .frlist{display:none}
 .cdt{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
 .cdt i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--cd) 60%,#fff 0%),var(--cd));box-shadow:0 0 8px var(--cd)}
 .cdv{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);text-align:right}
-.cdcard .cdrow{display:flex;flex-wrap:wrap;gap:6px}.cdcard .cdrow>button:not(.link){flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;white-space:nowrap}.cdcard .cdrow>.link{flex-basis:100%;min-height:36px}
+.cdcard .cdrow{display:flex;flex-wrap:wrap;gap:6px}.cdcard .cdrow>button:not(.link){flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;white-space:nowrap}.cdcard .cdrow>.link{flex-basis:100%;min-height:44px}
 .cdacts{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-bottom:10px}
 .cdacts button{min-height:44px}
 .cdinv{display:flex;flex-direction:column;gap:8px;padding:14px;margin-bottom:12px;border:1px solid var(--gold);border-radius:12px;background:rgba(242,193,78,.08)}
@@ -921,10 +922,10 @@ body[data-tab=amigos] #frPanel .frlist{display:none}
 .cdbdg{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#ff4d6d;color:#fff;font-family:var(--f-mono);font-size:.62rem;letter-spacing:0;line-height:17px;text-align:center;box-shadow:0 0 8px rgba(255,77,109,.7)}
 .cdcard .cdrow{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .cdcard .cdrow>button{width:100%;min-width:0;min-height:44px;padding:0 4px;white-space:nowrap;font-size:.88rem}
-.cdclose{display:block;margin:10px auto 0;min-height:36px}
+.cdclose{display:block;margin:6px auto 0;min-height:44px;min-width:88px}
 .cdlink{display:flex;flex-direction:column;gap:6px;padding:12px;margin-bottom:10px;border:1px dashed var(--accent);border-radius:12px;background:rgba(0,212,255,.05)}
 .cdurl{font-family:var(--f-mono);font-size:.74rem;color:var(--glow);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;padding:8px;border-radius:8px;background:rgba(0,0,0,.25)}
-.cdlbtn{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cdlbtn button{min-height:42px}
+.cdlbtn{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cdlbtn button{min-height:44px}
 /* ---- Várias turmas + ranking em destaque (tools/grupos.js) ---- */
 .gtbar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .gtbar::-webkit-scrollbar{display:none}
@@ -2758,7 +2759,7 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
     <div class="froom-row">
       <button class="ghost" type="button" id="froomDark">🌑 Apagar tela</button>
       <button class="ghost" type="button" id="froomNoise" aria-pressed="false">🎧 Ruído</button>
-      <button class="ghost" type="button" id="froomOut">Sair da sala</button>
+      <button class="ghost" type="button" id="froomOut" data-esc="1">Sair da sala</button>
     </div>
   </div>
   <div class="froom-black" id="froomBlack" hidden>Toque para ver o tempo</div>
@@ -3052,14 +3053,19 @@ function roomClose(){$("froom").hidden=true;$("froomBlack").hidden=true;document
   try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}}
 function darkOn(){$("froomBlack").hidden=false;}
 function darkOff(){$("froomBlack").hidden=true;}
-$("froomOut").addEventListener("click",()=>{roomClose();toast("O foco continua contando. Toque no tempo para voltar à sala.");});
+// Teclado/leitor: com foco ligado, o tempo vira botão "Voltar à sala de foco" (Enter/Espaço pelo tools/dialogo.js);
+// ao sair da sala, o foco vai para ele em vez de cair no nada.
+function fxTimerA(){const t=$("timer"),on=!!(prog.focus&&prog.focus.end);if(on===(t.getAttribute("role")==="button"))return;
+  if(on){t.setAttribute("role","button");t.tabIndex=0;t.setAttribute("aria-label","Voltar à sala de foco");}
+  else{t.removeAttribute("role");t.removeAttribute("tabindex");t.removeAttribute("aria-label");}}
+$("froomOut").addEventListener("click",()=>{roomClose();fxTimerA();if(prog.focus&&prog.focus.end)try{$("timer").focus({preventScroll:true});}catch(e){}toast("O foco continua contando. Toque no tempo para voltar à sala.");});
 $("froomDark").addEventListener("click",darkOn);
 $("froomBlack").addEventListener("click",darkOff);
 $("timer").addEventListener("click",()=>{if(prog.focus&&prog.focus.end)roomOpen();});
 window.addEventListener("deviceorientation",e=>{if($("froom").hidden||e.beta==null)return;const down=Math.abs(e.beta)>150;
   if(down){if(!downSince)downSince=Date.now();if(Date.now()-downSince>800&&$("froomBlack").hidden){darkOn();wasDown=true;haptic(8);}}
   else if(Math.abs(e.beta)<120){downSince=0;if(wasDown){wasDown=false;darkOff();const f=prog.focus;if(f&&f.end){const m=Math.max(1,Math.ceil((f.end-Date.now())/60000));$("froomMsg").textContent="Faltam "+m+" min. Pode virar de novo, o tempo segue.";}}}});
-function fxTick(){const f=prog.focus;if(!(f&&f.end)||$("froom").hidden)return;$("froomT").textContent=fmt(f.end-Date.now());}
+function fxTick(){fxTimerA();const f=prog.focus;if(!(f&&f.end)||$("froom").hidden)return;$("froomT").textContent=fmt(f.end-Date.now());}
 // iPhone: Não Perturbe pelo Atalho "Ascension Foco" (o app passa os minutos do bloco).
 function runShortcut(min){location.href="shortcuts://run-shortcut?name="+encodeURIComponent(SC_NAME)+"&input=text&text="+min;}
 function silenceUI(){$("fSilence").hidden=!F_IOS||!!dev.sc;$("fSilenceOn").hidden=!F_IOS||!dev.sc;$("fDroid").hidden=!F_AND;
@@ -3072,7 +3078,7 @@ $("fScOk").addEventListener("click",()=>{dev.sc=true;devSave();$("fSc").hidden=t
 $("fScOff").addEventListener("click",()=>{dev.sc=false;devSave();silenceUI();});
 // Ganchos chamados pelo Modo foco
 function fxStart(min){haptic([15,40,15]);if(dev.noise)noiseOn();noiseUI();roomOpen();if(F_IOS&&dev.sc)setTimeout(()=>runShortcut(min),250);}
-function fxEnd(done){noiseOff();noiseUI();roomClose();if(done&&!document.hidden){chime();haptic([20,60,20,60,40]);}}
+function fxEnd(done){fxTimerA();noiseOff();noiseUI();roomClose();if(done&&!document.hidden){chime();haptic([20,60,20,60,40]);}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("froom").hidden)wakeOn();});
 // Número no ícone: quests principais que faltam hoje (onde o sistema deixa, sem pedir permissão).
 function appBadge(){try{if(!navigator.setAppBadge)return;const tk=todayKey(),log=prog.log[tk]||[];
@@ -3800,7 +3806,7 @@ function sendRank(ev,force){const r=prog.rank;if(!r||!r.on)return;const xp=weekX
 function rkAutoNick(){const w=String((cfg&&cfg.name)||"").trim().split(/\s+/).map(x=>x.replace(/[|,;"<>.]/g,"")).filter(Boolean);let b=cleanNick((w[0]||"Jogador").slice(0,12)+(w.length>1?" "+w[w.length-1][0].toUpperCase()+".":""));
   const taken=new Set((rankRows||[]).map(r=>String(r.n).trim().toLowerCase()));let n=b,i=2;if(!rankRows&&w.length<2)n=b+" "+(10+Math.floor(Math.random()*90));while(taken.has(n.toLowerCase())&&i<100)n=b+i++;return n;}
 function joinRank(ev){if(ageNow()==="kid"){toast("O ranking é a partir de 14 anos.");return;}
-  if(isMinor()&&!cleanNick(prog.rank&&prog.rank.nick)){const n=cleanNick($("rkNick").value);if(!n){goTab("prog");$("rkNote").textContent="Escolha um apelido primeiro (não use seu nome real).";setTimeout(()=>$("rkNick").focus(),60);return;}prog.rank=Object.assign(prog.rank||{},{nick:n});}if(!isMinor()&&!cleanNick(prog.rank&&prog.rank.nick)){const n=rkAutoNick();prog.rank=Object.assign(prog.rank||{},{nick:n});setTimeout(()=>toast("No ranking você aparece como "+n+"."),1200);}prog.rank=Object.assign({uid:Math.random().toString(36).slice(2,10)},prog.rank||{},{on:true,asked:true});sendRank(ev||"entrou",true);loadRank();renderRankUI();}
+  if(isMinor()&&!cleanNick(prog.rank&&prog.rank.nick)){const n=cleanNick($("rkNick").value);if(!n){goTab("prog");$("rkNote").textContent="Escolha um apelido primeiro (não use seu nome real).";setTimeout(()=>$("rkNick").focus(),60);return;}prog.rank=Object.assign(prog.rank||{},{nick:n});}if(!isMinor()&&!cleanNick(prog.rank&&prog.rank.nick)){const n=rkAutoNick();prog.rank=Object.assign(prog.rank||{},{nick:n});setTimeout(()=>toast("No ranking você aparece como "+n+(/\.$/.test(n)?"":".")),1200);}prog.rank=Object.assign({uid:Math.random().toString(36).slice(2,10)},prog.rank||{},{on:true,asked:true});sendRank(ev||"entrou",true);loadRank();renderRankUI();}
 function leaveRank(){prog.rank=Object.assign(prog.rank||{},{on:false,asked:true});save();renderRankUI();toast("Você saiu do ranking. Seu nome some na próxima semana.");}
 let rankRows=null,rankErr=false;const RK_CACHE="rkcache:"+location.pathname;
 // última lista boa fica no aparelho: servidor fora do ar não deixa o ranking/turma em "Carregando…" para sempre
@@ -3814,7 +3820,7 @@ function rkShadow(){const r=prog.rank;if(!r||!r.on||isMinor()||cleanNick(r.nick)
   const me=rankRows.find(x=>String(x.n).trim().toLowerCase()===firstName().toLowerCase());
   // o ranking mostra um XP que eu mandei (mesmo atrasado)? então sou eu mesmo
   if(me&&r.sent.includes(me.xp)){if(r.shSince){delete r.shSince;save();}return;}
-  if(!r.shSince){r.shSince=Date.now();save();return;}if(Date.now()-r.shSince<15*60e3)return;delete r.shSince;  const n=rkAutoNick();r.nick=n;save();sendRank("apelido",true);setTimeout(()=>toast("Tem outra pessoa com o seu nome no ranking. Agora você aparece como "+n+"."),1500);}
+  if(!r.shSince){r.shSince=Date.now();save();return;}if(Date.now()-r.shSince<15*60e3)return;delete r.shSince;  const n=rkAutoNick();r.nick=n;save();sendRank("apelido",true);setTimeout(()=>toast("Tem outra pessoa com o seu nome no ranking. Agora você aparece como "+n+(/\.$/.test(n)?"":".")),1500);}
 function renderRankUI(){const on=!!(prog.rank&&prog.rank.on);const asked=!!(prog.rank&&prog.rank.asked)||!!(prog.ping&&prog.ping.asked&&prog.rank);
   $("pingCard").hidden=!(cfg&&!cfg.blank&&!prog.rank)||isMinor();
   const kid=ageNow()==="kid";$("rkJoin").hidden=on||kid;$("rkLeave").hidden=!on;$("rkNickRow").hidden=kid;
@@ -5955,7 +5961,7 @@ function tmUI(){const p=tmPlace();if(!p)return;if(tmKid()||!cfg||cfg.blank){p.hi
   if(p.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;p.textContent="";const s=tmSt();
   let tier="";try{tier=lgName(lgSt().t);}catch(e){}
   const hd=tmEl("div","tmhd");hd.append(tmEl("h2",null,"👥 Guilda"),tmEl("span","tmclock","⏳ "+(s.view==="hoje"?"o dia fecha em "+tmLeftDay():"fecha em "+tmLeft())));p.append(hd);
-  if(!tmOn()){const c=tmEl("div","tmjoin");c.append(tmEl("b",null,"Entre na guilda"),tmEl("p","sm muted","Cada um faz as suas tarefas. Aqui vocês veem o nível, a sequência e o XP uns dos outros, sobem de liga juntos e mandam parabéns. Só aparece o seu apelido."));
+  if(!tmOn()){const c=tmEl("div","tmjoin");c.append(tmEl("b",null,"Entre no ranking"),tmEl("p","sm muted","Veja o nível e o XP da galera, suba de liga junto e mande parabéns. Só aparece o seu apelido."));
     const b=tmEl("button","go","Entrar no ranking");b.type="button";b.addEventListener("click",()=>{const j=$("rkJoin");if(j&&!j.hidden){j.click();setTimeout(tmUI,600);}else{const r=$("rankPanel");if(r)r.scrollIntoView({block:"start",behavior:"smooth"});}});c.append(b);p.append(c);return;}
   // liga + seletor
   const lg=tmEl("div","tmlg");lg.append(tmEl("b",null,tier||"Liga"),tmEl("span","sm muted","Os 3 primeiros da semana sobem. Ninguém cai."));p.append(lg);
@@ -7377,9 +7383,10 @@ setInterval(fdTick,5000);setTimeout(()=>{fdTick();fdBadge();},1500);
 
 // Janelas do Sistema acessíveis (.sysmodal e .levelup): o leitor de tela anuncia "janela, <título>",
 // o foco vai para o botão principal quando a janela abre (Enter/Espaço já confirmam), o Tab não escapa
-// para a tela de trás e, ao fechar, o foco volta para onde estava. Não muda visual, texto, XP nem dados.
+// para a tela de trás e, ao fechar, o foco volta para onde estava. A Sala de foco (.froom, tela cheia) entra
+// na mesma regra: o foco vai para dentro, o Tab não cai no "Desistir" escondido atrás e o Esc sai da sala. Não muda visual, texto, XP nem dados.
 (function(){
-  const SEL=".sysmodal,.levelup";let n=0;const back=new WeakMap();
+  const SEL=".sysmodal,.levelup,.froom";let n=0;const back=new WeakMap();
   const vis=m=>m.isConnected&&!m.hidden&&m.getClientRects().length>0;
   const open=()=>[...document.querySelectorAll(SEL)].filter(vis);
   const focaveis=m=>[...m.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);
