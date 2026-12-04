@@ -139,3 +139,13 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 :root:root :is(#secTitle,.sectitle,.pvh){font-family:"Chakra Petch",var(--f-body);letter-spacing:.02em}
 :root:root .sectitle{font-weight:600;font-size:var(--fs-cap)}
 :root:root .pvh{font-weight:700}
+/* 26. Ficha do herói: títulos e fundos em grade de 2 colunas (antes cada chip tinha uma largura e sobrava botão sozinho na linha) */
+:root:root #hrBox .hrchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:8px}
+:root:root #hrBox .hrchips>button{width:100%;min-width:0;margin:0;white-space:normal;text-wrap:balance;text-align:left;line-height:1.25;font-size:var(--fs-sm);letter-spacing:0;padding:10px 11px;min-height:44px}
+/* 27. Avatar: tons de pele centralizados (sobrava um vão só à direita) */
+:root:root .sws{justify-content:center}
+/* 28. Baú aberto: "Usar agora" e "Fechar" dividem a largura (antes "Usar agora" quebrava em 2 linhas num botão estreito) */
+:root:root #bxModal .bxrow{display:flex;gap:8px;width:100%}
+:root:root #bxModal .bxrow>button{flex:1 1 0;min-width:0;white-space:nowrap;min-height:46px}
+/* 29. Janelas do Sistema com fundo firme: o texto da tela de trás aparecia "fantasma" dentro da janela (fundo era 82% opaco) */
+:root:root .sysmodal .card{background-color:#091c28}
