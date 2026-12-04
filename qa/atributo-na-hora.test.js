@@ -1,6 +1,7 @@
 // Atributo na hora (02/12): o check-in (e todo XP fora das quests) sobe atributo, mas o aviso "[ SISTEMA ] ATRIBUTO" só saía
 // na PRÓXIMA abertura do app, como 1ª janela do dia seguinte, antes do check-in e longe da ação que o causou.
 // Agora o aviso sai logo depois do check-in que fez o atributo subir; no dia seguinte a 1ª janela volta a ser o check-in.
+// Desde 02/12 13h23 o ATRIBUTO pode vir junto na janela da HABILIDADE (.sysx, qa/avisos-juntos): conta igual.
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/atributo-na-hora.test.js
 const {chromium}=require('playwright');const U=(process.env.QA_URL||'http://localhost:8000/')+'comecar/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
@@ -29,7 +30,7 @@ for(const [tag,vp,rm] of [['390x844',{width:390,height:844},false],['390x844 red
     await p.goto(U.replace(/comecar\/$/,'privacidade/'));await p.clock.setSystemTime(new Date(dia+'T10:00:00'));await p.goto(U);
     const seq=[];
     for(let i=0;i<45;i++){await p.clock.runFor(500);
-      const v=await p.evaluate(VIS=>[...document.querySelectorAll(VIS)].filter(m=>!m.hidden&&m.getClientRects().length).map(m=>/CHECK-IN DIÁRIO/.test(m.textContent)?'checkin':/\[ SISTEMA \] ATRIBUTO/.test(m.textContent)?'atributo':m.id==='smSheet'?'missao':m.id==='clsModal'?'galeria':(m.id||m.className.split(' ').pop())),VIS);
+      const v=await p.evaluate(VIS=>[...document.querySelectorAll(VIS)].filter(m=>!m.hidden&&m.getClientRects().length).map(m=>/CHECK-IN DIÁRIO/.test(m.textContent)?'checkin':(/\[ SISTEMA \] ATRIBUTO/.test(m.textContent)||[...m.querySelectorAll('.sysx>.tag')].some(t=>t.textContent==='ATRIBUTO'))?'atributo':m.id==='smSheet'?'missao':m.id==='clsModal'?'galeria':(m.id||m.className.split(' ').pop())),VIS);
       for(const k of v)if(!seq.includes(k))seq.push(k);
       if(i%3==2)await p.evaluate(VIS=>{const ms=[...document.querySelectorAll(VIS)].filter(m=>!m.hidden&&m.getClientRects().length);const m=ms[ms.length-1];if(!m)return;
         const bs=[...m.querySelectorAll('button')].filter(b=>b.getClientRects().length);
