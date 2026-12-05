@@ -5810,7 +5810,7 @@ function avMaker(first){if(document.querySelector(".avmk"))return;const a=avSt()
   const c=avEl("div","card avmkc");const hd=avEl("div","avmkh");hd.append(avEl("h3","avmkt",first?"🧬 MONTE SEU AVATAR":"🧬 SEU AVATAR"),avEl("div","sm muted",first?"Deixe com a sua cara. Leva menos de 1 minuto e é assim que seus amigos te veem.":"Mude o que quiser. Seus amigos veem igual."));c.append(hd);
   const pv=avEl("div","avmkpv");const cn=avEl("div","avmkcl");c.append(pv,cn);
   const paint=()=>{pv.innerHTML=avMine(innerHeight<700?100:124);const out=avOutOf(avParse(avCode()));const cl=avClsLabel(lv);cn.textContent=(cl||"Sem classe")+" · "+out[0]+" · nível "+lv;};
-  const tabs=avEl("div","avtabs");tabs.setAttribute("role","tablist");const body=avEl("div","avmkb");c.append(tabs,body);const rows=[];let cur=null;
+  const tabs=avEl("div","avtabs");tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Partes do avatar");const body=avEl("div","avmkb");c.append(tabs,body);const rows=[];let cur=null;
   const sync=()=>{for(const [k,ch] of rows)for(const x of ch.querySelectorAll("button[data-i]")){const on=+x.dataset.i===a[k];x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false");}};
   const set=(k,i)=>{a[k]=i;sync();paint();try{haptic([8]);}catch(e){}};
   const chip=(ch,k,i,txt,opt)=>{opt=opt||{};const need=opt.need||1,lock=lv<need;const x=avEl("button","avchip"+(lock?" lock":"")+(opt.star?" cls":""));x.type="button";x.dataset.i=i;
@@ -5819,8 +5819,11 @@ function avMaker(first){if(document.querySelector(".avmk"))return;const a=avSt()
   const row=(pane,label,k,items,opt)=>{opt=opt||{};const w=avEl("div","avrow");w.append(avEl("div","avrl",label));const ch=avEl("div","avchips"+(opt.sw?" sws":""));
     (opt.order||items.map((x,i)=>i)).forEach(i=>chip(ch,k,i,items[i],{sw:opt.sw&&opt.sw[i],need:opt.lock&&opt.lock[i]}));w.append(ch);pane.append(w);rows.push([k,w]);};
   const panes={};const TAB=[["rosto","🙂 Rosto"],["cabelo","💇 Cabelo"],["roupa","🧥 Roupa"],["extra","✨ Extras"]];
-  for(const [t,l] of TAB){const b=avEl("button","avtab",l);b.type="button";b.setAttribute("role","tab");b.dataset.t=t;b.addEventListener("click",()=>show(t));tabs.append(b);const p=avEl("div","avpane");p.dataset.t=t;panes[t]=p;body.append(p);}
-  const show=t=>{cur=t;for(const b of tabs.children){const on=b.dataset.t===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");}for(const k in panes)panes[k].hidden=k!==t;body.scrollTop=0;};
+  for(const [t,l] of TAB){const b=avEl("button","avtab",l);b.type="button";b.setAttribute("role","tab");b.id="avt-"+t;b.setAttribute("aria-controls","avp-"+t);b.dataset.t=t;b.addEventListener("click",()=>show(t));tabs.append(b);const p=avEl("div","avpane");p.dataset.t=t;p.id="avp-"+t;p.setAttribute("role","tabpanel");p.setAttribute("aria-labelledby","avt-"+t);panes[t]=p;body.append(p);}
+  // teclado nas abas (padrão ARIA): só a aba ativa entra no Tab; setas/Home/End trocam de aba e levam o foco junto
+  tabs.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||!/^(ArrowRight|ArrowLeft|Home|End)$/.test(e.key))return;const L=[...tabs.children],i=L.indexOf(document.activeElement);if(i<0)return;
+    const n=e.key==="Home"?L[0]:e.key==="End"?L[L.length-1]:L[(i+(e.key==="ArrowRight"?1:L.length-1))%L.length];e.preventDefault();show(n.dataset.t);n.focus();});
+  const show=t=>{cur=t;for(const b of tabs.children){const on=b.dataset.t===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;}for(const k in panes)panes[k].hidden=k!==t;body.scrollTop=0;};
   // Rosto
   row(panes.rosto,"Tom de pele","s",AV_SKIN.map((x,i)=>"Tom "+(AV_SKIN_ORD.indexOf(i)+1)),{sw:AV_SKIN,order:AV_SKIN_ORD});
   row(panes.rosto,"Formato do rosto","r",AV_FACE);
