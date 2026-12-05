@@ -4365,7 +4365,7 @@ function secSheet(id){const s=secById(id);if(!s||!(prog.sec||{})[id])return;let 
   m.dataset.id=id;$("ssIco").textContent=s[1];$("ssName").textContent=s[2];$("ssTitle").textContent="";{const n=document.createElement("b");n.textContent="« "+s[3]+" »";$("ssTitle").append("Título raro: ",n);}
   $("ssHow").textContent=SEC_HOW[id]||"Você achou um caminho escondido do Sistema.";$("ssWhen").textContent=secWhen(id);
   $("ssClue").textContent="“"+s[4]+"”";$("ssMsg").textContent=s[5];$("ssXp").textContent="+"+s[6]+" XP ganhos";
-  $("ssEq").textContent=prog.secTitle===id?"Tirar título":"Usar título « "+s[3]+" »";m.hidden=false;}
+  $("ssEq").textContent=prog.secTitle===id?"Tirar título":"Usar este título";m.hidden=false;}
 function secReady(){const hid=id=>{const e=$(id);return !e||e.hidden;};return !!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length)&&hid("quick")&&hid("onb")&&!$("clsModal");}
 function secMotion(){return !matchMedia("(prefers-reduced-motion: reduce)").matches;}
 function unlockSec(id){if(!secReady())return false;prog.sec=prog.sec||{};if(prog.sec[id])return false;const s=secById(id);if(!s)return false;

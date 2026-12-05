@@ -28,7 +28,7 @@ for(const [nome,opt,pre,url] of [['iPhone SE raiz',devices['iPhone SE'],'ascensa
   const card=await sh.locator('.card').boundingBox();const vw=await p.evaluate(()=>innerWidth);
   ok(nome+': cabe na largura',card.x>=0&&card.x+card.width<=vw+0.5,JSON.stringify(card)+' vw '+vw);
   ok(nome+': sem rolagem lateral',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  await p.screenshot({path:SP+'ficha-'+nome.replace(/ /g,'-')+'.png'});
+  await p.waitForTimeout(700);await p.screenshot({path:SP+'ficha-'+nome.replace(/ /g,'-')+'.png'});
   await p.click('#ssEq');await p.waitForTimeout(300);
   ok(nome+': usar título fecha e equipa',await sh.isHidden()&&await p.evaluate(pre=>JSON.parse(localStorage.getItem(pre+'-prog')).secTitle,pre)==='s_cutuca');
   const lar=p.locator('#secList .secb.on',{hasText:'Larica'});await lar.click();await p.waitForTimeout(300);
