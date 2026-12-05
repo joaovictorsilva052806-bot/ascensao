@@ -2038,7 +2038,7 @@ body.asc-fresh #mqPanel{display:none!important}
 
 /* Crônicas do Véu (05/12): índice de capítulos, selo e Registro do Sistema */
 .crix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:8px 0 4px}
-.crdot{min-width:0;min-height:40px;padding:0;border-radius:10px;border:1px solid var(--line,#1e3a4a);background:transparent;color:var(--muted,#8aa);font:inherit;font-size:13px;cursor:pointer}
+.crdot{min-width:0;min-height:44px;padding:0;border-radius:10px;border:1px solid var(--line,#1e3a4a);background:transparent;color:var(--muted,#8aa);font:inherit;font-size:13px;cursor:pointer}
 .crdot.on{border-color:var(--glow,#00d4ff);color:var(--glow,#00d4ff);box-shadow:0 0 10px rgba(0,212,255,.25)}
 .crdot.lk{opacity:.7}
 .crk{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--glow,#00d4ff);opacity:.8}
@@ -4598,7 +4598,9 @@ function secSheet(id){const s=secById(id);if(!s||!(prog.sec||{})[id])return;let 
       '<div class="ssxp mono" id="ssXp"></div><div class="row ssrow"><button class="go" id="ssEq" type="button"></button><button class="ghost" id="ssClose" type="button" data-esc>Fechar</button></div></div>';
     document.body.append(m);$("ssClose").addEventListener("click",()=>{m.hidden=true;});
     m.addEventListener("click",e=>{if(e.target===m)m.hidden=true;});
-    $("ssEq").addEventListener("click",()=>{const i=m.dataset.id;m.hidden=true;secEquip(prog.secTitle===i?"":i);});}
+    $("ssEq").addEventListener("click",()=>{const i=m.dataset.id,kb=m.contains(document.activeElement);m.hidden=true;secEquip(prog.secTitle===i?"":i);
+      // teclado/leitor de tela (05/12): renderSec recria a lista; o foco volta para o mesmo segredo em vez de cair no topo da página
+      if(kb){const n=document.querySelector('#secList [data-sid="'+i+'"]');if(n)try{n.focus({preventScroll:true});}catch(e){}}});}
   m.dataset.id=id;$("ssIco").textContent=s[1];$("ssName").textContent=s[2];$("ssTitle").textContent="";{const n=document.createElement("b");n.textContent="« "+s[3]+" »";$("ssTitle").append("Título raro: ",n);}
   $("ssHow").textContent=SEC_HOW[id]||"Você achou um caminho escondido do Sistema.";$("ssWhen").textContent=secWhen(id);
   $("ssClue").textContent="“"+s[4]+"”";$("ssMsg").textContent=s[5];$("ssXp").textContent="+"+s[6]+" XP ganhos";
@@ -4611,7 +4613,7 @@ function unlockSec(id){if(!secReady())return false;prog.sec=prog.sec||{};if(prog
 function secReveal(s){if(ascQuietD1()){toast("🔓 Segredo: "+s[1]+" "+s[2]+" · +"+s[6]+" XP · título « "+s[3]+" » liberado");return;}sysPop("SEGREDO DESBLOQUEADO",s[1]+" "+s[2],s[5]+" (+"+s[6]+" XP · título raro: « "+s[3]+" »)",()=>secEquip(s[0]),"Equipar título « "+s[3]+" »");}
 function renderSec(){const box=$("secList");if(!box)return;prog.sec=prog.sec||{};box.textContent="";let got=0;
   const ord=SEC.filter(s=>prog.sec[s[0]]).concat(SEC.filter(s=>!prog.sec[s[0]]));
-  for(const s of ord){const on=!!prog.sec[s[0]];if(on)got++;const d=document.createElement("button");d.type="button";d.className="badge secb"+(on?" on":"")+(prog.secTitle===s[0]?" eq":"");
+  for(const s of ord){const on=!!prog.sec[s[0]];if(on)got++;const d=document.createElement("button");d.type="button";d.className="badge secb"+(on?" on":"")+(prog.secTitle===s[0]?" eq":"");d.dataset.sid=s[0];
     const b=document.createElement("b");b.textContent=on?s[1]+" "+s[2]:"🔒 ???";if(on){const tt=document.createElement("span");tt.className="sectt";tt.textContent="«\u00a0"+s[3]+"\u00a0»";const g=document.createElement("span");g.className="secgo";g.textContent="Como desvendou ›";d.append(b,tt,g);if(prog.secTitle===s[0]){const u=document.createElement("span");u.className="secuse";u.textContent="EM USO";d.append(u);}}else d.append(b,document.createTextNode(s[4]));
     if(on)d.addEventListener("click",()=>secSheet(s[0]));else d.disabled=true;box.append(d);}
   $("secCount").textContent=got+" / "+SEC.length;
@@ -10155,7 +10157,9 @@ document.addEventListener("submit",ev=>{const f=ev.target;if(!f||f.id!=="secForm
 function kyHint(){if(!kyOpen())return;const s=kySt();for(const K of KY_L){if(s.k[K[0]]||s.hint[K[0]])continue;if(kyCond(K[0])){s.hint[K[0]]=todayKey();save();toast("🗝️ Uma fechadura reconheceu você. Abra o Terminal.");return;}}}
 // --- Crônicas (Mais), a partir do 3º dia ---
 let crPage=0;
-function crUI(){let p=$("cnPanel");const mais=$("secTerm")||[...document.querySelectorAll('.wrap>section[data-tab="mais"]')].pop();if(!mais)return;
+function crUI(){let p=$("cnPanel");
+  // 05/12: lembra qual botão das Crônicas tinha o foco (capítulo, Anterior, Próxima) e devolve depois de redesenhar; senão o teclado e o leitor de tela caem no topo da página.
+  const fa=document.activeElement,fw=p&&fa&&p.contains(fa)?(fa.classList.contains("crdot")?"d":fa.classList.contains("ghost")?"p":fa.classList.contains("go")?"n":""):"";const mais=$("secTerm")||[...document.querySelectorAll('.wrap>section[data-tab="mais"]')].pop();if(!mais)return;
   if(!kyOpen()){if(p)p.hidden=true;const m=$("kyPanel");if(m)m.hidden=true;return;}
   if(!p){p=kyEl("section","panel crpanel");p.id="cnPanel";p.dataset.tab="mais";mais.before(p);}
   p.hidden=false;p.textContent="";const pg=CR_PAGES[crPage];
@@ -10169,7 +10173,9 @@ function crUI(){let p=$("cnPanel");const mais=$("secTerm")||[...document.querySe
     if(pg[2]&&pg[2].live){let l="";try{l=pg[2].live();}catch(e){}if(l)body.append(kyEl("p","crp crlive mono",l));}}p.append(body);
   const nav=kyEl("div","row crnav");const prev=kyEl("button","ghost","‹ Anterior");prev.type="button";prev.disabled=crPage===0;prev.addEventListener("click",()=>{crPage=Math.max(0,crPage-1);crUI();});
   const next=kyEl("button","go",crPage<CR_PAGES.length-1?"Próxima ›":"Voltar ao início");next.type="button";next.addEventListener("click",()=>{crPage=crPage<CR_PAGES.length-1?crPage+1:0;crUI();});
-  nav.append(prev,next);p.append(nav);kyUI();}
+  nav.append(prev,next);p.append(nav);
+  if(fw){const t=fw==="d"?ix.children[crPage]:fw==="p"&&!prev.disabled?prev:next;try{t.focus({preventScroll:true});}catch(e){}}
+  kyUI();}
 // --- Mapa das Chaves (Mais), junto com as Crônicas ---
 function kyUI(){let p=$("kyPanel");const cr=$("cnPanel");if(!cr||cr.hidden)return;
   if(!p){p=kyEl("section","panel kypanel");p.id="kyPanel";p.dataset.tab="mais";cr.after(p);}
