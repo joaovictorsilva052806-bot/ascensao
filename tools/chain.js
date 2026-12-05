@@ -83,11 +83,11 @@ function chCheck(c){const tk=chDk();if(c.last===tk||c.rday===tk)return;const run
   if(ms)sysPop("CORRENTE",ms+" dias: um elo quebrado","\""+c.n+"\": "+ms+" dias seguidos. O cofre abriu: +"+pay+" XP. Próximo marco: "+(chNext(run)||"você decide")+" dias.",null,"Continuar");
   chUI();}
 // ---- janela (mesma base visual do Modo Sistema: .smsheet/.smcard) ----
-let chBack=null;
+let chBack=null,chBackK=null; // foco volta ao botão que abriu (chave data-chf sobrevive ao redesenho do painel)
 function chSheet(tag,label){let m=$("chSheet");if(!m){m=chEl("div","smsheet chsheet");m.id="chSheet";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");document.body.append(m);}
-  chUrgeStop();m.setAttribute("aria-label",label||"Quebrar correntes");chBack=document.activeElement;m.textContent="";m.hidden=false;const c=chEl("div","smcard");m.append(c);c.append(chEl("div","smtag","[ SISTEMA ] "+tag));
+  chUrgeStop();m.setAttribute("aria-label",label||"Quebrar correntes");{const a=document.activeElement;if(!a||!m.contains(a)){chBack=a;chBackK=a&&a.dataset?a.dataset.chf||null:null;}}m.textContent="";m.hidden=false;const c=chEl("div","smcard");m.append(c);c.append(chEl("div","smtag","[ SISTEMA ] "+tag));
   const x=chEl("button","smx","✕");x.type="button";x.setAttribute("aria-label","Fechar");x.onclick=chClose;m.append(x);setTimeout(()=>{try{x.focus();}catch(e){}},40);return c;}
-function chClose(){chUrgeStop();const m=$("chSheet");if(m)m.hidden=true;chUI();try{if(chBack&&chBack.isConnected)chBack.focus();}catch(e){}}
+function chClose(){chUrgeStop();const m=$("chSheet");if(m)m.hidden=true;chUI();try{let t=chBack&&chBack.isConnected?chBack:null;if(!t&&chBackK)t=document.querySelector('#chPanel [data-chf="'+chBackK+'"]');if(t)t.focus();}catch(e){}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("chSheet")&&!$("chSheet").hidden)chClose();});
 function chLink(txt,url){if(!url)return chEl("span",null,txt);const a=chEl("a",null,txt);a.href=url;if(!/^tel:/.test(url)){a.target="_blank";a.rel="noopener";}return a;}
 function chRefs(c,keys){const box=chEl("ol","chrefs");for(const k of keys){const s=CH_SRC[k];const li=chEl("li");li.id="chref-"+k;li.append(chLink(s[0],s[1]));box.append(li);}c.append(chEl("div","smlbl","FONTES (conferidas em 05/12/2026)"),box);}
@@ -165,9 +165,9 @@ function chUI(){let p=$("chPanel");const anchor=$("quests")&&$("quests").closest
     const links=chEl("div","chlinks");const pct=nx?Math.round(run/nx*100):100;for(let i=0;i<10;i++){const k=chEl("i",i<Math.round(pct/10)?"on":"");links.append(k);}card.append(links);
     card.append(chEl("div","sm muted",(nx?"Marco de "+nx+" dias: "+(nx-run===1?"falta ":"faltam ")+chDd(nx-run)+". ":"")+"Cofre: "+(c.bank||0)+" XP. Recorde: "+chDd(c.best||0)+". Limpo no total: "+chDd(c.tot||0)+"."));
     if(c.cost||c.mins){const parts=[];if(c.cost)parts.push(chMoney(c.cost*(c.tot||0))+" economizados");if(c.mins)parts.push(chHours(c.mins*(c.tot||0))+" de volta");card.append(chEl("div","chsave","💰 "+parts.join(" · ")));}
-    const row=chEl("div","row chrow");const ok=chEl("button",done||rd?"ghost":"go",done?"✓ Limpo hoje":rd?"Recomeço hoje · dia 1 amanhã":"Fiquei limpo hoje · +"+CH_DAY+" XP");ok.type="button";ok.disabled=done||rd;ok.addEventListener("click",()=>chCheck(c));
-    const ug=chEl("button","ghost churge","🌊 Fissura agora");ug.type="button";ug.addEventListener("click",()=>chUrge(c));row.append(ok,ug);card.append(row);
-    const lk=chEl("div","chmore");const mk=(t,f,cl)=>{const b=chEl("button","link"+(cl?" "+cl:""),t);b.type="button";b.addEventListener("click",f);lk.append(b);};
+    const row=chEl("div","row chrow");const ok=chEl("button",done||rd?"ghost":"go",done?"✓ Limpo hoje":rd?"Recomeço hoje · dia 1 amanhã":"Fiquei limpo hoje · +"+CH_DAY+" XP");ok.type="button";ok.dataset.chf=c.id+":ok";ok.disabled=done||rd;ok.addEventListener("click",()=>chCheck(c));
+    const ug=chEl("button","ghost churge","🌊 Fissura agora");ug.type="button";ug.dataset.chf=c.id+":ug";ug.addEventListener("click",()=>chUrge(c));row.append(ok,ug);card.append(row);
+    const lk=chEl("div","chmore");const mk=(t,f,cl)=>{const b=chEl("button","link"+(cl?" "+cl:""),t);b.type="button";b.dataset.chf=c.id+":"+t.split(" ")[0];b.addEventListener("click",f);lk.append(b);};
     mk("Por que vale",()=>chWhy(c));mk("Plano se-então"+(c.plans.length?" ("+c.plans.length+")":""),()=>chPlan(c));mk("Tive uma recaída",()=>chLapse(c));
     mk("Remover",()=>{if(!confirm("Remover a corrente \""+c.n+"\"? O XP que você ganhou continua."))return;prog.chains=chSt().filter(x=>x!==c);save();chUI();},"chrm");card.append(lk);
     const help=chHelp(c.h);if(help.length>1||c.h==="cigarro"){const a=chEl("div","chapoio");a.append(help[0][1]?chLink(help[0][0],help[0][1]):chEl("span",null,help[0][0]));card.append(a);}
