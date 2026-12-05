@@ -424,6 +424,10 @@ function earnedXP(){return entries().reduce((s,e)=>s+(e.xp||0)+(e.bonus||0),0);}
 // Punição leve e recuperável: cada quest principal não feita (nem no mínimo) num dia passado = -10 XP.
 // Redenção: fazer todas as principais no dia seguinte perdoa a dívida do dia anterior.
 const PEN=10, DEBT_DAYS=3, DEBT_GRACE=3; // carência: os 3 primeiros dias de jogo nunca geram dívida
+// CHAVE DEBT_IDLE (#308, ligada em 05/12/2026 com a autonomia dada pelo JV): dia sem abrir o app (nenhum registro no log,
+// nem check-in) não gera Dívida. Quem volta depois de sumir lê "Sem cobrança" e o XP confirma: nada some (TDAH, sem culpa).
+// Dia aberto com principal em aberto continua −PEN. Só cálculo de tela: nada salvo muda. false = regra antiga.
+const DEBT_IDLE=true;
 function mainsFor(dt){const dow=(dt.getDay()+6)%7;return ((cfg&&cfg.quests)||[]).filter(q=>q.main&&!q.once&&(!q.days||q.days.includes(dow)));}
 function onceDoneBefore(q,tk){if(!q.once)return false;for(const k in prog.log){if(k!==tk&&(prog.log[k]||[]).some(e=>e.q===q.id))return true;}return false;}
 function visibleToday(q,dow,tk){return (!q.days||q.days.includes(dow))&&!onceDoneBefore(q,tk);}
@@ -433,7 +437,7 @@ function penalties(){
   const [y,m,d]=cfg.startDate.split("-").map(Number);const dt=new Date(y,m-1,d+DEBT_GRACE);const tk=todayKey();
   // Punição leve: só os últimos DEBT_DAYS dias contam. Quem some uma semana volta sem o XP zerado.
   const lim=new Date();lim.setHours(0,0,0,0);lim.setDate(lim.getDate()-DEBT_DAYS);if(dt<lim)dt.setTime(lim.getTime());
-  while(dkey(dt)<tk){const k=dkey(dt);const done=prog.log[k]||[];if(isRest(k)){dt.setDate(dt.getDate()+1);continue;}
+  while(dkey(dt)<tk){const k=dkey(dt);const done=prog.log[k]||[];if(isRest(k)||(DEBT_IDLE&&!done.length)){dt.setDate(dt.getDate()+1);continue;}
     const missed=mainsFor(dt).filter(q=>!done.some(e=>e.q===q.id));
     if(missed.length){const nx=new Date(dt);nx.setDate(nx.getDate()+1);
       out.push({date:k,amount:missed.length*PEN,missed:missed.map(q=>q.title),forgiven:allMainsDone(nx),redeemable:dkey(nx)===tk});}

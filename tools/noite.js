@@ -75,7 +75,9 @@ function ntVolta(){let c=$("ntVolta");const show=!ntVoltaOff&&ntMissed()&&!docum
   if(!c){c=document.createElement("section");c.id="ntVolta";c.className="panel ntvolta";c.dataset.tab="hoje";c.dataset.sf="1";c.setAttribute("aria-live","polite");}
   if(c.nextElementSibling!==first&&c!==first)first.before(c);
   c.hidden=false;c.textContent="";const h=document.createElement("h2");h.textContent="👋 Que bom te ver de volta";
-  const p=document.createElement("p");p.className="sm";p.textContent="Sem cobrança: ontem passou. Recomeçar leva 1 minuto"+(q?": "+(q.minTitle||q.title)+".":".");
+  const p=document.createElement("p");p.className="sm";// 05/12: o mínimo sozinho ("5 cards") não dizia de qual tarefa era; agora vai o nome curto da tarefa + o mínimo.
+  const nm=q?String(q.title).split(/:\s/)[0].trim():"";const mn=q&&q.minTitle?String(q.minTitle):"";
+  p.textContent="Sem cobrança: ontem passou. Recomeçar leva 1 minuto"+(q?": "+nm+(mn&&mn!==nm?" ("+(/^só\s/i.test(mn)?"":"só ")+mn+")":"")+".":".");
   const row=document.createElement("div");row.className="row";const go=document.createElement("button");go.type="button";go.className="go";
   go.textContent=b?"▶ Começar agora":"Ver as tarefas de hoje";
   go.addEventListener("click",()=>{const bb=ntFreeMs();const tgt=bb||$("quests");if(!tgt)return;
