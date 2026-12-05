@@ -30,7 +30,8 @@ await p.locator('#smSheet .smgo').first().click();await p.clock.runFor(1500);
 const st=await p.evaluate(()=>{const g=JSON.parse(localStorage.getItem('asc-u-prog')||'{}');const L=g.log||{};const ks=Object.keys(L);return {sm:/sm:/.test(JSON.stringify(L))?1:0,act:ks.some(k=>k!=='checkin'&&!/^ach:/.test(k)),pill:(document.body.innerText.match(/🔥\s*\d+ dias?/)||[''])[0]};});
 ok(tag+': o "Comecei" conta como dia jogado',st.sm>0&&st.act&&/1 dia/.test(st.pill),JSON.stringify(st));
 await close(p);await p.keyboard.press('Escape');await p.clock.runFor(400);await close(p);
-const b1=await bar(p);ok(tag+': depois da 1ª vez a barra volta a "Próxima:"',/^Próxima: \S|Tudo feito|Agora:|Nada liberado/.test(b1),b1);
+const b1=await bar(p);// 05/12 (tools/volta.js): no dia 0 a barra oferece antes o relâmpago de 1 min ("2ª vitória: ⚡ …")
+ok(tag+': depois da 1ª vez a barra volta a "Próxima:" ou oferece a 2ª vitória de 1 min',/^Próxima: \S|^2ª vitória: ⚡ \S|Tudo feito|Agora:|Nada liberado/.test(b1),b1);
 const fit=await p.evaluate(()=>{const n=document.querySelector('#smBar .smbn');return n.scrollHeight<=n.clientHeight+1;});ok(tag+': texto da barra sem corte',fit);
 const sw=await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);ok(tag+': sem rolagem lateral',sw);
 ok(tag+': sem erro de JS',!errs.length,errs.join(' | '));
