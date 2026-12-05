@@ -62,10 +62,10 @@ for(const [tag,vp,rm] of [['390',{width:390,height:844},0],['390 reduce',{width:
   ok(tag+': desmarcar: passo volta a desmarcado com foco nele',d.pr==='false'&&d.foco,JSON.stringify(d));
   const pr2=JSON.parse(await p.evaluate(()=>localStorage.getItem('asc-u-prog')||'{}'));
   ok(tag+': desmarcar: Carteira e Ouro não somem',!!pr2.tpwal);
-  // 5) filtro de raridade pelo teclado: foco fica no filtro escolhido
-  const chip=p.locator('#tpPanel .tpchip',{hasText:/^Rara$/});await chip.focus();await p.keyboard.press('Enter');await p.clock.runFor(300);
-  const ch=await p.evaluate(()=>{const a=document.activeElement;return {foco:!!(a&&a.classList.contains('tpchip')&&a.textContent==='Rara'),pr:a&&a.getAttribute('aria-pressed')};});
-  ok(tag+': filtro: foco fica no filtro "Rara" já ligado',ch.foco&&ch.pr==='true',JSON.stringify(ch));
+  // 5) escada v2.0 (05/12): sem filtro; o "próximo passo" do topo marca pelo teclado e o foco não se perde no corpo da página
+  const hb=p.locator('#tpHero .tphgo');if(await hb.count()){await hb.focus();await p.keyboard.press('Enter');await p.clock.runFor(500);}
+  const ch=await p.evaluate(()=>{const a=document.activeElement;return {ok:!!a&&a!==document.body};});
+  ok(tag+': próximo passo pelo teclado: foco continua num controle',ch.ok,JSON.stringify(ch));
   const lat=await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);ok(tag+': sem rolagem lateral',lat);
   ok(tag+': sem erro de console',!errs.length,errs.join(' | '));await ctx.close();}
 await b.close();console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`${R.length-f}/${R.length}`);process.exit(f?1:0);})().catch(e=>{console.error(e);process.exit(1);});

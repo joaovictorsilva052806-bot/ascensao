@@ -1766,6 +1766,21 @@ button.pill.ouro[hidden]{display:none}
 /* área de toque ≥ 44px sem mudar o visual (mesma faixa invisível dos selos 🔥/🛡️/classe; ARES #22 27/11: tinha 30px) */
 button.pill.ouro{position:relative}
 button.pill.ouro::before{content:"";position:absolute;left:-3px;right:-3px;top:-8px;bottom:-8px}
+/* ---- Loja do Ouro 2.0 (tools/loja.js): auras, efeitos, temas e temporada ---- */
+.orz{font-size:.68rem;letter-spacing:.06em;color:#7cf4ff;font-weight:700}
+.orpv.ljau{padding:3px;box-sizing:border-box;background:conic-gradient(from 0deg,var(--lja),transparent 40%,var(--lja) 60%,transparent);box-shadow:0 0 12px var(--lja)}
+.orpv.ljfx{font-size:1.5rem;background:radial-gradient(circle,#1c2a44,#0b1324)}
+.orpv.ljtm{box-shadow:inset 0 0 0 3px #0b1324}
+body[data-lja] #avPanel .avpv,body[data-lja] .tmlist li.me .tmav,body[data-lja] .frcmp .me .av-wrap{border-radius:50%;box-shadow:0 0 14px 2px var(--lja),0 0 0 2px var(--lja)}
+@media (prefers-reduced-motion:no-preference){
+ body[data-lja=pulse] #avPanel .avpv,.orpv.lj-pulse{animation:ljpulse 2s ease-in-out infinite}
+ body[data-lja=spin] #avPanel .avpv,.orpv.lj-spin{animation:ljspin 1.6s ease-in-out infinite alternate}
+ body[data-lja=aurora] #avPanel .avpv,.orpv.lj-aurora{animation:ljaur 3s linear infinite}}
+@keyframes ljpulse{50%{box-shadow:0 0 26px 6px var(--lja),0 0 0 2px var(--lja)}}
+@keyframes ljspin{to{box-shadow:0 -6px 22px 4px var(--lja),0 0 0 3px var(--lja)}}
+@keyframes ljaur{0%{box-shadow:0 0 18px 3px #f2c14e,0 0 0 2px #f2c14e}33%{box-shadow:0 0 18px 3px #ff7ad9,0 0 0 2px #ff7ad9}66%{box-shadow:0 0 18px 3px #7cf4ff,0 0 0 2px #7cf4ff}100%{box-shadow:0 0 18px 3px #f2c14e,0 0 0 2px #f2c14e}}
+.ljb{position:fixed;z-index:9999;pointer-events:none;font-size:1.3rem;transform:translate(-50%,-50%);animation:ljb .85s ease-out forwards}
+@keyframes ljb{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0}}
 /* ---- Trilha Primeira Renda (tools/renda.*) ---- */
 .rdpanel{display:grid;gap:10px}
 .rdbar{height:8px}
@@ -1889,6 +1904,34 @@ body.asc-d1 #sysLine,body.asc-d1 #hrTog,body.asc-d1 #dayxp,body.asc-d1 #dayPill,
 .tptest{font-family:var(--f-mono);font-size:.66rem;color:#c98bff;border:1px dashed #c98bff;border-radius:3px;padding:0 5px}
 .tpind{margin:0 0 8px;line-height:1.45;border-left:3px solid #c98bff;padding-left:8px}
 .tpvault .ghost{min-height:44px;padding:0 18px}
+/* Escada v2.0 (05/12): Épica roxa, degraus, próximo andar, "comece aqui" e seções por raridade */
+.tpm.t-e{--tc:#c77dff}.tpchip.t-e{--tc:#c77dff}
+.tpm.t-e{box-shadow:0 0 12px -7px #c77dff}
+.tpstair,.tpup,.tphero,.tpsec{--c-c:#9fb0c8;--c-r:#4da3ff;--c-e:#c77dff;--c-l:#f2c14e}
+.tpstair{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tpstair li{--tc:var(--c-c);display:grid;justify-items:center;gap:1px;padding:6px 2px;border-radius:10px;border:1px solid color-mix(in srgb,var(--tc) 35%,var(--line));opacity:.55;text-align:center;min-width:0}
+.tpstair li.t-r{--tc:var(--c-r)}.tpstair li.t-e{--tc:var(--c-e)}.tpstair li.t-l{--tc:var(--c-l)}
+.tpstair li.on{opacity:1;background:color-mix(in srgb,var(--tc) 12%,transparent)}
+.tpstair li.cur{border-color:var(--tc);box-shadow:0 0 12px -4px var(--tc)}
+.tpsi{font-size:1rem;line-height:1.2}.tpsn{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--tc)}.tpsg{font-size:.7rem;color:var(--muted)}
+.tpup{--tc:var(--c-r);border:1px solid color-mix(in srgb,var(--tc) 55%,var(--line));border-radius:12px;padding:10px 12px;display:grid;gap:6px;background:color-mix(in srgb,var(--tc) 8%,transparent)}
+.tpup.t-e{--tc:var(--c-e)}.tpup.t-l{--tc:var(--c-l)}
+.tpupt{font-weight:700;color:var(--tc)}
+.tpup .tpbar>i{background:var(--tc)}
+.tphero{--tc:var(--c-c);border:1px solid var(--tc);border-radius:14px;padding:12px;display:grid;gap:8px;background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 16%,transparent),transparent 75%);box-shadow:0 0 16px -8px var(--tc)}
+.tphero.t-r{--tc:var(--c-r)}.tphero.t-e{--tc:var(--c-e)}.tphero.t-l{--tc:var(--c-l)}
+.tphk{font-size:.7rem;letter-spacing:.14em;font-weight:800;color:var(--tc)}
+.tphn{font-size:1.1rem;font-weight:800;line-height:1.25}
+.tphr{color:var(--muted)}
+.tphgo,.tphmore{min-height:48px;width:100%;white-space:normal;line-height:1.35;text-align:left;padding:10px 12px}
+.tphmore{min-height:44px;text-align:center}
+.tpsec{display:grid;gap:8px;margin-top:6px}
+.tpsech{text-transform:uppercase;margin:6px 0 0;font-size:.78rem;letter-spacing:.12em;font-weight:800;color:var(--c-c)}
+.tpsec.t-r .tpsech{color:var(--c-r)}.tpsec.t-e .tpsech{color:var(--c-e)}.tpsec.t-l .tpsech{color:var(--c-l)}
+.tpsec.shut .tpsech{opacity:.75}
+.tppar{display:grid;gap:8px;margin-top:8px}
+@media (prefers-reduced-motion:no-preference){body[data-tpup] .sysmodal .card{animation:tpupfx .9s ease-out}}
+@keyframes tpupfx{0%{transform:scale(.92);filter:brightness(1.8)}100%{transform:none;filter:none}}
 /* ---- Provas Lendárias 14+ (tools/provas.*) ---- */
 .pvsec{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .pvsolo .pvsec{border-top:0;padding-top:0;margin-top:0}
@@ -1922,6 +1965,48 @@ body.asc-d1 #sysLine,body.asc-d1 #hrTog,body.asc-d1 #dayxp,body.asc-d1 #dayPill,
 .pvseal{display:grid;gap:2px;justify-items:start;padding:10px 12px;border-style:dashed;opacity:.8}
 .pvseal .pvq{font-family:var(--f-hud,inherit);letter-spacing:.25em;color:#f5c542}
 @media (prefers-reduced-motion:no-preference){.pvdots i.on{transition:background .25s}}
+/* ---- Conquistas em faixas + Álbum por marcos (tools/conq.*) ---- */
+#achList{--r1:#9fb0c8;--r2:#4da3ff;--r3:#c77dff;--r4:#f2c14e}
+.mualb{--r1:#9fb0c8;--r2:#4da3ff;--r3:#c77dff;--r4:#f2c14e}
+.cqnear{display:grid;gap:8px;grid-column:1/-1;border:1px solid color-mix(in srgb,var(--glow) 45%,var(--line));border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.cqnh{font-weight:800;font-size:.8rem;letter-spacing:.1em;color:var(--glow)}
+.cqnr{display:grid;gap:4px;--rc:var(--r1)}.cqnr.r2{--rc:var(--r2)}.cqnr.r3{--rc:var(--r3)}.cqnr.r4{--rc:var(--r4)}
+.cqnt{display:flex;align-items:center;gap:8px}.cqnt b{flex:1;min-width:0}.cqne{font-size:1.2rem}
+.cqbar{height:6px;border-radius:4px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden;margin-top:4px}
+.cqbar>i{display:block;height:100%;background:var(--rc,var(--glow))}
+.cqfx{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:0 10px;margin-top:6px}
+.cqfx>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-weight:700}
+.cqfx.full>summary{color:var(--r4)}
+.cqfx[open]{padding-bottom:10px}
+.cqgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.cqgrid .badge{--rc:var(--r1)}.cqgrid .badge.r2{--rc:var(--r2)}.cqgrid .badge.r3{--rc:var(--r3)}.cqgrid .badge.r4{--rc:var(--r4)}
+.cqgrid .badge.on{border-color:var(--rc)}
+.cqbn{display:block;margin-top:2px;color:var(--muted)}
+.cqai{margin-bottom:8px}
+.cqpgs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.cqpgs::-webkit-scrollbar{display:none}
+.cqpg{flex:none;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:.85rem;cursor:pointer}
+.cqpg.on{border-color:var(--glow);background:color-mix(in srgb,var(--glow) 18%,transparent);font-weight:700}
+.cqpg.full{border-color:var(--r4);color:var(--r4)}
+.cqph{margin:8px 0;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.cqslots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cqslot{--rc:var(--r1);position:relative;overflow:hidden;display:grid;justify-items:center;align-content:start;gap:2px;padding:10px 4px 8px;min-height:112px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--rc) 45%,var(--line));text-align:center}
+.cqslot.r2{--rc:var(--r2)}.cqslot.r3{--rc:var(--r3)}.cqslot.r4{--rc:var(--r4)}
+.cqse{font-size:2.1rem;line-height:1.15;filter:grayscale(1) brightness(0);opacity:.28}
+.cqsn{font-size:.72rem;font-weight:700;line-height:1.2;color:var(--muted)}
+.cqsr{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cqslot.on{border-style:solid;border-color:var(--rc);background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 20%,transparent),transparent 80%);box-shadow:0 0 14px -8px var(--rc)}
+.cqslot.on .cqse{filter:none;opacity:1}
+.cqslot.on .cqsn{color:var(--text)}.cqslot.on .cqsr{color:var(--rc);font-weight:700}
+.cqslot.on.r3::after,.cqslot.on.r4::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);background-size:250% 100%;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.cqslot.on.r3::after,.cqslot.on.r4::after{animation:cqholo 3.2s ease-in-out infinite}}
+@keyframes cqholo{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+.cqprize{margin-top:10px;padding:8px 10px;border-radius:10px;border:1px dashed var(--r4);color:var(--r4);text-align:center;font-weight:700}
+.cqprize.ok{border-style:solid;background:color-mix(in srgb,var(--r4) 12%,transparent)}
+.cqpage.full .cqph{color:var(--r4)}
+.cqslot.nova{box-shadow:0 0 0 2px var(--rc),0 0 18px -4px var(--rc)}
+.cqnew{position:absolute;top:6px;right:6px;font-size:.56rem;font-weight:800;letter-spacing:.08em;padding:2px 6px;border-radius:8px;background:var(--rc);color:#02070d}
+.cqpg.nw{border-color:var(--r4)}
 /* código curto da Guilda (tools/codigo.js) */
 .kdbox{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.14);display:flex;flex-direction:column;gap:6px}
 .kdrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -8759,8 +8844,8 @@ function orHook(){const x=orX();
     if(it.k==="b"&&typeof HR_BG!=="undefined"&&!HR_BG.some(b=>b[0]===it.id))HR_BG.push([it.id,it.n,1,it.bg]);}
   // títulos do desafio: raridade certa na coleção (só para quem já tem)
   if(typeof BX_TT!=="undefined"){let own=[];try{own=bxSt().titles.map(t=>t.id);}catch(e){}for(const [id,n] of [["o_t_f30","Forjado em 30"],["o_t_acima","Acima de Ontem"]])if(!BX_TT.some(t=>t[0]===id)&&(own.includes(id)||(id==="o_t_f30"&&f30St().win)||(id==="o_t_acima"&&f30St().lvb)))BX_TT.push([id,n,3]);}}
-function orInUse(it){try{if(it.k==="f")return bxSt().frame===it.id;if(it.k==="t")return bxSt().title===it.id;if(it.k==="b")return hrSt().bg===it.id;}catch(e){}return false;}
-function orUse(it){try{if(it.k==="f"){const c=bxSt();c.frame=c.frame===it.id?"":it.id;save();bxApplyFrame();bxColUI();toast(c.frame?"Moldura em uso: "+it.n:"Moldura removida.");}
+function orInUse(it){try{if(typeof LJ_K!=="undefined"&&LJ_K[it.k])return ljInUse(it);if(it.k==="f")return bxSt().frame===it.id;if(it.k==="t")return bxSt().title===it.id;if(it.k==="b")return hrSt().bg===it.id;}catch(e){}return false;}
+function orUse(it){try{if(typeof LJ_K!=="undefined"&&LJ_K[it.k]){ljUse(it);}else if(it.k==="f"){const c=bxSt();c.frame=c.frame===it.id?"":it.id;save();bxApplyFrame();bxColUI();toast(c.frame?"Moldura em uso: "+it.n:"Moldura removida.");}
   else if(it.k==="t"){const on=bxSt().title===it.id;bxEquipTitle(on?"":it.id);toast(on?"Título removido.":"Título em uso: "+it.n);}
   else if(it.k==="b"){const h=hrSt();h.bg=h.bg===it.id?"grade":it.id;save();toast(h.bg===it.id?"Fundo do cartão: "+it.n:"Fundo padrão.");}}catch(e){}try{render();}catch(e){}}
 function orShieldN(){try{return shieldSt().n;}catch(e){return 0;}}
@@ -8769,7 +8854,7 @@ let orArm="";
 function orBuy(it){if(orArm!==it.id){orArm=it.id;orShop();return;}orArm="";
   if(it.k==="s"){if(orShieldN()>=orShieldMax()){toast("Você já guarda o máximo de escudos.");orShop();return;}if(!orSpend(it.id,it.p,it.n)){orShop();return;}
     const s=shieldSt();s.n++;save();toast("🛡️ Escudo guardado. Agora: "+s.n+".");try{render();}catch(e){}orShop();return;}
-  if(orOwn(it.id)){orShop();return;}if(!orSpend(it.id,it.p,it.n)){toast("Falta Ouro para esse item.");orShop();return;}
+  if(orOwn(it.id)){orShop();return;}if(it.until&&todayKey()>it.until){toast("Esse item de temporada saiu da loja.");orShop();return;}if(!orSpend(it.id,it.p,it.n)){toast("Falta Ouro para esse item.");orShop();return;}
   orHook();if(it.k==="t"){try{bxGiveTitle(it.id,it.n,"loja");}catch(e){}}else if(it.k==="f"){try{const c=bxSt();if(!c.frames.includes(it.id))c.frames.push(it.id);save();}catch(e){}}
   try{haptic([15,40,15]);}catch(e){}try{if(typeof sparks==="function")sparks(true);}catch(e){}
   orUse(it);orShop();}
@@ -8788,15 +8873,17 @@ function orShop(){const m=$("orModal");if(!m)return;const keep=document.activeEl
   const how=orEl("details","orhow");how.append(orEl("summary",null,"Como ganhar Ouro"));const ul=orEl("ul","sm");
   for(const t of ["Dia com as tarefas principais feitas: +"+OR_G.dia,"Semana sem quebrar a sequência: +"+OR_G.sem,"Chefão derrotado: +"+OR_G.tb,"Desafio Forja 30 cumprido: +"+OR_G.f30+" e título","Subir 1 nível no Forja durante o desafio: +"+OR_G.f30lv,"Seu Ouro também paga as recompensas da vida real do Baú (Progresso)"])ul.append(orEl("li",null,t));
   how.append(ul);c.append(how);
-  const groups=[["f","Molduras"],["b","Fundos do cartão"],["t","Títulos raros"],["s","Proteção"]];
+  // Loja 2.0 (tools/loja.js): temporada no topo (some na data), auras, efeitos e temas; z = item de temporada de qualquer tipo
+  const groups=[["z","🎄 Temporada · só até 31/12"],["a","Auras do avatar"],["x","Efeito ao concluir tarefa"],["m","Temas do app"],["f","Molduras"],["b","Fundos do cartão"],["t","Títulos raros"],["s","Proteção"]];
   for(const [k,nm] of groups){c.append(orEl("h4","orh",nm));const g=orEl("div","orgrid");
-    for(const it of OR_SHOP.filter(x=>x.k===k)){const own=it.k!=="s"&&orOwn(it.id),use=own&&orInUse(it),arm=orArm===it.id;
+    const its=OR_SHOP.filter(x=>(x.z?"z":x.k)===k&&(!x.until||todayKey()<=x.until||orOwn(x.id)));if(!its.length){c.lastChild.remove();continue;}
+    for(const it of its){const own=it.k!=="s"&&orOwn(it.id),use=own&&orInUse(it),arm=orArm===it.id;
       const full=it.k==="s"&&orShieldN()>=orShieldMax(),poor=!own&&bal<it.p;
       const b=orEl("button","oritem"+(own?" own":"")+(use?" eq":"")+(arm?" arm":"")+(poor||full?" poor":""));b.type="button";b.dataset.or=it.id;
       const pv=orEl("span","orpv");if(it.k==="f"){pv.classList.add("fr");pv.style.setProperty("--bxf1",it.c[0]);pv.style.setProperty("--bxf2",it.c[1]);try{pv.innerHTML=avMine(40);}catch(e){pv.textContent="◎";}}
-      else if(it.k==="b"){pv.classList.add("bg");pv.style.backgroundImage=it.bg;}else pv.textContent=it.k==="t"?"«»":"🛡️";
+      else if(it.k==="b"){pv.classList.add("bg");pv.style.backgroundImage=it.bg;}else if(!(typeof ljPv==="function"&&ljPv(it,pv)))pv.textContent=it.k==="t"?"«»":"🛡️";
       const lab=it.k==="s"?(full?"Máximo ("+orShieldN()+")":arm?"Confirmar · "+it.p+" 🪙":it.p+" 🪙 · você tem "+orShieldN()):own?(use?"Em uso":"Usar"):arm?"Confirmar · "+it.p+" 🪙":it.p+" 🪙";
-      b.append(pv,orEl("b","orn",it.k==="t"?"« "+it.n+" »":it.n),orEl("span","orp",lab));
+      b.append(pv,orEl("b","orn",it.k==="t"?"« "+it.n+" »":it.n),orEl("span","orp",lab));if(it.until&&!own){const [,um,ud]=it.until.split("-");b.append(orEl("span","orz","⏳ só até "+ud+"/"+um));}
       b.setAttribute("aria-label",(it.k==="t"?"Título ":"")+it.n+". "+lab+(poor&&!arm?". Falta "+(it.p-bal)+" de Ouro":""));
       if(full)b.disabled=true;
       b.addEventListener("click",()=>{if(own){orUse(it);orShop();return;}if(poor){toast("Faltam "+(it.p-bal)+" de Ouro para "+it.n+".");return;}orBuy(it);});g.append(b);}
@@ -8954,7 +9041,7 @@ const OR_BK="ascensao-prog-preouro";
 function orMerged(){const m=orX().mig;return !!(m&&typeof m==="object"&&!m.off);}
 function orMerge(){if(!orReady())return;const x=orX();if(x.mig)return;let c=0;try{c=Math.max(0,coinsEarned()-rpgState().spent);}catch(e){return;}
   try{localStorage.setItem(OR_BK,JSON.stringify(prog));if(!localStorage.getItem(OR_BK))return;}catch(e){return;}
-  x.mig={d:todayKey(),c};if(c>0){prog.ouro=orBal()+c;x.h.unshift({d:todayKey(),v:c,w:"Moedas do Baú viraram Ouro"});x.h=x.h.slice(0,30);}save();orChest();orPill();orPanelSync();
+  x.mig={d:todayKey(),c};if(c>0){prog.ouro=orBal()+c;x.h.unshift({d:todayKey(),v:c,w:"Moedas do Baú viraram Ouro"});x.h=x.h.slice(0,30);}save();orPill();orPanelSync();orChest();
   // como a tela de Novidades (tools/versao.js): não abre em navegador automatizado, para não travar os testes da qa/
   // perfil novo (criado hoje ou ontem) nunca viu moedas: migra calado (QA 60 s, 28/11: "Suas 1 moedas…" no 1º minuto)
   let novo=false;try{const sd=cfg&&cfg.startDate;novo=!sd||(new Date(todayKey()+"T12:00")-new Date(sd+"T12:00"))/864e5<=1;}catch(e){}
@@ -8966,7 +9053,7 @@ function orChest(){if(!orMerged())return;const r=rpgState();const k=$("coins"),c
   k.textContent="🪙 "+bal+" de Ouro";const tip=k.closest("section")&&k.closest("section").querySelector("p.sm.muted");
   if(tip)tip.textContent="Seu Ouro também compra recompensas que você mesmo escolhe. Recompensa planejada não é culpa, é combustível.";
   const ci=$("chestC");if(ci){ci.placeholder="Ouro";ci.setAttribute("aria-label","Preço em Ouro");}
-  cl.textContent="";r.rew.forEach((w,i)=>{const row=orEl("div","chest");row.append(orEl("span",null,w.t),orEl("b","mono",w.c+" 🪙"));
+  cl.textContent="";(r.rew||[]).forEach((w,i)=>{const row=orEl("div","chest");row.append(orEl("span",null,w.t),orEl("b","mono",w.c+" 🪙"));
     const bt=orBtn(bal>=w.c?"go":"ghost","Resgatar",()=>{if(!orSpend("rew:"+todayKey()+":"+i,w.c,w.t)){toast("Faltam "+(w.c-orBal())+" de Ouro. Bora numa tarefa.");return;}
       try{render();}catch(e){}sysPop("RECOMPENSA","Aproveite: "+w.t,"Você ganhou isso. Curta sem culpa e volte com energia.");});
     const del=orBtn("link","✕",()=>{rpgState().rew.splice(i,1);save();try{render();}catch(e){}});del.setAttribute("aria-label","Remover recompensa");row.append(bt,del);cl.append(row);});}
@@ -8978,6 +9065,51 @@ function orUndoUI(){const w=$("wipe");if(!w)return;let b=$("orUnmerge");const m=
 if(typeof renderRPG==="function"){const _rr=renderRPG;renderRPG=function(){_rr.apply(this,arguments);try{orChest();}catch(e){}};}
 {const _r=render;render=function(){_r.apply(this,arguments);try{orUndoUI();}catch(e){}clearTimeout(orMerge._t);orMerge._t=setTimeout(()=>{try{orMerge();}catch(e){}},600);};}
 setTimeout(()=>{try{orMerge();orChest();orUndoUI();}catch(e){}},50);
+
+// ---------- Loja do Ouro 2.0: itens únicos (pedido do JV, 05/12) ----------
+// Novos tipos na mesma loja (tools/ouro.js): a = aura animada do avatar, x = efeito ao concluir tarefa, m = tema de cor do app,
+// e itens de TEMPORADA (z:1) que só podem ser comprados até a data "until" (quem comprou fica com o item para sempre).
+// Mesmas regras do Ouro: só Ouro do jogo, preço fixo e anunciado, nada aleatório, nada em dinheiro, nada se compra com dinheiro.
+// Só ADICIONA prog.loja = {a:"", x:"", m:""} (o que está em uso). A posse continua em prog.ouroX.buy, como os itens antigos.
+const LJ_ITEMS=[
+ {id:"o_z_coroa",k:"f",z:1,until:"2026-12-31",n:"Coroa do Solstício",p:180,r:3,c:["#ffffff","#7cf4ff"]},
+ {id:"o_z_t2026",k:"t",z:1,until:"2026-12-31",n:"Lenda de 2026",p:120,r:3},
+ {id:"o_a_pulso",k:"a",n:"Pulso Arcano",p:200,c:"#7cf4ff",fx:"pulse"},
+ {id:"o_a_chama",k:"a",n:"Chama Viva",p:300,c:"#ff7a1f",fx:"spin"},
+ {id:"o_a_aurora",k:"a",n:"Aurora Real",p:450,c:"#f2c14e",fx:"aurora"},
+ {id:"o_x_raio",k:"x",n:"Rajada de Raios",p:90,e:"⚡"},
+ {id:"o_x_petala",k:"x",n:"Chuva de Pétalas",p:120,e:"🌸"},
+ {id:"o_x_brasa",k:"x",n:"Brasas do Dragão",p:160,e:"🔥"},
+ {id:"o_x_estrela",k:"x",n:"Poeira Estelar",p:220,e:"✨"},
+ {id:"o_m_ouro",k:"m",n:"Tema Ouro Real",p:150,g:"#ffc857",a:"#f2a93b"},
+ {id:"o_m_jade",k:"m",n:"Tema Jade",p:150,g:"#5ef2b0",a:"#22c58b"},
+ {id:"o_m_ametista",k:"m",n:"Tema Ametista",p:200,g:"#d7a6ff",a:"#a76bff"},
+ {id:"o_m_rubi",k:"m",n:"Tema Rubi",p:250,g:"#ff8fa3",a:"#ff4d6d"}];
+for(const it of LJ_ITEMS)if(!OR_SHOP.some(x=>x.id===it.id))OR_SHOP.push(it);
+const LJ_K={a:1,x:1,m:1};
+function ljSt(){let l=prog.loja;if(!l||typeof l!=="object"||Array.isArray(l))l=prog.loja={};for(const k in LJ_K)if(typeof l[k]!=="string")l[k]="";return l;}
+function ljItem(id){return LJ_ITEMS.find(x=>x.id===id);}
+function ljOn(it){return !it.until||todayKey()<=it.until;}
+function ljInUse(it){return ljSt()[it.k]===it.id;}
+function ljUse(it){const l=ljSt();l[it.k]=l[it.k]===it.id?"":it.id;save();ljApply();
+  if(it.k==="x"&&l.x)ljBurst(it.e,innerWidth/2,innerHeight/2);toast(l[it.k]?(it.k==="a"?"Aura":it.k==="x"?"Efeito":"Tema")+" em uso: "+it.n:"Removido: "+it.n);}
+// prévia do item na loja
+function ljPv(it,pv){if(it.k==="a"){pv.classList.add("ljau","lj-"+it.fx);pv.style.setProperty("--lja",it.c);try{pv.innerHTML=avMine(40);}catch(e){pv.textContent="◎";}return true;}
+  if(it.k==="x"){pv.textContent=it.e;pv.classList.add("ljfx");return true;}
+  if(it.k==="m"){pv.classList.add("ljtm");pv.style.background="conic-gradient("+it.g+","+it.a+","+it.g+")";return true;}return false;}
+// aplica o que está em uso: aura (body[data-lja]), tema (variáveis de cor na raiz)
+function ljApply(){const l=ljSt(),own=id=>{try{return orOwn(id);}catch(e){return false;}};
+  const a=ljItem(l.a);if(a&&own(a.id)){document.body.dataset.lja=a.fx;document.body.style.setProperty("--lja",a.c);}else delete document.body.dataset.lja;
+  const m=ljItem(l.m),R=document.documentElement.style;if(m&&own(m.id)){R.setProperty("--glow",m.g);R.setProperty("--accent",m.a);document.body.dataset.ljm=m.id;}
+  else if(document.body.dataset.ljm){R.removeProperty("--glow");R.removeProperty("--accent");delete document.body.dataset.ljm;}}
+// efeito de conclusão: rajada curta de emojis onde a pessoa tocou (sem movimento com reduce-motion)
+function ljBurst(e,x,y){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;}catch(er){}
+  for(let k=0;k<10;k++){const s=document.createElement("span");s.className="ljb";s.textContent=e;s.setAttribute("aria-hidden","true");
+    const ang=Math.PI*2*k/10+(k%3)*.13,d=55+(k*37%45);s.style.left=x+"px";s.style.top=y+"px";
+    s.style.setProperty("--dx",Math.round(Math.cos(ang)*d)+"px");s.style.setProperty("--dy",Math.round(Math.sin(ang)*d-30)+"px");document.body.append(s);setTimeout(()=>s.remove(),900);}}
+{const _fx=fx;fx=function(xp){_fx.apply(this,arguments);try{if(!xp)return;const l=ljSt(),it=ljItem(l.x);if(!it||!orOwn(it.id))return;const pt=lastPt||{x:innerWidth/2,y:innerHeight/2};ljBurst(it.e,pt.x,pt.y);}catch(e){}};}
+{const _r=render;render=function(){_r.apply(this,arguments);try{ljApply();}catch(e){}};}
+setTimeout(()=>{try{ljApply();}catch(e){}},0);
 
 // ---------- Trava de idade 18+ (tools/idade.js): Primeira Renda (versão 18+), Missões do Mestre e Arsenal do Herói ----------
 // Regras (viabilidade 7206553830, liberadas em 7216423824): (1) sem idade = menor onde AGE_UNK_MINOR (no /comecar/);
@@ -9102,7 +9234,12 @@ setTimeout(()=>{try{rdRender();}catch(e){}},60);
 // "compra": true = não dá Ouro (#196). "indicacao": true = link de indicação do criador: o card avisa a comissão, sem letra miúda.
 // Dados conferidos em 27/11/2026: /mnt/project-files/ascensao/receita/plataformas-que-pagam-27nov.md (valores mudam: vale o app de cada plataforma).
 const TP_META=50,TP_SHOW=3;
-const TP_TIER={c:["Comum",20],r:["Rara",30],l:["Lendária",50]};
+// Escada v2.0 (EVA 02/12 + pedido do JV 05/12): Comum → Rara → Épica → Lendária. 2 feitas de uma raridade abrem a próxima.
+// Dentro de uma raridade aberta, todas ficam à vista (fim do "3 de 22 reveladas"). Raridade fechada mostra só "???".
+// Recompensa fixa, anunciada antes: Ouro pela raridade (1 vez por task) e título ao abrir cada raridade. Nada aleatório.
+const TP_TIER={c:["Comum",20],r:["Rara",35],e:["Épica",60],l:["Lendária",100]};
+const TP_ORD=["c","r","e","l"],TP_UP=2,TP_PL_N={c:"Comuns",r:"Raras",e:"Épicas",l:"Lendárias"},TP_ICO={c:"⚪",r:"🔵",e:"🟣",l:"🟡"};
+const TP_RANK={r:["tp_t_r","Explorador"],e:["tp_t_e","Veterano"],l:["tp_t_l","Lenda"]};
 const TP_NOTE="Quem paga é sempre o comprador ou a plataforma, direto para você. O app não guarda seu link, quem você indicou nem dinheiro nenhum. Valores mudam: vale o que está no app de cada plataforma. Meta não é promessa de ganho.";
 const TP_WREF="Proibido criar conta no lugar de outra pessoa, usar dados de outra pessoa ou mandar o link em massa ou em grupo: a plataforma cancela o prêmio e a conta. Indique só quem realmente vai usar.";
 const TP_WJOB="Ninguém sério cobra para você começar. Se pedirem taxa, depósito ou \"kit\", é golpe: saia.";
@@ -9219,6 +9356,23 @@ const TP_L=[
   s:["Criar o anúncio grátis com 1 matéria que você domina (escola, idioma, música, programa).",
      "Pôr preço, foto e um texto curto de como é a sua aula.",
      "Responder os alunos rápido, dar a 1ª aula e receber."]}];
+// raridade, tempo e título curto (verbo + alvo) de cada task. Ordem = do mais rápido/certo ao mais difícil.
+const TP_RE=[
+ ["desapega","c","15 min","📦 Venda 1 coisa parada (Desapega)"],["pinion","c","15 min","🛒 Faça 1 missão no mercado (PiniOn)"],
+ ["yougov","c","10 min","🗳️ Responda 1 pesquisa (YouGov)"],["clickworker","c","20 min","🖱️ Faça microtarefas (Clickworker)"],
+ ["banco","c","5 min","🏦 Indique o seu banco (PicPay ou C6)"],["inter","c","5 min","🟠 Indique o Inter"],
+ ["cashback","c","10 min","🛍️ Ative o cashback (Cuponomia ou Méliuz)"],
+ ["prolific","r","30 min","🔬 Faça 1 pesquisa acadêmica (Prolific)"],["userlytics","r","30 min","🧪 Teste 1 site ou app (Userlytics)"],
+ ["appen","r","40 min","🌐 Entre num projeto de dados (CrowdGen)"],["mpago","r","10 min","💳 Indique a maquininha (Mercado Pago)"],
+ ["meliuz","r","5 min","🎟️ Indique o cashback (Méliuz)"],["sofisa","r","5 min","📈 Indique quem investe (Sofisa)"],
+ ["motorista","r","5 min","🚗 Indique motorista (Uber ou 99)"],
+ ["outlier","e","1 a 3 dias","🤖 Treine IA em português (Outlier)"],["dataann","e","1 a 3 dias","🧠 Passe no teste de IA (DataAnnotation)"],
+ ["afiliado","e","1 a 3 dias","🛍️ Seja afiliado (Shopee, Amazon ou Mercado Livre)"],["pet","e","até 7 dias","🐶 Passeie com pets (DogHero)"],
+ ["stock","e","1 semana","📸 Venda fotos e vídeos (Adobe Stock ou Shutterstock)"],
+ ["freelas","l","varia","💼 Feche 1 freela (99Freelas)"],["aula","l","varia","📚 Dê 1 aula particular (Superprof)"],
+ ["fiverr","l","varia","🌎 Venda 1 serviço para o mundo (Fiverr ou Workana)"]];
+{const by={};for(const T of TP_L)by[T.id]=T;const out=[];for(const [id,tier,m,t] of TP_RE){const T=by[id];if(!T)continue;T.tier=tier;T.m=m;T.t=t;out.push(T);delete by[id];}
+ for(const id in by)out.push(by[id]);TP_L.length=0;TP_L.push(...out);}
 // ---- missões de parceiros (JSON) ----
 const TP_PK=(location.pathname.indexOf("/comecar/")>=0?"asc-u":"ascensao")+"-lend-cfg";
 let TP_PL=null,tpPTry=0;
@@ -9229,7 +9383,7 @@ function tpPClean(j){const L=j&&Array.isArray(j.missoes)?j.missoes:[];const out=
       pay=String(m.ganho||"").trim().slice(0,200),st=(Array.isArray(m.passos)?m.passos:[]).map(x=>String(x||"").trim().slice(0,160)).filter(Boolean).slice(0,6),link=tpHttps(m.link),reg=tpHttps(m.regras);
     if(!(id&&par&&tit&&pay&&st.length&&link))continue;
     const links=[[par,link]];if(reg)links.push(["Regras",reg]);
-    out.push({id:"p_"+id,pid:id,p:true,par,tier:"l",t:"🏷️ "+tit,pay,when:"⏳ Prazo e valor: pelas regras do parceiro.",warn:TP_WREF,links,s:st,
+    out.push({id:"p_"+id,pid:id,p:true,par,tier:"c",t:"🏷️ "+tit,pay,when:"⏳ Prazo e valor: pelas regras da plataforma.",warn:TP_WREF,links,s:st,
       buy:m.compra===true,teste:m.teste===true,ind:m.indicacao===true});}
   return out;}
 function tpPUrl(){return (location.pathname.indexOf("/comecar/")>=0?"../":"")+"missoes-lendarias.json";}
@@ -9258,7 +9412,20 @@ function tpZap(){try{if(typeof zapToday!=="function")return null;const w=z=>z.s|
 let tpWasOpen,tpZapBack=null;function tpUnlockCheck(){const o=tpOpenTab();if(tpWasOpen===false&&o){const back=tpZapBack&&typeof zapDone==="function"&&zapDone(tpZapBack);tpZapBack=null;
   setTimeout(()=>{if(back){const s=$("zapSheet");if(!s||s.hidden){const n=tpNext();tpGo(n&&n.T.id);toast("⚜️ Tasks Lendárias abertas. Comece por esta.");return;}}toast("⚜️ Tasks Lendárias abertas. Veja o que paga na aba Lendárias.");},900);}tpWasOpen=o;}
 function tpWal(){return !!prog.tpwal;}
-function tpVis(){return Math.min(TP_L.length,TP_SHOW+tpDone());}
+// escada: raridade aberta = a anterior tem 2 feitas (compra não conta). Migração: quem já concluiu task desta raridade
+// ou de uma acima (pela ordem antiga) mantém a raridade aberta. Nada é perdido.
+function tpTierDone(t){const r=tpSt();return TP_L.filter(T=>T.tier===t&&!T.buy&&r[T.id].f).length;}
+function tpTierOpen(t){const i=TP_ORD.indexOf(t);if(i<=0)return true;const pv=TP_ORD[i-1];if(tpTierOpen(pv)&&tpTierDone(pv)>=TP_UP)return true;
+  const r=tpSt();return TP_L.some(T=>TP_ORD.indexOf(T.tier)>=i&&r[T.id].f);}
+function tpOpenTiers(){return TP_ORD.filter(tpTierOpen);}
+function tpShown(T){if(tpTierOpen(T.tier))return true;const x=tpSt()[T.id];return !!(x.f||Object.keys(x.s).length);}
+function tpVisL(){return TP_L.filter(tpShown);}
+function tpVis(){return tpVisL().length;}
+// próximo andar: a 1ª raridade fechada e quanto falta
+function tpNextTier(){for(let i=1;i<TP_ORD.length;i++){const t=TP_ORD[i];if(!tpTierOpen(t)){const pv=TP_ORD[i-1];return {t,pv,n:Math.min(TP_UP,tpTierDone(pv))};}}return null;}
+function tpRankGive(t){const R=TP_RANK[t];if(!R)return "";try{if(typeof BX_TT!=="undefined"&&!BX_TT.some(x=>x[0]===R[0]))BX_TT.push([R[0],R[1],TP_ORD.indexOf(t)]);if(typeof bxGiveTitle==="function")bxGiveTitle(R[0],R[1],"lendárias");}catch(e){}return R[1];}
+// títulos da escada já ganhos entram na coleção com a raridade certa
+setTimeout(()=>{try{if(typeof BX_TT==="undefined")return;const own=bxSt().titles.map(x=>x.id);for(const t in TP_RANK){const R=TP_RANK[t];if(own.includes(R[0])&&!BX_TT.some(x=>x[0]===R[0]))BX_TT.push([R[0],R[1],TP_ORD.indexOf(t)]);}}catch(e){}},0);
 // Carteira real: só no aparelho, fora do prog
 const TP_WK=(location.pathname.indexOf("/comecar/")>=0?"asc-u":"ascensao")+"-real";
 function tpW(){try{const a=JSON.parse(localStorage.getItem(TP_WK)||"[]");return Array.isArray(a)?a.filter(x=>x&&isFinite(+x.v)&&+x.v>0):[];}catch(e){return [];}}
@@ -9271,13 +9438,15 @@ let tpOpen=null,tpF="all";
 function tpStep(T,i){const r=tpSt(),s=r[T.id].s;
   if(s[i])delete s[i];else s[i]=todayKey();
   const all=T.s.every((x,k)=>s[k]);let g=0;
-  if(all&&!r[T.id].f){const before=tpVis();r[T.id].f=todayKey();const tier=TP_TIER[T.tier];
+  if(all&&!r[T.id].f){const before=tpOpenTiers();r[T.id].f=todayKey();const tier=TP_TIER[T.tier];
     if(!T.buy)try{if(typeof orGive==="function")g=orGive("tp:"+T.id,tier[1],"Task "+tier[0]);}catch(e){}
     const first=!prog.tpwal;if(first)prog.tpwal=todayKey();
     try{haptic([10,30,10]);}catch(e){}save();
-    const nx=!T.p&&tpVis()>before?TP_L[tpVis()-1]:null;
-    const msg=(first?"A Carteira foi desbloqueada: anote ali o que você receber. ":"")+(nx?"Uma nova task se revelou: "+TP_TIER[nx.tier][0]+". ":"")+"O dinheiro, quando vier, vem direto de quem paga."+(g?" +"+g+" 🪙 de Ouro.":"");
-    try{sysPop(first?"CARTEIRA DESBLOQUEADA":"TASK "+tier[0].toUpperCase()+" CONCLUÍDA",tpName(T),msg,null,"Fechar");}catch(e){toast("✓ Task concluída"+(g?" · +"+g+" 🪙":""));}}
+    const up=tpOpenTiers().find(t=>!before.includes(t)),nt=up?null:tpNextTier();let rk="";if(up){rk=tpRankGive(up);try{haptic([20,60,20,60,40]);}catch(e){}}
+    const msg=(g?"+"+g+" 🪙 de Ouro. ":"")+(first?"A Carteira abriu: anote ali o que você receber. ":"")
+      +(up?"Novas tasks à vista: "+TP_L.filter(x=>x.tier===up).length+" "+TP_PL_N[up]+"."+(rk?" Título ganho: « "+rk+" ».":"")+" ":nt&&!T.buy?"Faltam "+(TP_UP-nt.n)+" "+(TP_UP-nt.n===1?TP_TIER[nt.pv][0]:TP_PL_N[nt.pv])+" para abrir as "+TP_PL_N[nt.t].toUpperCase()+". ":"")
+      +"O dinheiro, quando vier, vem direto de quem paga.";
+    try{if(up)document.body.dataset.tpup=up;sysPop(up?"RARIDADE "+TP_TIER[up][0].toUpperCase()+" DESBLOQUEADA":first?"CARTEIRA DESBLOQUEADA":"TASK "+tier[0].toUpperCase()+" CONCLUÍDA",up?TP_ICO[up]+" "+TP_PL_N[up]+" abertas":tpName(T),msg,()=>{delete document.body.dataset.tpup;},"Fechar");}catch(e){toast("✓ Task concluída"+(g?" · +"+g+" 🪙":""));}}
   else{if(!all&&r[T.id].f)delete r[T.id].f;save();}
   tpOpen=T.id;tpRender();try{tpLine();}catch(e){}}
 // "Quanto ganhei" dentro de cada card: alimenta a Carteira real (só no aparelho)
@@ -9286,13 +9455,13 @@ function tpGot(T){const f=tpEl("form","tpwf tpgot");const inp=tpEl("input");inp.
   f.addEventListener("submit",ev=>{ev.preventDefault();if(tpAdd(T.id,inp.value)){tpOpen=T.id;const w=$("tpPanel")&&$("tpPanel").querySelector(".tpwallet");if(w){tpCoins(w);}setTimeout(()=>{tpRender();try{tpLine();}catch(e){}},w?400:0);}});return f;}
 function tpCard(T){const r=tpSt(),s=r[T.id].s,n=tpN(T),done=n===T.s.length,tier=TP_TIER[T.tier];
   const c=tpEl("details","tpm t-"+T.tier+(done?" ok":""));c.dataset.tp=T.id;c.open=tpOpen===T.id;c.addEventListener("toggle",()=>{if(c.open)tpOpen=T.id;else if(tpOpen===T.id)tpOpen=null;});
-  const sm=tpEl("summary","tpt");const nm=tpEl("span","tpnm");nm.append(tpEl("span","tptier",tier[0]),tpEl("span",null,(done?"✓ ":"")+T.t));if(T.p){const bd=tpEl("span","tpbadges");bd.append(tpEl("span","tpad","Publicidade · parceiro"));if(T.teste)bd.append(tpEl("span","tptest","TESTE · só você vê"));nm.append(bd);}sm.append(nm,tpEl("span","sm mono",n+"/"+T.s.length));c.append(sm);
+  const sm=tpEl("summary","tpt");const nm=tpEl("span","tpnm");nm.append(tpEl("span","tptier",tier[0]+(T.m?" · ⏱ "+T.m:"")),tpEl("span",null,(done?"✓ ":"")+T.t));if(T.p){const bd=tpEl("span","tpbadges");bd.append(tpEl("span","tpad","Publicidade"));if(T.teste)bd.append(tpEl("span","tptest","TESTE · só você vê"));nm.append(bd);}sm.append(nm,tpEl("span","sm mono",n+"/"+T.s.length));c.append(sm);
   c.append(tpEl("p","tpwhen",T.when),tpEl("p","tpsub","💰 "+T.pay));
   if(T.ja)c.append(tpEl("p","sm tpja","🔁 "+T.ja));
   if(T.ind)c.append(tpEl("p","sm tpind","Transparência: este é o link de indicação do criador do app. Se você se cadastrar por ele, o criador ganha uma comissão da "+T.par+". Para você não muda nada."));
   const ol=tpEl("ol","tpsteps");T.s.forEach((x,i)=>{const li=tpEl("li");const b=tpEl("button",(s[i]?"ghost":"go")+" tpbtn",(s[i]?"✓ ":"")+x);b.type="button";b.dataset.i=i;
     b.setAttribute("aria-pressed",s[i]?"true":"false");b.addEventListener("click",()=>tpStep(T,i));li.append(b);ol.append(li);});c.append(ol);
-  const lk=tpEl("div","tplinks");lk.append(tpEl("span","sm muted",T.p?"Link do parceiro:":"Páginas oficiais:"));T.links.forEach(([nm2,u],k)=>{const a=tpEl("a","tplink",nm2+" ↗");a.href=u;a.target="_blank";a.rel=(T.p&&k===0?"sponsored ":"")+"noopener noreferrer";lk.append(a);});c.append(lk);
+  const lk=tpEl("div","tplinks");lk.append(tpEl("span","sm muted",T.p?"Link de afiliado:":"Páginas oficiais:"));T.links.forEach(([nm2,u],k)=>{const a=tpEl("a","tplink",nm2+" ↗");a.href=u;a.target="_blank";a.rel=(T.p&&k===0?"sponsored ":"")+"noopener noreferrer";lk.append(a);});c.append(lk);
   c.append(tpEl("p","sm tpwarn","⚠️ "+T.warn));
   if(tpWal())c.append(tpGot(T));
   c.append(tpEl("p","sm muted",T.buy?"Esta task não dá Ouro: o app nunca premia compra. O ganho é só o cashback da plataforma.":done?"✓ Concluída. +"+tier[1]+" 🪙 já entrou (uma vez só).":"Ao marcar os "+T.s.length+" passos: +"+tier[1]+" 🪙 de Ouro (uma vez só)."));
@@ -9322,7 +9491,7 @@ function tpWallet(){const a=tpW(),rec=a.filter(x=>x.st!=="p"),pen=a.filter(x=>x.
       r.append(b,x);sh.append(r);d.append(sh);}}
   // registrar ganho em 2 toques
   const rg=tpEl("details","tpwreg");rg.append(tpEl("summary",null,"＋ Registrar ganho"));
-  const f=tpEl("form","tpwf");const sel=tpEl("select");sel.setAttribute("aria-label","De onde veio");for(const T of TP_L.slice(0,tpVis()).concat(tpP()))sel.append(new Option(tpName(T),T.id));sel.append(new Option("Outro","outro"));
+  const f=tpEl("form","tpwf");const sel=tpEl("select");sel.setAttribute("aria-label","De onde veio");for(const T of tpVisL().concat(tpP()))sel.append(new Option(tpName(T),T.id));sel.append(new Option("Outro","outro"));
   const stt=tpEl("select","tpwst");stt.setAttribute("aria-label","Situação");stt.append(new Option("Recebido","r"),new Option("Pendente","p"));
   const inp=tpEl("input");inp.type="text";inp.inputMode="decimal";inp.maxLength=12;inp.autocomplete="off";inp.placeholder="Valor em R$";inp.setAttribute("aria-label","Valor em reais");
   const add=tpEl("button","go tpwadd","Anotar");add.type="submit";f.append(sel,stt,inp,add);
@@ -9359,24 +9528,48 @@ function tpRender(keepW){try{tpTab();}catch(e){}let p=$("tpPanel");if(!tpOn()){i
     const z=tpZap();if(z){const q=tpEl("button","go tpzap","⚡ Abrir agora: "+z.t.replace(/\s+agora$/i,""));q.type="button";q.addEventListener("click",()=>{tpZapBack=z.id;goTab("hoje");zapOpen(z);});v.append(q);}
     const go=tpEl("button",z?"ghost":"go","Ir para as missões de hoje");go.type="button";go.addEventListener("click",()=>goTab("hoje"));v.append(go);p.append(v);return;}
   p.classList.remove("tplock");
-  const dn=tpDone(),vis=tpVis();
-  hd.append(tpEl("h2",null,"⚜️ Tasks Lendárias"),tpEl("span","sm mono",dn+" concluídas · "+vis+"/"+TP_L.length+" reveladas"));
+  const dn=tpDone(),open=tpOpenTiers(),top=open[open.length-1],r=tpSt();
+  hd.append(tpEl("h2",null,"⚜️ Tasks Lendárias"),tpEl("span","sm mono",dn+(dn===1?" feita":" feitas")+" · andar "+TP_TIER[top][0]));
+  // escada: 4 degraus sempre à vista (o que já abriu e o que falta)
+  const st=tpEl("ol","tpstair");st.setAttribute("aria-label","Escada de raridades");
+  for(const t of TP_ORD){const on=open.includes(t),li=tpEl("li","t-"+t+(on?" on":"")+(t===top?" cur":""));li.append(tpEl("span","tpsi",on?TP_ICO[t]:"🔒"),tpEl("span","tpsn",TP_TIER[t][0]),tpEl("span","tpsg","+"+TP_TIER[t][1]+" 🪙"));
+    li.setAttribute("aria-label",TP_TIER[t][0]+(on?", aberta":", trancada")+", "+TP_TIER[t][1]+" de Ouro por task");st.append(li);}
+  p.append(st);
+  // próximo andar: quanto falta para a próxima raridade
+  const nt=tpNextTier();if(nt){const up=tpEl("div","tpup t-"+nt.t),f=TP_UP-nt.n;
+    up.append(tpEl("div","tpupt","Faltam "+f+" "+(f===1?TP_TIER[nt.pv][0]:TP_PL_N[nt.pv])+" para abrir as "+TP_PL_N[nt.t].toUpperCase()+" "+TP_ICO[nt.t]),
+      tpEl("div","sm muted","Prêmio fixo ao abrir: título « "+TP_RANK[nt.t][1]+" » e tasks que pagam mais (+"+TP_TIER[nt.t][1]+" 🪙 cada)."));
+    const bar=tpEl("div","tpbar");bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","Próxima raridade");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(TP_UP));bar.setAttribute("aria-valuenow",String(nt.n));
+    const fi=tpEl("i");fi.style.width=Math.round(nt.n/TP_UP*100)+"%";bar.append(fi);up.append(bar);p.append(up);}
+  else p.append(tpEl("div","tpup t-l","🟡 Todas as raridades abertas. Título « Lenda »."));
+  // próximo passo com 1 toque (menos atrito para a 1ª conclusão)
+  const nx=tpNext();if(nx){const T=nx.T,h=tpEl("div","tphero t-"+T.tier);h.id="tpHero";
+    h.append(tpEl("div","tphk",dn?"▶ PRÓXIMO PASSO":"▶ COMECE AQUI"),tpEl("div","tphn",tpName(T)),
+      tpEl("div","sm tphr",TP_TIER[T.tier][0]+" · ⏱ "+(T.m||"varia")+" · "+(T.buy?"sem Ouro (compra)":"+"+TP_TIER[T.tier][1]+" 🪙")+(!tpWal()&&!T.buy?" · abre a Carteira":"")));
+    const sb=tpEl("button","go tphgo","Passo "+(nx.i+1)+" de "+T.s.length+": "+T.s[nx.i]);sb.type="button";sb.addEventListener("click",()=>{tpStep(T,nx.i);setTimeout(()=>{const v=[...document.querySelectorAll(".sysmodal")].some(m=>!m.hidden&&m.getClientRects().length);const b=$("tpHero")&&$("tpHero").querySelector(".tphgo");if(b&&!v)try{b.focus({preventScroll:true});}catch(e){}},30);});
+    const more=tpEl("button","ghost tphmore","Ver como fazer, links e avisos");more.type="button";more.addEventListener("click",()=>tpGo(T.id));
+    h.append(sb,more);p.append(h);}
   if(tpWal()){const w=tpWallet();const wr=w.querySelector(".tpwreg");if(wr)wr.open=!!wo;p.append(w);}
   if(tpWal()){const td=tpToday(),pc=Math.min(100,Math.round(td/TP_META*100));const mt=tpEl("div","tpmeta");
     mt.append(tpEl("div","tpmt","🎯 Meta de hoje: seus primeiros "+tpBRL(TP_META).replace(",00","")),tpEl("div","sm mono tpmv",td>=TP_META?"✓ Meta batida: "+tpBRL(td)+" anotados hoje":"Anotado hoje: "+tpBRL(td)+" de "+tpBRL(TP_META)));
     const bar=tpEl("div","tpbar");bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","Meta de hoje");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax","100");bar.setAttribute("aria-valuenow",String(pc));const fill=tpEl("i");fill.style.width=pc+"%";bar.append(fill);mt.append(bar);
     p.append(mt);}
-  else p.append(tpEl("div","tpmeta tpwlock","🔒 Conclua 1 Task Lendária para abrir a Carteira e a meta do dia."));
-  p.append(tpEl("div","sm muted tpintro","Quem paga é o comprador ou a plataforma, direto para você. Comece pelo Desapega: é o único que cai hoje."));
-  const PP=tpP();if(PP.length){const pb=tpEl("div","tppar");pb.id="tpParc";pb.append(tpEl("div","tpparh","🏷️ Missões de parceiros"));for(const T of PP)pb.append(tpCard(T));p.append(pb);}
-  const fl=tpEl("div","tpfil");fl.setAttribute("role","group");fl.setAttribute("aria-label","Filtrar por raridade");
-  for(const [k,lb] of [["all","Todas"],["l","Lendária"],["r","Rara"],["c","Comum"]]){const b=tpEl("button","tpchip"+(k!=="all"?" t-"+k:"")+(tpF===k?" on":""),lb);b.type="button";b.setAttribute("aria-pressed",tpF===k?"true":"false");b.addEventListener("click",()=>{tpF=k;tpRender();});fl.append(b);}
-  p.append(fl);
-  const sg=tpEl("div","tpseals");TP_L.forEach((T,k)=>{if(tpF!=="all"&&T.tier!==tpF)return;if(k<vis)p.append(tpCard(T));else sg.append(tpSealed(T,k-vis));});
-  if(sg.children.length){p.append(tpEl("div","sm muted tpslh","🔒 "+sg.children.length+" seladas · cada task concluída revela a próxima"));p.append(sg);}
+  p.append(tpEl("div","sm muted tpintro","Tarefas reais, fora do app. Quem paga é a plataforma ou o comprador, direto para você. O app guia, mede e dá Ouro."));
+  // uma seção por raridade: aberta = cards; fechada = selos "???" e o que falta
+  for(const t of TP_ORD){const L=TP_L.filter(T=>T.tier===t);if(!L.length)continue;const on=open.includes(t),sec=tpEl("div","tpsec t-"+t+(on?"":" shut"));sec.dataset.tier=t;
+    const fe=L.filter(T=>r[T.id].f).length;sec.append(tpEl("h3","tpsech",TP_ICO[t]+" "+TP_PL_N[t].toUpperCase()+" · "+fe+"/"+L.length+(on?" feitas":"")));
+    const sg=tpEl("div","tpseals");let k=0;for(const T of L){if(tpShown(T))sec.append(tpCard(T));else sg.append(tpSealed(T,k++));}
+    if(sg.children.length){const i=TP_ORD.indexOf(t),pv=TP_ORD[i-1],f=Math.max(0,TP_UP-tpTierDone(pv));
+      sec.append(tpEl("div","sm muted tpslh","🔒 Abre com "+TP_UP+" "+TP_PL_N[pv]+(tpTierOpen(pv)?" (faltam "+f+")":" · depois das "+TP_PL_N[pv])),sg);}
+    p.append(sec);}
+  const PP=tpP();if(PP.length){const pb=tpEl("div","tppar");pb.id="tpParc";pb.append(tpEl("div","tpparh","🏷️ Publicidade"));for(const T of PP)pb.append(tpCard(T));p.append(pb);}
   p.append(tpEl("p","sm tpnote",TP_NOTE));}
 // Hoje: uma linha só (integra as Lendárias com o dia). Trancada: pista misteriosa. Aberta: o próximo passo que paga.
-function tpNext(){const r=tpSt(),v=tpVis();for(const T of TP_L.slice(0,v)){const i=T.s.findIndex((x,k)=>!r[T.id].s[k]);if(i>=0)return {T,i};}return null;}
+// próximo passo: a 1ª task à vista ainda aberta, começando pela que já tem passo marcado; compra (sem Ouro) fica por último
+function tpNext(){const r=tpSt(),L=tpVisL().filter(T=>!r[T.id].f),f=T=>{const i=T.s.findIndex((x,k)=>!r[T.id].s[k]);return i>=0?{T,i}:null;};
+  // depois da 1ª raridade: primeiro a que faz subir de andar (a que conta para abrir a próxima)
+  const nt=tpNextTier(),up=nt?nt.pv:"l",pend=L.filter(T=>!T.buy&&Object.keys(r[T.id].s).length);
+  for(const T of pend.concat(L.filter(T=>!T.buy&&T.tier===up),L.filter(T=>!T.buy),L.filter(T=>T.buy))){const x=f(T);if(x)return x;}return null;}
 function tpGo(id){goTab("lenda");if(id){tpOpen=id;tpF="all";}tpRender();const p=$("tpPanel");if(!p)return;
   setTimeout(()=>{const c=id&&p.querySelector('.tpm[data-tp="'+id+'"]');if(c){c.open=true;c.scrollIntoView({block:"start"});const b=c.querySelector(".tpbtn.go");if(b)try{b.focus({preventScroll:true});}catch(e){}}},60);}
 function tpLine(){let l=$("tpLine");if(!tpOn()){if(l)l.hidden=true;return;}
@@ -9525,6 +9718,144 @@ function pvMount(){const p=$("tpPanel");
 // redesenha só a seção (rápido); no painel 14-17 refaz o painel
 function pvRefresh(){try{if(typeof tpOn==="function"&&tpOn()){const o=$("pvSec");if(o){const s=pvSection();o.replaceWith(s);const c=pvOpenId&&s.querySelector('[data-pv="'+pvOpenId+'"]');if(c)try{(c.querySelector(".pvgo,.pvbtn.go,.pvundo")||c).focus({preventScroll:true});}catch(e){}return;}}pvMount();}catch(e){}}
 {const _tr=tpRender;tpRender=function(){_tr.apply(this,arguments);try{pvRetry();}catch(e){}try{pvMount();}catch(e){}};}
+
+// ---------- Conquistas em faixas + Álbum de figurinhas por marcos (pedido do JV, 05/12) ----------
+// Conquistas: as 10 antigas (ACH, base.html) + 40 novas em faixas (Sequência, Constância, Missões, Foco, Torre, Masmorra,
+// Forja, Leitura, Guilda, Segredos, Baú, Lendárias), cada uma com barra de progresso e "perto de conquistar" no topo.
+// Recompensa fixa e anunciada: XP pela conquista (mesmo caminho do ACH: "ach:<id>", não conta sequência nem masmorra).
+// Álbum: cada conquista é uma figurinha. Página = faixa. Vazia = silhueta com o que falta. Raridade 1-4 (3 e 4 brilham).
+// Página completa = +50 de Ouro uma vez (orGive "alb:<faixa>", respeita o teto do dia). Nada aleatório, nada comprável, nada em dinheiro.
+// Tudo lido do que já existe no aparelho; só ADICIONA prog.ach[id] (como o ACH) e chaves no ouroX.got. As figurinhas coladas à mão
+// (prog.mural.stk) continuam na página "Diário".
+const CQ_F=[["jorn","Jornada","🧭"],["seq","Sequência","🔥"],["dias","Constância","📅"],["quest","Missões","🎯"],["foco","Foco","⏱️"],["torre","Torre do Véu","⚔️"],
+ ["dun","Masmorra e chefes","🏰"],["forja","Forja","🏋️"],["ler","Leitura","📖"],["guilda","Guilda","🤝"],["seg","Segredos","🗝️"],["bau","Baú","🎁"],["lend","Lendárias","⚜️"]];
+const CQ_PAGE=50;
+function cqE(){try{return entries();}catch(e){return [];}}
+const cqQ=e=>String(e&&e.q||"");
+// contadores (cada um protegido: módulo ausente = 0)
+const CQ_N={
+ seq:()=>{let n=0;try{n=streakDays();}catch(e){}try{for(const k in ((prog.shield||{}).ms||{}))n=Math.max(n,+k||0);}catch(e){}return n;},
+ dias:()=>{try{return activeDays();}catch(e){return 0;}},
+ quest:()=>cqE().filter(e=>!/^(ach|checkin|tip|dun|adm|foco|forja|ler|boss|bt|tw|mq):/.test(cqQ(e))).length,
+ foco:()=>cqE().filter(e=>cqQ(e).startsWith("foco:")).length,
+ torre:()=>{try{return (prog.arena&&prog.arena.best)|0;}catch(e){return 0;}},
+ dun:()=>cqE().filter(e=>cqQ(e).startsWith("dun:")).length,
+ boss:()=>cqE().filter(e=>/^(boss:|ach:tb:)/.test(cqQ(e))).length,
+ forja:()=>cqE().filter(e=>/^forja:\d{4}-\d{2}-\d{2}$/.test(cqQ(e))).length,
+ pag:()=>{try{let n=0;const d=(prog.read&&prog.read.d)||{};for(const k in d)n+=+d[k]||0;return n;}catch(e){return 0;}},
+ livro:()=>{try{return ((prog.read&&prog.read.books)||[]).length;}catch(e){return 0;}},
+ amigo:()=>{try{return ((prog.friends&&prog.friends.l)||[]).length;}catch(e){return 0;}},
+ seg:()=>{try{return Object.keys(prog.sec||{}).length;}catch(e){return 0;}},
+ bau:()=>{try{return Object.keys((prog.chest&&prog.chest.got)||{}).length;}catch(e){return 0;}},
+ lend:()=>{try{return typeof tpDone==="function"?tpDone():0;}catch(e){return 0;}}};
+// quem vê cada faixa: Guilda só 14+ (amigos), Lendárias só 18+ (mesma trava da aba)
+const CQ_GATE={guilda:()=>{try{return typeof muKid!=="function"||!muKid();}catch(e){return true;}},lend:()=>{try{return typeof tpOn==="function"&&tpOn();}catch(e){return false;}}};
+// [id, faixa, nome, descrição, contador, alvo, XP, figurinha, raridade 1-4]
+const CQ=[
+ ["cq_s3","seq","Chama acesa","3 dias seguidos","seq",3,15,"🔥",1],["cq_s7","seq","Semana em chamas","7 dias seguidos","seq",7,40,"☄️",2],
+ ["cq_s14","seq","Inquebrável","14 dias seguidos","seq",14,70,"🛡️",2],["cq_s30","seq","Mês de ferro","30 dias seguidos","seq",30,120,"⛓️",3],["cq_s100","seq","Centenário","100 dias seguidos","seq",100,300,"👑",4],
+ ["cq_d50","dias","Veterano do Sistema","50 dias ativos","dias",50,150,"🎖️",3],["cq_d100","dias","Cem dias","100 dias ativos","dias",100,250,"💯",4],
+ ["cq_q10","quest","Dez missões","10 tarefas concluídas","quest",10,15,"🎯",1],["cq_q50","quest","Cinquenta","50 tarefas concluídas","quest",50,40,"🏹",2],
+ ["cq_q150","quest","Máquina de missões","150 tarefas concluídas","quest",150,90,"⚙️",3],["cq_q500","quest","Lenda das missões","500 tarefas concluídas","quest",500,250,"🌟",4],
+ ["cq_f25","foco","Monge digital","25 blocos de foco","foco",25,60,"🧘",2],["cq_f100","foco","Mente de aço","100 blocos de foco","foco",100,150,"🧠",3],
+ ["cq_t5","torre","Primeiros degraus","Andar 5 da Torre","torre",5,15,"🪜",1],["cq_t10","torre","Guardião caído","Andar 10 da Torre","torre",10,40,"🗡️",2],
+ ["cq_t25","torre","Acima das nuvens","Andar 25 da Torre","torre",25,80,"☁️",3],["cq_t50","torre","Meio do Véu","Andar 50 da Torre","torre",50,150,"🌀",3],["cq_t100","torre","Topo da Torre","Andar 100 da Torre","torre",100,300,"🏯",4],
+ ["cq_m1","dun","Masmorra vencida","1 baú da masmorra aberto","dun",1,20,"🏰",1],["cq_m4","dun","Senhor das masmorras","4 masmorras vencidas","dun",4,60,"🐲",2],["cq_m12","dun","Conquistador","12 masmorras vencidas","dun",12,150,"👹",3],
+ ["cq_b3","dun","Caçador de elite","3 chefes derrotados","boss",3,50,"⚔️",2],
+ ["cq_fj1","forja","Primeira forja","1 treino da Forja","forja",1,10,"🔨",1],["cq_fj10","forja","Aço temperado","10 treinos da Forja","forja",10,50,"🏋️",2],["cq_fj30","forja","Corpo forjado","30 treinos da Forja","forja",30,120,"💪",3],
+ ["cq_p50","ler","Leitor","50 páginas lidas","pag",50,15,"📖",1],["cq_p300","ler","Devorador de páginas","300 páginas lidas","pag",300,60,"📚",2],
+ ["cq_l1","ler","Fim do livro","1 livro terminado","livro",1,30,"📕",2],["cq_l5","ler","Biblioteca viva","5 livros terminados","livro",5,120,"🏛️",3],
+ ["cq_a1","guilda","Primeiro aliado","1 amigo no app","amigo",1,15,"🤝",1],["cq_a3","guilda","Esquadrão","3 amigos no app","amigo",3,40,"👥",2],["cq_a5","guilda","Guilda formada","5 amigos no app","amigo",5,80,"🏰",3],
+ ["cq_x1","seg","Curioso","1 segredo achado","seg",1,15,"🔍",2],["cq_x3","seg","Caçador de segredos","3 segredos achados","seg",3,50,"🗝️",3],["cq_x7","seg","Guardião do Véu","7 segredos achados","seg",7,120,"👁️",4],
+ ["cq_c7","bau","Colecionador","7 baús do dia abertos","bau",7,20,"🎁",1],["cq_c30","bau","Tesouro farto","30 baús do dia abertos","bau",30,80,"💎",3],
+ ["cq_lt1","lend","Primeiro passo real","1 Task Lendária concluída","lend",1,20,"⚜️",2],["cq_lt3","lend","Explorador da renda","3 Tasks Lendárias concluídas","lend",3,50,"🧭",3],["cq_lt7","lend","Lenda da renda","7 Tasks Lendárias concluídas","lend",7,120,"🏆",4]];
+// as 10 antigas ganham faixa, figurinha e raridade (texto e XP não mudam)
+const CQ_OLD={a_first:["jorn","👣",1],a_3d:["dias","🌤️",1],a_7d:["dias","🗓️",2],a_21d:["dias","🌳",3],a_focus5:["foco","⏳",1],a_boss:["dun","🐉",2],
+ a_pix:["jorn","💰",2],a_review:["jorn","👁️‍🗨️",1],a_faith:["jorn","🙏",2],a_once:["jorn","✅",3]};
+const CQ_OLDN={a_3d:["dias",3],a_7d:["dias",7],a_21d:["dias",21],a_focus5:["foco",5]};
+function cqOk(f){const g=CQ_GATE[f];return !g||g();}
+function cqCnt(k){try{return +CQ_N[k]()||0;}catch(e){return 0;}}
+// desbloqueio: fora do ACH, em lote e depois do render (o ACH libera 1 por render e re-renderiza a cada uma, o que
+// atropelava as janelas do Sistema quando várias conquistas antigas abrem de uma vez). Mesmo formato: prog.ach[id] + entrada "ach:<id>".
+let cqBusy=false;
+function cqCheck(){if(cqBusy||!cfg||cfg.blank)return;prog.ach=prog.ach||{};const got=[];
+  for(const [id,f,n,d,k,t,xp] of CQ){if(prog.ach[id]||!cqOk(f)||cqCnt(k)<t)continue;got.push([id,n,xp]);}
+  if(!got.length&&prog.cqT0)return;cqBusy=true;try{const tk=todayKey();let sum=0;
+    // 1ª vez neste save: o que já estava cumprido entra como "antes" (figurinha colada, sem XP retroativo), como os marcos
+    // da sequência (prog.shield.ms). O log antigo fica intacto. Daqui pra frente cada conquista nova paga o XP dela.
+    // XP sem atributo: conta no nível geral, mas não sobe Foco sozinho (senão "Habilidade desbloqueada" pipoca no meio de outra janela).
+    const first=!prog.cqT0;if(first)prog.cqT0=tk;
+    for(const [id,n,xp] of got){if(first){prog.ach[id]="antes";continue;}prog.ach[id]=tk;sum+=xp;prog.log[tk]=(prog.log[tk]||[]).concat([{q:"ach:"+id,kind:"full",xp,bonus:0,t:new Date().toISOString()}]);}
+    // silencioso: nada de aviso por cima das janelas do Sistema nem render extra. O XP aparece no próximo render e a
+    // figurinha nova ganha o selo "NOVA" no álbum até a pessoa ver a página (prog.cqSeen).
+    save();if(!first){try{cqAchUI();muAlbumUI();}catch(e){}if(sum&&typeof toast==="function")toast("🏆 "+(got.length>1?got.length+" conquistas novas":"Conquista: "+got[0][1])+" · +"+sum+" XP");}}finally{cqBusy=false;}}
+function cqNew(id){const s=prog.cqSeen||{};return !!(prog.ach&&prog.ach[id]&&prog.ach[id]!=="antes"&&!s[id]&&CQ.some(c=>c[0]===id));}
+// lista unificada para a tela: {id, f, n, d, xp, e, r, cur, tgt, on}
+function cqAll(){prog.ach=prog.ach||{};const L=[];let base=[];try{base=(typeof achList==="function"?achList():ACH)||[];}catch(e){base=[];}
+  for(const a of base){const [id,n,d,xp]=a;
+    const o=CQ_OLD[id]||["jorn","🏅",1],on=!!prog.ach[id],pn=CQ_OLDN[id];
+    L.push({id,f:o[0],n,d,xp,e:o[1],r:o[2],cur:on?1:pn?cqCnt(pn[0]):0,tgt:pn?pn[1]:1,on});}
+  for(const [id,f,n,d,k,t,xp,e,r] of CQ)if(cqOk(f))L.push({id,f,n,d,xp,e,r,cur:cqCnt(k),tgt:t,on:!!prog.ach[id]});
+  for(const c of L){if(c.on)c.cur=Math.max(c.cur,c.tgt);c.cur=Math.min(c.cur,c.tgt);}
+  return L;}
+function cqEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function cqBar(cur,tgt,lbl){const b=cqEl("div","cqbar");b.setAttribute("role","progressbar");b.setAttribute("aria-label",lbl);b.setAttribute("aria-valuemin","0");b.setAttribute("aria-valuemax",String(tgt));b.setAttribute("aria-valuenow",String(cur));
+  const i=cqEl("i");i.style.width=Math.round(100*cur/Math.max(1,tgt))+"%";b.append(i);return b;}
+const CQ_RN=["","Comum","Rara","Épica","Lendária"];
+// ---- painel Conquistas: roda o renderAch da base (no /comecar/ ele também chama renderRPG, applyCopy, check-in…) e depois
+// troca só a lista e o contador (mesmo #achList/#achCount e classe .badge) ----
+const cqRA0=renderAch;renderAch=function(){cqRA0.apply(this,arguments);cqAchUI();};
+function cqAchUI(){const box=$("achList");if(!box)return;box.textContent="";const L=cqAll(),got=L.filter(c=>c.on).length;
+  $("achCount").textContent=got+" / "+L.length;
+  // perto de conquistar: as 3 mais próximas (meta de curto prazo, recompensa à vista)
+  const near=L.filter(c=>!c.on).sort((a,b)=>b.cur/b.tgt-a.cur/a.tgt||a.tgt-b.tgt).slice(0,3);
+  if(near.length){const nb=cqEl("div","cqnear");nb.append(cqEl("div","cqnh","🎯 Perto de conquistar"));
+    for(const c of near){const r=cqEl("div","cqnr r"+c.r);const t=cqEl("div","cqnt");t.append(cqEl("span","cqne",c.e),cqEl("b",null,c.n),cqEl("span","sm mono cqnx",c.cur+"/"+c.tgt));
+      r.append(t,cqEl("div","sm muted",c.d+" · +"+c.xp+" XP · figurinha "+CQ_RN[c.r]),cqBar(c.cur,c.tgt,c.n));nb.append(r);}box.append(nb);}
+  for(const [f,fn,fi] of CQ_F){const G=L.filter(c=>c.f===f);if(!G.length)continue;const gg=G.filter(c=>c.on).length;
+    const d=cqEl("details","cqfx"+(gg===G.length?" full":""));d.dataset.f=f;const sm=cqEl("summary");sm.append(cqEl("span",null,fi+" "+fn),cqEl("span","sm mono",gg+"/"+G.length));d.append(sm);
+    const g=cqEl("div","ach cqgrid");for(const c of G){const b=cqEl("div","badge r"+c.r+(c.on?" on":""));const h=cqEl("b");h.textContent=(c.on?c.e+" ":"🔒 ")+c.n+(c.on&&cqNew(c.id)?" · NOVA":"");
+      b.append(h,document.createTextNode(c.d+" · +"+c.xp+" XP"));if(!c.on&&c.tgt>1)b.append(cqBar(c.cur,c.tgt,c.n),cqEl("span","sm mono cqbn",c.cur+"/"+c.tgt));g.append(b);}
+    d.append(g);box.append(d);}}
+// ---- Álbum: páginas por faixa + Diário (figurinhas coladas à mão) ----
+let cqPg="",cqScr=0;
+function cqPageGive(f,n){try{if(typeof orGive==="function")return orGive("alb:"+f,CQ_PAGE,"Página do álbum: "+n);}catch(e){}return 0;}
+function cqAlbumScan(L){for(const [f,fn] of CQ_F){const G=L.filter(c=>c.f===f);if(G.length&&G.every(c=>c.on))cqPageGive(f,fn);}}
+muAlbumUI=function(){let p=$("muAlbum");const anchor=$("bxCol")||$("avPanel")||document.querySelector('.wrap>section[data-tab="prog"]');if(!anchor)return;
+  if(!p){p=cqEl("section","panel mualb");p.id="muAlbum";p.dataset.tab="prog";anchor.after(p);}
+  if(!cfg||cfg.blank){p.hidden=true;return;}p.hidden=false;
+  const L=cqAll(),got=L.filter(c=>c.on).length;let paid={};try{paid=orX().got;}catch(e){}
+  const was=p.classList.contains("closed");
+  (typeof bxHead==="function"?bxHead:(p,t,m)=>{p.textContent="";const hd=cqEl("div","qhead");hd.append(cqEl("h2",null,t),cqEl("span","sm mono",m));p.append(hd);})(p,"⭐ Álbum de figurinhas",got+"/"+L.length+((()=>{const n=L.filter(c=>c.on&&cqNew(c.id)).length;return n?" · "+n+" nova"+(n>1?"s":""):"";})()));
+  p.append(cqEl("div","sm muted cqai","Cada conquista cola uma figurinha. Complete uma página e ganhe +"+CQ_PAGE+" 🪙 de Ouro (uma vez por página)."));
+  const pages=CQ_F.filter(([f])=>L.some(c=>c.f===f));const s=typeof muSt==="function"?muSt():{stk:{}};const dd=Object.keys(s.stk||{}).sort().reverse().filter(d=>(s.stk[d]||[]).length);
+  if(!cqPg||(cqPg!=="diario"&&!pages.some(x=>x[0]===cqPg))){const pf=pages.find(([f])=>L.some(c=>c.f===f&&c.on&&cqNew(c.id)))||pages.find(([f])=>{const G=L.filter(c=>c.f===f);return G.some(c=>c.on)&&!G.every(c=>c.on);})||pages.find(([f])=>!L.filter(c=>c.f===f).every(c=>c.on))||pages[0];cqPg=pf?pf[0]:"diario";}
+  const nav=cqEl("div","cqpgs");nav.setAttribute("role","group");nav.setAttribute("aria-label","Páginas do álbum");
+  const chip=(id,lb,full)=>{const nw=id!=="diario"&&L.some(c=>c.f===id&&c.on&&cqNew(c.id));const b=cqEl("button","cqpg"+(cqPg===id?" on":"")+(full?" full":"")+(nw?" nw":""),lb+(nw?" •":""));b.type="button";b.setAttribute("aria-pressed",cqPg===id?"true":"false");b.addEventListener("click",()=>{cqPg=id;cqScr=1;muAlbumUI();const n=$("muAlbum")&&$("muAlbum").querySelector(".cqpg.on");if(n)try{n.focus({preventScroll:true});}catch(e){}});return b;};
+  for(const [f,fn,fi] of pages){const G=L.filter(c=>c.f===f),g=G.filter(c=>c.on).length;nav.append(chip(f,fi+" "+fn+" "+g+"/"+G.length,g===G.length));}
+  nav.append(chip("diario","📔 Diário",false));p.append(nav);if(cqScr){cqScr=0;setTimeout(()=>{const o=nav.querySelector(".cqpg.on");if(o&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,o.offsetLeft-nav.offsetLeft-12);},0);}
+  if(cqPg==="diario"){const box=cqEl("div","cqdiary");box.append(cqEl("h3","cqph","📔 Diário · figurinhas que você colou"));
+    if(!dd.length)box.append(cqEl("div","sm muted","Concluiu uma tarefa? Toque em « ⭐ Colar figurinha » e ela entra aqui como prova. Fica só no seu aparelho."));
+    for(const d of dd.slice(0,14)){const row=cqEl("div","muday");const [y,mo,da]=d.split("-");row.append(cqEl("span","mudd",da+"/"+mo));
+      const g=cqEl("div","mudg");for(const x of s.stk[d]){const t=cqEl("span","mut",x.e);t.title=x.q;t.setAttribute("aria-label",x.e+" "+x.q);g.append(t);}row.append(g);box.append(row);}
+    p.append(box);}
+  else{const pg=CQ_F.find(x=>x[0]===cqPg),G=L.filter(c=>c.f===cqPg),g=G.filter(c=>c.on).length,full=g===G.length;
+    const pw=cqEl("div","cqpage"+(full?" full":""));pw.append(cqEl("h3","cqph",pg[2]+" "+pg[1]+" · "+g+"/"+G.length));
+    const grid=cqEl("div","cqslots");for(const c of G){const sl=cqEl("div","cqslot r"+c.r+(c.on?" on":""));sl.setAttribute("role","img");
+      sl.setAttribute("aria-label",c.on?"Figurinha "+CQ_RN[c.r]+": "+c.n:"Vazia: "+c.n+". "+c.d+". Progresso "+c.cur+" de "+c.tgt);
+      sl.append(cqEl("span","cqse",c.e),cqEl("span","cqsn",c.on?c.n:"???"),cqEl("span","cqsr",c.on?CQ_RN[c.r]:c.tgt>1?c.cur+"/"+c.tgt:c.d));if(c.on&&cqNew(c.id)){sl.classList.add("nova");sl.append(cqEl("span","cqnew","NOVA"));}grid.append(sl);}
+    pw.append(grid);pw.append(cqEl("div","sm cqprize"+(full?" ok":""),full?(paid["alb:"+cqPg]?"✓ Página completa · +"+CQ_PAGE+" 🪙 já entrou":"✓ Página completa · o Ouro entra quando houver espaço no teto de hoje"):"Complete a página: +"+CQ_PAGE+" 🪙 de Ouro"));
+    p.append(pw);
+    // visto: só quando o álbum está aberto na tela (a figurinha "NOVA" perde o selo no próximo render)
+    if(document.body.dataset.tab==="prog"&&p.classList.contains("open")){const sn=prog.cqSeen=prog.cqSeen&&typeof prog.cqSeen==="object"?prog.cqSeen:{};let ch=0;for(const c of G)if(c.on&&!sn[c.id]&&CQ.some(x=>x[0]===c.id)){sn[c.id]=1;ch=1;}if(ch)setTimeout(()=>{try{save();}catch(e){}},0);}}
+  if(was)p.classList.add("closed");};
+// prêmio das páginas: confere a cada render (orGive ignora chave já paga)
+// depois do render, fora da pilha dele: conquistas novas em lote e prêmio das páginas completas
+let cqT=null;{const _r=render;render=function(){_r.apply(this,arguments);if(cqBusy)return;clearTimeout(cqT);cqT=setTimeout(cqTick,700);};}
+// Não solta conquista nova (com XP) durante o Modo Zen ou a subida de nível: a XP nova pode abrir "Habilidade
+// desbloqueada" por cima e esconder o que o jogador está vendo. Tenta de novo depois.
+function cqBusyUI(){if(!prog||!prog.cqT0)return false;const vis=e=>!!e&&!e.hidden&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=="hidden";return vis(document.getElementById("secZen"))||vis(document.getElementById("levelup"));}
+function cqTick(){if(cqBusyUI()){clearTimeout(cqT);cqT=setTimeout(cqTick,1500);return;}try{cqCheck();}catch(e){}try{if(typeof orReady==="function"&&orReady())cqAlbumScan(cqAll());}catch(e){}}
 
 // Lendárias: cada passo marcado, filtro ou "Caiu ✓" redesenha a aba inteira (tpRender). O controle tocado era
 // recriado, o foco caía no <body> (teclado e leitor de tela perdiam o lugar a cada passo) e, na 1ª task concluída,

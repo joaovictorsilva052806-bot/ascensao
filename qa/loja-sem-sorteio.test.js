@@ -22,9 +22,11 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   await p.locator('#ouroPill').dispatchEvent('click');await p.waitForTimeout(300);
   const shop=await p.$$eval('#orModal .oritem',bs=>bs.map(b=>({id:b.dataset.or,n:b.querySelector('.orn').textContent,p:b.querySelector('.orp').textContent})));
   const src=fs.readFileSync(__dirname+'/../tools/ouro.js','utf8');const m=/const OR_SHOP=\[([\s\S]*?)\];/.exec(src);
-  const kinds=[...(m?m[1]:'').matchAll(/k:"(\w)"/g)].map(x=>x[1]);
+  // Loja 2.0 (tools/loja.js, 05/12): auras (a), efeitos de conclusão (x), temas (m) e itens de temporada também são escolha direta
+  const src2=fs.readFileSync(__dirname+'/../tools/loja.js','utf8');const m2=/const LJ_ITEMS=\[([\s\S]*?)\];/.exec(src2);
+  const kinds=[...(m?m[1]:'').matchAll(/k:"(\w)"/g)].map(x=>x[1]).concat([...(m2?m2[1]:'').matchAll(/k:"(\w)"/g)].map(x=>x[1]));
   ok(tag+' loja tem itens',shop.length>0&&shop.length===kinds.length,shop.length+' vs '+kinds.length);
-  ok(tag+' todo item é de escolha direta (moldura, fundo, título ou escudo)',kinds.length>0&&kinds.every(k=>'fbts'.includes(k)),kinds.join(''));
+  ok(tag+' todo item é de escolha direta (moldura, fundo, título ou escudo)',kinds.length>0&&kinds.every(k=>'fbtsaxm'.includes(k)),kinds.join(''));
   ok(tag+' todo item mostra o preço fixo antes de comprar',shop.every(it=>/^\d+ 🪙/.test(it.p)),JSON.stringify(shop));
   ok(tag+' nenhum item se chama baú, caixa, sorteio ou surpresa',shop.every(it=>!/ba[uú]|caixa|sorte|surpresa|aleat|loot|pacote|mist/i.test(it.n+' '+it.id)),JSON.stringify(shop.map(s=>s.n)));
   const roll0=JSON.stringify((await LS(p,pre)).chest);
@@ -43,4 +45,5 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
 const chest=fs.readFileSync(__dirname+'/../tools/chest.js','utf8');
 ok('Baú do dia não gasta Ouro (tools/chest.js sem orSpend/prog.ouro)',!/orSpend|prog\.ouro|orBal/.test(chest));
 ok('Loja não chama o sorteio do Baú (tools/ouro.js sem bxRoll/bxRnd/bxPick/Math.random)',!/bxRoll|bxRnd|bxPick|Math\.random|getRandomValues/.test(fs.readFileSync(__dirname+'/../tools/ouro.js','utf8')));
+ok('Loja 2.0 sem nada aleatório (tools/loja.js sem Math.random)',!/bxRoll|bxRnd|bxPick|Math\.random|getRandomValues/.test(fs.readFileSync(__dirname+'/../tools/loja.js','utf8')));
 await b.close();console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(f?f+' FALHA(S)':'TODOS PASSARAM ('+R.length+')');process.exit(f?1:0);})();

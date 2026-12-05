@@ -13,7 +13,12 @@
 // "compra": true = não dá Ouro (#196). "indicacao": true = link de indicação do criador: o card avisa a comissão, sem letra miúda.
 // Dados conferidos em 27/11/2026: /mnt/project-files/ascensao/receita/plataformas-que-pagam-27nov.md (valores mudam: vale o app de cada plataforma).
 const TP_META=50,TP_SHOW=3;
-const TP_TIER={c:["Comum",20],r:["Rara",30],l:["Lendária",50]};
+// Escada v2.0 (EVA 02/12 + pedido do JV 05/12): Comum → Rara → Épica → Lendária. 2 feitas de uma raridade abrem a próxima.
+// Dentro de uma raridade aberta, todas ficam à vista (fim do "3 de 22 reveladas"). Raridade fechada mostra só "???".
+// Recompensa fixa, anunciada antes: Ouro pela raridade (1 vez por task) e título ao abrir cada raridade. Nada aleatório.
+const TP_TIER={c:["Comum",20],r:["Rara",35],e:["Épica",60],l:["Lendária",100]};
+const TP_ORD=["c","r","e","l"],TP_UP=2,TP_PL_N={c:"Comuns",r:"Raras",e:"Épicas",l:"Lendárias"},TP_ICO={c:"⚪",r:"🔵",e:"🟣",l:"🟡"};
+const TP_RANK={r:["tp_t_r","Explorador"],e:["tp_t_e","Veterano"],l:["tp_t_l","Lenda"]};
 const TP_NOTE="Quem paga é sempre o comprador ou a plataforma, direto para você. O app não guarda seu link, quem você indicou nem dinheiro nenhum. Valores mudam: vale o que está no app de cada plataforma. Meta não é promessa de ganho.";
 const TP_WREF="Proibido criar conta no lugar de outra pessoa, usar dados de outra pessoa ou mandar o link em massa ou em grupo: a plataforma cancela o prêmio e a conta. Indique só quem realmente vai usar.";
 const TP_WJOB="Ninguém sério cobra para você começar. Se pedirem taxa, depósito ou \"kit\", é golpe: saia.";
@@ -130,6 +135,23 @@ const TP_L=[
   s:["Criar o anúncio grátis com 1 matéria que você domina (escola, idioma, música, programa).",
      "Pôr preço, foto e um texto curto de como é a sua aula.",
      "Responder os alunos rápido, dar a 1ª aula e receber."]}];
+// raridade, tempo e título curto (verbo + alvo) de cada task. Ordem = do mais rápido/certo ao mais difícil.
+const TP_RE=[
+ ["desapega","c","15 min","📦 Venda 1 coisa parada (Desapega)"],["pinion","c","15 min","🛒 Faça 1 missão no mercado (PiniOn)"],
+ ["yougov","c","10 min","🗳️ Responda 1 pesquisa (YouGov)"],["clickworker","c","20 min","🖱️ Faça microtarefas (Clickworker)"],
+ ["banco","c","5 min","🏦 Indique o seu banco (PicPay ou C6)"],["inter","c","5 min","🟠 Indique o Inter"],
+ ["cashback","c","10 min","🛍️ Ative o cashback (Cuponomia ou Méliuz)"],
+ ["prolific","r","30 min","🔬 Faça 1 pesquisa acadêmica (Prolific)"],["userlytics","r","30 min","🧪 Teste 1 site ou app (Userlytics)"],
+ ["appen","r","40 min","🌐 Entre num projeto de dados (CrowdGen)"],["mpago","r","10 min","💳 Indique a maquininha (Mercado Pago)"],
+ ["meliuz","r","5 min","🎟️ Indique o cashback (Méliuz)"],["sofisa","r","5 min","📈 Indique quem investe (Sofisa)"],
+ ["motorista","r","5 min","🚗 Indique motorista (Uber ou 99)"],
+ ["outlier","e","1 a 3 dias","🤖 Treine IA em português (Outlier)"],["dataann","e","1 a 3 dias","🧠 Passe no teste de IA (DataAnnotation)"],
+ ["afiliado","e","1 a 3 dias","🛍️ Seja afiliado (Shopee, Amazon ou Mercado Livre)"],["pet","e","até 7 dias","🐶 Passeie com pets (DogHero)"],
+ ["stock","e","1 semana","📸 Venda fotos e vídeos (Adobe Stock ou Shutterstock)"],
+ ["freelas","l","varia","💼 Feche 1 freela (99Freelas)"],["aula","l","varia","📚 Dê 1 aula particular (Superprof)"],
+ ["fiverr","l","varia","🌎 Venda 1 serviço para o mundo (Fiverr ou Workana)"]];
+{const by={};for(const T of TP_L)by[T.id]=T;const out=[];for(const [id,tier,m,t] of TP_RE){const T=by[id];if(!T)continue;T.tier=tier;T.m=m;T.t=t;out.push(T);delete by[id];}
+ for(const id in by)out.push(by[id]);TP_L.length=0;TP_L.push(...out);}
 // ---- missões de parceiros (JSON) ----
 const TP_PK=(location.pathname.indexOf("/comecar/")>=0?"asc-u":"ascensao")+"-lend-cfg";
 let TP_PL=null,tpPTry=0;
@@ -140,7 +162,7 @@ function tpPClean(j){const L=j&&Array.isArray(j.missoes)?j.missoes:[];const out=
       pay=String(m.ganho||"").trim().slice(0,200),st=(Array.isArray(m.passos)?m.passos:[]).map(x=>String(x||"").trim().slice(0,160)).filter(Boolean).slice(0,6),link=tpHttps(m.link),reg=tpHttps(m.regras);
     if(!(id&&par&&tit&&pay&&st.length&&link))continue;
     const links=[[par,link]];if(reg)links.push(["Regras",reg]);
-    out.push({id:"p_"+id,pid:id,p:true,par,tier:"l",t:"🏷️ "+tit,pay,when:"⏳ Prazo e valor: pelas regras do parceiro.",warn:TP_WREF,links,s:st,
+    out.push({id:"p_"+id,pid:id,p:true,par,tier:"c",t:"🏷️ "+tit,pay,when:"⏳ Prazo e valor: pelas regras da plataforma.",warn:TP_WREF,links,s:st,
       buy:m.compra===true,teste:m.teste===true,ind:m.indicacao===true});}
   return out;}
 function tpPUrl(){return (location.pathname.indexOf("/comecar/")>=0?"../":"")+"missoes-lendarias.json";}
@@ -169,7 +191,20 @@ function tpZap(){try{if(typeof zapToday!=="function")return null;const w=z=>z.s|
 let tpWasOpen,tpZapBack=null;function tpUnlockCheck(){const o=tpOpenTab();if(tpWasOpen===false&&o){const back=tpZapBack&&typeof zapDone==="function"&&zapDone(tpZapBack);tpZapBack=null;
   setTimeout(()=>{if(back){const s=$("zapSheet");if(!s||s.hidden){const n=tpNext();tpGo(n&&n.T.id);toast("⚜️ Tasks Lendárias abertas. Comece por esta.");return;}}toast("⚜️ Tasks Lendárias abertas. Veja o que paga na aba Lendárias.");},900);}tpWasOpen=o;}
 function tpWal(){return !!prog.tpwal;}
-function tpVis(){return Math.min(TP_L.length,TP_SHOW+tpDone());}
+// escada: raridade aberta = a anterior tem 2 feitas (compra não conta). Migração: quem já concluiu task desta raridade
+// ou de uma acima (pela ordem antiga) mantém a raridade aberta. Nada é perdido.
+function tpTierDone(t){const r=tpSt();return TP_L.filter(T=>T.tier===t&&!T.buy&&r[T.id].f).length;}
+function tpTierOpen(t){const i=TP_ORD.indexOf(t);if(i<=0)return true;const pv=TP_ORD[i-1];if(tpTierOpen(pv)&&tpTierDone(pv)>=TP_UP)return true;
+  const r=tpSt();return TP_L.some(T=>TP_ORD.indexOf(T.tier)>=i&&r[T.id].f);}
+function tpOpenTiers(){return TP_ORD.filter(tpTierOpen);}
+function tpShown(T){if(tpTierOpen(T.tier))return true;const x=tpSt()[T.id];return !!(x.f||Object.keys(x.s).length);}
+function tpVisL(){return TP_L.filter(tpShown);}
+function tpVis(){return tpVisL().length;}
+// próximo andar: a 1ª raridade fechada e quanto falta
+function tpNextTier(){for(let i=1;i<TP_ORD.length;i++){const t=TP_ORD[i];if(!tpTierOpen(t)){const pv=TP_ORD[i-1];return {t,pv,n:Math.min(TP_UP,tpTierDone(pv))};}}return null;}
+function tpRankGive(t){const R=TP_RANK[t];if(!R)return "";try{if(typeof BX_TT!=="undefined"&&!BX_TT.some(x=>x[0]===R[0]))BX_TT.push([R[0],R[1],TP_ORD.indexOf(t)]);if(typeof bxGiveTitle==="function")bxGiveTitle(R[0],R[1],"lendárias");}catch(e){}return R[1];}
+// títulos da escada já ganhos entram na coleção com a raridade certa
+setTimeout(()=>{try{if(typeof BX_TT==="undefined")return;const own=bxSt().titles.map(x=>x.id);for(const t in TP_RANK){const R=TP_RANK[t];if(own.includes(R[0])&&!BX_TT.some(x=>x[0]===R[0]))BX_TT.push([R[0],R[1],TP_ORD.indexOf(t)]);}}catch(e){}},0);
 // Carteira real: só no aparelho, fora do prog
 const TP_WK=(location.pathname.indexOf("/comecar/")>=0?"asc-u":"ascensao")+"-real";
 function tpW(){try{const a=JSON.parse(localStorage.getItem(TP_WK)||"[]");return Array.isArray(a)?a.filter(x=>x&&isFinite(+x.v)&&+x.v>0):[];}catch(e){return [];}}
@@ -182,13 +217,15 @@ let tpOpen=null,tpF="all";
 function tpStep(T,i){const r=tpSt(),s=r[T.id].s;
   if(s[i])delete s[i];else s[i]=todayKey();
   const all=T.s.every((x,k)=>s[k]);let g=0;
-  if(all&&!r[T.id].f){const before=tpVis();r[T.id].f=todayKey();const tier=TP_TIER[T.tier];
+  if(all&&!r[T.id].f){const before=tpOpenTiers();r[T.id].f=todayKey();const tier=TP_TIER[T.tier];
     if(!T.buy)try{if(typeof orGive==="function")g=orGive("tp:"+T.id,tier[1],"Task "+tier[0]);}catch(e){}
     const first=!prog.tpwal;if(first)prog.tpwal=todayKey();
     try{haptic([10,30,10]);}catch(e){}save();
-    const nx=!T.p&&tpVis()>before?TP_L[tpVis()-1]:null;
-    const msg=(first?"A Carteira foi desbloqueada: anote ali o que você receber. ":"")+(nx?"Uma nova task se revelou: "+TP_TIER[nx.tier][0]+". ":"")+"O dinheiro, quando vier, vem direto de quem paga."+(g?" +"+g+" 🪙 de Ouro.":"");
-    try{sysPop(first?"CARTEIRA DESBLOQUEADA":"TASK "+tier[0].toUpperCase()+" CONCLUÍDA",tpName(T),msg,null,"Fechar");}catch(e){toast("✓ Task concluída"+(g?" · +"+g+" 🪙":""));}}
+    const up=tpOpenTiers().find(t=>!before.includes(t)),nt=up?null:tpNextTier();let rk="";if(up){rk=tpRankGive(up);try{haptic([20,60,20,60,40]);}catch(e){}}
+    const msg=(g?"+"+g+" 🪙 de Ouro. ":"")+(first?"A Carteira abriu: anote ali o que você receber. ":"")
+      +(up?"Novas tasks à vista: "+TP_L.filter(x=>x.tier===up).length+" "+TP_PL_N[up]+"."+(rk?" Título ganho: « "+rk+" ».":"")+" ":nt&&!T.buy?"Faltam "+(TP_UP-nt.n)+" "+(TP_UP-nt.n===1?TP_TIER[nt.pv][0]:TP_PL_N[nt.pv])+" para abrir as "+TP_PL_N[nt.t].toUpperCase()+". ":"")
+      +"O dinheiro, quando vier, vem direto de quem paga.";
+    try{if(up)document.body.dataset.tpup=up;sysPop(up?"RARIDADE "+TP_TIER[up][0].toUpperCase()+" DESBLOQUEADA":first?"CARTEIRA DESBLOQUEADA":"TASK "+tier[0].toUpperCase()+" CONCLUÍDA",up?TP_ICO[up]+" "+TP_PL_N[up]+" abertas":tpName(T),msg,()=>{delete document.body.dataset.tpup;},"Fechar");}catch(e){toast("✓ Task concluída"+(g?" · +"+g+" 🪙":""));}}
   else{if(!all&&r[T.id].f)delete r[T.id].f;save();}
   tpOpen=T.id;tpRender();try{tpLine();}catch(e){}}
 // "Quanto ganhei" dentro de cada card: alimenta a Carteira real (só no aparelho)
@@ -197,13 +234,13 @@ function tpGot(T){const f=tpEl("form","tpwf tpgot");const inp=tpEl("input");inp.
   f.addEventListener("submit",ev=>{ev.preventDefault();if(tpAdd(T.id,inp.value)){tpOpen=T.id;const w=$("tpPanel")&&$("tpPanel").querySelector(".tpwallet");if(w){tpCoins(w);}setTimeout(()=>{tpRender();try{tpLine();}catch(e){}},w?400:0);}});return f;}
 function tpCard(T){const r=tpSt(),s=r[T.id].s,n=tpN(T),done=n===T.s.length,tier=TP_TIER[T.tier];
   const c=tpEl("details","tpm t-"+T.tier+(done?" ok":""));c.dataset.tp=T.id;c.open=tpOpen===T.id;c.addEventListener("toggle",()=>{if(c.open)tpOpen=T.id;else if(tpOpen===T.id)tpOpen=null;});
-  const sm=tpEl("summary","tpt");const nm=tpEl("span","tpnm");nm.append(tpEl("span","tptier",tier[0]),tpEl("span",null,(done?"✓ ":"")+T.t));if(T.p){const bd=tpEl("span","tpbadges");bd.append(tpEl("span","tpad","Publicidade · parceiro"));if(T.teste)bd.append(tpEl("span","tptest","TESTE · só você vê"));nm.append(bd);}sm.append(nm,tpEl("span","sm mono",n+"/"+T.s.length));c.append(sm);
+  const sm=tpEl("summary","tpt");const nm=tpEl("span","tpnm");nm.append(tpEl("span","tptier",tier[0]+(T.m?" · ⏱ "+T.m:"")),tpEl("span",null,(done?"✓ ":"")+T.t));if(T.p){const bd=tpEl("span","tpbadges");bd.append(tpEl("span","tpad","Publicidade"));if(T.teste)bd.append(tpEl("span","tptest","TESTE · só você vê"));nm.append(bd);}sm.append(nm,tpEl("span","sm mono",n+"/"+T.s.length));c.append(sm);
   c.append(tpEl("p","tpwhen",T.when),tpEl("p","tpsub","💰 "+T.pay));
   if(T.ja)c.append(tpEl("p","sm tpja","🔁 "+T.ja));
   if(T.ind)c.append(tpEl("p","sm tpind","Transparência: este é o link de indicação do criador do app. Se você se cadastrar por ele, o criador ganha uma comissão da "+T.par+". Para você não muda nada."));
   const ol=tpEl("ol","tpsteps");T.s.forEach((x,i)=>{const li=tpEl("li");const b=tpEl("button",(s[i]?"ghost":"go")+" tpbtn",(s[i]?"✓ ":"")+x);b.type="button";b.dataset.i=i;
     b.setAttribute("aria-pressed",s[i]?"true":"false");b.addEventListener("click",()=>tpStep(T,i));li.append(b);ol.append(li);});c.append(ol);
-  const lk=tpEl("div","tplinks");lk.append(tpEl("span","sm muted",T.p?"Link do parceiro:":"Páginas oficiais:"));T.links.forEach(([nm2,u],k)=>{const a=tpEl("a","tplink",nm2+" ↗");a.href=u;a.target="_blank";a.rel=(T.p&&k===0?"sponsored ":"")+"noopener noreferrer";lk.append(a);});c.append(lk);
+  const lk=tpEl("div","tplinks");lk.append(tpEl("span","sm muted",T.p?"Link de afiliado:":"Páginas oficiais:"));T.links.forEach(([nm2,u],k)=>{const a=tpEl("a","tplink",nm2+" ↗");a.href=u;a.target="_blank";a.rel=(T.p&&k===0?"sponsored ":"")+"noopener noreferrer";lk.append(a);});c.append(lk);
   c.append(tpEl("p","sm tpwarn","⚠️ "+T.warn));
   if(tpWal())c.append(tpGot(T));
   c.append(tpEl("p","sm muted",T.buy?"Esta task não dá Ouro: o app nunca premia compra. O ganho é só o cashback da plataforma.":done?"✓ Concluída. +"+tier[1]+" 🪙 já entrou (uma vez só).":"Ao marcar os "+T.s.length+" passos: +"+tier[1]+" 🪙 de Ouro (uma vez só)."));
@@ -233,7 +270,7 @@ function tpWallet(){const a=tpW(),rec=a.filter(x=>x.st!=="p"),pen=a.filter(x=>x.
       r.append(b,x);sh.append(r);d.append(sh);}}
   // registrar ganho em 2 toques
   const rg=tpEl("details","tpwreg");rg.append(tpEl("summary",null,"＋ Registrar ganho"));
-  const f=tpEl("form","tpwf");const sel=tpEl("select");sel.setAttribute("aria-label","De onde veio");for(const T of TP_L.slice(0,tpVis()).concat(tpP()))sel.append(new Option(tpName(T),T.id));sel.append(new Option("Outro","outro"));
+  const f=tpEl("form","tpwf");const sel=tpEl("select");sel.setAttribute("aria-label","De onde veio");for(const T of tpVisL().concat(tpP()))sel.append(new Option(tpName(T),T.id));sel.append(new Option("Outro","outro"));
   const stt=tpEl("select","tpwst");stt.setAttribute("aria-label","Situação");stt.append(new Option("Recebido","r"),new Option("Pendente","p"));
   const inp=tpEl("input");inp.type="text";inp.inputMode="decimal";inp.maxLength=12;inp.autocomplete="off";inp.placeholder="Valor em R$";inp.setAttribute("aria-label","Valor em reais");
   const add=tpEl("button","go tpwadd","Anotar");add.type="submit";f.append(sel,stt,inp,add);
@@ -270,24 +307,48 @@ function tpRender(keepW){try{tpTab();}catch(e){}let p=$("tpPanel");if(!tpOn()){i
     const z=tpZap();if(z){const q=tpEl("button","go tpzap","⚡ Abrir agora: "+z.t.replace(/\s+agora$/i,""));q.type="button";q.addEventListener("click",()=>{tpZapBack=z.id;goTab("hoje");zapOpen(z);});v.append(q);}
     const go=tpEl("button",z?"ghost":"go","Ir para as missões de hoje");go.type="button";go.addEventListener("click",()=>goTab("hoje"));v.append(go);p.append(v);return;}
   p.classList.remove("tplock");
-  const dn=tpDone(),vis=tpVis();
-  hd.append(tpEl("h2",null,"⚜️ Tasks Lendárias"),tpEl("span","sm mono",dn+" concluídas · "+vis+"/"+TP_L.length+" reveladas"));
+  const dn=tpDone(),open=tpOpenTiers(),top=open[open.length-1],r=tpSt();
+  hd.append(tpEl("h2",null,"⚜️ Tasks Lendárias"),tpEl("span","sm mono",dn+(dn===1?" feita":" feitas")+" · andar "+TP_TIER[top][0]));
+  // escada: 4 degraus sempre à vista (o que já abriu e o que falta)
+  const st=tpEl("ol","tpstair");st.setAttribute("aria-label","Escada de raridades");
+  for(const t of TP_ORD){const on=open.includes(t),li=tpEl("li","t-"+t+(on?" on":"")+(t===top?" cur":""));li.append(tpEl("span","tpsi",on?TP_ICO[t]:"🔒"),tpEl("span","tpsn",TP_TIER[t][0]),tpEl("span","tpsg","+"+TP_TIER[t][1]+" 🪙"));
+    li.setAttribute("aria-label",TP_TIER[t][0]+(on?", aberta":", trancada")+", "+TP_TIER[t][1]+" de Ouro por task");st.append(li);}
+  p.append(st);
+  // próximo andar: quanto falta para a próxima raridade
+  const nt=tpNextTier();if(nt){const up=tpEl("div","tpup t-"+nt.t),f=TP_UP-nt.n;
+    up.append(tpEl("div","tpupt","Faltam "+f+" "+(f===1?TP_TIER[nt.pv][0]:TP_PL_N[nt.pv])+" para abrir as "+TP_PL_N[nt.t].toUpperCase()+" "+TP_ICO[nt.t]),
+      tpEl("div","sm muted","Prêmio fixo ao abrir: título « "+TP_RANK[nt.t][1]+" » e tasks que pagam mais (+"+TP_TIER[nt.t][1]+" 🪙 cada)."));
+    const bar=tpEl("div","tpbar");bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","Próxima raridade");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(TP_UP));bar.setAttribute("aria-valuenow",String(nt.n));
+    const fi=tpEl("i");fi.style.width=Math.round(nt.n/TP_UP*100)+"%";bar.append(fi);up.append(bar);p.append(up);}
+  else p.append(tpEl("div","tpup t-l","🟡 Todas as raridades abertas. Título « Lenda »."));
+  // próximo passo com 1 toque (menos atrito para a 1ª conclusão)
+  const nx=tpNext();if(nx){const T=nx.T,h=tpEl("div","tphero t-"+T.tier);h.id="tpHero";
+    h.append(tpEl("div","tphk",dn?"▶ PRÓXIMO PASSO":"▶ COMECE AQUI"),tpEl("div","tphn",tpName(T)),
+      tpEl("div","sm tphr",TP_TIER[T.tier][0]+" · ⏱ "+(T.m||"varia")+" · "+(T.buy?"sem Ouro (compra)":"+"+TP_TIER[T.tier][1]+" 🪙")+(!tpWal()&&!T.buy?" · abre a Carteira":"")));
+    const sb=tpEl("button","go tphgo","Passo "+(nx.i+1)+" de "+T.s.length+": "+T.s[nx.i]);sb.type="button";sb.addEventListener("click",()=>{tpStep(T,nx.i);setTimeout(()=>{const v=[...document.querySelectorAll(".sysmodal")].some(m=>!m.hidden&&m.getClientRects().length);const b=$("tpHero")&&$("tpHero").querySelector(".tphgo");if(b&&!v)try{b.focus({preventScroll:true});}catch(e){}},30);});
+    const more=tpEl("button","ghost tphmore","Ver como fazer, links e avisos");more.type="button";more.addEventListener("click",()=>tpGo(T.id));
+    h.append(sb,more);p.append(h);}
   if(tpWal()){const w=tpWallet();const wr=w.querySelector(".tpwreg");if(wr)wr.open=!!wo;p.append(w);}
   if(tpWal()){const td=tpToday(),pc=Math.min(100,Math.round(td/TP_META*100));const mt=tpEl("div","tpmeta");
     mt.append(tpEl("div","tpmt","🎯 Meta de hoje: seus primeiros "+tpBRL(TP_META).replace(",00","")),tpEl("div","sm mono tpmv",td>=TP_META?"✓ Meta batida: "+tpBRL(td)+" anotados hoje":"Anotado hoje: "+tpBRL(td)+" de "+tpBRL(TP_META)));
     const bar=tpEl("div","tpbar");bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","Meta de hoje");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax","100");bar.setAttribute("aria-valuenow",String(pc));const fill=tpEl("i");fill.style.width=pc+"%";bar.append(fill);mt.append(bar);
     p.append(mt);}
-  else p.append(tpEl("div","tpmeta tpwlock","🔒 Conclua 1 Task Lendária para abrir a Carteira e a meta do dia."));
-  p.append(tpEl("div","sm muted tpintro","Quem paga é o comprador ou a plataforma, direto para você. Comece pelo Desapega: é o único que cai hoje."));
-  const PP=tpP();if(PP.length){const pb=tpEl("div","tppar");pb.id="tpParc";pb.append(tpEl("div","tpparh","🏷️ Missões de parceiros"));for(const T of PP)pb.append(tpCard(T));p.append(pb);}
-  const fl=tpEl("div","tpfil");fl.setAttribute("role","group");fl.setAttribute("aria-label","Filtrar por raridade");
-  for(const [k,lb] of [["all","Todas"],["l","Lendária"],["r","Rara"],["c","Comum"]]){const b=tpEl("button","tpchip"+(k!=="all"?" t-"+k:"")+(tpF===k?" on":""),lb);b.type="button";b.setAttribute("aria-pressed",tpF===k?"true":"false");b.addEventListener("click",()=>{tpF=k;tpRender();});fl.append(b);}
-  p.append(fl);
-  const sg=tpEl("div","tpseals");TP_L.forEach((T,k)=>{if(tpF!=="all"&&T.tier!==tpF)return;if(k<vis)p.append(tpCard(T));else sg.append(tpSealed(T,k-vis));});
-  if(sg.children.length){p.append(tpEl("div","sm muted tpslh","🔒 "+sg.children.length+" seladas · cada task concluída revela a próxima"));p.append(sg);}
+  p.append(tpEl("div","sm muted tpintro","Tarefas reais, fora do app. Quem paga é a plataforma ou o comprador, direto para você. O app guia, mede e dá Ouro."));
+  // uma seção por raridade: aberta = cards; fechada = selos "???" e o que falta
+  for(const t of TP_ORD){const L=TP_L.filter(T=>T.tier===t);if(!L.length)continue;const on=open.includes(t),sec=tpEl("div","tpsec t-"+t+(on?"":" shut"));sec.dataset.tier=t;
+    const fe=L.filter(T=>r[T.id].f).length;sec.append(tpEl("h3","tpsech",TP_ICO[t]+" "+TP_PL_N[t].toUpperCase()+" · "+fe+"/"+L.length+(on?" feitas":"")));
+    const sg=tpEl("div","tpseals");let k=0;for(const T of L){if(tpShown(T))sec.append(tpCard(T));else sg.append(tpSealed(T,k++));}
+    if(sg.children.length){const i=TP_ORD.indexOf(t),pv=TP_ORD[i-1],f=Math.max(0,TP_UP-tpTierDone(pv));
+      sec.append(tpEl("div","sm muted tpslh","🔒 Abre com "+TP_UP+" "+TP_PL_N[pv]+(tpTierOpen(pv)?" (faltam "+f+")":" · depois das "+TP_PL_N[pv])),sg);}
+    p.append(sec);}
+  const PP=tpP();if(PP.length){const pb=tpEl("div","tppar");pb.id="tpParc";pb.append(tpEl("div","tpparh","🏷️ Publicidade"));for(const T of PP)pb.append(tpCard(T));p.append(pb);}
   p.append(tpEl("p","sm tpnote",TP_NOTE));}
 // Hoje: uma linha só (integra as Lendárias com o dia). Trancada: pista misteriosa. Aberta: o próximo passo que paga.
-function tpNext(){const r=tpSt(),v=tpVis();for(const T of TP_L.slice(0,v)){const i=T.s.findIndex((x,k)=>!r[T.id].s[k]);if(i>=0)return {T,i};}return null;}
+// próximo passo: a 1ª task à vista ainda aberta, começando pela que já tem passo marcado; compra (sem Ouro) fica por último
+function tpNext(){const r=tpSt(),L=tpVisL().filter(T=>!r[T.id].f),f=T=>{const i=T.s.findIndex((x,k)=>!r[T.id].s[k]);return i>=0?{T,i}:null;};
+  // depois da 1ª raridade: primeiro a que faz subir de andar (a que conta para abrir a próxima)
+  const nt=tpNextTier(),up=nt?nt.pv:"l",pend=L.filter(T=>!T.buy&&Object.keys(r[T.id].s).length);
+  for(const T of pend.concat(L.filter(T=>!T.buy&&T.tier===up),L.filter(T=>!T.buy),L.filter(T=>T.buy))){const x=f(T);if(x)return x;}return null;}
 function tpGo(id){goTab("lenda");if(id){tpOpen=id;tpF="all";}tpRender();const p=$("tpPanel");if(!p)return;
   setTimeout(()=>{const c=id&&p.querySelector('.tpm[data-tp="'+id+'"]');if(c){c.open=true;c.scrollIntoView({block:"start"});const b=c.querySelector(".tpbtn.go");if(b)try{b.focus({preventScroll:true});}catch(e){}}},60);}
 function tpLine(){let l=$("tpLine");if(!tpOn()){if(l)l.hidden=true;return;}

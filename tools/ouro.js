@@ -61,8 +61,8 @@ function orHook(){const x=orX();
     if(it.k==="b"&&typeof HR_BG!=="undefined"&&!HR_BG.some(b=>b[0]===it.id))HR_BG.push([it.id,it.n,1,it.bg]);}
   // títulos do desafio: raridade certa na coleção (só para quem já tem)
   if(typeof BX_TT!=="undefined"){let own=[];try{own=bxSt().titles.map(t=>t.id);}catch(e){}for(const [id,n] of [["o_t_f30","Forjado em 30"],["o_t_acima","Acima de Ontem"]])if(!BX_TT.some(t=>t[0]===id)&&(own.includes(id)||(id==="o_t_f30"&&f30St().win)||(id==="o_t_acima"&&f30St().lvb)))BX_TT.push([id,n,3]);}}
-function orInUse(it){try{if(it.k==="f")return bxSt().frame===it.id;if(it.k==="t")return bxSt().title===it.id;if(it.k==="b")return hrSt().bg===it.id;}catch(e){}return false;}
-function orUse(it){try{if(it.k==="f"){const c=bxSt();c.frame=c.frame===it.id?"":it.id;save();bxApplyFrame();bxColUI();toast(c.frame?"Moldura em uso: "+it.n:"Moldura removida.");}
+function orInUse(it){try{if(typeof LJ_K!=="undefined"&&LJ_K[it.k])return ljInUse(it);if(it.k==="f")return bxSt().frame===it.id;if(it.k==="t")return bxSt().title===it.id;if(it.k==="b")return hrSt().bg===it.id;}catch(e){}return false;}
+function orUse(it){try{if(typeof LJ_K!=="undefined"&&LJ_K[it.k]){ljUse(it);}else if(it.k==="f"){const c=bxSt();c.frame=c.frame===it.id?"":it.id;save();bxApplyFrame();bxColUI();toast(c.frame?"Moldura em uso: "+it.n:"Moldura removida.");}
   else if(it.k==="t"){const on=bxSt().title===it.id;bxEquipTitle(on?"":it.id);toast(on?"Título removido.":"Título em uso: "+it.n);}
   else if(it.k==="b"){const h=hrSt();h.bg=h.bg===it.id?"grade":it.id;save();toast(h.bg===it.id?"Fundo do cartão: "+it.n:"Fundo padrão.");}}catch(e){}try{render();}catch(e){}}
 function orShieldN(){try{return shieldSt().n;}catch(e){return 0;}}
@@ -71,7 +71,7 @@ let orArm="";
 function orBuy(it){if(orArm!==it.id){orArm=it.id;orShop();return;}orArm="";
   if(it.k==="s"){if(orShieldN()>=orShieldMax()){toast("Você já guarda o máximo de escudos.");orShop();return;}if(!orSpend(it.id,it.p,it.n)){orShop();return;}
     const s=shieldSt();s.n++;save();toast("🛡️ Escudo guardado. Agora: "+s.n+".");try{render();}catch(e){}orShop();return;}
-  if(orOwn(it.id)){orShop();return;}if(!orSpend(it.id,it.p,it.n)){toast("Falta Ouro para esse item.");orShop();return;}
+  if(orOwn(it.id)){orShop();return;}if(it.until&&todayKey()>it.until){toast("Esse item de temporada saiu da loja.");orShop();return;}if(!orSpend(it.id,it.p,it.n)){toast("Falta Ouro para esse item.");orShop();return;}
   orHook();if(it.k==="t"){try{bxGiveTitle(it.id,it.n,"loja");}catch(e){}}else if(it.k==="f"){try{const c=bxSt();if(!c.frames.includes(it.id))c.frames.push(it.id);save();}catch(e){}}
   try{haptic([15,40,15]);}catch(e){}try{if(typeof sparks==="function")sparks(true);}catch(e){}
   orUse(it);orShop();}
@@ -90,15 +90,17 @@ function orShop(){const m=$("orModal");if(!m)return;const keep=document.activeEl
   const how=orEl("details","orhow");how.append(orEl("summary",null,"Como ganhar Ouro"));const ul=orEl("ul","sm");
   for(const t of ["Dia com as tarefas principais feitas: +"+OR_G.dia,"Semana sem quebrar a sequência: +"+OR_G.sem,"Chefão derrotado: +"+OR_G.tb,"Desafio Forja 30 cumprido: +"+OR_G.f30+" e título","Subir 1 nível no Forja durante o desafio: +"+OR_G.f30lv,"Seu Ouro também paga as recompensas da vida real do Baú (Progresso)"])ul.append(orEl("li",null,t));
   how.append(ul);c.append(how);
-  const groups=[["f","Molduras"],["b","Fundos do cartão"],["t","Títulos raros"],["s","Proteção"]];
+  // Loja 2.0 (tools/loja.js): temporada no topo (some na data), auras, efeitos e temas; z = item de temporada de qualquer tipo
+  const groups=[["z","🎄 Temporada · só até 31/12"],["a","Auras do avatar"],["x","Efeito ao concluir tarefa"],["m","Temas do app"],["f","Molduras"],["b","Fundos do cartão"],["t","Títulos raros"],["s","Proteção"]];
   for(const [k,nm] of groups){c.append(orEl("h4","orh",nm));const g=orEl("div","orgrid");
-    for(const it of OR_SHOP.filter(x=>x.k===k)){const own=it.k!=="s"&&orOwn(it.id),use=own&&orInUse(it),arm=orArm===it.id;
+    const its=OR_SHOP.filter(x=>(x.z?"z":x.k)===k&&(!x.until||todayKey()<=x.until||orOwn(x.id)));if(!its.length){c.lastChild.remove();continue;}
+    for(const it of its){const own=it.k!=="s"&&orOwn(it.id),use=own&&orInUse(it),arm=orArm===it.id;
       const full=it.k==="s"&&orShieldN()>=orShieldMax(),poor=!own&&bal<it.p;
       const b=orEl("button","oritem"+(own?" own":"")+(use?" eq":"")+(arm?" arm":"")+(poor||full?" poor":""));b.type="button";b.dataset.or=it.id;
       const pv=orEl("span","orpv");if(it.k==="f"){pv.classList.add("fr");pv.style.setProperty("--bxf1",it.c[0]);pv.style.setProperty("--bxf2",it.c[1]);try{pv.innerHTML=avMine(40);}catch(e){pv.textContent="◎";}}
-      else if(it.k==="b"){pv.classList.add("bg");pv.style.backgroundImage=it.bg;}else pv.textContent=it.k==="t"?"«»":"🛡️";
+      else if(it.k==="b"){pv.classList.add("bg");pv.style.backgroundImage=it.bg;}else if(!(typeof ljPv==="function"&&ljPv(it,pv)))pv.textContent=it.k==="t"?"«»":"🛡️";
       const lab=it.k==="s"?(full?"Máximo ("+orShieldN()+")":arm?"Confirmar · "+it.p+" 🪙":it.p+" 🪙 · você tem "+orShieldN()):own?(use?"Em uso":"Usar"):arm?"Confirmar · "+it.p+" 🪙":it.p+" 🪙";
-      b.append(pv,orEl("b","orn",it.k==="t"?"« "+it.n+" »":it.n),orEl("span","orp",lab));
+      b.append(pv,orEl("b","orn",it.k==="t"?"« "+it.n+" »":it.n),orEl("span","orp",lab));if(it.until&&!own){const [,um,ud]=it.until.split("-");b.append(orEl("span","orz","⏳ só até "+ud+"/"+um));}
       b.setAttribute("aria-label",(it.k==="t"?"Título ":"")+it.n+". "+lab+(poor&&!arm?". Falta "+(it.p-bal)+" de Ouro":""));
       if(full)b.disabled=true;
       b.addEventListener("click",()=>{if(own){orUse(it);orShop();return;}if(poor){toast("Faltam "+(it.p-bal)+" de Ouro para "+it.n+".");return;}orBuy(it);});g.append(b);}
@@ -256,7 +258,7 @@ const OR_BK="asc-u-prog-preouro";
 function orMerged(){const m=orX().mig;return !!(m&&typeof m==="object"&&!m.off);}
 function orMerge(){if(!orReady())return;const x=orX();if(x.mig)return;let c=0;try{c=Math.max(0,coinsEarned()-rpgState().spent);}catch(e){return;}
   try{localStorage.setItem(OR_BK,JSON.stringify(prog));if(!localStorage.getItem(OR_BK))return;}catch(e){return;}
-  x.mig={d:todayKey(),c};if(c>0){prog.ouro=orBal()+c;x.h.unshift({d:todayKey(),v:c,w:"Moedas do Baú viraram Ouro"});x.h=x.h.slice(0,30);}save();orChest();orPill();orPanelSync();
+  x.mig={d:todayKey(),c};if(c>0){prog.ouro=orBal()+c;x.h.unshift({d:todayKey(),v:c,w:"Moedas do Baú viraram Ouro"});x.h=x.h.slice(0,30);}save();orPill();orPanelSync();orChest();
   // como a tela de Novidades (tools/versao.js): não abre em navegador automatizado, para não travar os testes da qa/
   // perfil novo (criado hoje ou ontem) nunca viu moedas: migra calado (QA 60 s, 28/11: "Suas 1 moedas…" no 1º minuto)
   let novo=false;try{const sd=cfg&&cfg.startDate;novo=!sd||(new Date(todayKey()+"T12:00")-new Date(sd+"T12:00"))/864e5<=1;}catch(e){}
@@ -268,7 +270,7 @@ function orChest(){if(!orMerged())return;const r=rpgState();const k=$("coins"),c
   k.textContent="🪙 "+bal+" de Ouro";const tip=k.closest("section")&&k.closest("section").querySelector("p.sm.muted");
   if(tip)tip.textContent="Seu Ouro também compra recompensas que você mesmo escolhe. Recompensa planejada não é culpa, é combustível.";
   const ci=$("chestC");if(ci){ci.placeholder="Ouro";ci.setAttribute("aria-label","Preço em Ouro");}
-  cl.textContent="";r.rew.forEach((w,i)=>{const row=orEl("div","chest");row.append(orEl("span",null,w.t),orEl("b","mono",w.c+" 🪙"));
+  cl.textContent="";(r.rew||[]).forEach((w,i)=>{const row=orEl("div","chest");row.append(orEl("span",null,w.t),orEl("b","mono",w.c+" 🪙"));
     const bt=orBtn(bal>=w.c?"go":"ghost","Resgatar",()=>{if(!orSpend("rew:"+todayKey()+":"+i,w.c,w.t)){toast("Faltam "+(w.c-orBal())+" de Ouro. Bora numa tarefa.");return;}
       try{render();}catch(e){}sysPop("RECOMPENSA","Aproveite: "+w.t,"Você ganhou isso. Curta sem culpa e volte com energia.");});
     const del=orBtn("link","✕",()=>{rpgState().rew.splice(i,1);save();try{render();}catch(e){}});del.setAttribute("aria-label","Remover recompensa");row.append(bt,del);cl.append(row);});}
