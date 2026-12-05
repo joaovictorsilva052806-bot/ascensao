@@ -528,6 +528,12 @@ button.big{padding:16px;font-size:1.05rem}
 .secsheet .ssxp{margin:12px 0 4px;color:var(--gold);text-align:center}
 .secsheet .ssrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .secsheet .ssrow>button{flex:1 1 140px;min-height:46px}
+.secb.on{display:flex;flex-direction:column;gap:3px}
+.secb .sectt{color:var(--gold);font-size:var(--fs-sm,13px)}
+.secb .secgo{margin-top:auto;padding-top:4px;color:var(--glow);font-size:var(--fs-cap,12px);letter-spacing:.02em}
+.secb.on{position:relative}
+.secb .secuse{position:absolute;top:-1px;right:-1px;background:var(--gold);color:#05080f;font-family:var(--f-hud,monospace);font-size:10px;letter-spacing:.1em;padding:2px 6px;border-radius:0 8px 0 8px}
+.secb.eq>b{padding-right:60px}
 /* ---- Telas enxutas: uma coisa principal por tela, o resto recolhido (tools/simple.*) ---- */
 .wrap{max-width:560px}
 .tabbar{padding-left:max(8px,calc(50% - 280px));padding-right:max(8px,calc(50% - 280px))}
@@ -4482,8 +4488,9 @@ function unlockSec(id){if(!secReady())return false;prog.sec=prog.sec||{};if(prog
   renderSec();secReveal(s);return true;}
 function secReveal(s){if(ascQuietD1()){toast("🔓 Segredo: "+s[1]+" "+s[2]+" · +"+s[6]+" XP · título « "+s[3]+" » liberado");return;}sysPop("SEGREDO DESBLOQUEADO",s[1]+" "+s[2],s[5]+" (+"+s[6]+" XP · título raro: « "+s[3]+" »)",()=>secEquip(s[0]),"Equipar título « "+s[3]+" »");}
 function renderSec(){const box=$("secList");if(!box)return;prog.sec=prog.sec||{};box.textContent="";let got=0;
-  for(const s of SEC){const on=!!prog.sec[s[0]];if(on)got++;const d=document.createElement("button");d.type="button";d.className="badge secb"+(on?" on":"")+(prog.secTitle===s[0]?" eq":"");
-    const b=document.createElement("b");b.textContent=on?s[1]+" "+s[2]:"🔒 ???";d.append(b,document.createTextNode(on?"« "+s[3]+" »"+(prog.secTitle===s[0]?" · em uso":"")+" · toque para ver como desvendou":s[4]));
+  const ord=SEC.filter(s=>prog.sec[s[0]]).concat(SEC.filter(s=>!prog.sec[s[0]]));
+  for(const s of ord){const on=!!prog.sec[s[0]];if(on)got++;const d=document.createElement("button");d.type="button";d.className="badge secb"+(on?" on":"")+(prog.secTitle===s[0]?" eq":"");
+    const b=document.createElement("b");b.textContent=on?s[1]+" "+s[2]:"🔒 ???";if(on){const tt=document.createElement("span");tt.className="sectt";tt.textContent="«\u00a0"+s[3]+"\u00a0»";const g=document.createElement("span");g.className="secgo";g.textContent="Como desvendou ›";d.append(b,tt,g);if(prog.secTitle===s[0]){const u=document.createElement("span");u.className="secuse";u.textContent="EM USO";d.append(u);}}else d.append(b,document.createTextNode(s[4]));
     if(on)d.addEventListener("click",()=>secSheet(s[0]));else d.disabled=true;box.append(d);}
   $("secCount").textContent=got+" / "+SEC.length;
   const t=$("secTitle"),eq=prog.secTitle&&prog.sec[prog.secTitle]&&secById(prog.secTitle);t.hidden=!eq;t.textContent=eq?"« "+eq[3]+" »":"";}

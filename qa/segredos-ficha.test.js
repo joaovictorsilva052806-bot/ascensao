@@ -17,8 +17,8 @@ for(const [nome,opt,pre,url] of [['iPhone SE raiz',devices['iPhone SE'],'ascensa
   if(!(await p.locator('#secPanel').count())){ok(nome+': painel Segredos existe',false);await ctx.close();continue;}
   await p.click('#tabbar [data-go="prog"]');await p.waitForTimeout(300);
   await p.evaluate(()=>{const f=document.getElementById('secPanel');if(f&&f.classList.contains('fold')&&!f.classList.contains('open')){const h=f.querySelector('.fhd');h&&h.click();}});await p.waitForTimeout(200);
-  const lock=p.locator('#secList .secb:not(.on)').first();ok(nome+': trancado segue só com a pista',await lock.isDisabled()&&/\?\?\?/.test(await lock.textContent()));
-  const cut=p.locator('#secList .secb.on',{hasText:'Cutucar'});ok(nome+': badge convida a ver',(await cut.textContent()).includes('toque para ver como desvendou'));
+  ok(nome+': desbloqueados primeiro',await p.locator('#secList .secb').first().evaluate(e=>e.classList.contains('on'))&&await p.locator('#secList .secb').nth(1).evaluate(e=>e.classList.contains('on')));const lock=p.locator('#secList .secb:not(.on)').first();ok(nome+': trancado segue só com a pista',await lock.isDisabled()&&/\?\?\?/.test(await lock.textContent()));
+  const cut=p.locator('#secList .secb.on',{hasText:'Cutucar'});ok(nome+': badge convida a ver',(await cut.textContent()).includes('Como desvendou ›'));
   await cut.scrollIntoViewIfNeeded();await cut.click();await p.waitForTimeout(400);
   const sh=p.locator('#secSheet');ok(nome+': ficha abre',await sh.isVisible());
   const t=await sh.innerText();
