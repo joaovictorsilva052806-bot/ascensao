@@ -222,6 +222,9 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('tasks.js')+R('provas.js')+'\nlet sa
 # Conquistas em faixas + Álbum por marcos (tools/conq.*, 05/12): depois de tasks.js (lê tpDone/tpOn) e de mural.js (troca muAlbumUI)
 rep('</style></head>',R('conq.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('conq.js')+'\nlet saveTimer=null, SYNC="";')
+# Retenção rodada 2 (tools/volta.*, 05/12): relâmpago de 1 min no dia 0 + "Amanhã te espera" (+20 Ouro ao voltar); só prog.volta
+rep('</style></head>',R('volta.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('volta.js')+'\nlet saveTimer=null, SYNC="";')
 # Lendárias: foco e lugar na tela preservados quando a aba se redesenha (tools/tpfoco.js): só tela
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('tpfoco.js')+'\nlet saveTimer=null, SYNC="";')
 # código curto da Guilda: "Entrar numa Guilda" com 8 letras, sem mandar o código para a planilha (tools/codigo.*)
