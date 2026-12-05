@@ -822,7 +822,15 @@ try{const u=new URLSearchParams(location.search),fm=+u.get("foco"),tb=u.get("tab
 const tickClock=()=>{const d=new Date();$("clock").textContent=d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" · "+d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","").toUpperCase();};tickClock();setInterval(tickClock,15000);
 pull();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull();});
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});
+  // versão nova publicada: o app se atualiza sozinho sem a pessoa fechar e abrir. Recarrega escondido (ao sair do app)
+  // ou logo ao abrir, se ninguém estiver digitando nem com janela aberta. Nunca no 1º acesso (sem controlador ainda).
+  try{const sw=navigator.serviceWorker;const had=!!sw.controller;let vis=Date.now(),upd=0,rl=false,wait=false;
+    const go=()=>{if(rl)return;rl=true;location.reload();};
+    const busy=()=>{const a=document.activeElement;return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))||!!document.querySelector(".sysmodal,[data-dlg]");};
+    sw.addEventListener("controllerchange",()=>{if(!had)return;if(document.hidden||(Date.now()-vis<8000&&!busy()))go();else wait=true;});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden){if(wait)go();return;}vis=Date.now();
+      if(Date.now()-upd>60000){upd=Date.now();sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});}});}catch(e){}}
 })();
 </script>
 </body></html>

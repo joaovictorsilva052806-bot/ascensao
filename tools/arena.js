@@ -22,9 +22,12 @@ function arFoe(n){const boss=n%5===0;let b=null;try{b=TB_LIST[(n-1)%TB_LIST.leng
   return {n,boss,b,name:(boss?"CHEFE · ":"")+b[0],hp:Math.round((14+4*n)*(boss?1.3:1)),ac:9+Math.floor(n/3),th:1+Math.floor(n/2.5),dmg:Math.floor(n/3)};}
 const arD=n=>1+Math.floor(Math.random()*n);
 function arRM(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}}
-// --- painel em Progresso ---
-function arUI(){let p=$("arPanel");const anchor=$("atPanel")||$("avPanel");
-  if(!p){if(!anchor)return;p=arEl("section","panel arp");p.id="arPanel";p.dataset.tab="prog";anchor.after(p);}
+// --- painel na aba Foco (até 04/12 ficava em Progresso) ---
+function arUI(){let p=$("arPanel");const anchor=$("focusPanel")||$("atPanel")||$("avPanel");
+  // 04/12 (pedido do JV: "a torre fique no foco"): a Torre mora na aba Foco, logo abaixo do relógio, sempre aberta
+  if(!p){if(!anchor)return;p=arEl("section","panel arp");p.id="arPanel";p.dataset.tab=anchor.id==="focusPanel"?"foco":"prog";anchor.after(p);}
+  // outros painéis do Foco (Estudo, Renda) nascem colados no relógio depois dela: um observador só da lista de painéis põe a Torre de volta logo abaixo dele
+  if(!arUI._mo&&p.dataset.tab==="foco"&&window.MutationObserver){const f=$("focusPanel");const fix=()=>{const q=$("arPanel");if(f&&q&&q.parentNode===f.parentNode&&q.previousElementSibling!==f)f.after(q);};arUI._mo=new MutationObserver(fix);arUI._mo.observe(f.parentNode,{childList:true});fix();}
   if(!cfg||cfg.blank){p.hidden=true;return;}p.hidden=false;p.textContent="";
   const a=arSt(),h=arHero(),f=arFolego(),foe=arFoe(a.fl);
   const hd=arEl("div","arhd");hd.append(arEl("h2",null,"⚔️ Arena do Sistema"),arEl("span","sm mono","andar "+a.fl+(a.best?" · recorde "+a.best:"")));p.append(hd);
@@ -112,6 +115,8 @@ function arEnd(win,fled){const B=arB_;if(!B||B.over)return;B.over=true;B.busy=tr
 function arBack(){const m=$("arModal");if(m)m.remove();arB_=null;try{arUI();}catch(e){}
   try{const g=$("arGo"),p=$("arPanel");if(g&&!g.disabled&&g.getClientRects().length)g.focus();else if(p){if(!p.hasAttribute("tabindex"))p.setAttribute("tabindex","-1");p.focus();}}catch(e){}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("arModal")&&arB_){if(arB_.over)arBack();}});
-{const _r=render;render=function(){_r.apply(this,arguments);try{if(document.body.dataset.tab==="prog"||!$("arPanel"))arUI();}catch(e){}};}
+{const _r=render;render=function(){_r.apply(this,arguments);try{if(!$("arPanel")||document.body.dataset.tab===$("arPanel").dataset.tab)arUI();}catch(e){}};}
+// ao abrir a aba Foco a Torre se desenha (e fica logo abaixo do relógio)
+{const _g=typeof goTab==="function"?goTab:null;if(_g)goTab=function(t){const r=_g.apply(this,arguments);try{if(t==="foco")arUI();}catch(e){}return r;};}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#tabbar [data-go="prog"]');if(b)setTimeout(()=>{try{arUI();}catch(x){}},0);},true);
 setTimeout(()=>{try{arUI();}catch(e){}},0);
