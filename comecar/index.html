@@ -4373,7 +4373,9 @@ function secSheet(id){const s=secById(id);if(!s||!(prog.sec||{})[id])return;let 
       '<div class="ssxp mono" id="ssXp"></div><div class="row ssrow"><button class="go" id="ssEq" type="button"></button><button class="ghost" id="ssClose" type="button" data-esc>Fechar</button></div></div>';
     document.body.append(m);$("ssClose").addEventListener("click",()=>{m.hidden=true;});
     m.addEventListener("click",e=>{if(e.target===m)m.hidden=true;});
-    $("ssEq").addEventListener("click",()=>{const i=m.dataset.id;m.hidden=true;secEquip(prog.secTitle===i?"":i);});}
+    $("ssEq").addEventListener("click",()=>{const i=m.dataset.id,kb=m.contains(document.activeElement);m.hidden=true;secEquip(prog.secTitle===i?"":i);
+      // teclado/leitor de tela (05/12): renderSec recria a lista; o foco volta para o mesmo segredo em vez de cair no topo da página
+      if(kb){const n=document.querySelector('#secList [data-sid="'+i+'"]');if(n)try{n.focus({preventScroll:true});}catch(e){}}});}
   m.dataset.id=id;$("ssIco").textContent=s[1];$("ssName").textContent=s[2];$("ssTitle").textContent="";{const n=document.createElement("b");n.textContent="« "+s[3]+" »";$("ssTitle").append("Título raro: ",n);}
   $("ssHow").textContent=SEC_HOW[id]||"Você achou um caminho escondido do Sistema.";$("ssWhen").textContent=secWhen(id);
   $("ssClue").textContent="“"+s[4]+"”";$("ssMsg").textContent=s[5];$("ssXp").textContent="+"+s[6]+" XP ganhos";
@@ -4386,7 +4388,7 @@ function unlockSec(id){if(!secReady())return false;prog.sec=prog.sec||{};if(prog
 function secReveal(s){if(ascQuietD1()){toast("🔓 Segredo: "+s[1]+" "+s[2]+" · +"+s[6]+" XP · título « "+s[3]+" » liberado");return;}sysPop("SEGREDO DESBLOQUEADO",s[1]+" "+s[2],s[5]+" (+"+s[6]+" XP · título raro: « "+s[3]+" »)",()=>secEquip(s[0]),"Equipar título « "+s[3]+" »");}
 function renderSec(){const box=$("secList");if(!box)return;prog.sec=prog.sec||{};box.textContent="";let got=0;
   const ord=SEC.filter(s=>prog.sec[s[0]]).concat(SEC.filter(s=>!prog.sec[s[0]]));
-  for(const s of ord){const on=!!prog.sec[s[0]];if(on)got++;const d=document.createElement("button");d.type="button";d.className="badge secb"+(on?" on":"")+(prog.secTitle===s[0]?" eq":"");
+  for(const s of ord){const on=!!prog.sec[s[0]];if(on)got++;const d=document.createElement("button");d.type="button";d.className="badge secb"+(on?" on":"")+(prog.secTitle===s[0]?" eq":"");d.dataset.sid=s[0];
     const b=document.createElement("b");b.textContent=on?s[1]+" "+s[2]:"🔒 ???";if(on){const tt=document.createElement("span");tt.className="sectt";tt.textContent="«\u00a0"+s[3]+"\u00a0»";const g=document.createElement("span");g.className="secgo";g.textContent="Como desvendou ›";d.append(b,tt,g);if(prog.secTitle===s[0]){const u=document.createElement("span");u.className="secuse";u.textContent="EM USO";d.append(u);}}else d.append(b,document.createTextNode(s[4]));
     if(on)d.addEventListener("click",()=>secSheet(s[0]));else d.disabled=true;box.append(d);}
   $("secCount").textContent=got+" / "+SEC.length;
