@@ -21,11 +21,11 @@ if(await p.locator('#q_occ button').count())await p.click('#q_occ button:nth-chi
 for(let i=0;i<6&&!(await p.locator('#q_done:visible').count());i++){const s=p.locator('button:visible',{hasText:/Pular|Continuar|Sim/});if(await s.count())await s.first().click();await p.clock.runFor(300);}
 await p.click('#q_done');await p.clock.runFor(1500);await close(p);
 // faz tudo o que está liberado às 10h30 até a barra não ter "Próxima"
-for(let k=0;k<12&&/Próxima:/.test(await bar(p));k++){await openBar(p);const g=p.locator('#smSheet .smgo').first();
+for(let k=0;k<12&&/Próxima:|1ª vitória:/.test(await bar(p));k++){await openBar(p);const g=p.locator('#smSheet .smgo').first();
   if(await g.count()){await g.click();await p.clock.runFor(500);}
   const f=p.locator('#msSheet button:visible',{hasText:/Feito|Concluir|Terminei|Fiz/}).first();if(await f.count()){await f.click({force:true});await p.clock.runFor(1200);}
   await close(p);await p.keyboard.press('Escape');await p.clock.runFor(400);await close(p);
-  if(/Próxima:/.test(await bar(p))){const id=await p.evaluate(()=>{const q=document.querySelector('.quest:not(.done) .btns .go:not(:disabled)');return q&&q.closest('.quest').dataset.q;});
+  if(/Próxima:|1ª vitória:/.test(await bar(p))){const id=await p.evaluate(()=>{const q=document.querySelector('.quest:not(.done) .btns .go:not(:disabled)');return q&&q.closest('.quest').dataset.q;});
     if(id){await p.locator(`.quest[data-q="${id}"] .btns .go`).first().dispatchEvent('click');await p.clock.runFor(1200);await close(p);}}}
 await p.clock.runFor(800);await close(p);
 const left=await p.evaluate(()=>document.querySelectorAll('.quest:not(.done)').length);
