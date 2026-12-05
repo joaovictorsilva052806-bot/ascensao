@@ -29,8 +29,16 @@ const xpOf=(st,id)=>Object.values(st.log).flat().filter(e=>e.q==='ach:key:'+id).
 let {ctx,p,errs}=await abre(b,base());
 ok('3º dia: Crônicas em Mais',await p.locator('#cnPanel').isVisible());
 ok('Crônicas pág. 1 "O Véu"',/O Véu/.test(await p.textContent('#cnPanel')));
-for(let i=0;i<4;i++){await p.locator('#cnPanel .crnav .go').click();await p.clock.runFor(100);}
-const pg5=await p.textContent('#cnPanel');ok('pág. 5 tem o acróstico de ARES sem negrito',/Comece pequeno/.test(pg5)&&/Aço não nasce aço/.test(pg5)&&!(await p.locator('#cnPanel b, #cnPanel strong').count()));
+ok('Crônicas do Véu: 8 capítulos no índice',await p.locator('#cnPanel .crdot').count()===8&&/cap\. 1 de 8/.test(await p.textContent('#cnPanel')));
+ok('O Véu tem as três leis',/três leis/.test(await p.textContent('#cnPanel')));
+{const cap=[];for(let i=0;i<8;i++){await p.locator('#cnPanel .crdot').nth(i).click();await p.clock.runFor(60);cap.push(await p.textContent('#cnPanel .crbody'));}
+ ok('Torre: Registro do Sistema com o andar',/Registro do Sistema: (seu andar mais alto|você ainda não pisou na Torre)/.test(cap[2]),cap[2].slice(-120));
+ ok('Mapa: Registro com 0 de 3 chaves',/0 de 3 chaves/.test(cap[6]),cap[6].slice(-80));
+ ok('Portão: capítulo selado antes de abrir',/Capítulo selado/.test(cap[7])&&!/caderno/.test(cap[7])&&await p.locator('#cnPanel .crdot.lk').count()===1);
+ ok('capítulos novos não entregam palavra',![0,1,2,3,6,7].some(i=>/\b(chama|saber|elo|conhecimento)\b/i.test(cap[i])),cap.map(c=>c.slice(0,30)).join('|'));
+ await p.locator('#cnPanel .crdot').first().click();await p.clock.runFor(60);}
+for(let i=0;i<5;i++){await p.locator('#cnPanel .crnav .go').click();await p.clock.runFor(100);}
+const pg5=await p.textContent('#cnPanel');ok('cap. 6 tem o acróstico de ARES sem negrito',/Comece pequeno/.test(pg5)&&/Aço não nasce aço/.test(pg5)&&!(await p.locator('#cnPanel b, #cnPanel strong').count()));
 ok('Mapa das Chaves: 3 fechaduras + Portão, 0/3',await p.locator('#kyPanel .kyslot').count()===4&&/0\/3/.test(await p.textContent('#kyPanel')));
 ok('Mapa não entrega a palavra',!/chama|saber|elo\b/i.test((await p.textContent('#kyPanel')).replace(/Chave/g,'')));
 // palavra sem ação
@@ -55,6 +63,7 @@ for(const w of ['chama','saber','elo']){r=await term(p,w);ok(w+': chave achada',
 const o0=(await prog(p)).ouro;r=await term(p,'Ana');ok('Portão abre com o 1º nome (3 chaves)',/O PORTÃO SE ABRIU/.test(r.pop)&&/Herdeiro do Arquiteto/.test(r.pop),JSON.stringify(r));
 st=await prog(p);ok('Portão: +100 XP',xpOf(st,'portao')===100);
 ok('Portão: Ouro respeita o teto do dia (só +20)',st.ouro-o0===20&&st.ouroX.got['key:portao']!==undefined,JSON.stringify({o0,o:st.ouro,got:st.ouroX.got,h:st.ouroX.h}));
+{await p.click('#tabbar [data-go="mais"]').catch(()=>{});await p.locator('#cnPanel .crdot').nth(7).dispatchEvent('click');await p.clock.runFor(60);const t=await p.textContent('#cnPanel .crbody');ok('Portão aberto: capítulo final revelado',/caderno/.test(t)&&!/Capítulo selado/.test(t),t.slice(0,120));}
 ok('Portão: moldura e título lendário',st.chest.frames.includes('k_f_portao')&&st.chest.titles.some(t=>t.id==='k_portao'));
 r=await term(p,'eu');ok('Portão já aberto',/já está aberto/.test(r.out),r.out);
 ok('Mapa 3/3 e Portão aberto',/3\/3/.test(await p.textContent('#kyPanel'))&&/Aberto em/.test(await p.textContent('#kyPanel')));
