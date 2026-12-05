@@ -514,6 +514,26 @@ button.big{padding:16px;font-size:1.05rem}
 .seczen[hidden]{display:none}
 .zentxt{font-family:var(--f-hud,inherit);color:var(--glow);font-size:2rem}
 @media (prefers-reduced-motion:reduce){.seczen .zenring i{transition:none!important;transform:none!important}}
+.secsheet{z-index:62}
+.secsheet[hidden]{display:none}
+.secsheet .card{text-align:left}
+.secsheet .ssico{font-size:2.2rem;line-height:1;text-align:center;margin:4px 0 0;filter:drop-shadow(0 0 12px rgba(242,193,78,.45))}
+.secsheet h3{text-align:center;margin:4px 0 2px;font-size:var(--fs-lg,18px)}
+.secsheet .sstitle b{white-space:nowrap;font-weight:inherit}
+.secsheet .sstitle{text-align:center;color:var(--gold);letter-spacing:.08em;font-size:var(--fs-sm,13px);margin-bottom:10px}
+.secsheet .ssdl{margin:0;display:grid;gap:4px}
+.secsheet .ssdl dt{font-size:var(--fs-cap,12px);letter-spacing:.1em;text-transform:uppercase;color:var(--glow);opacity:.85;margin-top:8px}
+.secsheet .ssdl dd{margin:0;line-height:1.4}
+.secsheet .ssclue{font-style:italic;opacity:.8}
+.secsheet .ssxp{margin:12px 0 4px;color:var(--gold);text-align:center}
+.secsheet .ssrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.secsheet .ssrow>button{flex:1 1 140px;min-height:46px}
+.secb.on{display:flex;flex-direction:column;gap:3px}
+.secb .sectt{color:var(--gold);font-size:var(--fs-sm,13px)}
+.secb .secgo{margin-top:auto;padding-top:4px;color:var(--glow);font-size:var(--fs-cap,12px);letter-spacing:.02em}
+.secb.on{position:relative}
+.secb .secuse{position:absolute;top:-1px;right:-1px;background:var(--gold);color:#05080f;font-family:var(--f-hud,monospace);font-size:10px;letter-spacing:.1em;padding:2px 6px;border-radius:0 8px 0 8px}
+.secb.eq>b{padding-right:60px}
 /* ---- Telas enxutas: uma coisa principal por tela, o resto recolhido (tools/simple.*) ---- */
 .wrap{max-width:560px}
 .tabbar{padding-left:max(8px,calc(50% - 280px));padding-right:max(8px,calc(50% - 280px))}
@@ -1904,6 +1924,15 @@ body.asc-fresh #mqPanel{display:none!important}
 .kyslot.got{border-style:solid;border-color:rgba(242,193,78,.6);background:rgba(242,193,78,.06)}
 .kyslot.kygate{grid-column:1/-1}
 .kypanel>button{min-height:44px}
+
+/* Crônicas do Véu (05/12): índice de capítulos, selo e Registro do Sistema */
+.crix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:8px 0 4px}
+.crdot{min-width:0;min-height:40px;padding:0;border-radius:10px;border:1px solid var(--line,#1e3a4a);background:transparent;color:var(--muted,#8aa);font:inherit;font-size:13px;cursor:pointer}
+.crdot.on{border-color:var(--glow,#00d4ff);color:var(--glow,#00d4ff);box-shadow:0 0 10px rgba(0,212,255,.25)}
+.crdot.lk{opacity:.7}
+.crk{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--glow,#00d4ff);opacity:.8}
+.crseal .crp{font-style:italic;opacity:.8}
+.crlive{font-size:13px;color:var(--gold,#f2c14e);border-left:2px solid var(--gold,#f2c14e);padding-left:10px;margin-top:4px}
 /* ⚔️ Torre do Véu (tools/torre.js); brilho e selo por rank ficam no visual.css (--rk, .tbrk-*) */
 .twbar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0 8px}
 .twbar i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}
@@ -2283,6 +2312,22 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 /* 33. Torre do Véu na aba Foco (aberta e alta): a entrada "holo" inclina o painel em 3D e, num painel desse tamanho, ele passava da largura da tela durante a animação (rolagem lateral). Na Torre a entrada é só subir e aparecer. */
 @keyframes arIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 :root:root #arPanel{animation-name:arIn}
+
+/* 34 · Torre (05/12): o botão Lutar do rank E saía cinza-claro e parecia desligado.
+   No rank E ele usa o ciano do Sistema; em todos os ranks ganha brilho na cor do rank e ícone de espadas.
+   Desligado (sem fôlego) fica claramente apagado, sem brilho. */
+:root:root #arPanel.tbrk-E .arGo:not(:disabled){background:linear-gradient(180deg,#5fe6ff,#00b8e6);border-color:#00d4ff;color:#03121a}
+:root:root #arPanel[class*="tbrk-"] .arGo:not(:disabled){box-shadow:0 0 0 1px color-mix(in srgb,var(--rk) 60%,transparent),0 6px 22px -6px color-mix(in srgb,var(--rk) 70%,transparent);letter-spacing:.02em}
+:root:root #arPanel.tbrk-E .arGo:not(:disabled){box-shadow:0 0 0 1px rgba(0,212,255,.55),0 6px 22px -6px rgba(0,212,255,.7)}
+:root:root #arPanel .arGo:not(:disabled)::before{content:"⚔️ ";}
+:root:root #arPanel .arGo:disabled{background:transparent;color:var(--muted,#8aa0b4);border:1px dashed var(--line,#1e3a4a);box-shadow:none;opacity:1}
+
+/* 35 · Foco (05/12): "Outro tempo" quebrava o 50 min sozinho numa linha. Agora o rótulo fica em cima
+   e os dois tempos dividem a linha por igual, como Começar/Só 10 logo acima. */
+:root:root .fzdur{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+:root:root .fzdur>span{grid-column:1/-1;margin-top:2px}
+:root:root .fzdur>button{width:100%;min-width:0;margin:0;white-space:nowrap;padding-inline:10px}
+@media (max-width:380px){:root:root :is(#focusStart,#focusShort){font-size:var(--fs-sm,13px);letter-spacing:0}}
 .bpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:6px 0}
 .bptile{border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.15);color:var(--fg)}
 .bptile b{font-size:1.25rem;color:var(--glow);font-variant-numeric:tabular-nums}.bptile span{font-size:.7rem;line-height:1.2}
@@ -4407,16 +4452,46 @@ const SEC_CODES={larica:"s_larica",deboa:"s_deboa",deboanalagoa:"s_deboa",naodes
   "945":"Quase. Essa plataforma abre no horário, não no código.","934":"Quase. Essa plataforma abre no horário, não no código.",
   "314":"Pi não se digita, se espera: o relógio sabe a hora."};
 const secById=id=>SEC.find(s=>s[0]===id);
+// 05/12 (pedido do JV): ao tocar num segredo desbloqueado abre uma ficha que conta COMO ele foi desvendado.
+// Só texto e a hora do desbloqueio (prog.secT {id: ISO}, gravado daqui pra frente; os antigos mostram só a data).
+const SEC_HOW={s_420:"Você abriu o app às 4h20 ou às 16h20.",s_larica:"Você digitou o código «larica» no Terminal do Sistema (aba Mais).",
+ s_deboa:"Você digitou o código «deboa» no Terminal do Sistema (aba Mais).",s_zen:"Você completou as 3 respirações do Modo Zen (segurando o rank no topo por 1 segundo, ou com o código «zen»).",
+ s_cutuca:"Você tocou 10 vezes no seu rank, no topo da tela, em menos de 4 segundos.",s_tempo:"Você tocou 7 vezes no relógio, no topo da tela, em menos de 4 segundos.",
+ s_1111:"Você abriu o app às 11h11 ou às 23h11.",s_meia:"Você abriu o app nos primeiros minutos depois da meia-noite.",
+ s_coruja:"Você concluiu uma quest antes das 5h da manhã.",s_aurora:"Você concluiu uma quest entre 5h e 6h29.",
+ s_fenix:"Você voltou e concluiu uma quest depois de mais de 3 dias sem jogar.",s_speed:"Você concluiu 3 quests diferentes em menos de 1 minuto.",
+ s_indeciso:"Você marcou e desmarcou a mesma quest várias vezes seguidas.",s_naodesisto:"Você digitou o código «naodesisto» no Terminal do Sistema (aba Mais).",
+ s_hacker:"Você digitou «sistema» no Terminal do Sistema (aba Mais): chamou o Sistema pelo nome.",s_2004:"Você abriu o app num 20 de abril.",
+ s_sexta13:"Você abriu o app numa sexta-feira 13.",s_plat:"Você abriu o app às 9h45 ou às 21h45, o horário entre o 9 e o 10.",
+ s_carta:"Você completou 11 dias diferentes jogando.",s_42:"Você chegou a 42 quests concluídas.",s_9000:"Seu XP total passou de 9000.",
+ s_maio4:"Você abriu o app num 4 de maio.",s_classico:"Você digitou o código clássico (cima, cima, baixo, baixo…) no Terminal do Sistema.",
+ s_pi:"Você abriu o app às 3h14 ou às 15h14, ou num 14 de março.",s_coelho:"Você digitou «coelho» no Terminal do Sistema (aba Mais): seguiu o coelho branco."};
+function secWhen(id){const d=(prog.sec||{})[id];if(!d)return "";const [y,m,dd]=String(d).split("-");let t=dd+"/"+m+"/"+y;
+  const iso=(prog.secT||{})[id];if(iso){const x=new Date(iso);if(!isNaN(x))t+=" às "+String(x.getHours()).padStart(2,"0")+"h"+String(x.getMinutes()).padStart(2,"0");}return t;}
+function secSheet(id){const s=secById(id);if(!s||!(prog.sec||{})[id])return;let m=$("secSheet");
+  if(!m){m=document.createElement("div");m.id="secSheet";m.className="sysmodal secsheet";m.hidden=true;m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+    m.innerHTML='<div class="card"><div class="tag mono">[ SISTEMA ] SEGREDO</div><div class="ssico" id="ssIco" aria-hidden="true"></div><h3 id="ssName"></h3>'+
+      '<div class="sstitle mono" id="ssTitle"></div><dl class="ssdl"><dt>Como você desvendou</dt><dd id="ssHow"></dd><dt>Quando</dt><dd id="ssWhen"></dd>'+
+      '<dt>A pista que estava aqui</dt><dd class="ssclue" id="ssClue"></dd><dt>Mensagem do Sistema</dt><dd id="ssMsg"></dd></dl>'+
+      '<div class="ssxp mono" id="ssXp"></div><div class="row ssrow"><button class="go" id="ssEq" type="button"></button><button class="ghost" id="ssClose" type="button" data-esc>Fechar</button></div></div>';
+    document.body.append(m);$("ssClose").addEventListener("click",()=>{m.hidden=true;});
+    m.addEventListener("click",e=>{if(e.target===m)m.hidden=true;});
+    $("ssEq").addEventListener("click",()=>{const i=m.dataset.id;m.hidden=true;secEquip(prog.secTitle===i?"":i);});}
+  m.dataset.id=id;$("ssIco").textContent=s[1];$("ssName").textContent=s[2];$("ssTitle").textContent="";{const n=document.createElement("b");n.textContent="« "+s[3]+" »";$("ssTitle").append("Título raro: ",n);}
+  $("ssHow").textContent=SEC_HOW[id]||"Você achou um caminho escondido do Sistema.";$("ssWhen").textContent=secWhen(id);
+  $("ssClue").textContent="“"+s[4]+"”";$("ssMsg").textContent=s[5];$("ssXp").textContent="+"+s[6]+" XP ganhos";
+  $("ssEq").textContent=prog.secTitle===id?"Tirar título":"Usar este título";m.hidden=false;}
 function secReady(){const hid=id=>{const e=$(id);return !e||e.hidden;};return !!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length)&&hid("quick")&&hid("onb")&&!$("clsModal");}
 function secMotion(){return !matchMedia("(prefers-reduced-motion: reduce)").matches;}
 function unlockSec(id){if(!secReady())return false;prog.sec=prog.sec||{};if(prog.sec[id])return false;const s=secById(id);if(!s)return false;
-  prog.sec[id]=todayKey();pushEntry({q:"ach:"+id,kind:"full",xp:s[6],stat:"mente",bonus:0,t:new Date().toISOString()},"");
+  prog.sec[id]=todayKey();prog.secT=prog.secT||{};prog.secT[id]=new Date().toISOString();pushEntry({q:"ach:"+id,kind:"full",xp:s[6],stat:"mente",bonus:0,t:new Date().toISOString()},"");
   renderSec();secReveal(s);return true;}
 function secReveal(s){if(ascQuietD1()){toast("🔓 Segredo: "+s[1]+" "+s[2]+" · +"+s[6]+" XP · título « "+s[3]+" » liberado");return;}sysPop("SEGREDO DESBLOQUEADO",s[1]+" "+s[2],s[5]+" (+"+s[6]+" XP · título raro: « "+s[3]+" »)",()=>secEquip(s[0]),"Equipar título « "+s[3]+" »");}
 function renderSec(){const box=$("secList");if(!box)return;prog.sec=prog.sec||{};box.textContent="";let got=0;
-  for(const s of SEC){const on=!!prog.sec[s[0]];if(on)got++;const d=document.createElement("button");d.type="button";d.className="badge secb"+(on?" on":"")+(prog.secTitle===s[0]?" eq":"");
-    const b=document.createElement("b");b.textContent=on?s[1]+" "+s[2]:"🔒 ???";d.append(b,document.createTextNode(on?"« "+s[3]+" »"+(prog.secTitle===s[0]?" · em uso":" · toque para usar"):s[4]));
-    if(on)d.addEventListener("click",()=>secEquip(prog.secTitle===s[0]?"":s[0]));else d.disabled=true;box.append(d);}
+  const ord=SEC.filter(s=>prog.sec[s[0]]).concat(SEC.filter(s=>!prog.sec[s[0]]));
+  for(const s of ord){const on=!!prog.sec[s[0]];if(on)got++;const d=document.createElement("button");d.type="button";d.className="badge secb"+(on?" on":"")+(prog.secTitle===s[0]?" eq":"");
+    const b=document.createElement("b");b.textContent=on?s[1]+" "+s[2]:"🔒 ???";if(on){const tt=document.createElement("span");tt.className="sectt";tt.textContent="«\u00a0"+s[3]+"\u00a0»";const g=document.createElement("span");g.className="secgo";g.textContent="Como desvendou ›";d.append(b,tt,g);if(prog.secTitle===s[0]){const u=document.createElement("span");u.className="secuse";u.textContent="EM USO";d.append(u);}}else d.append(b,document.createTextNode(s[4]));
+    if(on)d.addEventListener("click",()=>secSheet(s[0]));else d.disabled=true;box.append(d);}
   $("secCount").textContent=got+" / "+SEC.length;
   const t=$("secTitle"),eq=prog.secTitle&&prog.sec[prog.secTitle]&&secById(prog.secTitle);t.hidden=!eq;t.textContent=eq?"« "+eq[3]+" »":"";}
 function secEquip(id){prog.secTitle=id;save();renderSec();toast(id?"Título em uso: "+secById(id)[3]:"Título removido.");}
@@ -9475,10 +9550,30 @@ setTimeout(()=>{try{mqRender();}catch(e){}},0);
 // Sem prazo, sem ranking de quem achou primeiro. Nada sai do aparelho. Todas as idades.
 // Só ADICIONA prog.keys = {m:dia (mapa aberto), k:{chama,saber,elo:dia}, gate:dia, hint:{chama:1,…}}.
 // XP: "ach:key:<id>" (não conta sequência nem masmorra). Ouro: só no Portão, orGive("key:portao",50) (respeita o teto do dia).
+// 05/12 (JV: "o Véu podia ser mais completo, algo bem pensado e elaborado"): Crônicas do Véu em 8 capítulos.
+// As falas dos guardiões (capítulo "As falas dos guardiões") seguem IDÊNTICAS: escondem as pistas das chaves.
+// [título, linhas, opcional {lock:()=>bool (capítulo selado), seal:"texto do selo", live:()=>"linha do Registro do Sistema"}]
+// Nenhuma linha diz a palavra de uma chave.
 const CR_PAGES=[
- ["O Véu",["Antes do Sistema, havia o Véu.","Uma névoa que faz todo mundo deixar a vida para amanhã.","Quem vive no Véu não perde tudo de uma vez. Perde um dia de cada vez."]],
- ["O Arquiteto",["O Arquiteto foi o primeiro a atravessar o Véu.","Não tinha poder nenhum. Só uma regra: uma tarefa por vez.","Ele construiu o Sistema para emprestar essa regra a quem quisesse subir.","Depois sumiu. Deixou cinco guardiões, um portão trancado com três chaves e uma frase na porta:","“O herdeiro não é quem acha o portão. É quem volta todo dia.”"]],
- ["Você",["Você é um Desperto.","Cada tarefa feita afina o Véu. Cada dia fechado é um degrau. Do rank E ao S.","As criaturas do Véu, os Sombrios, são hábitos com rosto. Toda semana um deles desafia a sua Guilda.","Sozinho você sobe. Em Guilda, você derruba chefões."]],
+ ["O Véu",["Antes do Sistema, havia o Véu.",
+   "Ele não é escuro. É confortável. Uma névoa morna que sussurra a mesma palavra para todo mundo: depois.",
+   "Depois eu começo. Depois eu treino. Depois eu estudo. Cada “depois” vira um fio, e o Véu é tecido só disso: fios de amanhã.",
+   "Quem vive no Véu não perde tudo de uma vez. Perde um dia de cada vez. E quase nunca percebe, porque ontem parece igual a hoje.",
+   "O Véu tem três leis:\n1. Ele cresce no silêncio: dia sem nenhuma ação é dia em que ele engrossa.\n2. Ele não aguenta o pequeno: uma tarefa mínima já abre um rasgo.\n3. Ele volta: ninguém sai do Véu para sempre. A gente sai todo dia.",
+   "Onde a névoa engrossa demais, ela ganha forma. Assim nasceram os Sombrios."]],
+ ["O Arquiteto",["O Arquiteto foi o primeiro a atravessar o Véu.","Não tinha poder nenhum. Só uma regra: uma tarefa por vez.",
+   "Atravessou devagar: um passo, depois outro, depois outro. Na névoa, quem corre se perde. Quem anda, chega.",
+   "Ele construiu o Sistema para emprestar essa regra a quem quisesse subir.","Depois sumiu. Deixou cinco guardiões, um portão trancado com três chaves e uma frase na porta:","“O herdeiro não é quem acha o portão. É quem volta todo dia.”"]],
+ ["A Torre do Véu",["No meio do Véu existe uma torre que ninguém construiu. Ela cresceu sozinha, feita de todos os “depois” acumulados do mundo.",
+   "Cada andar tem um Guardião do Véu. Não são inimigos de verdade: são provas. Os de baixo testam se você aparece. Os de cima testam se você continua.",
+   "Para subir é preciso fôlego, e fôlego vem de fazer. Por isso a Torre mora na aba Foco: cada tarefa feita e cada bloco de foco recarregam a escalada.",
+   "A Torre não respeita sorte. Abaixo do nível de um andar, até dá para vencer, mas é raro. Ela respeita quem treinou.",
+   "No centésimo andar a névoa acaba. Dizem que de lá parte outra escada, sem fim, chamada Infinito. Quem chega nela não procura mais o topo: procura o próximo degrau."],
+   {live:()=>{const b=(prog.arena&&prog.arena.best)|0;return b?"Registro do Sistema: seu andar mais alto até hoje é o "+b+".":"Registro do Sistema: você ainda não pisou na Torre. Ela fica na aba Foco.";}}],
+ ["Você",["Você é um Desperto.","Cada tarefa feita afina o Véu. Cada dia fechado é um degrau. Do rank E ao S.",
+   "As criaturas do Véu, os Sombrios, são hábitos com rosto. Toda semana um deles desafia a sua Guilda.",
+   "Sozinho você sobe. Em Guilda, você derruba chefões.",
+   "Desperto não é quem nunca volta para a névoa. É quem sabe o caminho de saída e usa ele de novo amanhã."]],
  ["O Pantheon",["🧭 EVA, a Estrategista. Voz do Sistema: vê o tabuleiro inteiro e decide rápido. Sabedoria. “Uma tarefa. Agora. O resto é ruído.”",
    "✨ ORION, o Cartógrafo. Mapeia estrelas e enxerga porta onde os outros veem parede. Criatividade. “Todo mapa começou com um rabisco.”",
    "📘 ATLAS, o Guardião do Saber. Não ensina a decorar: ensina a lembrar. Intelecto. “Não releia. Teste-se.”",
@@ -9489,7 +9584,19 @@ const CR_PAGES=[
    "ATLAS: “Sou a única riqueza que cresce quando é dividida. Guarde-me em cinco blocos de foco e eu sou sua.”",
    "ARES:\nComece pequeno: uma série vale mais que nenhuma.\nHoje conta mais que o treino perfeito de amanhã.\nAcenda a Forja três vezes na mesma semana e ela não apaga.\nMachucou? Pare. Voltar amanhã também é vitória.\nAço não nasce aço: nasce brasa.",
    "ORION: “Sozinho eu não seguro nada. Junte muitos de mim e eu seguro um navio. Sou pequeno, mas sou o que une a corrente. Me encontre quando a sua Guilda derrubar um Sombrio.”",
-   "ATENA: “A última fechadura não pede palavra nova. Pede o nome de quem vai herdar o Sistema.”"]]];
+   "ATENA: “A última fechadura não pede palavra nova. Pede o nome de quem vai herdar o Sistema.”"]],
+ ["O Mapa das Chaves",["O Arquiteto trancou o Portão com três chaves e espalhou as pistas entre os guardiões. Não foi capricho: o herdeiro precisa provar três coisas.",
+   "Uma chave reconhece o corpo que não desiste. Outra, a mente que consegue ficar numa coisa só. A terceira, quem não sobe sozinho.",
+   "Cada fechadura pede duas coisas ao mesmo tempo: a palavra certa, escondida nas falas dos guardiões, e a prova de que você fez. Palavra sem prova não abre nada. Prova sem palavra também não.",
+   "As palavras se digitam no Terminal do Sistema, na aba Mais. O Mapa das Chaves, logo abaixo destas Crônicas, marca cada fechadura aberta."],
+   {live:()=>{const n=kyHave();return n>=3?"Registro do Sistema: 3 de 3 chaves. O Portão está esperando o nome do herdeiro.":"Registro do Sistema: "+n+" de 3 chaves.";}}],
+ ["O Portão do Arquiteto",["Atrás do Portão não havia tesouro. Havia uma sala pequena, uma mesa e um caderno aberto.",
+   "Na primeira página, a letra do Arquiteto: “Se você chegou aqui, já sabe o segredo. Ele nunca esteve atrás deste Portão. Estava nos dias em que você voltou.”",
+   "As outras páginas estavam em branco. Não por descuido: o caderno agora é seu.",
+   "O Arquiteto nunca sumiu de verdade. Ele virou o Sistema. E o Sistema sempre foi só isto: alguém que lembra você do próximo passo.",
+   "A Torre continua lá. O Véu continua lá. A diferença é que agora você sabe atravessar, herdeiro."],
+   {lock:()=>!kySt().gate,seal:"Capítulo selado. Ele se abre sozinho no dia em que o Portão do Arquiteto se abrir para você."}]];
+const CR_FALAS=CR_PAGES.findIndex(p=>p[0]==="As falas dos guardiões")+1;
 const KY_L=[// [id, ícone, nome, título, guardião da pista, palavras, falta]
  ["chama","🔥","Chave da Chama","Portador da Chama","ARES",["chama"],"acenda a Forja 3 vezes na mesma semana."],
  ["saber","📘","Chave do Saber","Portador do Saber","ATLAS",["saber","conhecimento"],"5 blocos de foco em 7 dias."],
@@ -9538,8 +9645,14 @@ function crUI(){let p=$("cnPanel");const mais=$("secTerm")||[...document.querySe
   if(!kyOpen()){if(p)p.hidden=true;const m=$("kyPanel");if(m)m.hidden=true;return;}
   if(!p){p=kyEl("section","panel crpanel");p.id="cnPanel";p.dataset.tab="mais";mais.before(p);}
   p.hidden=false;p.textContent="";const pg=CR_PAGES[crPage];
-  const hd=kyEl("div","qhead");hd.append(kyEl("h2",null,"📜 Crônicas"),kyEl("span","sm mono","pág. "+(crPage+1)+" de "+CR_PAGES.length));p.append(hd);
-  const body=kyEl("div","crbody");body.setAttribute("aria-live","polite");body.append(kyEl("h3","crh",pg[0]));for(const t of pg[1]){const para=kyEl("p","crp",t);body.append(para);}p.append(body);
+  const hd=kyEl("div","qhead");hd.append(kyEl("h2",null,"📜 Crônicas do Véu"),kyEl("span","sm mono","cap. "+(crPage+1)+" de "+CR_PAGES.length));p.append(hd);
+  const ix=kyEl("div","crix");ix.setAttribute("role","group");ix.setAttribute("aria-label","Capítulos");
+  CR_PAGES.forEach((c,i)=>{const lk=c[2]&&c[2].lock&&c[2].lock();const d=kyEl("button","crdot"+(i===crPage?" on":"")+(lk?" lk":""),lk?"🔒":String(i+1));d.type="button";
+    d.setAttribute("aria-label","Capítulo "+(i+1)+": "+(lk?"selado":c[0]));if(i===crPage)d.setAttribute("aria-current","true");d.addEventListener("click",()=>{crPage=i;crUI();});ix.append(d);});p.append(ix);
+  const lk=pg[2]&&pg[2].lock&&pg[2].lock();
+  const body=kyEl("div","crbody"+(lk?" crseal":""));body.setAttribute("aria-live","polite");body.append(kyEl("div","crk mono","Capítulo "+(crPage+1)),kyEl("h3","crh",pg[0]));
+  if(lk)body.append(kyEl("p","crp",pg[2].seal));else{for(const t of pg[1]){const para=kyEl("p","crp",t);body.append(para);}
+    if(pg[2]&&pg[2].live){let l="";try{l=pg[2].live();}catch(e){}if(l)body.append(kyEl("p","crp crlive mono",l));}}p.append(body);
   const nav=kyEl("div","row crnav");const prev=kyEl("button","ghost","‹ Anterior");prev.type="button";prev.disabled=crPage===0;prev.addEventListener("click",()=>{crPage=Math.max(0,crPage-1);crUI();});
   const next=kyEl("button","go",crPage<CR_PAGES.length-1?"Próxima ›":"Voltar ao início");next.type="button";next.addEventListener("click",()=>{crPage=crPage<CR_PAGES.length-1?crPage+1:0;crUI();});
   nav.append(prev,next);p.append(nav);kyUI();}
@@ -9550,8 +9663,8 @@ function kyUI(){let p=$("kyPanel");const cr=$("cnPanel");if(!cr||cr.hidden)retur
   const hd=kyEl("div","qhead");hd.append(kyEl("h2",null,"🗝️ Mapa das Chaves"),kyEl("span","sm mono",kyHave()+"/3"));p.append(hd);
   p.append(kyEl("div","sm muted","Três chaves abrem o Portão do Arquiteto. Nenhuma se compra, nenhuma se sorteia: cada uma reconhece o que você fez."));
   const g=kyEl("div","kygrid");
-  for(const K of KY_L){const got=s.k[K[0]];const c=kyEl("div","kyslot"+(got?" got":""));c.append(kyEl("b",null,got?K[1]+" "+K[2]:"🔒 ???"),kyEl("span","sm muted",got?"Achada em "+got.split("-").reverse().slice(0,2).join("/"):"Pista: "+K[4]+" · Crônicas, pág. 5"));g.append(c);}
-  const gt=kyEl("div","kyslot kygate"+(s.gate?" got":""));gt.append(kyEl("b",null,s.gate?"🚪 Portão do Arquiteto":"🚪 Portão trancado"),kyEl("span","sm muted",s.gate?"Aberto em "+s.gate.split("-").reverse().slice(0,2).join("/"):"Pista: ATENA · Crônicas, pág. 5"));g.append(gt);p.append(g);
+  for(const K of KY_L){const got=s.k[K[0]];const c=kyEl("div","kyslot"+(got?" got":""));c.append(kyEl("b",null,got?K[1]+" "+K[2]:"🔒 ???"),kyEl("span","sm muted",got?"Achada em "+got.split("-").reverse().slice(0,2).join("/"):"Pista: "+K[4]+" · Crônicas, cap. "+CR_FALAS));g.append(c);}
+  const gt=kyEl("div","kyslot kygate"+(s.gate?" got":""));gt.append(kyEl("b",null,s.gate?"🚪 Portão do Arquiteto":"🚪 Portão trancado"),kyEl("span","sm muted",s.gate?"Aberto em "+s.gate.split("-").reverse().slice(0,2).join("/"):"Pista: ATENA · Crônicas, cap. "+CR_FALAS));g.append(gt);p.append(g);
   const b=kyEl("button","ghost","Abrir o Terminal");b.type="button";b.addEventListener("click",()=>{const t=$("secTerm"),i=$("secCode");if(t)t.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});if(i)setTimeout(()=>i.focus(),250);});p.append(b);}
 // Hall do aparelho: linha do Portão
 if(typeof hlUI==="function"){const _h=hlUI;hlUI=function(){_h.apply(this,arguments);try{const s=kySt();if(!s.gate)return;let p=$("hlPanel");
@@ -9627,7 +9740,7 @@ function twCatchUp(){const a=arSt();if(!a.best)return;const had=a.mk&&typeof a.m
   let nm=p.querySelector(".twnext");if(!nm){nm=arEl("div","sm muted twnext");const nx=p.querySelector(".arnext");if(nx)nx.after(nm);}
   if(a.top){nm.textContent="👑 Topo alcançado em "+a.top.split("-").reverse().slice(0,2).join("/")+". Os Andares do Infinito seguem.";}
   else{let k=Math.ceil(n/10)*10;if(k<n)k+=10;for(;k<=TW_MAX&&mk[k];k+=10);const m=TW_MK[k];
-    nm.textContent=m?"Próximo marco: andar "+k+", "+(m[2]==="t"?"título « "+m[4]+" »":m[2]==="f"?"moldura « "+m[4]+" »":"título « "+m[4]+" » e moldura « "+m[6]+" »")+".":"";}
+    nm.textContent=m?"Próximo marco: andar "+k+", "+(m[2]==="t"?"título «\u00a0"+m[4]+"\u00a0»":m[2]==="f"?"moldura «\u00a0"+m[4]+"\u00a0»":"título «\u00a0"+m[4]+"\u00a0» e moldura «\u00a0"+m[6]+"\u00a0»")+".":"";}
   // cor do rank (régua do visual.css): --rk + classe tbrk-E…tbrk-S no painel e na janela da luta
   p.style.setProperty("--rk",bd[3]);for(const r of "EDCBAS")p.classList.toggle("tbrk-"+r,r===bd[1]);
   const mo=$("arModal");if(mo){mo.style.setProperty("--rk",bd[3]);for(const r of "EDCBAS")mo.classList.toggle("tbrk-"+r,r===bd[1]);}}catch(e){}};}

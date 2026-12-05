@@ -64,7 +64,7 @@ function twCatchUp(){const a=arSt();if(!a.best)return;const had=a.mk&&typeof a.m
   let nm=p.querySelector(".twnext");if(!nm){nm=arEl("div","sm muted twnext");const nx=p.querySelector(".arnext");if(nx)nx.after(nm);}
   if(a.top){nm.textContent="👑 Topo alcançado em "+a.top.split("-").reverse().slice(0,2).join("/")+". Os Andares do Infinito seguem.";}
   else{let k=Math.ceil(n/10)*10;if(k<n)k+=10;for(;k<=TW_MAX&&mk[k];k+=10);const m=TW_MK[k];
-    nm.textContent=m?"Próximo marco: andar "+k+", "+(m[2]==="t"?"título « "+m[4]+" »":m[2]==="f"?"moldura « "+m[4]+" »":"título « "+m[4]+" » e moldura « "+m[6]+" »")+".":"";}
+    nm.textContent=m?"Próximo marco: andar "+k+", "+(m[2]==="t"?"título «\u00a0"+m[4]+"\u00a0»":m[2]==="f"?"moldura «\u00a0"+m[4]+"\u00a0»":"título «\u00a0"+m[4]+"\u00a0» e moldura «\u00a0"+m[6]+"\u00a0»")+".":"";}
   // cor do rank (régua do visual.css): --rk + classe tbrk-E…tbrk-S no painel e na janela da luta
   p.style.setProperty("--rk",bd[3]);for(const r of "EDCBAS")p.classList.toggle("tbrk-"+r,r===bd[1]);
   const mo=$("arModal");if(mo){mo.style.setProperty("--rk",bd[3]);for(const r of "EDCBAS")mo.classList.toggle("tbrk-"+r,r===bd[1]);}}catch(e){}};}

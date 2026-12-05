@@ -28,7 +28,7 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   ok(tag+': painel "Torre do Véu · andar 1 de 100 · rank E"',/Torre do Véu/.test(await p.textContent('#arPanel'))&&/andar 1 de 100 · rank E/.test(await p.textContent('#arPanel')),await p.textContent('#arPanel .arhd'));
   ok(tag+': barra com 10 marcas de Guardião',await p.locator('#arPanel .twbar i').count()===10);
   ok(tag+': cor do rank no painel (--rk e tbrk-E)',await p.evaluate(()=>{const a=document.getElementById('arPanel');return a.classList.contains('tbrk-E')&&a.style.getPropertyValue('--rk')==='#9fb0c8';}));
-  ok(tag+': próximo marco: andar 10, « Saiu do Porão »',/Próximo marco: andar 10, título « Saiu do Porão »/.test(await p.textContent('#arPanel')));
+  ok(tag+': próximo marco: andar 10, « Saiu do Porão »',/Próximo marco: andar 10, título «\sSaiu do Porão\s»/.test(await p.textContent('#arPanel')));
   ok(tag+': console limpo',!errs.length,errs.join(' | '));await ctx.close();
   // migração: recorde 37 sem marcos
   ({ctx,p,errs}=await abre(b,base({arena:{fl:38,best:37,w:40,l:3,day:{}}}),route,pre));await p.clock.runFor(1500);

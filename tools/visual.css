@@ -159,3 +159,19 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 /* 33. Torre do Véu na aba Foco (aberta e alta): a entrada "holo" inclina o painel em 3D e, num painel desse tamanho, ele passava da largura da tela durante a animação (rolagem lateral). Na Torre a entrada é só subir e aparecer. */
 @keyframes arIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 :root:root #arPanel{animation-name:arIn}
+
+/* 34 · Torre (05/12): o botão Lutar do rank E saía cinza-claro e parecia desligado.
+   No rank E ele usa o ciano do Sistema; em todos os ranks ganha brilho na cor do rank e ícone de espadas.
+   Desligado (sem fôlego) fica claramente apagado, sem brilho. */
+:root:root #arPanel.tbrk-E .arGo:not(:disabled){background:linear-gradient(180deg,#5fe6ff,#00b8e6);border-color:#00d4ff;color:#03121a}
+:root:root #arPanel[class*="tbrk-"] .arGo:not(:disabled){box-shadow:0 0 0 1px color-mix(in srgb,var(--rk) 60%,transparent),0 6px 22px -6px color-mix(in srgb,var(--rk) 70%,transparent);letter-spacing:.02em}
+:root:root #arPanel.tbrk-E .arGo:not(:disabled){box-shadow:0 0 0 1px rgba(0,212,255,.55),0 6px 22px -6px rgba(0,212,255,.7)}
+:root:root #arPanel .arGo:not(:disabled)::before{content:"⚔️ ";}
+:root:root #arPanel .arGo:disabled{background:transparent;color:var(--muted,#8aa0b4);border:1px dashed var(--line,#1e3a4a);box-shadow:none;opacity:1}
+
+/* 35 · Foco (05/12): "Outro tempo" quebrava o 50 min sozinho numa linha. Agora o rótulo fica em cima
+   e os dois tempos dividem a linha por igual, como Começar/Só 10 logo acima. */
+:root:root .fzdur{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+:root:root .fzdur>span{grid-column:1/-1;margin-top:2px}
+:root:root .fzdur>button{width:100%;min-width:0;margin:0;white-space:nowrap;padding-inline:10px}
+@media (max-width:380px){:root:root :is(#focusStart,#focusShort){font-size:var(--fs-sm,13px);letter-spacing:0}}
