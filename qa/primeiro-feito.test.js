@@ -14,7 +14,8 @@ for(const [rot,path] of [['comecar','comecar/'],['raiz','']])for(const [w,h] of 
   await ctx.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());await ctx.route('https://docs.google.com/**',r=>r.fulfill({status:200,contentType:'text/csv',body:''}));
   await ctx.route('https://script.google.com/**',r=>r.fulfill({status:200,contentType:'application/json',body:'{}'}));
   await ctx.addInitScript(()=>{try{localStorage.setItem('asc-u-tele','{"asked":1}');localStorage.setItem('ascensao-tele','{"asked":1}');}catch(e){}});
-  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  // 10h fixo: depois das 18h o 1º Feito de jogador novo fecha o dia e abre o Baú do dia (janela que o teste não fecha), e o teste caía pela hora
+  const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-04T10:00:00-03:00')});const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto(U+path);await p.waitForTimeout(600);
   if(await p.locator('#q_perm').isVisible().catch(()=>false))await p.click('#q_perm');
   await p.fill('#q_name','Lari');await p.click('#q_n0');await p.locator('#q_age button[data-v="young"]').click();await p.locator('#q_occ button[data-v="estudante"]').click();
