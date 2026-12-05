@@ -10,3 +10,28 @@
 .chpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chpick .chip{font:inherit;font-size:.82rem;padding:8px 10px;min-height:40px;border:1px solid rgba(0,212,255,.35);background:transparent;color:inherit;border-radius:8px;cursor:pointer}
 .chapoio{font-size:.76rem;color:var(--muted,#9aa7bd);border-top:1px dashed var(--line);padding-top:6px}
+/* v2 (05/12/2026): fissura, plano se-então, recaída como dado, fontes numeradas */
+.chc .chsave{font-size:.84rem;color:var(--gold)}
+.chrow{display:flex;gap:8px;flex-wrap:wrap}.chrow>button{flex:1 1 140px;min-height:48px}
+.chmore{display:flex;flex-wrap:wrap;gap:4px 14px}.chmore .link{min-height:40px;font-size:.84rem}.chmore .chrm{margin-left:auto}
+.chapoio a{color:var(--glow)}
+.chsheet{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.chsheet .smcard{margin:auto 0;max-height:none}
+.chsheet .smh{font-size:1.25rem}
+.chsheet ul,.chsheet ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.9rem;line-height:1.4}
+.chsheet .chsup{color:var(--glow);font-size:.7em;margin-left:2px}
+.chsheet .chrefs{font-size:.78rem;color:var(--muted)}.chsheet .chrefs a{color:var(--glow);overflow-wrap:anywhere}
+.chsheet .chtl{list-style:none;padding:0}.chsheet .chtl li{padding:6px 8px;border-left:2px solid var(--line);color:var(--muted)}
+.chsheet .chtl li.on{border-color:var(--good);color:var(--fg)}.chsheet .chtl li.on b{color:var(--good)}
+.chsheet .chtl li.next{border-color:var(--gold);color:var(--fg)}.chsheet .chtl li.next b{color:var(--gold)}
+.chsheet .chhelp{display:flex;flex-direction:column;gap:8px}.chsheet .chhelp a,.chsheet .chhelp span{display:block;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--fg);text-decoration:none}
+.chsheet .chhelp a{border-color:rgba(111,177,255,.45)}
+.chsheet .chpick .chip[aria-pressed="true"]{background:rgba(111,177,255,.2);border-color:var(--glow)}
+.chsheet input{font:inherit;width:100%;min-height:44px;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px 10px}
+.chsheet .chcost{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}.chsheet .chcost button{min-height:44px}
+.chsheet .chplans li .link{min-height:32px;font-size:.8rem}
+.chorb{width:120px;height:120px;margin:4px auto 0;border-radius:50%;border:2px solid var(--glow);background:radial-gradient(circle,rgba(111,177,255,.35),rgba(111,177,255,.05) 70%);transform:scale(1);transition:transform 5s ease-in-out;box-shadow:0 0 24px rgba(111,177,255,.35)}
+.chorb.out{transform:scale(.6)}
+.chsay{text-align:center;font-size:1.1rem;color:var(--glow);min-height:1.4em}
+@media (prefers-reduced-motion:reduce){.chorb{transition:none}}
+.chsheet .sm a{color:var(--glow)}
