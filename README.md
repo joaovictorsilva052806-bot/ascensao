@@ -4,6 +4,7 @@ App de rotina em formato de jogo: quests diárias com XP, níveis (ranks E → S
 
 - **App para qualquer pessoa:** https://joaovictorsilva052806-bot.github.io/ascensao/comecar/ (a tela "Monte seu jogo" gera as quests a partir da rotina)
 - **Convite (só ensina a instalar):** https://joaovictorsilva052806-bot.github.io/ascensao/convite/ detecta iPhone/Android, mostra os passos e usa o botão nativo de instalar quando o navegador oferece. Aberto pelo ícone, vai direto para `/comecar/`.
+- **Link quebrado (`404.html`):** endereço errado dentro de `/ascensao/` (maiúscula, acento, "começar", link cortado) leva sozinho para a página certa guardando `?` e `#`; sem palpite, mostra 1 botão "Abrir o Ascension". Fora do service worker, não grava nada. Teste: `node qa/pagina-404.test.js`.
 
 ## Estrutura
 
