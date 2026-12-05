@@ -41,14 +41,19 @@ function roomClose(){$("froom").hidden=true;$("froomBlack").hidden=true;document
   try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}}
 function darkOn(){$("froomBlack").hidden=false;}
 function darkOff(){$("froomBlack").hidden=true;}
-$("froomOut").addEventListener("click",()=>{roomClose();toast("O foco continua contando. Toque no tempo para voltar à sala.");});
+// Teclado/leitor: com foco ligado, o tempo vira botão "Voltar à sala de foco" (Enter/Espaço pelo tools/dialogo.js);
+// ao sair da sala, o foco vai para ele em vez de cair no nada.
+function fxTimerA(){const t=$("timer"),on=!!(prog.focus&&prog.focus.end);if(on===(t.getAttribute("role")==="button"))return;
+  if(on){t.setAttribute("role","button");t.tabIndex=0;t.setAttribute("aria-label","Voltar à sala de foco");}
+  else{t.removeAttribute("role");t.removeAttribute("tabindex");t.removeAttribute("aria-label");}}
+$("froomOut").addEventListener("click",()=>{roomClose();fxTimerA();if(prog.focus&&prog.focus.end)try{$("timer").focus({preventScroll:true});}catch(e){}toast("O foco continua contando. Toque no tempo para voltar à sala.");});
 $("froomDark").addEventListener("click",darkOn);
 $("froomBlack").addEventListener("click",darkOff);
 $("timer").addEventListener("click",()=>{if(prog.focus&&prog.focus.end)roomOpen();});
 window.addEventListener("deviceorientation",e=>{if($("froom").hidden||e.beta==null)return;const down=Math.abs(e.beta)>150;
   if(down){if(!downSince)downSince=Date.now();if(Date.now()-downSince>800&&$("froomBlack").hidden){darkOn();wasDown=true;haptic(8);}}
   else if(Math.abs(e.beta)<120){downSince=0;if(wasDown){wasDown=false;darkOff();const f=prog.focus;if(f&&f.end){const m=Math.max(1,Math.ceil((f.end-Date.now())/60000));$("froomMsg").textContent="Faltam "+m+" min. Pode virar de novo, o tempo segue.";}}}});
-function fxTick(){const f=prog.focus;if(!(f&&f.end)||$("froom").hidden)return;$("froomT").textContent=fmt(f.end-Date.now());}
+function fxTick(){fxTimerA();const f=prog.focus;if(!(f&&f.end)||$("froom").hidden)return;$("froomT").textContent=fmt(f.end-Date.now());}
 // iPhone: Não Perturbe pelo Atalho "Ascension Foco" (o app passa os minutos do bloco).
 function runShortcut(min){location.href="shortcuts://run-shortcut?name="+encodeURIComponent(SC_NAME)+"&input=text&text="+min;}
 function silenceUI(){$("fSilence").hidden=!F_IOS||!!dev.sc;$("fSilenceOn").hidden=!F_IOS||!dev.sc;$("fDroid").hidden=!F_AND;
@@ -61,7 +66,7 @@ $("fScOk").addEventListener("click",()=>{dev.sc=true;devSave();$("fSc").hidden=t
 $("fScOff").addEventListener("click",()=>{dev.sc=false;devSave();silenceUI();});
 // Ganchos chamados pelo Modo foco
 function fxStart(min){haptic([15,40,15]);if(dev.noise)noiseOn();noiseUI();roomOpen();if(F_IOS&&dev.sc)setTimeout(()=>runShortcut(min),250);}
-function fxEnd(done){noiseOff();noiseUI();roomClose();if(done&&!document.hidden){chime();haptic([20,60,20,60,40]);}}
+function fxEnd(done){fxTimerA();noiseOff();noiseUI();roomClose();if(done&&!document.hidden){chime();haptic([20,60,20,60,40]);}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("froom").hidden)wakeOn();});
 // Número no ícone: quests principais que faltam hoje (onde o sistema deixa, sem pedir permissão).
 function appBadge(){try{if(!navigator.setAppBadge)return;const tk=todayKey(),log=prog.log[tk]||[];

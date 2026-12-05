@@ -97,7 +97,9 @@ document.addEventListener("submit",ev=>{const f=ev.target;if(!f||f.id!=="secForm
 function kyHint(){if(!kyOpen())return;const s=kySt();for(const K of KY_L){if(s.k[K[0]]||s.hint[K[0]])continue;if(kyCond(K[0])){s.hint[K[0]]=todayKey();save();toast("🗝️ Uma fechadura reconheceu você. Abra o Terminal.");return;}}}
 // --- Crônicas (Mais), a partir do 3º dia ---
 let crPage=0;
-function crUI(){let p=$("cnPanel");const mais=$("secTerm")||[...document.querySelectorAll('.wrap>section[data-tab="mais"]')].pop();if(!mais)return;
+function crUI(){let p=$("cnPanel");
+  // 05/12: lembra qual botão das Crônicas tinha o foco (capítulo, Anterior, Próxima) e devolve depois de redesenhar; senão o teclado e o leitor de tela caem no topo da página.
+  const fa=document.activeElement,fw=p&&fa&&p.contains(fa)?(fa.classList.contains("crdot")?"d":fa.classList.contains("ghost")?"p":fa.classList.contains("go")?"n":""):"";const mais=$("secTerm")||[...document.querySelectorAll('.wrap>section[data-tab="mais"]')].pop();if(!mais)return;
   if(!kyOpen()){if(p)p.hidden=true;const m=$("kyPanel");if(m)m.hidden=true;return;}
   if(!p){p=kyEl("section","panel crpanel");p.id="cnPanel";p.dataset.tab="mais";mais.before(p);}
   p.hidden=false;p.textContent="";const pg=CR_PAGES[crPage];
@@ -111,7 +113,9 @@ function crUI(){let p=$("cnPanel");const mais=$("secTerm")||[...document.querySe
     if(pg[2]&&pg[2].live){let l="";try{l=pg[2].live();}catch(e){}if(l)body.append(kyEl("p","crp crlive mono",l));}}p.append(body);
   const nav=kyEl("div","row crnav");const prev=kyEl("button","ghost","‹ Anterior");prev.type="button";prev.disabled=crPage===0;prev.addEventListener("click",()=>{crPage=Math.max(0,crPage-1);crUI();});
   const next=kyEl("button","go",crPage<CR_PAGES.length-1?"Próxima ›":"Voltar ao início");next.type="button";next.addEventListener("click",()=>{crPage=crPage<CR_PAGES.length-1?crPage+1:0;crUI();});
-  nav.append(prev,next);p.append(nav);kyUI();}
+  nav.append(prev,next);p.append(nav);
+  if(fw){const t=fw==="d"?ix.children[crPage]:fw==="p"&&!prev.disabled?prev:next;try{t.focus({preventScroll:true});}catch(e){}}
+  kyUI();}
 // --- Mapa das Chaves (Mais), junto com as Crônicas ---
 function kyUI(){let p=$("kyPanel");const cr=$("cnPanel");if(!cr||cr.hidden)return;
   if(!p){p=kyEl("section","panel kypanel");p.id="kyPanel";p.dataset.tab="mais";cr.after(p);}

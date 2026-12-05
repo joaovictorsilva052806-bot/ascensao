@@ -7,7 +7,10 @@ const SEAL='Publicidade · link de afiliado: o criador do app ganha comissão se
 const CFG=(age)=>({version:3,name:'Teste',startDate:'2026-11-01',profile:age==null?{}:{age},quests:[{id:'q1',title:'Ler 10 min',xp:10,stat:'mente',main:true}]});
 const P=(extra={})=>Object.assign({log:{},velho:'fica',ouroX:{t0:'2026-11-01',d:{},got:{},buy:{},h:[],mig:{d:'2026-11-01',c:0}}},extra);
 (async()=>{const b=await chromium.launch();
-async function open(route,pre,cfg,prog,o={}){const ctx=await b.newContext({serviceWorkers:o.json?'block':'allow',viewport:o.vp||{width:390,height:844},reducedMotion:o.rm||'no-preference'});const p=await ctx.newPage();const errs=[];
+async function open(route,pre,cfg,prog,o={}){
+  // Desde o #385 o afiliados.json do repo tem a tag real: sem json próprio, o teste simula o arquivo vazio (o caso "AFIL vazio").
+  if(!o.json)o=Object.assign({},o,{json:{amazon:'',mercadolivre:'',apoio:''}});
+  const ctx=await b.newContext({serviceWorkers:o.json?'block':'allow',viewport:o.vp||{width:390,height:844},reducedMotion:o.rm||'no-preference'});const p=await ctx.newPage();const errs=[];
   p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|navigator.vibrate/.test(m.text()))errs.push(m.text())});
   const reqs=[];p.on('request',r=>reqs.push(r.url()));
   if(o.json)await p.route(u=>/\/afiliados\.json/.test(u.href),r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o.json)}));
