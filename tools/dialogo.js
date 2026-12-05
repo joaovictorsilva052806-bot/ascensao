@@ -46,5 +46,11 @@
   document.addEventListener("keydown",e=>{if(e.defaultPrevented||e.repeat||(e.key!=="Enter"&&e.key!==" ")||e.altKey||e.ctrlKey||e.metaKey)return;
     const t=e.target;if(!t||t.nodeType!==1||!t.matches('[role="button"]')||t.isContentEditable||/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(t.tagName))return;
     if(t.getAttribute("aria-disabled")==="true")return;e.preventDefault();t.click();});
+  // grupo de opções (role=radiogroup) feito de botões: setas/Home/End trocam a opção como num rádio nativo (padrão ARIA); quem já trata as setas (ex.: lembrete) chama preventDefault antes
+  document.addEventListener("keydown",e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||!/^(Arrow(Right|Left|Up|Down)|Home|End)$/.test(e.key))return;
+    const t=e.target;if(!t||t.nodeType!==1||!t.matches('[role="radio"]')||t.tagName==="INPUT")return;const g=t.closest('[role="radiogroup"]');if(!g)return;
+    const L=[...g.querySelectorAll('[role="radio"]')].filter(b=>!b.disabled&&b.getAttribute("aria-disabled")!=="true"&&b.getClientRects().length);const i=L.indexOf(t);if(i<0||L.length<2)return;
+    const k=e.key,n=k==="Home"?L[0]:k==="End"?L[L.length-1]:L[(i+(k==="ArrowRight"||k==="ArrowDown"?1:L.length-1))%L.length];
+    e.preventDefault();n.click();n.focus();});
   setTimeout(scan,0);
 })();
