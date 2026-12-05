@@ -828,8 +828,10 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch
   try{const sw=navigator.serviceWorker;const had=!!sw.controller;let vis=Date.now(),upd=0,rl=false,wait=false;
     const go=()=>{if(rl)return;rl=true;location.reload();};
     const busy=()=>{const a=document.activeElement;return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))||!!document.querySelector(".sysmodal,[data-dlg]");};
-    sw.addEventListener("controllerchange",()=>{if(!had)return;if(document.hidden||(Date.now()-vis<8000&&!busy()))go();else wait=true;});
-    document.addEventListener("visibilitychange",()=>{if(document.hidden){if(wait)go();return;}vis=Date.now();
+    // texto digitado e ainda não salvo (ex.: nova tarefa) segura o recarregar escondido: quem sai para copiar algo volta e o texto está lá.
+    const typed=()=>{for(const e of document.querySelectorAll("input,textarea")){if(e.type&&!/^(text|search|url|email|tel|number)$/.test(e.type)&&e.tagName==="INPUT")continue;if(e.value.trim()&&e.value!==e.defaultValue&&e.getClientRects().length)return true;}return false;};
+    sw.addEventListener("controllerchange",()=>{if(!had)return;if((document.hidden&&!typed())||(Date.now()-vis<8000&&!busy()))go();else wait=true;});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden){if(wait&&!typed())go();return;}vis=Date.now();
       if(Date.now()-upd>60000){upd=Date.now();sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});}});}catch(e){}}
 })();
 </script>
