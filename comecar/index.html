@@ -3838,19 +3838,28 @@ function buildCfg(a){const Q=[];let n=0;const add=q=>{q.id=q.id||("g"+(++n));Q.p
   if(mv>0){const d=a.moneyDate||"";c.money={goal:mv,deadline:d||undefined,label:"Meta: R$ "+mv.toLocaleString("pt-BR")+(d?" até "+d.split("-").reverse().slice(0,2).join("/"):"")};}
   return c;}
 let introOnly=false;
-function showIntro(only){introOnly=!!only;$("intro").hidden=false;$("onb").hidden=true;document.body.classList.add("onboarding");$("slides").scrollTo({left:0});introDots();window.scrollTo(0,0);}
+// foco do teclado/leitor de tela: abrir o tour ou o formulário leva o foco ao título da tela; fechar devolve ao botão que abriu
+// (ou, se ele sumiu, à aba atual). Antes o foco ficava num botão escondido e caía no <body>. Só tela: nada salvo muda.
+let onbBack=null;
+function onbMark(){const a=document.activeElement;if(a&&a!==document.body&&!a.closest("#intro,#onb"))onbBack=a;}
+function onbVis(e){return !!(e&&e.isConnected&&e.getClientRects().length&&!e.closest("[hidden]"));}
+function onbFocus(sel){setTimeout(()=>{let e=typeof sel==="string"?document.querySelector(sel):sel;if(!e)return;if(e.tagName==="H2"&&!e.hasAttribute("tabindex"))e.tabIndex=-1;try{e.focus({preventScroll:true});}catch(x){}},0);}
+function onbReturn(){setTimeout(()=>{if(!$("intro").hidden||!$("onb").hidden)return;const a=document.activeElement;if(a&&a!==document.body&&onbVis(a)&&!a.closest("#intro,#onb"))return;
+  let e=onbVis(onbBack)?onbBack:null;onbBack=null;if(!e){const h=document.getElementById("tabH1");e=onbVis(h)?h:document.querySelector('#tabbar [aria-current="page"]');}
+  if(e)try{e.focus({preventScroll:true});}catch(x){}},0);}
+function showIntro(only){onbMark();introOnly=!!only;$("intro").hidden=false;onbFocus("#slides .slide h2");$("onb").hidden=true;document.body.classList.add("onboarding");$("slides").scrollTo({left:0});introDots();window.scrollTo(0,0);}
 function introIdx(){const s=$("slides");return Math.round(s.scrollLeft/Math.max(1,s.clientWidth));}
 function introDots(){const i=introIdx();[...$("dots").children].forEach((d,k)=>d.classList.toggle("on",k===i));$("introNext").textContent=i>=2?"Começar":"Próximo";}
 function endIntro(){try{localStorage.setItem("asc-u-intro","1");}catch(e){}
-  if(introOnly){introOnly=false;$("intro").hidden=true;document.body.classList.remove("onboarding");window.scrollTo(0,0);return;}$("intro").hidden=true;if(!(cfg&&!cfg.blank)&&typeof openQuick==="function"){openQuick();return;}$("onb").hidden=false;window.scrollTo(0,0);}
+  if(introOnly){introOnly=false;$("intro").hidden=true;document.body.classList.remove("onboarding");window.scrollTo(0,0);onbReturn();return;}$("intro").hidden=true;if(!(cfg&&!cfg.blank)&&typeof openQuick==="function"){openQuick();return;}$("onb").hidden=false;window.scrollTo(0,0);onbFocus("#onb h2");}
 $("slides").addEventListener("scroll",()=>{clearTimeout(introDots._t);introDots._t=setTimeout(introDots,60);});
 $("introNext").addEventListener("click",()=>{const i=introIdx();if(i>=2)endIntro();else{const s=$("slides");s.scrollTo({left:(i+1)*s.clientWidth,behavior:"smooth"});}});
 $("introSkip").addEventListener("click",endIntro);
 $("introAgain").addEventListener("click",()=>showIntro(false));
-function openOnb(){let a=(cfg&&cfg.profile)||null;
+function openOnb(){onbMark();let a=(cfg&&cfg.profile)||null;
   if(!a){try{const m=location.hash.match(/p=([^&]+)/);if(m){$("o_pre").hidden=false;}if(m)a=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));}catch(e){a=null;}}
-  fillOnb(a);$("onb").hidden=false;document.body.classList.add("onboarding");let seen=false;try{seen=localStorage.getItem("asc-u-intro")==="1";}catch(e){}if(!(cfg&&!cfg.blank)){showIntro(false);return;}$("o_cancel").hidden=!(cfg&&!cfg.blank);window.scrollTo(0,0);}
-function closeOnb(){$("onb").hidden=true;document.body.classList.remove("onboarding");}
+  fillOnb(a);$("onb").hidden=false;document.body.classList.add("onboarding");let seen=false;try{seen=localStorage.getItem("asc-u-intro")==="1";}catch(e){}if(!(cfg&&!cfg.blank)){showIntro(false);return;}$("o_cancel").hidden=!(cfg&&!cfg.blank);window.scrollTo(0,0);onbFocus("#onb h2");}
+function closeOnb(){$("onb").hidden=true;document.body.classList.remove("onboarding");onbReturn();}
 $("o_go").addEventListener("click",()=>{const a=readOnb();if(!a.name){$("o_msg").textContent="Coloque seu nome.";return;}
   if(!a.age){$("o_msg").textContent="Escolha sua faixa de idade (é ela que define ranking e privacidade).";try{$("o_age").scrollIntoView({block:"center"});}catch(e){}return;}
   cfg=buildCfg(a);
