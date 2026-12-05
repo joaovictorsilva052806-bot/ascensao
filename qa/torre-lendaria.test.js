@@ -13,7 +13,7 @@ async function abre(b,prog,route,pre,vp){const ctx=await b.newContext({viewport:
     for(const x of ['asc-u-intro','asc-u-news','asc-u-perm','asc-u-tip','asc-u-guide','ascensao-news'])localStorage.setItem(x,'9');},[CFG,prog,pre]);
   await p.goto(U+route);await p.clock.runFor(3500);
   const drain=async()=>{for(let i=0;i<10;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal:not([hidden]):not(#clsModal) button, #levelup:not([hidden]) #luClose')].find(x=>x.getClientRects().length);if(m){m.click();return 1;}return 0;});if(!n)break;await p.clock.runFor(300);}};
-  await drain();await p.evaluate(()=>{const t=document.querySelector('#tabbar [data-go="prog"]');if(t)t.click();});await p.clock.runFor(1800);await drain();
+  await drain();await p.evaluate(()=>{const t=document.querySelector('#tabbar [data-go="foco"]');if(t)t.click();});await p.clock.runFor(1800);await drain();
   await p.evaluate(()=>{const s=document.getElementById('arPanel');if(s&&s.classList.contains('fold')&&!s.classList.contains('open'))s.querySelector('.fhd').click();});await p.clock.runFor(400);return {ctx,p,errs};}
 const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k+'-prog')),k);
 (async()=>{const b=await chromium.launch();
@@ -57,7 +57,7 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   const chip=await p.evaluate(()=>{const b=[...document.querySelectorAll('.hrbgc')].find(x=>/Vento da Escadaria/.test(x.textContent));if(!b)return 'sem chip';if(b.classList.contains('lock'))return 'travado';b.click();return 'ok';});
   await p.clock.runFor(400);s=await st(p,pre);
   ok(tag+': fundo da Torre na ficha e em uso',chip==='ok'&&s.hero&&s.hero.bg==='tw_b_vento',chip+' '+JSON.stringify(s.hero));
-  await p.evaluate(()=>document.querySelector('#tabbar [data-go="prog"]').click());await p.clock.runFor(500);
+  await p.evaluate(()=>document.querySelector('#tabbar [data-go="foco"]').click());await p.clock.runFor(500);
   const fx=await p.evaluate(()=>{const w=document.getElementById('heroAv');if(!w)return 'sem avatar';const s=document.createElement('span');s.className='hrsay';s.textContent='👁️ Eu vi.';w.append(s);const r=twQA.fx();const ok=r&&!!w.querySelector('.twring')&&s.classList.contains('twpose');s.remove();return ok?'ok':'falhou';});
   ok(tag+': pose da Torre ganha cor do rank e anel de energia',fx==='ok',fx);
   const pz=await p.evaluate(async()=>{const b=[...document.querySelectorAll('#hrBox button')].find(x=>/Pose/.test(x.textContent));if(!b)return 'sem botão';b.click();return 'ok';});await p.clock.runFor(700);

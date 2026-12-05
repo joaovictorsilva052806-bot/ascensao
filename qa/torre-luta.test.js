@@ -14,7 +14,7 @@ async function abre(b,prog,route,pre){const ctx=await b.newContext({viewport:{wi
     for(const x of ['asc-u-intro','asc-u-news','asc-u-perm','asc-u-tip','asc-u-guide','ascensao-news'])localStorage.setItem(x,'9');},[CFG,prog,pre]);
   await p.goto(U+route);await p.clock.runFor(3500);
   const drain=async()=>{for(let i=0;i<10;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal:not([hidden]):not(#clsModal) button, #levelup:not([hidden]) #luClose')].find(x=>x.getClientRects().length);if(m){m.click();return 1;}return 0;});if(!n)break;await p.clock.runFor(300);}};
-  await drain();await p.evaluate(()=>document.querySelector('#tabbar [data-go="prog"]').click());await p.clock.runFor(2500);await drain();
+  await drain();await p.evaluate(()=>document.querySelector('#tabbar [data-go="foco"]').click());await p.clock.runFor(2500);await drain();
   await p.evaluate(()=>{const s=document.getElementById('arPanel');if(s&&s.classList.contains('fold')&&!s.classList.contains('open'))s.querySelector('.fhd').click();});await p.clock.runFor(400);return {ctx,p,errs,drain};}
 const st=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k+'-prog')),k);
 const mkTo=n=>{const m={};for(let k=5;k<=n;k+=5)m[k]='2026-11-'+String(Math.min(25,Math.ceil(k/5))).padStart(2,'0');return m;};

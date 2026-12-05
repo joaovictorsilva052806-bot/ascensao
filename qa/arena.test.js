@@ -22,16 +22,17 @@ async function open(prog,time,dev){const ctx=await b.newContext(dev||{viewport:{
   await p.goto(U);await p.waitForTimeout(1800);await drain(p);return {ctx,p,errs};}
 const st=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k+'prog')),K);
 const abre=async(p,id)=>{await p.evaluate(id=>{const s=document.getElementById(id);if(s&&s.classList.contains('fold')&&!s.classList.contains('open')){s.scrollIntoView({block:'start'});s.querySelector(':scope>.fhd').click();}},id);await p.waitForTimeout(300);}; // painel recolhido (telas enxutas): abre com 1 toque no título
-const prog=async p=>{await p.locator('#tabbar [data-go="prog"]').dispatchEvent('click');await p.waitForTimeout(500);};
+const prog=async p=>{await p.locator('#tabbar [data-go="foco"]').dispatchEvent('click');await p.waitForTimeout(500);};
 // 1: painel da arena com os números dos atributos; fôlego = 1 + tarefas de hoje
 let {ctx,p,errs}=await open(base({log:Object.assign(JSON.parse(JSON.stringify(LOG)),{'2026-11-25':[{q:'q3',kind:'full',xp:10,stat:'corpo',bonus:0,t:'x'}]})}),'2026-11-25T10:00:00');
 await prog(p);
-ok('painel da Arena em Progresso',await p.locator('#arPanel').isVisible());
-ok('painel da Meta de leitura em Progresso',await p.locator('#lrPanel').isVisible());
-ok('Arena vem logo depois dos atributos',await p.evaluate(()=>document.getElementById('atPanel').nextElementSibling.id==='arPanel'));
+ok('painel da Torre na aba Foco',await p.locator('#arPanel').isVisible());
+ok('Torre vem logo depois do relógio do Foco',await p.evaluate(()=>document.getElementById('focusPanel').nextElementSibling.id==='arPanel'));
 ok('fôlego = 1 + 1 tarefa = 2',(await p.locator('#arPanel .ardots i.on').count())===2);
 ok('vida sai da Vitalidade (20 + 4 x nível)',await p.evaluate(()=>arQA.hero().hp===20+4*arQA.lv().vital));
 await p.locator('#arPanel').screenshot({path:OUT+'/arena-painel.png'});
+await p.locator('#tabbar [data-go="prog"]').dispatchEvent('click');await p.waitForTimeout(500);
+ok('painel da Meta de leitura em Progresso',await p.locator('#lrPanel').isVisible());
 // 2: meta de leitura: escolher 10/dia, somar 6 + 5 = meta batida (XP numa entrada só, em Intelecto/Sabedoria)
 await abre(p,'lrPanel');await p.locator('#lrPanel .lrgoals button',{hasText:'10 págs'}).click();await p.waitForTimeout(200);
 await p.locator('#lrPanel .lradd button',{hasText:'+5'}).click();await p.waitForTimeout(300);await drain(p);
@@ -54,7 +55,7 @@ ok('livro terminado: aviso e +20',await p.locator('.sysmodal:visible',{hasText:'
 ok('livro na estante e XP salvo',s.read.books.length===1&&s.log['2026-11-25'].some(x=>x.q==='ler:livro:1'&&x.xp===20));
 ok('Arena ganha +1 Arcano com a meta de leitura',await p.evaluate(()=>arQA.hero().arc===3));
 // 3: batalha
-await abre(p,'arPanel');await p.locator('#arGo').click();await p.waitForTimeout(400);
+await prog(p);await abre(p,'arPanel');await p.locator('#arGo').click();await p.waitForTimeout(400);
 ok('tela de batalha abre',await p.locator('#arModal').isVisible());
 ok('4 ações grandes (>= 56px)',await p.evaluate(()=>[...document.querySelectorAll('#arActs .aract')].length===4&&[...document.querySelectorAll('#arActs .aract')].every(b=>b.getBoundingClientRect().height>=56)));
 s=await st(p);ok('fôlego gasto ao entrar',s.arena.day['2026-11-25']===1);

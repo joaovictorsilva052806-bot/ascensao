@@ -156,3 +156,6 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 /* 32. Progresso > Seu avatar: "Editar avatar" e "Classe ⇄" lado a lado, sem quebrar */
 :root:root #avPanel .avtop .row{display:flex;flex-wrap:wrap;gap:8px}
 :root:root #avPanel .avtop .row>button{flex:1 1 auto;white-space:nowrap;padding-inline:12px}
+/* 33. Torre do Véu na aba Foco (aberta e alta): a entrada "holo" inclina o painel em 3D e, num painel desse tamanho, ele passava da largura da tela durante a animação (rolagem lateral). Na Torre a entrada é só subir e aparecer. */
+@keyframes arIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+:root:root #arPanel{animation-name:arIn}
