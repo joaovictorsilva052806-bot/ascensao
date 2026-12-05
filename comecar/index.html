@@ -1918,6 +1918,15 @@ body.asc-fresh #mqPanel{display:none!important}
 .kyslot.got{border-style:solid;border-color:rgba(242,193,78,.6);background:rgba(242,193,78,.06)}
 .kyslot.kygate{grid-column:1/-1}
 .kypanel>button{min-height:44px}
+
+/* Crônicas do Véu (05/12): índice de capítulos, selo e Registro do Sistema */
+.crix{display:grid;grid-template-columns:repeat(auto-fit,minmax(30px,1fr));gap:6px;margin:8px 0 4px}
+.crdot{min-width:0;min-height:40px;padding:0;border-radius:10px;border:1px solid var(--line,#1e3a4a);background:transparent;color:var(--muted,#8aa);font:inherit;font-size:13px;cursor:pointer}
+.crdot.on{border-color:var(--glow,#00d4ff);color:var(--glow,#00d4ff);box-shadow:0 0 10px rgba(0,212,255,.25)}
+.crdot.lk{opacity:.7}
+.crk{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--glow,#00d4ff);opacity:.8}
+.crseal .crp{font-style:italic;opacity:.8}
+.crlive{font-size:13px;color:var(--gold,#f2c14e);border-left:2px solid var(--gold,#f2c14e);padding-left:10px;margin-top:4px}
 /* ⚔️ Torre do Véu (tools/torre.js); brilho e selo por rank ficam no visual.css (--rk, .tbrk-*) */
 .twbar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:6px 0 8px}
 .twbar i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}
@@ -9403,10 +9412,30 @@ setTimeout(()=>{try{mqRender();}catch(e){}},0);
 // Sem prazo, sem ranking de quem achou primeiro. Nada sai do aparelho. Todas as idades.
 // Só ADICIONA prog.keys = {m:dia (mapa aberto), k:{chama,saber,elo:dia}, gate:dia, hint:{chama:1,…}}.
 // XP: "ach:key:<id>" (não conta sequência nem masmorra). Ouro: só no Portão, orGive("key:portao",50) (respeita o teto do dia).
+// 05/12 (JV: "o Véu podia ser mais completo, algo bem pensado e elaborado"): Crônicas do Véu em 8 capítulos.
+// As falas dos guardiões (capítulo "As falas dos guardiões") seguem IDÊNTICAS: escondem as pistas das chaves.
+// [título, linhas, opcional {lock:()=>bool (capítulo selado), seal:"texto do selo", live:()=>"linha do Registro do Sistema"}]
+// Nenhuma linha diz a palavra de uma chave.
 const CR_PAGES=[
- ["O Véu",["Antes do Sistema, havia o Véu.","Uma névoa que faz todo mundo deixar a vida para amanhã.","Quem vive no Véu não perde tudo de uma vez. Perde um dia de cada vez."]],
- ["O Arquiteto",["O Arquiteto foi o primeiro a atravessar o Véu.","Não tinha poder nenhum. Só uma regra: uma tarefa por vez.","Ele construiu o Sistema para emprestar essa regra a quem quisesse subir.","Depois sumiu. Deixou cinco guardiões, um portão trancado com três chaves e uma frase na porta:","“O herdeiro não é quem acha o portão. É quem volta todo dia.”"]],
- ["Você",["Você é um Desperto.","Cada tarefa feita afina o Véu. Cada dia fechado é um degrau. Do rank E ao S.","As criaturas do Véu, os Sombrios, são hábitos com rosto. Toda semana um deles desafia a sua Guilda.","Sozinho você sobe. Em Guilda, você derruba chefões."]],
+ ["O Véu",["Antes do Sistema, havia o Véu.",
+   "Ele não é escuro. É confortável. Uma névoa morna que sussurra a mesma palavra para todo mundo: depois.",
+   "Depois eu começo. Depois eu treino. Depois eu estudo. Cada “depois” vira um fio, e o Véu é tecido só disso: fios de amanhã.",
+   "Quem vive no Véu não perde tudo de uma vez. Perde um dia de cada vez. E quase nunca percebe, porque ontem parece igual a hoje.",
+   "O Véu tem três leis:\n1. Ele cresce no silêncio: dia sem nenhuma ação é dia em que ele engrossa.\n2. Ele não aguenta o pequeno: uma tarefa mínima já abre um rasgo.\n3. Ele volta: ninguém sai do Véu para sempre. A gente sai todo dia.",
+   "Onde a névoa engrossa demais, ela ganha forma. Assim nasceram os Sombrios."]],
+ ["O Arquiteto",["O Arquiteto foi o primeiro a atravessar o Véu.","Não tinha poder nenhum. Só uma regra: uma tarefa por vez.",
+   "Atravessou devagar: um passo, depois outro, depois outro. Na névoa, quem corre se perde. Quem anda, chega.",
+   "Ele construiu o Sistema para emprestar essa regra a quem quisesse subir.","Depois sumiu. Deixou cinco guardiões, um portão trancado com três chaves e uma frase na porta:","“O herdeiro não é quem acha o portão. É quem volta todo dia.”"]],
+ ["A Torre do Véu",["No meio do Véu existe uma torre que ninguém construiu. Ela cresceu sozinha, feita de todos os “depois” acumulados do mundo.",
+   "Cada andar tem um Guardião do Véu. Não são inimigos de verdade: são provas. Os de baixo testam se você aparece. Os de cima testam se você continua.",
+   "Para subir é preciso fôlego, e fôlego vem de fazer. Por isso a Torre mora na aba Foco: cada tarefa feita e cada bloco de foco recarregam a escalada.",
+   "A Torre não respeita sorte. Abaixo do nível de um andar, até dá para vencer, mas é raro. Ela respeita quem treinou.",
+   "No centésimo andar a névoa acaba. Dizem que de lá parte outra escada, sem fim, chamada Infinito. Quem chega nela não procura mais o topo: procura o próximo degrau."],
+   {live:()=>{const b=(prog.arena&&prog.arena.best)|0;return b?"Registro do Sistema: seu andar mais alto até hoje é o "+b+".":"Registro do Sistema: você ainda não pisou na Torre. Ela fica na aba Foco.";}}],
+ ["Você",["Você é um Desperto.","Cada tarefa feita afina o Véu. Cada dia fechado é um degrau. Do rank E ao S.",
+   "As criaturas do Véu, os Sombrios, são hábitos com rosto. Toda semana um deles desafia a sua Guilda.",
+   "Sozinho você sobe. Em Guilda, você derruba chefões.",
+   "Desperto não é quem nunca volta para a névoa. É quem sabe o caminho de saída e usa ele de novo amanhã."]],
  ["O Pantheon",["🧭 EVA, a Estrategista. Voz do Sistema: vê o tabuleiro inteiro e decide rápido. Sabedoria. “Uma tarefa. Agora. O resto é ruído.”",
    "✨ ORION, o Cartógrafo. Mapeia estrelas e enxerga porta onde os outros veem parede. Criatividade. “Todo mapa começou com um rabisco.”",
    "📘 ATLAS, o Guardião do Saber. Não ensina a decorar: ensina a lembrar. Intelecto. “Não releia. Teste-se.”",
@@ -9417,7 +9446,19 @@ const CR_PAGES=[
    "ATLAS: “Sou a única riqueza que cresce quando é dividida. Guarde-me em cinco blocos de foco e eu sou sua.”",
    "ARES:\nComece pequeno: uma série vale mais que nenhuma.\nHoje conta mais que o treino perfeito de amanhã.\nAcenda a Forja três vezes na mesma semana e ela não apaga.\nMachucou? Pare. Voltar amanhã também é vitória.\nAço não nasce aço: nasce brasa.",
    "ORION: “Sozinho eu não seguro nada. Junte muitos de mim e eu seguro um navio. Sou pequeno, mas sou o que une a corrente. Me encontre quando a sua Guilda derrubar um Sombrio.”",
-   "ATENA: “A última fechadura não pede palavra nova. Pede o nome de quem vai herdar o Sistema.”"]]];
+   "ATENA: “A última fechadura não pede palavra nova. Pede o nome de quem vai herdar o Sistema.”"]],
+ ["O Mapa das Chaves",["O Arquiteto trancou o Portão com três chaves e espalhou as pistas entre os guardiões. Não foi capricho: o herdeiro precisa provar três coisas.",
+   "Uma chave reconhece o corpo que não desiste. Outra, a mente que consegue ficar numa coisa só. A terceira, quem não sobe sozinho.",
+   "Cada fechadura pede duas coisas ao mesmo tempo: a palavra certa, escondida nas falas dos guardiões, e a prova de que você fez. Palavra sem prova não abre nada. Prova sem palavra também não.",
+   "As palavras se digitam no Terminal do Sistema, na aba Mais. O Mapa das Chaves, logo abaixo destas Crônicas, marca cada fechadura aberta."],
+   {live:()=>{const n=kyHave();return n>=3?"Registro do Sistema: 3 de 3 chaves. O Portão está esperando o nome do herdeiro.":"Registro do Sistema: "+n+" de 3 chaves.";}}],
+ ["O Portão do Arquiteto",["Atrás do Portão não havia tesouro. Havia uma sala pequena, uma mesa e um caderno aberto.",
+   "Na primeira página, a letra do Arquiteto: “Se você chegou aqui, já sabe o segredo. Ele nunca esteve atrás deste Portão. Estava nos dias em que você voltou.”",
+   "As outras páginas estavam em branco. Não por descuido: o caderno agora é seu.",
+   "O Arquiteto nunca sumiu de verdade. Ele virou o Sistema. E o Sistema sempre foi só isto: alguém que lembra você do próximo passo.",
+   "A Torre continua lá. O Véu continua lá. A diferença é que agora você sabe atravessar, herdeiro."],
+   {lock:()=>!kySt().gate,seal:"Capítulo selado. Ele se abre sozinho no dia em que o Portão do Arquiteto se abrir para você."}]];
+const CR_FALAS=CR_PAGES.findIndex(p=>p[0]==="As falas dos guardiões")+1;
 const KY_L=[// [id, ícone, nome, título, guardião da pista, palavras, falta]
  ["chama","🔥","Chave da Chama","Portador da Chama","ARES",["chama"],"acenda a Forja 3 vezes na mesma semana."],
  ["saber","📘","Chave do Saber","Portador do Saber","ATLAS",["saber","conhecimento"],"5 blocos de foco em 7 dias."],
@@ -9466,8 +9507,14 @@ function crUI(){let p=$("cnPanel");const mais=$("secTerm")||[...document.querySe
   if(!kyOpen()){if(p)p.hidden=true;const m=$("kyPanel");if(m)m.hidden=true;return;}
   if(!p){p=kyEl("section","panel crpanel");p.id="cnPanel";p.dataset.tab="mais";mais.before(p);}
   p.hidden=false;p.textContent="";const pg=CR_PAGES[crPage];
-  const hd=kyEl("div","qhead");hd.append(kyEl("h2",null,"📜 Crônicas"),kyEl("span","sm mono","pág. "+(crPage+1)+" de "+CR_PAGES.length));p.append(hd);
-  const body=kyEl("div","crbody");body.setAttribute("aria-live","polite");body.append(kyEl("h3","crh",pg[0]));for(const t of pg[1]){const para=kyEl("p","crp",t);body.append(para);}p.append(body);
+  const hd=kyEl("div","qhead");hd.append(kyEl("h2",null,"📜 Crônicas do Véu"),kyEl("span","sm mono","cap. "+(crPage+1)+" de "+CR_PAGES.length));p.append(hd);
+  const ix=kyEl("div","crix");ix.setAttribute("role","group");ix.setAttribute("aria-label","Capítulos");
+  CR_PAGES.forEach((c,i)=>{const lk=c[2]&&c[2].lock&&c[2].lock();const d=kyEl("button","crdot"+(i===crPage?" on":"")+(lk?" lk":""),lk?"🔒":String(i+1));d.type="button";
+    d.setAttribute("aria-label","Capítulo "+(i+1)+": "+(lk?"selado":c[0]));if(i===crPage)d.setAttribute("aria-current","true");d.addEventListener("click",()=>{crPage=i;crUI();});ix.append(d);});p.append(ix);
+  const lk=pg[2]&&pg[2].lock&&pg[2].lock();
+  const body=kyEl("div","crbody"+(lk?" crseal":""));body.setAttribute("aria-live","polite");body.append(kyEl("div","crk mono","Capítulo "+(crPage+1)),kyEl("h3","crh",pg[0]));
+  if(lk)body.append(kyEl("p","crp",pg[2].seal));else{for(const t of pg[1]){const para=kyEl("p","crp",t);body.append(para);}
+    if(pg[2]&&pg[2].live){let l="";try{l=pg[2].live();}catch(e){}if(l)body.append(kyEl("p","crp crlive mono",l));}}p.append(body);
   const nav=kyEl("div","row crnav");const prev=kyEl("button","ghost","‹ Anterior");prev.type="button";prev.disabled=crPage===0;prev.addEventListener("click",()=>{crPage=Math.max(0,crPage-1);crUI();});
   const next=kyEl("button","go",crPage<CR_PAGES.length-1?"Próxima ›":"Voltar ao início");next.type="button";next.addEventListener("click",()=>{crPage=crPage<CR_PAGES.length-1?crPage+1:0;crUI();});
   nav.append(prev,next);p.append(nav);kyUI();}
@@ -9478,8 +9525,8 @@ function kyUI(){let p=$("kyPanel");const cr=$("cnPanel");if(!cr||cr.hidden)retur
   const hd=kyEl("div","qhead");hd.append(kyEl("h2",null,"🗝️ Mapa das Chaves"),kyEl("span","sm mono",kyHave()+"/3"));p.append(hd);
   p.append(kyEl("div","sm muted","Três chaves abrem o Portão do Arquiteto. Nenhuma se compra, nenhuma se sorteia: cada uma reconhece o que você fez."));
   const g=kyEl("div","kygrid");
-  for(const K of KY_L){const got=s.k[K[0]];const c=kyEl("div","kyslot"+(got?" got":""));c.append(kyEl("b",null,got?K[1]+" "+K[2]:"🔒 ???"),kyEl("span","sm muted",got?"Achada em "+got.split("-").reverse().slice(0,2).join("/"):"Pista: "+K[4]+" · Crônicas, pág. 5"));g.append(c);}
-  const gt=kyEl("div","kyslot kygate"+(s.gate?" got":""));gt.append(kyEl("b",null,s.gate?"🚪 Portão do Arquiteto":"🚪 Portão trancado"),kyEl("span","sm muted",s.gate?"Aberto em "+s.gate.split("-").reverse().slice(0,2).join("/"):"Pista: ATENA · Crônicas, pág. 5"));g.append(gt);p.append(g);
+  for(const K of KY_L){const got=s.k[K[0]];const c=kyEl("div","kyslot"+(got?" got":""));c.append(kyEl("b",null,got?K[1]+" "+K[2]:"🔒 ???"),kyEl("span","sm muted",got?"Achada em "+got.split("-").reverse().slice(0,2).join("/"):"Pista: "+K[4]+" · Crônicas, cap. "+CR_FALAS));g.append(c);}
+  const gt=kyEl("div","kyslot kygate"+(s.gate?" got":""));gt.append(kyEl("b",null,s.gate?"🚪 Portão do Arquiteto":"🚪 Portão trancado"),kyEl("span","sm muted",s.gate?"Aberto em "+s.gate.split("-").reverse().slice(0,2).join("/"):"Pista: ATENA · Crônicas, cap. "+CR_FALAS));g.append(gt);p.append(g);
   const b=kyEl("button","ghost","Abrir o Terminal");b.type="button";b.addEventListener("click",()=>{const t=$("secTerm"),i=$("secCode");if(t)t.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});if(i)setTimeout(()=>i.focus(),250);});p.append(b);}
 // Hall do aparelho: linha do Portão
 if(typeof hlUI==="function"){const _h=hlUI;hlUI=function(){_h.apply(this,arguments);try{const s=kySt();if(!s.gate)return;let p=$("hlPanel");
