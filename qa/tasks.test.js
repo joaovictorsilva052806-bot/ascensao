@@ -38,36 +38,35 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   // 18+ com 1 missão: aberta
   ({ctx,p,errs}=await open(route,pre,CFG('adult'),P()));
   ok(tag+' com 1 missão feita: ranking e correntes voltam (sem asc-fresh)',!(await p.evaluate(()=>document.body.classList.contains('asc-fresh'))));
-  ok(tag+' 18+: aba Lendárias aberta, 3 tasks reveladas e o resto selado',await vis(p)&&(await p.locator('#tpPanel .tpm[data-tp]').count())===3&&(await p.locator('#tpPanel .tpseal').count())>=15);
-  ok(tag+' ordem: Desapega (cai hoje), Cashback, Maquininha',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]')].map(e=>e.dataset.tp).join()==='desapega,cashback,mpago'&&/Cai hoje/.test(document.querySelector('#tpPanel .tpm[data-tp="desapega"] .tpwhen').textContent)));
+  ok(tag+' 18+: aba aberta, as 7 Comuns à vista e as outras raridades seladas',await vis(p)&&(await p.locator('#tpPanel .tpm[data-tp]').count())===7&&(await p.locator('#tpPanel .tpseal').count())===15);
+  ok(tag+' escada: 4 degraus, só Comum aberta, e o próximo andar diz quanto falta',await p.evaluate(()=>{const li=[...document.querySelectorAll('#tpPanel .tpstair li')];return li.length===4&&li[0].classList.contains('on')&&li.slice(1).every(l=>!l.classList.contains('on'))&&/Faltam 2 Comuns para abrir as RARAS/.test(document.querySelector('#tpPanel .tpup').textContent);}));
+  ok(tag+' comece aqui: Desapega no topo, com o passo 1 num toque e o prêmio à vista',await p.evaluate(()=>{const h=document.getElementById('tpHero');return !!h&&/COMECE AQUI/.test(h.textContent)&&/Desapega/.test(h.textContent)&&/\+20/.test(h.textContent)&&/abre a Carteira/.test(h.textContent)&&/Passo 1 de 3/.test(h.querySelector('.tphgo').textContent);}));
+  ok(tag+' ordem: Desapega (cai hoje) primeiro e o cashback (compra) por último',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]')].map(e=>e.dataset.tp).join()==='desapega,pinion,yougov,clickworker,banco,inter,cashback'&&/Cai hoje/.test(document.querySelector('#tpPanel .tpm[data-tp="desapega"] .tpwhen').textContent)));
   ok(tag+' cada card tem raridade, quanto paga e quando cai',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm[data-tp]')].every(c=>c.querySelector('.tptier')&&/💰/.test(c.querySelector('.tpsub').textContent)&&c.querySelector('.tpwhen').textContent.length>8&&c.querySelectorAll('.tpbtn').length===3)));
   ok(tag+' selada não mostra nome nem link',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpseal')].every(s=>!s.querySelector('a')&&/\?\?\?/.test(s.textContent)&&!/Prolific|Outlier|Inter/.test(s.textContent))));
-  ok(tag+' Carteira trancada até a 1ª task',!(await p.locator('#tpPanel .tpwallet').count())&&/Conclua 1 Task Lendária para abrir a Carteira/.test(await p.textContent('#tpPanel'))&&!(await p.locator('#tpPanel .tpgot').count()));
+  ok(tag+' Carteira trancada até a 1ª task (sem caixa de cadeado: o prêmio aparece no próximo passo)',!(await p.locator('#tpPanel .tpwallet').count())&&!(await p.locator('#tpPanel .tpwlock').count())&&!(await p.locator('#tpPanel .tpgot').count()));
   const txt=await p.textContent('#tpPanel');
   ok(tag+' sem promessa de ganho',!/ganhe R\$|renda garantida|garantid/i.test(txt));
   ok(tag+' avisos de segurança e de regras',/Nunca entregue antes/.test(txt)&&/Proibido criar conta no lugar de outra pessoa/.test(txt));
   const hrefs=await p.$$eval('#tpPanel a',as=>as.map(a=>[a.href,a.target,a.rel]));
-  ok(tag+' links só para páginas oficiais, sem parâmetro de indicação, em aba nova',hrefs.length===7&&hrefs.every(([h,t,r])=>/^https:\/\/(www\.)?(olx\.com\.br|facebook\.com|enjoei\.com\.br|cuponomia\.com\.br|meliuz\.com\.br|mercadopago\.com\.br|pagbank\.com\.br)\/[a-z\/]*$/.test(h)&&t==='_blank'&&/noopener/.test(r)),JSON.stringify(hrefs));
-  // filtro de raridade
-  await p.click('#tpPanel .tpchip.t-l');await p.waitForTimeout(150);
-  ok(tag+' filtro Lendária mostra só lendárias',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpm')].every(e=>e.classList.contains('t-l'))&&document.querySelectorAll('#tpPanel .tpm[data-tp]').length===2));
-  await p.click('#tpPanel .tpchip:not([class*="t-"])');await p.waitForTimeout(150);
+  ok(tag+' links só para páginas oficiais, sem parâmetro de indicação, em aba nova',hrefs.length===11&&hrefs.every(([h,t,r])=>/^https:\/\/(www\.)?(olx\.com\.br|facebook\.com|enjoei\.com\.br|cuponomia\.com\.br|meliuz\.com\.br|pinion\.app|yougov\.com|clickworker\.com|picpay\.com|c6bank\.com\.br|inter\.co)\/[a-z\/]*$/.test(h)&&t==='_blank'&&/noopener/.test(r)),JSON.stringify(hrefs));
+  ok(tag+' uma seção por raridade, na ordem da escada',await p.evaluate(()=>[...document.querySelectorAll('#tpPanel .tpsec')].map(s=>s.dataset.tier).join()==='c,r,e,l'&&document.querySelectorAll('#tpPanel .tpsec.shut').length===3));
   // Hoje: linha com o próximo passo; tocar abre a task
   await p.evaluate(()=>document.querySelector('#tabbar [data-go="hoje"]').click());await p.waitForTimeout(250);
-  ok(tag+' Hoje: 1 linha com o próximo passo que paga',await p.evaluate(()=>{const l=document.getElementById('tpLine');return !!l&&!l.hidden&&l.getClientRects().length>0&&/Lendária · Desapega · passo 1 de 3/.test(l.textContent)&&!l.classList.contains('fold')&&l.getBoundingClientRect().height>=44;}));
+  ok(tag+' Hoje: 1 linha com o próximo passo que paga',await p.evaluate(()=>{const l=document.getElementById('tpLine');return !!l&&!l.hidden&&l.getClientRects().length>0&&/Comum · Venda 1 coisa parada \(Desapega\) · passo 1 de 3/.test(l.textContent)&&!l.classList.contains('fold')&&l.getBoundingClientRect().height>=44;}));
   await p.click('#tpLine button');await p.waitForTimeout(400);
   ok(tag+' tocar na linha abre a aba com Desapega aberta',await p.evaluate(()=>{const c=document.querySelector('#tpPanel .tpm[data-tp="desapega"]');return document.body.dataset.tab==='lenda'&&!!c&&c.open&&c.getClientRects().length>0;}));
-  // 2 de 3 passos: sem Ouro; 3º: +50 (Lendária), Carteira abre, nova task se revela
+  // 2 de 3 passos: sem Ouro; 3º: +20 (Comum), Carteira abre, próximo andar anda
   for(let i=0;i<2;i++){await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="'+i+'"]');await p.waitForTimeout(120);}
   let st=await LS(p,pre+'-prog');ok(tag+' 2 de 3 passos: sem Ouro ainda',!(st.ouro>0)&&Object.keys(st.tp.desapega.s).length===2,JSON.stringify(st.tp));
   ok(tag+' a task continua aberta depois de marcar',await p.evaluate(()=>document.querySelector('#tpPanel .tpm[data-tp="desapega"]').open));
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(300);
   const pp=await pop(p);
-  st=await LS(p,pre+'-prog');ok(tag+' 3/3: +50 Ouro (Lendária) e task concluída',st.ouro===50&&!!st.tp.desapega.f,JSON.stringify({o:st.ouro,tp:st.tp}));
-  ok(tag+' 1ª task concluída: aviso de Carteira desbloqueada e nova task revelada',/CARTEIRA DESBLOQUEADA/.test(pp)&&/nova task se revelou/.test(pp)&&!!st.tpwal&&(await p.locator('#tpPanel .tpm[data-tp]').count())===4&&!!(await p.locator('#tpPanel .tpm[data-tp="pinion"]').count()),pp);
+  st=await LS(p,pre+'-prog');ok(tag+' 3/3: +20 Ouro (Comum) e task concluída',st.ouro===20&&!!st.tp.desapega.f,JSON.stringify({o:st.ouro,tp:st.tp}));
+  ok(tag+' 1ª task concluída: aviso de Carteira desbloqueada e quanto falta para as Raras',/CARTEIRA DESBLOQUEADA/.test(pp)&&/Faltam 1 Comum para abrir as RARAS/.test(pp)&&!!st.tpwal&&/Faltam 1 Comum/.test(await p.textContent('#tpPanel .tpup')),pp);
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(150);
   await p.click('#tpPanel .tpm[data-tp="desapega"] .tpbtn[data-i="2"]');await p.waitForTimeout(300);await pop(p);
-  st=await LS(p,pre+'-prog');ok(tag+' desmarcar e marcar de novo não paga de novo',st.ouro===50,String(st.ouro));
+  st=await LS(p,pre+'-prog');ok(tag+' desmarcar e marcar de novo não paga de novo',st.ouro===20,String(st.ouro));
   ok(tag+' dados antigos intactos',st.velho==='fica'&&st.rpg.cls.id==='mago');
   // Carteira
   ok(tag+' meta de hoje aparece com a Carteira',/Meta de hoje: seus primeiros R\$ 50/.test(await p.textContent('#tpPanel .tpmeta')));
@@ -87,7 +86,6 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   await p.click('#tpPanel .tpwallet .tpwok');await p.waitForTimeout(800);
   ok(tag+' "Caiu ✓" move para recebido',/R\$ 35,50/.test(await p.textContent('#tpPanel .tpwbig'))&&!(await p.locator('#tpPanel .tpwok').count()));
   await p.evaluate(k=>{const a=JSON.parse(localStorage.getItem(k));a.shift();localStorage.setItem(k,JSON.stringify(a));},pre+'-real');
-  await p.click('#tpPanel .tpchip:not([class*="t-"])');await p.waitForTimeout(200);
   // cashback depende de compra: concluir não dá Ouro
   {const o0=(await LS(p,pre+'-prog')).ouro;await p.evaluate(()=>{const c=document.querySelector('#tpPanel .tpm[data-tp="cashback"]');c.open=true;});await p.waitForTimeout(100);
    for(let i=0;i<3;i++){await p.click('#tpPanel .tpm[data-tp="cashback"] .tpbtn[data-i="'+i+'"]');await p.waitForTimeout(150);}await pop(p);
@@ -99,9 +97,14 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   ok(tag+' "quanto ganhei" do card entra na Carteira com a origem certa e bate a meta',w2.length===2&&w2[0].src==='cashback'&&w2[0].v===30&&/Meta batida/.test(await p.textContent('#tpPanel .tpmeta')),JSON.stringify(w2));
     await p.click('#tpPanel .tpwclr');await p.waitForTimeout(100);await p.click('#tpPanel .tpwclr');await p.waitForTimeout(200);
   ok(tag+' apagar a carteira pede 2 toques e apaga',(await p.evaluate(k=>localStorage.getItem(k),pre+'-real'))===null);
+  // 2ª Comum (sem compra) pelo "próximo passo" do topo: abre as RARAS com cena, título fixo e +35 por Rara
+  for(let i=0;i<3;i++){await p.click('#tpHero .tphgo');await p.waitForTimeout(200);if(i<2){const x=await pop(p);}}
+  const up=await pop(p);st=await LS(p,pre+'-prog');
+  ok(tag+' 2 Comuns: RARIDADE RARA DESBLOQUEADA, título « Explorador » e as Raras à vista',/RARIDADE RARA DESBLOQUEADA/.test(up)&&/Explorador/.test(up)&&st.ouro===40&&!!(await p.locator('#tpPanel .tpm[data-tp="prolific"]').count())&&!!(await p.locator('#tpPanel .tpstair li.t-r.on').count()),up+' '+st.ouro);
+  ok(tag+' título da escada entrou na coleção',JSON.stringify(st.chest||{}).includes('tp_t_r'),JSON.stringify(st.chest||{}).slice(0,200));
   ok(tag+' console limpo',errs.length===0,errs.join(' | '));await ctx.close();
   for(const vp of [{width:320,height:640},{width:1280,height:800}]){({ctx,p,errs}=await open(route,pre,CFG('adult'),P(),{vp,rm:'reduce'}));
-    await p.click('#tpPanel .tpm[data-tp="mpago"] summary');await p.waitForTimeout(150);
+    await p.click('#tpPanel .tpm[data-tp="banco"] summary');await p.waitForTimeout(150);
     ok(tag+' '+vp.width+'px: sem rolagem lateral, toques de 44 px, barra com a aba',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&[...document.querySelectorAll('#tpPanel .tpm[open] .tpbtn,#tpPanel .tplink,#tpPanel summary,#tpPanel .tpchip')].every(e=>e.getBoundingClientRect().height>=44))&&await tabOn(p)&&errs.length===0,errs.join('|'));await ctx.close();}
 }
 const src=require('fs').readFileSync(__dirname+'/../tools/tasks.js','utf8');

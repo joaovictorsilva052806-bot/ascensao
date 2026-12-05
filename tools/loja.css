@@ -1,0 +1,15 @@
+/* ---- Loja do Ouro 2.0 (tools/loja.js): auras, efeitos, temas e temporada ---- */
+.orz{font-size:.68rem;letter-spacing:.06em;color:#7cf4ff;font-weight:700}
+.orpv.ljau{padding:3px;box-sizing:border-box;background:conic-gradient(from 0deg,var(--lja),transparent 40%,var(--lja) 60%,transparent);box-shadow:0 0 12px var(--lja)}
+.orpv.ljfx{font-size:1.5rem;background:radial-gradient(circle,#1c2a44,#0b1324)}
+.orpv.ljtm{box-shadow:inset 0 0 0 3px #0b1324}
+body[data-lja] #avPanel .avpv,body[data-lja] .tmlist li.me .tmav,body[data-lja] .frcmp .me .av-wrap{border-radius:50%;box-shadow:0 0 14px 2px var(--lja),0 0 0 2px var(--lja)}
+@media (prefers-reduced-motion:no-preference){
+ body[data-lja=pulse] #avPanel .avpv,.orpv.lj-pulse{animation:ljpulse 2s ease-in-out infinite}
+ body[data-lja=spin] #avPanel .avpv,.orpv.lj-spin{animation:ljspin 1.6s ease-in-out infinite alternate}
+ body[data-lja=aurora] #avPanel .avpv,.orpv.lj-aurora{animation:ljaur 3s linear infinite}}
+@keyframes ljpulse{50%{box-shadow:0 0 26px 6px var(--lja),0 0 0 2px var(--lja)}}
+@keyframes ljspin{to{box-shadow:0 -6px 22px 4px var(--lja),0 0 0 3px var(--lja)}}
+@keyframes ljaur{0%{box-shadow:0 0 18px 3px #f2c14e,0 0 0 2px #f2c14e}33%{box-shadow:0 0 18px 3px #ff7ad9,0 0 0 2px #ff7ad9}66%{box-shadow:0 0 18px 3px #7cf4ff,0 0 0 2px #7cf4ff}100%{box-shadow:0 0 18px 3px #f2c14e,0 0 0 2px #f2c14e}}
+.ljb{position:fixed;z-index:9999;pointer-events:none;font-size:1.3rem;transform:translate(-50%,-50%);animation:ljb .85s ease-out forwards}
+@keyframes ljb{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0}}

@@ -90,7 +90,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   ok(tag+' no dia seguinte os 30 entram inteiros',st.ouro===220&&st.ouroX.got['pv:o_mao']==='2026-11-28',st.ouro);await ctx.close();
   // 18+: Provas dentro das Tasks Lendárias, sem mexer nas tasks que pagam
   ({ctx,p,errs}=await open(route,pre,CFG('adult'),P(),{rm:'reduce'}));
-  ok(tag+' 18+: Provas dentro das Tasks Lendárias, tasks que pagam iguais',await p.evaluate(()=>{const s=document.querySelector('#tpPanel #pvSec');const n=document.querySelector('#tpPanel .tpnote');return !!s&&!document.querySelector('#tpPanel.pvsolo')&&!!n&&s.nextElementSibling===n&&document.querySelectorAll('#tpPanel .tpm[data-tp]').length===3;}));
+  ok(tag+' 18+: Provas dentro das Tasks Lendárias, tasks que pagam iguais',await p.evaluate(()=>{const s=document.querySelector('#tpPanel #pvSec');const n=document.querySelector('#tpPanel .tpnote');return !!s&&!document.querySelector('#tpPanel.pvsolo')&&!!n&&s.nextElementSibling===n&&document.querySelectorAll('#tpPanel .tpm[data-tp]').length===7;}));
   await abre(p,'a_ensine');await trilha(p,'a');await abre(p,'a_ensine');
   for(let i=0;i<3;i++){await p.click(card(p,'a_ensine')+' .pvbtn[data-i="'+i+'"]');await p.waitForTimeout(120);}await shut(p);st=await LS(p,pre+'-prog');
   ok(tag+' 18+ Ensine para Aprender: +50 Ouro',st.pv.a_ensine.f==='2026-11-27'&&st.ouro===50,st.ouro);

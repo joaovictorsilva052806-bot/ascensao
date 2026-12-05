@@ -208,6 +208,9 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('push.js')+'\nlet saveTimer=null, SY
 # Ouro local + Loja do Ouro + Desafio Forja 30 + Hall da Fama (tools/ouro.*): só adiciona prog.ouro, prog.ouroX e prog.f30
 rep('</style></head>',R('ouro.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('ouro.js')+'\nlet saveTimer=null, SYNC="";')
+# Loja do Ouro 2.0 (tools/loja.*, 05/12): auras, efeitos de conclusão, temas e itens de temporada
+rep('</style></head>',R('loja.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('loja.js')+'\nlet saveTimer=null, SYNC="";')
 # trava de idade 18+ (tools/idade.js) e trilha Primeira Renda na aba Foco (tools/renda.*): só adiciona prog.idade e prog.renda
 rep('</style></head>',R('renda.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('idade.js')+R('renda.js')+'\nlet saveTimer=null, SYNC="";')
@@ -216,6 +219,9 @@ rep('</style></head>',R('tasks.css')+'</style></head>')
 rep('</style></head>',R('provas.css')+'</style></head>')
 # Provas Lendárias 14+ (tools/provas.*, versão 1.2): 15 provas de desenho, estudo e corpo, Ouro 1x; só adiciona prog.pv
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('tasks.js')+R('provas.js')+'\nlet saveTimer=null, SYNC="";')
+# Conquistas em faixas + Álbum por marcos (tools/conq.*, 05/12): depois de tasks.js (lê tpDone/tpOn) e de mural.js (troca muAlbumUI)
+rep('</style></head>',R('conq.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('conq.js')+'\nlet saveTimer=null, SYNC="";')
 # Lendárias: foco e lugar na tela preservados quando a aba se redesenha (tools/tpfoco.js): só tela
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('tpfoco.js')+'\nlet saveTimer=null, SYNC="";')
 # código curto da Guilda: "Entrar numa Guilda" com 8 letras, sem mandar o código para a planilha (tools/codigo.*)
