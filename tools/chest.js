@@ -82,7 +82,7 @@ function bxOpen(){if($("bxModal"))return;const c=bxSt();const tk=todayKey();if(c
     else out.append(bxEl("b","bxname bxxp","+"+rw.xp+" XP"),bxEl("span","sm muted",c.dry>=3?"Item garantido em até "+Math.max(1,5-c.dry)+" baú(s).":"Amanhã tem outro."));
     row.hidden=false;row.textContent="";
     if(rw.k==="f"||rw.k==="t"){const eq=bxEl("button","go","Usar agora");eq.type="button";eq.addEventListener("click",()=>{if(rw.k==="f"){c.frame=rw.id;save();bxApplyFrame();}else bxEquipTitle(rw.id);toast("Equipado: "+rw.n);close();});row.append(eq);}
-    const ok=bxEl("button",rw.k==="x"?"go":"ghost","Fechar");ok.type="button";ok.addEventListener("click",close);row.append(ok);setTimeout(()=>(row.querySelector("button")||ok).focus(),50);
+    const ok=bxEl("button",rw.k==="x"?"go":"ghost","Fechar");ok.type="button";ok.dataset.esc="1";ok.addEventListener("click",close);row.append(ok);setTimeout(()=>(row.querySelector("button")||ok).focus(),50);
     try{if(typeof sparks==="function")sparks(true);}catch(e){}
     bxColUI();bxPill();}
   function close(){m.remove();bxPill();try{render();}catch(e){}}
