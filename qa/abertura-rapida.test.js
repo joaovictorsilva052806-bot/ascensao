@@ -1,7 +1,7 @@
 // ⚡ Abertura sem trava: ao abrir o app, o render() roda ~8 vezes e o ajuste do texto do campo "Quest rápida" (hrPh, tools/heroi.js)
 // media o campo a cada render, forçando o navegador a recalcular o layout da tela inteira 8x (~150 ms num PC; ~1 s de tela travada
 // num celular lento). A película holográfica das janelas (hxFilm, tools/holo.js) também lia getComputedStyle a cada janela nova.
-// Agora: no máximo 2 medidas do campo por abertura (1 por quadro) e nenhuma leitura de estilo na película.
+// Agora: no máximo 2 medidas do campo por abertura (só dentro do ResizeObserver; fonte carregada reaproveita a medida) e nenhuma leitura de estilo na película.
 // Continua igual: o texto do campo se ajusta à largura (cabe em 320 px, completo no desktop, muda ao girar/redimensionar),
 // a película aparece nas janelas e fica presa ao card (position relative), dados intactos, console limpo, reduce-motion.
 // Rode com: python3 -m http.server 8000 & node qa/abertura-rapida.test.js
@@ -24,7 +24,7 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
     const ev=JSON.parse((await b.stopTracing()).toString()).traceEvents.filter(e=>(e.name==='Layout'||e.name==='UpdateLayoutTree')&&e.ph==='X');
     const by=fn=>ev.filter(e=>{const st=e.args&&e.args.beginData&&e.args.beginData.stackTrace;return st&&st[0]&&st[0].functionName===fn;}).length;
     const ph=by('hrPh'),fm=by('hxFilm');
-    ok(tag+': campo "Quest rápida" mede no máximo 3x na abertura',ph<=3,ph+' recálculos forçados');
+    ok(tag+': campo "Quest rápida" mede no máximo 2x na abertura',ph<=2,ph+' recálculos forçados');
     ok(tag+': película das janelas não força recálculo',fm===0,fm+' recálculos forçados');
     ok(tag+': console limpo na abertura',!errs.length,errs.join(' | '));await ctx.close();}
   // 2) o ajuste do texto continua funcionando
