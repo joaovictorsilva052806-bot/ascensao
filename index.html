@@ -514,6 +514,20 @@ button.big{padding:16px;font-size:1.05rem}
 .seczen[hidden]{display:none}
 .zentxt{font-family:var(--f-hud,inherit);color:var(--glow);font-size:2rem}
 @media (prefers-reduced-motion:reduce){.seczen .zenring i{transition:none!important;transform:none!important}}
+.secsheet{z-index:62}
+.secsheet[hidden]{display:none}
+.secsheet .card{text-align:left}
+.secsheet .ssico{font-size:2.2rem;line-height:1;text-align:center;margin:4px 0 0;filter:drop-shadow(0 0 12px rgba(242,193,78,.45))}
+.secsheet h3{text-align:center;margin:4px 0 2px;font-size:var(--fs-lg,18px)}
+.secsheet .sstitle b{white-space:nowrap;font-weight:inherit}
+.secsheet .sstitle{text-align:center;color:var(--gold);letter-spacing:.08em;font-size:var(--fs-sm,13px);margin-bottom:10px}
+.secsheet .ssdl{margin:0;display:grid;gap:4px}
+.secsheet .ssdl dt{font-size:var(--fs-cap,12px);letter-spacing:.1em;text-transform:uppercase;color:var(--glow);opacity:.85;margin-top:8px}
+.secsheet .ssdl dd{margin:0;line-height:1.4}
+.secsheet .ssclue{font-style:italic;opacity:.8}
+.secsheet .ssxp{margin:12px 0 4px;color:var(--gold);text-align:center}
+.secsheet .ssrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.secsheet .ssrow>button{flex:1 1 140px;min-height:46px}
 /* ---- Telas enxutas: uma coisa principal por tela, o resto recolhido (tools/simple.*) ---- */
 .wrap{max-width:560px}
 .tabbar{padding-left:max(8px,calc(50% - 280px));padding-right:max(8px,calc(50% - 280px))}
@@ -4407,16 +4421,45 @@ const SEC_CODES={larica:"s_larica",deboa:"s_deboa",deboanalagoa:"s_deboa",naodes
   "945":"Quase. Essa plataforma abre no horário, não no código.","934":"Quase. Essa plataforma abre no horário, não no código.",
   "314":"Pi não se digita, se espera: o relógio sabe a hora."};
 const secById=id=>SEC.find(s=>s[0]===id);
+// 05/12 (pedido do JV): ao tocar num segredo desbloqueado abre uma ficha que conta COMO ele foi desvendado.
+// Só texto e a hora do desbloqueio (prog.secT {id: ISO}, gravado daqui pra frente; os antigos mostram só a data).
+const SEC_HOW={s_420:"Você abriu o app às 4h20 ou às 16h20.",s_larica:"Você digitou o código «larica» no Terminal do Sistema (aba Mais).",
+ s_deboa:"Você digitou o código «deboa» no Terminal do Sistema (aba Mais).",s_zen:"Você completou as 3 respirações do Modo Zen (segurando o rank no topo por 1 segundo, ou com o código «zen»).",
+ s_cutuca:"Você tocou 10 vezes no seu rank, no topo da tela, em menos de 4 segundos.",s_tempo:"Você tocou 7 vezes no relógio, no topo da tela, em menos de 4 segundos.",
+ s_1111:"Você abriu o app às 11h11 ou às 23h11.",s_meia:"Você abriu o app nos primeiros minutos depois da meia-noite.",
+ s_coruja:"Você concluiu uma quest antes das 5h da manhã.",s_aurora:"Você concluiu uma quest entre 5h e 6h29.",
+ s_fenix:"Você voltou e concluiu uma quest depois de mais de 3 dias sem jogar.",s_speed:"Você concluiu 3 quests diferentes em menos de 1 minuto.",
+ s_indeciso:"Você marcou e desmarcou a mesma quest várias vezes seguidas.",s_naodesisto:"Você digitou o código «naodesisto» no Terminal do Sistema (aba Mais).",
+ s_hacker:"Você digitou «sistema» no Terminal do Sistema (aba Mais): chamou o Sistema pelo nome.",s_2004:"Você abriu o app num 20 de abril.",
+ s_sexta13:"Você abriu o app numa sexta-feira 13.",s_plat:"Você abriu o app às 9h45 ou às 21h45, o horário entre o 9 e o 10.",
+ s_carta:"Você completou 11 dias diferentes jogando.",s_42:"Você chegou a 42 quests concluídas.",s_9000:"Seu XP total passou de 9000.",
+ s_maio4:"Você abriu o app num 4 de maio.",s_classico:"Você digitou o código clássico (cima, cima, baixo, baixo…) no Terminal do Sistema.",
+ s_pi:"Você abriu o app às 3h14 ou às 15h14, ou num 14 de março.",s_coelho:"Você digitou «coelho» no Terminal do Sistema (aba Mais): seguiu o coelho branco."};
+function secWhen(id){const d=(prog.sec||{})[id];if(!d)return "";const [y,m,dd]=String(d).split("-");let t=dd+"/"+m+"/"+y;
+  const iso=(prog.secT||{})[id];if(iso){const x=new Date(iso);if(!isNaN(x))t+=" às "+String(x.getHours()).padStart(2,"0")+"h"+String(x.getMinutes()).padStart(2,"0");}return t;}
+function secSheet(id){const s=secById(id);if(!s||!(prog.sec||{})[id])return;let m=$("secSheet");
+  if(!m){m=document.createElement("div");m.id="secSheet";m.className="sysmodal secsheet";m.hidden=true;m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+    m.innerHTML='<div class="card"><div class="tag mono">[ SISTEMA ] SEGREDO</div><div class="ssico" id="ssIco" aria-hidden="true"></div><h3 id="ssName"></h3>'+
+      '<div class="sstitle mono" id="ssTitle"></div><dl class="ssdl"><dt>Como você desvendou</dt><dd id="ssHow"></dd><dt>Quando</dt><dd id="ssWhen"></dd>'+
+      '<dt>A pista que estava aqui</dt><dd class="ssclue" id="ssClue"></dd><dt>Mensagem do Sistema</dt><dd id="ssMsg"></dd></dl>'+
+      '<div class="ssxp mono" id="ssXp"></div><div class="row ssrow"><button class="go" id="ssEq" type="button"></button><button class="ghost" id="ssClose" type="button" data-esc>Fechar</button></div></div>';
+    document.body.append(m);$("ssClose").addEventListener("click",()=>{m.hidden=true;});
+    m.addEventListener("click",e=>{if(e.target===m)m.hidden=true;});
+    $("ssEq").addEventListener("click",()=>{const i=m.dataset.id;m.hidden=true;secEquip(prog.secTitle===i?"":i);});}
+  m.dataset.id=id;$("ssIco").textContent=s[1];$("ssName").textContent=s[2];$("ssTitle").textContent="";{const n=document.createElement("b");n.textContent="« "+s[3]+" »";$("ssTitle").append("Título raro: ",n);}
+  $("ssHow").textContent=SEC_HOW[id]||"Você achou um caminho escondido do Sistema.";$("ssWhen").textContent=secWhen(id);
+  $("ssClue").textContent="“"+s[4]+"”";$("ssMsg").textContent=s[5];$("ssXp").textContent="+"+s[6]+" XP ganhos";
+  $("ssEq").textContent=prog.secTitle===id?"Tirar título":"Usar título « "+s[3]+" »";m.hidden=false;}
 function secReady(){const hid=id=>{const e=$(id);return !e||e.hidden;};return !!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length)&&hid("quick")&&hid("onb")&&!$("clsModal");}
 function secMotion(){return !matchMedia("(prefers-reduced-motion: reduce)").matches;}
 function unlockSec(id){if(!secReady())return false;prog.sec=prog.sec||{};if(prog.sec[id])return false;const s=secById(id);if(!s)return false;
-  prog.sec[id]=todayKey();pushEntry({q:"ach:"+id,kind:"full",xp:s[6],stat:"mente",bonus:0,t:new Date().toISOString()},"");
+  prog.sec[id]=todayKey();prog.secT=prog.secT||{};prog.secT[id]=new Date().toISOString();pushEntry({q:"ach:"+id,kind:"full",xp:s[6],stat:"mente",bonus:0,t:new Date().toISOString()},"");
   renderSec();secReveal(s);return true;}
 function secReveal(s){if(ascQuietD1()){toast("🔓 Segredo: "+s[1]+" "+s[2]+" · +"+s[6]+" XP · título « "+s[3]+" » liberado");return;}sysPop("SEGREDO DESBLOQUEADO",s[1]+" "+s[2],s[5]+" (+"+s[6]+" XP · título raro: « "+s[3]+" »)",()=>secEquip(s[0]),"Equipar título « "+s[3]+" »");}
 function renderSec(){const box=$("secList");if(!box)return;prog.sec=prog.sec||{};box.textContent="";let got=0;
   for(const s of SEC){const on=!!prog.sec[s[0]];if(on)got++;const d=document.createElement("button");d.type="button";d.className="badge secb"+(on?" on":"")+(prog.secTitle===s[0]?" eq":"");
-    const b=document.createElement("b");b.textContent=on?s[1]+" "+s[2]:"🔒 ???";d.append(b,document.createTextNode(on?"« "+s[3]+" »"+(prog.secTitle===s[0]?" · em uso":" · toque para usar"):s[4]));
-    if(on)d.addEventListener("click",()=>secEquip(prog.secTitle===s[0]?"":s[0]));else d.disabled=true;box.append(d);}
+    const b=document.createElement("b");b.textContent=on?s[1]+" "+s[2]:"🔒 ???";d.append(b,document.createTextNode(on?"« "+s[3]+" »"+(prog.secTitle===s[0]?" · em uso":"")+" · toque para ver como desvendou":s[4]));
+    if(on)d.addEventListener("click",()=>secSheet(s[0]));else d.disabled=true;box.append(d);}
   $("secCount").textContent=got+" / "+SEC.length;
   const t=$("secTitle"),eq=prog.secTitle&&prog.sec[prog.secTitle]&&secById(prog.secTitle);t.hidden=!eq;t.textContent=eq?"« "+eq[3]+" »":"";}
 function secEquip(id){prog.secTitle=id;save();renderSec();toast(id?"Título em uso: "+secById(id)[3]:"Título removido.");}
