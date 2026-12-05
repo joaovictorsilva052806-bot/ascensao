@@ -16,6 +16,11 @@ function smBuzz(p){try{const ua=navigator.userActivation;if(!ua||ua.hasBeenActiv
 function smEnergy(){return ((prog.energy||{})[smTk()])||"";}
 function smDone(q){return (prog.log[smTk()]||[]).find(e=>e.q===q.id);}
 function smLocked(q){try{return typeof qtLocked==="function"?qtLocked(q):null;}catch(e){return null;}}
+// 05/12 (retenção, regra do JV até o 1º Pix): quem ainda não fez NENHUMA tarefa de verdade em dia nenhum (painel: metade dos
+// jogadores sai no dia 1 só com o check-in) recebe a 1ª vitória em 2 minutos, sem o "mínimo" grande da tarefa (ex.: 25 min).
+// O "Comecei ✓" conta como dia jogado (acende a sequência: "amanhã, 1 tarefa e vira 2"). Some sozinho depois da 1ª vez.
+function smFirst(){try{if(!cfg||cfg.blank||typeof stAct!=="function")return false;return !Object.keys(prog.log||{}).some(k=>stAct(k));}catch(e){return false;}}
+function smMinT(q){return smFirst()?"":q.minTitle;}
 function smName(q){try{return (typeof qtShort==="function"&&qtShort(q))||q.title;}catch(e){return q.title;}}
 function smCount(pre){return (prog.log[smTk()]||[]).filter(e=>String(e.q).startsWith(pre)).length;}
 // ---- recuperação: ontem ficou vazio, anteontem tinha sequência, e não usou nos últimos 7 dias ----
@@ -66,13 +71,13 @@ function smShow(){clearInterval(smIv);const s=smSt();
   smMission(q);}
 function smMission(q,rec){const c=smShell(rec?"MISSÃO DE RECUPERAÇÃO":q.main?"MISSÃO PRINCIPAL":"MISSÃO");const e=smEnergy();
   c.append(smEl("h3","smh",smName(q)));
-  const min=q.minTitle?q.minTitle:"só os primeiros 2 minutos";
+  const mt=smMinT(q),min=mt?mt:"só os primeiros 2 minutos";
   const st=smEl("div","smstart");st.append(smEl("div","smlbl","COMECE POR AQUI · 2 MIN"),smEl("div","smmin",min));c.append(st);
   // bateria do dia dentro do cartão (1 tela a menos): enquanto não responder, vale "média"
   if(!e&&!rec&&document.querySelector("#energy button")){const r=smEl("div","smen");r.setAttribute("role","group");r.setAttribute("aria-label","Bateria de hoje");r.append(smEl("span","smenl","Bateria hoje?"));
     for(const [k,l] of [["baixa","🪫 Baixa"],["media","🔋 Média"],["alta","⚡ Cheia"]]){const b=smEl("button","ghost",l);b.type="button";b.dataset.e=k;
       b.onclick=()=>{const eb=document.querySelector('#energy button[data-e="'+k+'"]');if(eb)eb.click();else{prog.energy=prog.energy||{};prog.energy[smTk()]=k;save();}smIdx=0;setTimeout(smShow,60);};r.append(b);}c.append(r);}
-  c.append(smEl("p","sm muted",(e==="baixa"?"Bateria baixa: hoje o mínimo já vale o dia inteiro. ":e==="alta"?"Bateria cheia: terminou o mínimo, vá até o fim e ganhe bônus. ":"")+(q.minTitle?"Mínimo feito: +"+Math.ceil(q.xp/2)+" XP. Completa: +"+q.xp+" XP.":"Começou: +"+SM_START+" XP. Completa: +"+q.xp+" XP.")));
+  c.append(smEl("p","sm muted",(e==="baixa"?"Bateria baixa: hoje o mínimo já vale o dia inteiro. ":e==="alta"?"Bateria cheia: terminou o mínimo, vá até o fim e ganhe bônus. ":"")+(smFirst()?"Sua 1ª vitória: só começar já conta e acende a sua sequência. Completa: +"+q.xp+" XP.":mt?"Mínimo feito: +"+Math.ceil(q.xp/2)+" XP. Completa: +"+q.xp+" XP.":"Começou: +"+SM_START+" XP. Completa: +"+q.xp+" XP.")));
   const go=smEl("button","go smgo","ACEITAR");go.type="button";go.onclick=()=>smTimer(q,rec);c.append(go);
   const r=smEl("div","smrow");const n=smCands().length;
   const tr=smEl("button","ghost","↻ Trocar");tr.type="button";tr.disabled=n<2;tr.onclick=()=>{smIdx++;smMission(smPick()||q,rec);};
@@ -80,9 +85,9 @@ function smMission(q,rec){const c=smShell(rec?"MISSÃO DE RECUPERAÇÃO":q.main?
   r.append(tr,ad);c.append(r);const all=smEl("button","link","Ver todas as tarefas");all.type="button";all.onclick=smClose;c.append(all);go.focus();}
 function smFmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
 function smTimer(q,rec){const c=smShell("2 MINUTOS");smEnd=Date.now()+SM_SECS*1000;smBuzz(20);
-  c.append(smEl("h3","smh",q.minTitle||smName(q)));const t=smEl("div","smclock",smFmt(SM_SECS));t.setAttribute("role","timer");t.setAttribute("aria-live","off");c.append(t);
+  c.append(smEl("h3","smh",smMinT(q)||smName(q)));const t=smEl("div","smclock",smFmt(SM_SECS));t.setAttribute("role","timer");t.setAttribute("aria-live","off");c.append(t);
   const tip=smEl("p","sm muted","Só começa. Se parar em 2 minutos, já valeu.");c.append(tip);
-  const ok=smEl("button","go smgo",q.minTitle?"Fiz o mínimo ✓":"Comecei ✓");ok.type="button";ok.onclick=()=>smMinDone(q,rec);c.append(ok);
+  const ok=smEl("button","go smgo",smMinT(q)?"Fiz o mínimo ✓":"Comecei ✓");ok.type="button";ok.onclick=()=>smMinDone(q,rec);c.append(ok);
   const bk=smEl("button","link","Voltar");bk.type="button";bk.onclick=()=>smMission(q,rec);c.append(bk);
   smIv=setInterval(()=>{const left=(smEnd-Date.now())/1000;t.textContent=smFmt(left);if(left<=0){clearInterval(smIv);t.classList.add("end");tip.textContent="Tempo! Começou? Isso é o mais difícil.";smBuzz([30,60,30]);}},250);}
 // recompensa primeiro: se a marcação gerou aviso (nível, atributo, conquista), o Sistema sai da frente e volta quando ele fechar
@@ -95,7 +100,7 @@ function smGuard(){const m=$("smSheet");if(!m||m.hidden||!document.body.classLis
   if(other!==!!m.inert){m.inert=other;if(other)m.setAttribute("aria-hidden","true");else{m.removeAttribute("aria-hidden");const g=m.querySelector(".smgo");if(g)try{g.focus();}catch(e){}}}}
 function smGuardOn(){if(!smGuardIv)smGuardIv=setInterval(smGuard,250);smGuard();}
 function smMinDone(q,rec){clearInterval(smIv);const s=smSt(),tk=smTk();
-  if(q.minTitle){if(!smDone(q))toggle(q,"min");}
+  if(smMinT(q)){if(!smDone(q))toggle(q,"min");}
   else if(!(prog.log[tk]||[]).some(e=>e.q==="sm:"+q.id)&&smCount("sm:")<SM_CAP)addXP({q:"sm:"+q.id,kind:"full",xp:SM_START,stat:q.stat||"foco"},"Começou. +"+SM_START+" XP");
   const mc=$("muChip");if(mc)mc.remove();
   if(rec||s.recArm===tk){s.recArm="";smRecClaim();}
@@ -123,7 +128,7 @@ function smBar(){const qs=$("quests");if(!qs||!cfg||cfg.blank)return;const sec=q
   if(!b){b=smEl("button","smbar");b.id="smBar";b.type="button";b.onclick=()=>{smIdx=0;smShow();};sec.parentNode.insertBefore(b,sec);}
   const q=smPick();b.textContent="";b.append(smEl("span","smbt","[ SISTEMA ]"));
   if(smRecNeeded()&&!smRecDone())b.append(smEl("span","smbn","🔥 Salve sua sequência: 1 mínimo hoje"));
-  else b.append(smEl("span","smbn",q?"Próxima: "+smName(q):smAllDone()?"Tudo feito hoje ✓":smZapNext()?"Agora: ⚡ 1 desafio relâmpago":"Nada liberado agora"));
+  else b.append(smEl("span","smbn",q?(smFirst()?"1ª vitória: ":"Próxima: ")+smName(q):smAllDone()?"Tudo feito hoje ✓":smZapNext()?"Agora: ⚡ 1 desafio relâmpago":"Nada liberado agora"));
   // 30/11: marca quando a barra só repete a próxima missão (na aba Foco o "FOCAR NA MISSÃO" já diz o mesmo: ver sistema.css)
   b.classList.toggle("smq",!!q&&!(smRecNeeded()&&!smRecDone()));
   b.append(smEl("span","smbg",q?"ACEITAR ›":"›"));}

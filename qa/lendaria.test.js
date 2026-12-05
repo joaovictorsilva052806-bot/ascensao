@@ -30,19 +30,19 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const tag=route
   {let {ctx,p,errs}=await open(route,pre,CFG('adult'),P(),null);ok(tag+' sem o JSON: sem parceiros, Tasks Lendárias normais',!(await vis(p,'#tpParc'))&&(await p.locator('#tpPanel .tpm[data-tp="desapega"]').count())===1&&errs.length===0,errs.join('|'));await ctx.close();}
   let {ctx,p,errs}=await open(route,pre,CFG('adult'),P(),[M(),M({id:'parc2',titulo:'Cashback do Parceiro Dois',compra:true,passos:['Ativar e comprar']})]);
   const before=await p.$$eval('#tpPanel .tpm:not(.tpseal)',cs=>cs.length);
-  ok(tag+' 2 parceiros no topo da aba, dentro do painel das Tasks Lendárias',await vis(p,'#tpPanel #tpParc')&&(await p.locator('#tpParc .tpm').count())===2);
-  ok(tag+' parceiros não ocupam vaga da revelação (3 fixas + 2 parceiros)',before===5,String(before));
+  ok(tag+' 2 parceiros no fim da aba (depois das tasks), dentro do painel das Tasks Lendárias',await vis(p,'#tpPanel #tpParc')&&(await p.locator('#tpParc .tpm').count())===2&&await p.evaluate(()=>{const a=document.getElementById('tpParc'),l=[...document.querySelectorAll('#tpPanel .tpsec')].pop();return !!l&&!!(l.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_FOLLOWING);}));
+  ok(tag+' parceiros não mudam a escada (7 Comuns + 2 parceiros)',before===9,String(before));
   const txt=await p.textContent('#tpParc');
-  ok(tag+' selo "Publicidade · parceiro" visível sem abrir o card',await p.locator('#tpParc .tpad').first().isVisible()&&txt.includes('Publicidade · parceiro'));
+  ok(tag+' selo "Publicidade" visível sem abrir o card (o app não tem parceria: nada de "parceiro" no selo)',await p.locator('#tpParc .tpad').first().isVisible()&&(await p.locator('#tpParc .tpad').first().textContent())==='Publicidade');
   ok(tag+' sem aviso de comissão quando não é link do criador',!/comissão/.test(txt));
   await p.click('#tpParc .tpm[data-tp="p_parc1"] summary');await p.waitForTimeout(150);
   const a=await p.$eval('#tpParc .tpm[data-tp="p_parc1"] .tplink',e=>[e.href,e.target,e.rel]);
   ok(tag+' link do parceiro em aba nova com rel sponsored',a[0]==='https://exemplo.com/a'&&a[1]==='_blank'&&/sponsored/.test(a[2])&&/noopener/.test(a[2]),JSON.stringify(a));
   for(let i=0;i<3;i++){await p.click('#tpParc .tpm[data-tp="p_parc1"] .tpbtn[data-i="'+i+'"]');await p.waitForTimeout(150);}await shut(p);
-  let st=await LS(p,pre+'-prog');ok(tag+' parceiro sem compra: 3/3 dá Ouro da raridade Lendária (+50) uma vez',st.ouro===50&&!!st.tp.p_parc1.f,JSON.stringify({o:st.ouro,tp:st.tp&&st.tp.p_parc1}));
-  ok(tag+' concluir parceiro não revela task fixa nova',(await p.$$eval('#tpPanel > .tpm:not(.tpseal)',cs=>cs.length))===3);
+  let st=await LS(p,pre+'-prog');ok(tag+' publicidade sem compra: 3/3 dá Ouro de Comum (+20) uma vez',st.ouro===20&&!!st.tp.p_parc1.f,JSON.stringify({o:st.ouro,tp:st.tp&&st.tp.p_parc1}));
+  ok(tag+' concluir publicidade não abre raridade nem revela task fixa',(await p.$$eval('#tpPanel .tpsec .tpm:not(.tpseal)',cs=>cs.length))===7&&!(await p.locator('#tpPanel .tpm[data-tp="prolific"]').count()));
   await p.click('#tpParc .tpm[data-tp="p_parc2"] summary');await p.waitForTimeout(150);await p.click('#tpParc .tpm[data-tp="p_parc2"] .tpbtn[data-i="0"]');await p.waitForTimeout(300);await shut(p);
-  st=await LS(p,pre+'-prog');ok(tag+' parceiro com "compra": não dá Ouro (#196)',st.ouro===50&&!!st.tp.p_parc2.f&&/não dá Ouro/.test(await p.textContent('#tpParc .tpm[data-tp="p_parc2"]')),String(st.ouro));
+  st=await LS(p,pre+'-prog');ok(tag+' parceiro com "compra": não dá Ouro (#196)',st.ouro===20&&!!st.tp.p_parc2.f&&/não dá Ouro/.test(await p.textContent('#tpParc .tpm[data-tp="p_parc2"]')),String(st.ouro));
   ok(tag+' dados antigos intactos',st.velho==='fica'&&st.rpg.cls.id==='mago');
   ok(tag+' console limpo',errs.length===0,errs.join(' | '));await ctx.close();
   // progresso do #189 (prog.lend) vira prog.tp sem apagar prog.lend
