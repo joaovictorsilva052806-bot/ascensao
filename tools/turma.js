@@ -59,7 +59,7 @@ function tmUI(){const p=tmPlace();if(!p)return;if(tmKid()||!cfg||cfg.blank){p.hi
   if(p.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;p.textContent="";const s=tmSt();
   let tier="";try{tier=lgName(lgSt().t);}catch(e){}
   const hd=tmEl("div","tmhd");hd.append(tmEl("h2",null,"👥 Guilda"),tmEl("span","tmclock","⏳ "+(s.view==="hoje"?"o dia fecha em "+tmLeftDay():"fecha em "+tmLeft())));p.append(hd);
-  if(!tmOn()){const c=tmEl("div","tmjoin");c.append(tmEl("b",null,"Entre na guilda"),tmEl("p","sm muted","Cada um faz as suas tarefas. Aqui vocês veem o nível, a sequência e o XP uns dos outros, sobem de liga juntos e mandam parabéns. Só aparece o seu apelido."));
+  if(!tmOn()){const c=tmEl("div","tmjoin");c.append(tmEl("b",null,"Entre no ranking"),tmEl("p","sm muted","Veja o nível e o XP da galera, suba de liga junto e mande parabéns. Só aparece o seu apelido."));
     const b=tmEl("button","go","Entrar no ranking");b.type="button";b.addEventListener("click",()=>{const j=$("rkJoin");if(j&&!j.hidden){j.click();setTimeout(tmUI,600);}else{const r=$("rankPanel");if(r)r.scrollIntoView({block:"start",behavior:"smooth"});}});c.append(b);p.append(c);return;}
   // liga + seletor
   const lg=tmEl("div","tmlg");lg.append(tmEl("b",null,tier||"Liga"),tmEl("span","sm muted","Os 3 primeiros da semana sobem. Ninguém cai."));p.append(lg);
