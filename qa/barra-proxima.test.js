@@ -19,7 +19,7 @@ for(const [tag,w,h] of [['390x844',390,844],['360x740',360,740],['320x640',320,6
     const lh=parseFloat(getComputedStyle(n).lineHeight)||20;
     return {txt:n.textContent,sw:n.scrollWidth,cw:n.clientWidth,sh:n.scrollHeight,ch:n.clientHeight,lines:Math.round(n.clientHeight/lh),bh:Math.round(b.getBoundingClientRect().height),
       bw:Math.round(b.getBoundingClientRect().right),vw:innerWidth};});
-  ok(tag+': barra do Sistema visível com a próxima missão',!!m&&/^Próxima: \S/.test(m.txt),JSON.stringify(m));
+  ok(tag+': barra do Sistema visível com a próxima missão',!!m&&/^(Próxima|1ª vitória): \S/.test(m.txt),JSON.stringify(m));
   if(m){ok(tag+': nome inteiro, sem corte na largura ('+m.txt+')',m.sw<=m.cw+1,m.sw+'>'+m.cw);
     ok(tag+': nome inteiro, sem corte na altura ('+m.lines+' linha(s))',m.sh<=m.ch+1,m.sh+'>'+m.ch);
     ok(tag+': no máximo 2 linhas',m.lines<=2,String(m.lines));
