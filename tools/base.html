@@ -407,7 +407,11 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
 const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const todayKey=()=>dkey(new Date());
-function weekStart(key){const [y,m,d]=key.split("-").map(Number);const dt=new Date(y,m-1,d);const wd=(dt.getDay()+6)%7;dt.setDate(dt.getDate()-wd);return dkey(dt);}
+// ⚡ weekStart é função pura da data ("2026-12-06" → segunda da semana) e roda milhares de vezes por abertura (XP da semana,
+// chefe, ranking): guarda o resultado por data. Mesma resposta, sem recriar Date a cada chamada. Fuso não muda com o app aberto.
+const wsMemo=new Map();
+function weekStart(key){let r=wsMemo.get(key);if(r!==undefined)return r;const [y,m,d]=key.split("-").map(Number);const dt=new Date(y,m-1,d);const wd=(dt.getDay()+6)%7;dt.setDate(dt.getDate()-wd);r=dkey(dt);
+  if(wsMemo.size>5000)wsMemo.clear();wsMemo.set(key,r);return r;}
 // Nível n exige 50*n*(n-1) XP acumulado: 0,100,300,600,1000...
 const xpFor=n=>50*n*(n-1);
 // conta fechada (o laço antigo travava a tela com XP gigante vindo de backup ou de armazenamento corrompido)
@@ -420,7 +424,17 @@ function sanProg(p){if(!p||typeof p!=="object"||Array.isArray(p))return null;con
 function sanCfg(c){if(!c||typeof c!=="object"||Array.isArray(c))return null;if(!Array.isArray(c.quests))return null;c.quests=c.quests.filter(q=>q&&typeof q==="object"&&q.id!=null);return c;}
 function rankOf(l){let r=RANKS[0];for(const x of RANKS)if(l>=x[0])r=x;return r;}
 
-function entries(){const out=[];for(const k in prog.log){for(const e of (prog.log[k]||[]))out.push(Object.assign({date:k},e));}return out;}
+// ⚡ entries() achata o histórico inteiro (1 cópia por registro) e era chamada ~200x numa abertura (XP, conquistas, chefe, semana).
+// Agora a lista montada vale só até o fim da tarefa atual (microtarefa limpa) e só se o histórico estiver idêntico: mesmo objeto,
+// mesmos registros na mesma ordem e mesmos q/xp/bonus/kind/stat. Qualquer mudança remonta. Cada chamada recebe um array novo
+// (slice), então quem ordena ou filtra não mexe na lista dos outros. Nada é salvo; o histórico não muda.
+let entC=null,entS=null,entD=null,entL=null;
+function entOk(L){if(!entC||entL!==L)return false;let i=0;
+  for(const k in L){for(const e of (L[k]||[])){const c=entC[i];if(entS[i]!==e||entD[i]!==k||!c||c.q!==e.q||c.xp!==e.xp||c.bonus!==e.bonus||c.kind!==e.kind||c.stat!==e.stat)return false;i++;}}
+  return i===entC.length;}
+function entries(){const L=prog.log;if(entOk(L))return entC.slice();
+  const out=[],src=[],day=[];for(const k in L){for(const e of (L[k]||[])){out.push(Object.assign({date:k},e));src.push(e);day.push(k);}}
+  if(!entC)queueMicrotask(()=>{entC=entS=entD=entL=null;});entC=out;entS=src;entD=day;entL=L;return out.slice();}
 function earnedXP(){return entries().reduce((s,e)=>s+(e.xp||0)+(e.bonus||0),0);}
 // Punição leve e recuperável: cada quest principal não feita (nem no mínimo) num dia passado = -10 XP.
 // Redenção: fazer todas as principais no dia seguinte perdoa a dívida do dia anterior.
