@@ -10,7 +10,7 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 - `entries()` reaproveita a lista só enquanto o histórico está idêntico (mesmos registros, q/xp/bonus/kind/stat) e só até o fim da tarefa; `weekStart` e a regra de atributo por título guardam a resposta; cada contador de conquista roda 1x por varredura; segredo já achado não refaz as contas.
 - Offline: as 6 fontes do app (Inter, HUD, Chakra 500/600/700, JetBrains Mono) entram no cache do service worker, então a 1ª abertura sem internet já sai com a letra certa.
 - Ícones e telas de abertura do iPhone ~47% menores (5,8 para 3,1 MB), sem mudar nenhum pixel (compressão sem perda).
-- Nada muda na tela nem nos dados salvos. Caches `ascensao-v728` / `ascensao-u-v740`. Teste: `node qa/desempenho.test.js`.
+- Nada muda na tela nem nos dados salvos. Caches `ascensao-v732` / `ascensao-u-v744`. Teste: `node qa/desempenho.test.js`.
 
 ## Raízes: a árvore que sobe de nível com você (03/12/2026, "pode publicar" do JV)
 
