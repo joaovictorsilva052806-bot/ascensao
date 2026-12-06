@@ -28,8 +28,14 @@ function tbRows(){const me={n:rankName()||"Você",xp:tbMyXP(),me:true,av:""};try
   const rows=[me];let fr=[];try{if(tbSocial())fr=frSt().l;}catch(e){}
   for(const n of fr){const r=(rankRows||[]).find(x=>tbN(x.n)===tbN(n));if(!r)continue;const p=(typeof sqPub!=="undefined"&&sqPub[tbN(n)])||{};rows.push({n:r.n,xp:Math.max(0,+r.xp||0),av:p.av||""});}
   return rows.sort((a,b)=>b.xp-a.xp);}
-function tbState(){const rows=tbRows();const hp=TB_HP*rows.length;const dmg=rows.reduce((a,r)=>a+r.xp,0);const left=Math.max(0,hp-dmg);
-  return {rows,hp,dmg:Math.min(dmg,hp),left,pct:Math.round(left/hp*100),boss:tbBoss()};}
+// 1ª semana do jogador: quem chega no meio da semana pega o chefão com a vida proporcional aos dias que sobravam no 1º dia
+// (o 1º dia conta), arredondada para cima em dezenas. Quem entra no domingo à noite não encara 300 HP em 6 horas (luta perdida
+// antes de começar). O 1º dia é a data mais antiga entre o log e o cfg.startDate; nada novo é salvo. Da 2ª semana em diante: TB_HP inteiro.
+function tbFirstDay(){let m=cfg&&/^\d{4}-\d{2}-\d{2}$/.test(cfg.startDate||"")?cfg.startDate:"";for(const k in (prog&&prog.log)||{})if((prog.log[k]||[]).length&&(!m||k<m))m=k;return m||todayKey();}
+function tbBase(){const f=tbFirstDay();if(weekStart(f)!==tbWk())return TB_HP;const [y,mo,d]=f.split("-").map(Number);
+  const n=7-((new Date(y,mo-1,d).getDay()+6)%7);return n>=7?TB_HP:Math.max(10,Math.ceil(TB_HP*n/7/10)*10);}
+function tbState(){const rows=tbRows();const base=tbBase();const hp=base+TB_HP*(rows.length-1);const dmg=rows.reduce((a,r)=>a+r.xp,0);const left=Math.max(0,hp-dmg);
+  return {rows,hp,base,dmg:Math.min(dmg,hp),left,pct:Math.round(left/hp*100),boss:tbBoss()};}
 function tbEl(t,cl,x){const e=document.createElement(t);if(cl)e.className=cl;if(x!=null)e.textContent=x;return e;}
 function tbMotion(){return !matchMedia("(prefers-reduced-motion: reduce)").matches;}
 // --- arte original (SVG): dragão ou titã, com aura, olhos acesos e rachaduras quando está fraco ---
@@ -90,12 +96,13 @@ function tbUI(){const p=tbPlace();if(!p)return;if(!tbOn()){p.hidden=true;tbStrip
   const lbl=tbEl("span","tbhpn",dead?"0 HP":st.left+" / "+st.hp+" HP");hp.append(lbl);p.append(hp);
   p.append(tbEl("p","tbsay",dead?"« Isso… não estava nos meus planos. »":"« "+b[5]+" »"));
   p.append(tbEl("div","sm muted tbrule",dead?"Recompensa coletada por quem estava na guilda. Novo chefão na segunda.":(tbSocial()?"Cada tarefa feita por alguém da guilda tira vida dele (1 XP = 1 de dano). Derrotem até domingo: +"+TB_PRIZE+" XP e título raro para cada um.":"Cada tarefa sua tira vida dele (1 XP = 1 de dano). Derrote até domingo: +"+TB_PRIZE+" XP e um título raro.")));
+  if(!dead&&st.base<TB_HP)p.append(tbEl("div","sm tbnew","Sua 1ª semana: ele chegou mais fraco ("+st.base+" de vida, não "+TB_HP+")."));
   // quem bateu mais
   const ol=tbEl("ol","tbm");const mx=Math.max(1,...st.rows.map(r=>r.xp));st.rows.slice(0,8).forEach((r,i)=>{const li=tbEl("li",r.me?"me":"");
     li.append(tbEl("span","tbmn",(i===0&&r.xp>0?"👑 ":"")+r.n+(r.me&&r.n!=="Você"?" (você)":"")),tbEl("span","tbmx",r.xp+" de dano"));
     const g=tbEl("div","tbmg");const gi=tbEl("i");gi.style.width=Math.round(r.xp/mx*100)+"%";g.append(gi);li.append(g);ol.append(li);});
   p.append(ol);
-  if(st.rows.length===1&&tbSocial()){const e=tbEl("div","tbsolo");e.append(tbEl("span",null,"Sozinho a vida dele é "+TB_HP+". Cada amigo soma "+TB_HP+" de vida e o dano dele também."));
+  if(st.rows.length===1&&tbSocial()){const e=tbEl("div","tbsolo");e.append(tbEl("span",null,"Sozinho a vida dele é "+st.base+". Cada amigo soma "+TB_HP+" de vida e o dano dele também."));
     const bt=tbEl("button","ghost","+ Chamar amigo para a luta");bt.type="button";bt.addEventListener("click",()=>{try{frAdd=true;frUI();}catch(e){}const f=$("frPanel");if(f){f.classList.remove("tmoff");f.scrollIntoView({block:"start",behavior:"smooth"});}});e.append(bt);p.append(e);}
   if(gain>0&&prev>0)tbHitFx(stage,gain);
   if(st.dmg!==prev){s.seen[ws]=st.dmg;for(const k in s.seen)if(k<ws)delete s.seen[k];save();}
