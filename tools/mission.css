@@ -10,6 +10,7 @@
 .mssheet[hidden]{display:none}
 .mscard{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--glow);border-radius:14px;padding:16px;display:grid;gap:12px;box-shadow:0 0 30px rgba(61,139,255,.25);animation:msin .25s ease-out}
 @keyframes msin{from{transform:translateY(24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mscard{animation:none}}
 .mscard h3{margin:0;font-size:1.15rem;line-height:1.3}
 .mstop{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .mstag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;color:var(--glow)}

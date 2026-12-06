@@ -43,7 +43,7 @@ body.enter .quest{animation:qIn .35s ease-out backwards}
 .levelup .card{animation:sysIn .5s cubic-bezier(.2,.9,.3,1.2)}
 .levelup .big{animation:lvPulse 1.6s ease-in-out infinite}
 @keyframes lvPulse{50%{text-shadow:0 0 24px var(--glow)}}
-@media (prefers-reduced-motion:reduce){.rank,.quest,details>*:not(summary),.sysmodal .card,.levelup .card,.levelup .big{animation:none}.spark{display:none}}
+@media (prefers-reduced-motion:reduce){.rank,.quest,body.enter .quest,details>*:not(summary),.sysmodal .card,.levelup .card,.levelup .big{animation:none}.spark{display:none}}
 .clscard{max-width:380px;max-height:88vh;overflow:auto;text-align:left}
 .clscard h3,.clscard .tag{text-align:center}
 .clsgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
