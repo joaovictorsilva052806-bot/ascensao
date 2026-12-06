@@ -190,6 +190,7 @@ button:active{transform:scale(.96)}
 .tabbar button{min-height:52px;position:relative}
 .tabbar button::before{content:"";position:absolute;top:-7px;left:30%;right:30%;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);transform:scaleX(0);transition:transform .3s var(--ease)}
 .tabbar button.on::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.tabbar button::before{transition:none}}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(0,212,255,.15),0 0 14px rgba(0,212,255,.25)}
 ::placeholder{color:var(--muted,#93b6c4);opacity:1}
 .empty{text-align:center;padding:18px 14px;border-color:rgba(53,212,154,.4);color:var(--fg);background:rgba(53,212,154,.05);border-radius:3px}
