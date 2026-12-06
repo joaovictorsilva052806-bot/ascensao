@@ -3,6 +3,14 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Estudo: baralhos prontos e simulado (06/12/2026, esperando a revisão da ATENA e o "pode publicar" do JV)
+
+### Adicionado
+- Seção "📦 Baralhos prontos e simulados" no Estudo (aba Foco), com 5 baralhos de revisão: saneamento (água e esgoto), patologia das construções, estruturas de concreto especiais, liderança e comportamento organizacional, e Libras. São 94 cards e 60 questões comentadas, com as fontes (normas, leis e livros).
+- "+ cards" põe o baralho na revisão espaçada que já existe (1-3-7-14-30 dias), sem duplicar. Simulado de 10 questões sorteadas, com a resposta comentada na hora; o que a pessoa errar vira card para revisar no mesmo dia.
+- Conteúdo em `estudo-baralhos.json` (raiz), fora do código; só baixa quando a seção abre.
+- Só adiciona `prog.st.qz` (melhor e último placar de cada simulado). Cada resposta conta como card revisado: mesmo XP (`st:c:<dia>`) e mesmo teto de 10 por dia. Caches `ascensao-v752` / `ascensao-u-v764`. Teste: `node qa/estudo-baralhos.test.js`.
+
 ## Desempenho máximo: abertura mais leve e offline completo (06/12/2026)
 
 ### Melhorado
