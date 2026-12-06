@@ -190,8 +190,9 @@ button:active{transform:scale(.96)}
 .tabbar button{min-height:52px;position:relative}
 .tabbar button::before{content:"";position:absolute;top:-7px;left:30%;right:30%;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);transform:scaleX(0);transition:transform .3s var(--ease)}
 .tabbar button.on::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.tabbar button::before{transition:none}}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(0,212,255,.15),0 0 14px rgba(0,212,255,.25)}
-::placeholder{color:#557684}
+::placeholder{color:var(--muted,#93b6c4);opacity:1}
 .empty{text-align:center;padding:18px 14px;border-color:rgba(53,212,154,.4);color:var(--fg);background:rgba(53,212,154,.05);border-radius:3px}
 .empty::before{content:"✓";display:block;margin:0 auto 6px;width:34px;height:34px;line-height:32px;border-radius:50%;border:1px solid var(--good);color:var(--good);box-shadow:0 0 14px rgba(53,212,154,.45);font-weight:700}
 #quests details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:10px 2px;font-family:var(--f-hud);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase}
@@ -751,13 +752,24 @@ function save(){
   try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));}catch(e){}
   if(!SYNC)return;
   if(syncFirst())return; // 1ª ligação neste aparelho: nada sobe antes de baixar a planilha
+  if(!syncPulled)return; // nada sobe antes do 1º pull desta sessão (aparelho velho não sobrescreve a planilha); o pull decide e sobe depois
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{const data=JSON.parse(JSON.stringify(prog));data.totalXP=totalXP();data.level=levelOf(data.totalXP);
     writing=writing.then(()=>fetch(SYNC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({progress:data})}))
       .then(r=>{if(!r.ok)throw 0;$("sync").textContent="Salvo na planilha · a Eva lê seu placar.";})
       .catch(()=>{$("sync").textContent="Sem internet ou planilha fora do ar. Salvo no aparelho; envio no próximo toque.";});},800);
 }
-let lastPull=0;
+let lastPull=0, syncPulled=false;
+// Planilha com dias que este aparelho não tem e aparelho "mais novo" só por ter mexido antes de baixar: pergunta antes de subir.
+function syncStale(p){if(!p||!p.log||!prog.updatedAt||(p.updatedAt&&p.updatedAt>=prog.updatedAt))return 0;
+  const loc=prog.log||{};return Object.keys(p.log).filter(k=>Array.isArray(p.log[k])&&p.log[k].length&&!(Array.isArray(loc[k])&&loc[k].length)).length;}
+function syncResolve(p,n){const loc=prog;
+  if(confirm("A planilha tem "+n+" dia"+(n>1?"s":"")+" de progresso que este aparelho não tem (outro aparelho usou o app). Trazer o progresso da planilha? Os dias novos deste aparelho continuam. OK = trazer · Cancelar = manter só o deste aparelho")){
+    try{localStorage.setItem("ascensao-prog"+"-antes-sync",JSON.stringify(loc));}catch(e){}
+    prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},sanProg(p)||{});delete prog.totalXP;delete prog.level;
+    const L=loc.log||{};for(const k of Object.keys(L))if(Array.isArray(L[k])&&L[k].length&&!(Array.isArray(prog.log[k])&&prog.log[k].length))prog.log[k]=L[k];
+    if(!prog.rpg&&loc.rpg)prog.rpg=loc.rpg;save();}
+  else{try{localStorage.setItem("ascensao-prog"+"-planilha",JSON.stringify(p));}catch(e){}save();}}
 // 1ª ligação da planilha num aparelho (instalação nova): a planilha vence e o progresso local vira backup.
 const SYNC_FIRST="ascensao-sync"+"-first";
 function syncFirst(){try{return localStorage.getItem(SYNC_FIRST)==="1";}catch(e){return false;}}
@@ -774,8 +786,9 @@ async function pull(force){
   try{const r=await fetch(SYNC+(SYNC.includes("?")?"&":"?")+"t="+Date.now());const d=await r.json();
     if(d.config&&d.config.painel){try{localStorage.setItem("ascensao-painel",JSON.stringify(d.config.painel));}catch(e){}}
     if(sanCfg(d.config)&&d.config.quests.length&&(d.config.version||1)>=DEFAULT_CFG.version){cfg=d.config;try{localStorage.setItem("ascensao-cfg",JSON.stringify(cfg));}catch(e){}}
-    const p=d.progress;
+    const p=d.progress;const first=!syncPulled;syncPulled=true;
     if(syncFirst()){if(p&&p.log&&Object.keys(p.log).length)adoptSheet(p);try{localStorage.removeItem(SYNC_FIRST);}catch(e){}if(!(p&&p.log&&Object.keys(p.log).length))save();}
+    else if(first&&syncStale(p))syncResolve(p,syncStale(p));
     else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt))){prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},sanProg(p)||{});delete prog.totalXP;delete prog.level;try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));}catch(e){}}
     else if(prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt))save();
     if(cfg&&cfg.name)$("titleName").textContent=cfg.name;
@@ -828,8 +841,10 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch
   try{const sw=navigator.serviceWorker;const had=!!sw.controller;let vis=Date.now(),upd=0,rl=false,wait=false;
     const go=()=>{if(rl)return;rl=true;location.reload();};
     const busy=()=>{const a=document.activeElement;return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))||!!document.querySelector(".sysmodal,[data-dlg]");};
-    sw.addEventListener("controllerchange",()=>{if(!had)return;if(document.hidden||(Date.now()-vis<8000&&!busy()))go();else wait=true;});
-    document.addEventListener("visibilitychange",()=>{if(document.hidden){if(wait)go();return;}vis=Date.now();
+    // texto digitado e ainda não salvo (ex.: nova tarefa) segura o recarregar escondido: quem sai para copiar algo volta e o texto está lá.
+    const typed=()=>{for(const e of document.querySelectorAll("input,textarea")){if(e.type&&!/^(text|search|url|email|tel|number)$/.test(e.type)&&e.tagName==="INPUT")continue;if(e.value.trim()&&e.value!==e.defaultValue&&e.getClientRects().length)return true;}return false;};
+    sw.addEventListener("controllerchange",()=>{if(!had)return;if((document.hidden&&!typed())||(Date.now()-vis<8000&&!busy()))go();else wait=true;});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden){if(wait&&!typed())go();return;}vis=Date.now();
       if(Date.now()-upd>60000){upd=Date.now();sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});}});}catch(e){}}
 })();
 </script>

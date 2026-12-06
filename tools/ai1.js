@@ -22,3 +22,9 @@ for(const b of document.querySelectorAll("#aiPanel [data-ai]"))b.addEventListene
 $("aiPaste").addEventListener("click",async()=>{let t="";try{t=await navigator.clipboard.readText();}catch(e){}
   if(!t||t.indexOf("[")<0){const d=document.querySelector("#aiPanel .aiman");if(d)d.open=true;$("aiMsg").textContent=t?"Isso não parece a resposta da IA. Copie a resposta inteira (com o bloco de código) e tente de novo, ou cole na mão aqui embaixo.":"Não consegui ler a área de transferência. Cole a resposta na mão aqui embaixo.";setTimeout(()=>$("aiIn").focus(),60);return;}
   $("aiIn").value=t;$("aiRead").click();const p=$("aiPrev");if(!p.hidden)p.scrollIntoView({block:"center",behavior:"smooth"});});
+// Até 13 anos a IA de 1 toque fica escondida: o pedido leva idade, escola e rotina para um serviço de fora
+// (ChatGPT e Gemini pedem 13+, Claude 18+). Mesma regra do ranking e dos convites (sendRank, sqiPost): nada sai do celular.
+function aiKid(){try{return ageNow()==="kid";}catch(e){return false;}}
+function aiKidHide(){const p=$("aiPanel");if(p)p.hidden=aiKid();}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{aiKidHide();}catch(e){}return x;};}
+document.addEventListener("click",e=>{if(aiKid()&&e.target.closest&&e.target.closest("#aiPanel [data-ai]")){e.stopImmediatePropagation();e.preventDefault();}},true);
