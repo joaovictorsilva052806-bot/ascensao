@@ -4906,7 +4906,8 @@ function msStart(q,min,kind){prog.focus={end:Date.now()+min*60000,min,q:q.id,ms:
 {const _ff=finishFocus;finishFocus=function(){const f=prog.focus;if(!(f&&f.ms))return _ff();
   prog.focus=null;clearInterval(focusTick);focusTick=null;try{noiseOff();noiseUI();if(!document.hidden){chime();haptic([20,60,20,60,40]);}}catch(e){}
   const q=msFind(f.q);save();focusUI();
-  if(q&&!msDone(q)){toggle(q,f.ms==="min"?"min":"full");}
+  // a causa antes das consequências: enquanto a tarefa é marcada, o "chefão caiu" espera o "Tempo cumprido" entrar na fila (tbCheckWin)
+  if(q&&!msDone(q)){window.__msEnd=1;try{toggle(q,f.ms==="min"?"min":"full");}finally{window.__msEnd=0;}}
   sysPop("MISSÃO",q?"Tempo cumprido":"Bloco concluído",q?("\""+q.title+"\" foi marcada. Respira um minuto antes da próxima."):"Bom trabalho.",null,"Continuar");
   msClose();};}
 // Timer fixo no canto enquanto a missão roda (toque para voltar para ela).
@@ -6881,7 +6882,7 @@ function tbArt(b,pct,dead){const [,,form,c1,c2]=b;const id="tb"+Math.random().to
 // --- dano novo desde a última vez que você olhou: número subindo e tremida ---
 function tbHitFx(box,n){if(!box||n<=0||!tbMotion())return;const f=tbEl("span","tbdmg","-"+n);box.append(f);box.classList.remove("tbhit");void box.offsetWidth;box.classList.add("tbhit");
   setTimeout(()=>f.remove(),1300);try{haptic([8,20,8]);}catch(e){}}
-function tbCheckWin(st){const s=tbSt();const ws=tbWk();if(st.left>0||s.won[ws]||st.rows.length<1)return;s.won[ws]=1;save();const b=st.boss;
+function tbCheckWin(st){if(window.__msEnd){setTimeout(()=>{try{tbCheckWin(tbState());}catch(e){}},0);return;}const s=tbSt();const ws=tbWk();if(st.left>0||s.won[ws]||st.rows.length<1)return;s.won[ws]=1;save();const b=st.boss;
   const solo=st.rows.length===1;if(!tbSocial())s.won[ws]=1;
   sysPop("CHEFÃO DERROTADO",b[0]+" caiu!",(solo?"Você derrubou o chefão sozinho.":"A guilda ("+st.rows.length+" pessoas) derrubou o chefão antes de domingo.")+" Recompensa: +"+TB_PRIZE+" XP e o título raro « Ruína de "+b[1]+" »"+(typeof clsGrantScroll==="function"&&!tbSt().scroll?" + 1 Pergaminho de Renascimento (1ª vitória).":"."),()=>{
     if(!entries().some(e=>e.q==="ach:tb:"+ws))addXP({q:"ach:tb:"+ws,kind:"full",xp:TB_PRIZE,stat:"foco",bonus:0,t:new Date().toISOString()},"Chefão derrotado: +"+TB_PRIZE+" XP");
