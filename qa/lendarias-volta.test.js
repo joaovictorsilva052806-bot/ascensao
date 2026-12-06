@@ -5,7 +5,8 @@
 const {chromium}=require('playwright');const U=(process.env.QA_URL||'http://localhost:8000/')+'comecar/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 async function close(p){for(let i=0;i<6;i++){const n=await p.evaluate(()=>{let c=0;for(const m of document.querySelectorAll('.sysmodal,#levelup')){if(m.hidden||!m.getClientRects().length)continue;const bs=[...m.querySelectorAll('button')].filter(b=>b.getClientRects().length);const b=bs.find(b=>/^(Agora não|Depois|Fechar|Continuar|Entendi|OK|Pular|Não, obrigado)$/.test(b.textContent.trim()))||bs[bs.length-1];if(b){b.click();c++;}}return c;});if(!n)break;await p.clock.runFor(400);}}
-const toasts=async p=>{const a=[];for(let i=0;i<8;i++){a.push(await p.evaluate(()=>[...document.querySelectorAll('.toast,#toast,[role="status"]')].map(e=>e.textContent).join(' | ')));await p.clock.runFor(400);}return a.join(' / ');};
+// 06/12 (qa/aviso-folha): aviso que esperou uma janela fecha a fila por 2,6 s e o seguinte vem depois: amostra 6,4 s
+const toasts=async p=>{const a=[];for(let i=0;i<16;i++){a.push(await p.evaluate(()=>[...document.querySelectorAll('.toast,#toast,[role="status"]')].map(e=>e.textContent).join(' | ')));await p.clock.runFor(400);}return a.join(' / ');};
 const tab=p=>p.evaluate(()=>document.body.dataset.tab);
 async function novo(b,vp,rm){const ctx=await b.newContext({viewport:vp,isMobile:vp.width<500,hasTouch:vp.width<500,reducedMotion:rm?'reduce':'no-preference'});
   await ctx.route(/fonts/,r=>r.abort());await ctx.route('https://docs.google.com/**',r=>r.fulfill({status:200,contentType:'text/csv',body:''}));
