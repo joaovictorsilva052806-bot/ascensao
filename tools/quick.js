@@ -3,12 +3,14 @@ const Q_ICON={kid:"🧒",teen:"🎮",young:"⚡",adult:"💼",senior:"🌳",esco
 const Q_FOC_ICON={estudos:"📚",sono:"😴",corpo:"💪",carreira:"📈",dinheiro:"💰",relac:"❤️",casa:"🧹",remedio:"💊",agua:"💧",tela:"📵",leitura:"📖"};
 let qStep=0,qData={};
 function qGo(n){qStep=n;for(const s of document.querySelectorAll("#quick .qstep"))s.hidden=+s.dataset.s!==n;$("qBar").style.width=(n/4*100)+"%";$("qSync").textContent=n<4?"SINCRONIA "+Math.round(n/4*100)+"%":"SINCRONIA 100%";qHead();$("q_full").hidden=n>=4;
-  if(n===0)setTimeout(()=>$("q_name").focus(),120);if(n===3)qFocus();try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
+  if(n===0)setTimeout(()=>$("q_name").focus(),120);if(n===3)qFocus();
+  // 06/12 (testador "Caio", teclado/leitor): nas etapas 1-3 o foco caía no body; agora vai para a pergunta da etapa
+  if(n>=1&&n<=3)setTimeout(()=>{const h=$("q_h"+n);if(h&&!$("quick").hidden){if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true});}catch(e){}}},120);try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
 function qBtns(id,items,cb){const box=$(id);box.textContent="";for(const [v,l] of items){const b=document.createElement("button");b.type="button";b.textContent=(Q_ICON[v]||Q_FOC_ICON[v]||"")+" "+l;b.dataset.v=v;b.addEventListener("click",()=>cb(v,b));box.append(b);}}
 function qFocus(){const minor=qData.age==="kid"||qData.age==="teen";const pref=(OCC_SET[qData.occ]||{}).focus||[];
   const order=FOCI.map(x=>x[0]).sort((a,b)=>(pref.includes(b)-pref.includes(a)));const list=order.map(v=>FOCI.find(x=>x[0]===v)).filter(x=>!(minor&&(x[0]==="remedio"||x[0]==="carreira"))).slice(0,8);
-  qBtns("q_focus",list,(v,b)=>{const on=[...$("q_focus").querySelectorAll(".on")];if(!b.classList.contains("on")&&on.length>=3){on[0].classList.remove("on");}b.classList.toggle("on");if($("q_goalErr"))qErr($("q_goal"),"");});
-  for(const b of $("q_focus").children)if(pref.slice(0,2).includes(b.dataset.v))b.classList.add("on");
+  qBtns("q_focus",list,(v,b)=>{const on=[...$("q_focus").querySelectorAll(".on")];if(!b.classList.contains("on")&&on.length>=3){on[0].classList.remove("on");}b.classList.toggle("on");for(const x of $("q_focus").children)x.setAttribute("aria-pressed",x.classList.contains("on")?"true":"false");if($("q_goalErr"))qErr($("q_goal"),"");});
+  for(const b of $("q_focus").children){if(pref.slice(0,2).includes(b.dataset.v))b.classList.add("on");b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false");}
   $("q_goal").placeholder=minor?"Ou escreva a sua (ex.: passar de ano)":"Ou escreva a sua (ex.: emprego novo)";}
 function qPermSeen(){try{return !!localStorage.getItem("asc-u-perm");}catch(e){return true;}}
 const Q_RM=matchMedia("(prefers-reduced-motion: reduce)").matches;

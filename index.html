@@ -862,7 +862,7 @@ body.avmkon{overflow:hidden}
 .status .pills{row-gap:16px}
 /* apelido longo numa palavra só não pode alargar a página (iPhone) */
 .status .who,.status .who h1,#titleName,.sysmsg,.sysline,#sysTip,.hero .msg{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
-.status{min-width:0}.wrap{max-width:100%}
+.status{min-width:0}.wrap{min-width:0} /* antes max-width:100% esticava o app a 1280 px no computador; a coluna é a de 720/560 px do base.html */
 .avmkc{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));height:min(94dvh,calc(100dvh - env(safe-area-inset-top)))}
 .tmoff{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;border:1px dashed var(--line);border-radius:10px;margin:6px 0}
 /* Miniaturas do criador de avatar (tools/avthumb.*) */
@@ -1787,6 +1787,11 @@ button.pill.ouro[hidden]{display:none}
 /* área de toque ≥ 44px sem mudar o visual (mesma faixa invisível dos selos 🔥/🛡️/classe; ARES #22 27/11: tinha 30px) */
 button.pill.ouro{position:relative}
 button.pill.ouro::before{content:"";position:absolute;left:-3px;right:-3px;top:-8px;bottom:-8px}
+
+/* ✕ no topo da Loja (06/12): alvo de 44 px, sem rolar até o fim para sair */
+.orhd{display:flex;align-items:center;justify-content:space-between;gap:8px}.orhd .tag{margin:0}
+.orx{flex:none;min-width:44px;min-height:44px;font:inherit;font-size:1.1rem;line-height:1;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--fg);cursor:pointer}
+.orx:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* ---- Loja do Ouro 2.0 (tools/loja.js): auras, efeitos, temas e temporada ---- */
 .orz{font-size:.68rem;letter-spacing:.06em;color:#7cf4ff;font-weight:700}
 .orpv.ljau{padding:3px;box-sizing:border-box;background:conic-gradient(from 0deg,var(--lja),transparent 40%,var(--lja) 60%,transparent);box-shadow:0 0 12px var(--lja)}
@@ -2465,6 +2470,9 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
    1280). A faixa do conteúdo (.wrap) ocupa a tela toda, então cortar o que passa da borda dela não esconde nada: a animação
    fica igual e a página não ganha rolagem lateral. clip (e não hidden) não cria rolagem própria: o sticky segue funcionando. */
 :root:root .wrap{overflow-x:clip}
+/* 06/12: no computador a .wrap voltou a ser a coluna de 720 px (tools/avatar.css); a sobra de cada lado cabe a inclinação,
+   então ali não corta (cortar na borda da coluna apagaria a ponta do painel na entrada). */
+@media (min-width:761px){:root:root .wrap{overflow-x:visible}}
 .bpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:6px 0}
 .bptile{border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.15);color:var(--fg)}
 .bptile b{font-size:1.25rem;color:var(--glow);font-variant-numeric:tabular-nums}.bptile span{font-size:.7rem;line-height:1.2}
@@ -3173,7 +3181,11 @@ function render(){
 
 function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2600);toastSr(msg);}
 // leitor de tela: o #toast aparece/some com hidden e não é região viva; o texto vai também para #toastSr (role=status, sempre no DOM)
-function toastSr(msg){const s=$("toastSr");if(!s)return;clearTimeout(toastSr._a);clearTimeout(toastSr._b);s.textContent="";toastSr._a=setTimeout(()=>{s.textContent=String(msg==null?"":msg);},50);toastSr._b=setTimeout(()=>{s.textContent="";},6000);}
+// 06/12 (testador "Caio", leitor de tela): avisos em rajada (+25 XP, conquista, sequência) se apagavam a 50 ms e só o último era lido.
+//    Agora junta o que chegar em 250 ms e lê tudo de uma vez ("+25 XP. Conquista… . Sequência iniciada").
+function toastSr(msg){const s=$("toastSr");if(!s)return;const m=String(msg==null?"":msg).trim();if(!m)return;const q=toastSr._q||(toastSr._q=[]);if(!q.includes(m))q.push(m);
+  clearTimeout(toastSr._a);clearTimeout(toastSr._b);clearTimeout(toastSr._c);
+  toastSr._a=setTimeout(()=>{s.textContent="";toastSr._c=setTimeout(()=>{s.textContent=q.length===1?q[0]:q.map(x=>/[.!?…]$/.test(x)?x:x+".").join(" ");q.length=0;},50);toastSr._b=setTimeout(()=>{s.textContent="";},6000);},250);}
 
 let lastPt=null;document.addEventListener("pointerdown",e=>{lastPt={x:e.clientX,y:e.clientY,el:e.target.closest(".quest")};},true);
 function fx(xp,gold){try{const ua=navigator.userActivation;if(navigator.vibrate&&(!ua||ua.hasBeenActive))navigator.vibrate(gold?[12,40,18]:12);}catch(e){}
@@ -4208,9 +4220,13 @@ function rkTok(){const r=prog.rank;if(!r||!r.uid)return "";if(!/^tk[\w-]{22}$/.t
 function sendRank(ev,force){const r=prog.rank;if(!r||!r.on||ageNow()==="kid")return;/* até 13 anos nada sai do celular, mesmo com o ranking ligado de antes (idade corrigida depois) */const xp=weekXP(),ws=weekStart(todayKey()).replace(/-/g,"");
   if(!force&&r.lastXp===xp&&r.lastWk===ws)return;
   const dev=isMinor()?"-":IOS?"iPhone":AND?"Android":"Computador";if(!rankName())return;
+  // 06/12 (testadora "Nina", ônibus sem internet): o envio offline era dado como feito e o XP nunca subia. Agora fica pendente
+  //    (prog.rank.pend, campo novo) e vai quando a internet volta ou na próxima abertura.
+  if(navigator.onLine===false){if(!r.pend){r.pend=1;save();}return;}
   const v=["R",r.uid,rankName(),dev,ws,xp,levelOf(totalXP()),ev,rkTok()].join("|");
   try{fetch(RK_POST,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({"entry.807978446":v})}).catch(()=>{});}catch(e){}
-  if(r.sentWk!==ws){r.sentWk=ws;r.sent=[];}r.sent=(r.sent||[]).concat([xp]).slice(-60);r.lastXp=xp;r.lastWk=ws;r.last=new Date().toISOString();save();}
+  if(r.sentWk!==ws){r.sentWk=ws;r.sent=[];}r.sent=(r.sent||[]).concat([xp]).slice(-60);r.lastXp=xp;r.lastWk=ws;r.last=new Date().toISOString();if(r.pend)delete r.pend;save();}
+addEventListener("online",()=>{try{if(prog.rank&&prog.rank.pend)sendRank("voltou",true);}catch(e){}});
 // adulto sem apelido: nome + inicial do sobrenome, e número se já existir no ranking (dois "Ana" não viram a mesma pessoa)
 function rkAutoNick(){const w=String((cfg&&cfg.name)||"").trim().split(/\s+/).map(x=>x.replace(/[|,;"<>.]/g,"")).filter(Boolean);let b=cleanNick((w[0]||"Jogador").slice(0,12)+(w.length>1?" "+w[w.length-1][0].toUpperCase()+".":""));
   const taken=new Set((rankRows||[]).map(r=>String(r.n).trim().toLowerCase()));let n=b,i=2;if(!rankRows&&w.length<2)n=b+" "+(10+Math.floor(Math.random()*90));while(taken.has(n.toLowerCase())&&i<100)n=b+i++;return n;}
@@ -4661,12 +4677,14 @@ const Q_ICON={kid:"🧒",teen:"🎮",young:"⚡",adult:"💼",senior:"🌳",esco
 const Q_FOC_ICON={estudos:"📚",sono:"😴",corpo:"💪",carreira:"📈",dinheiro:"💰",relac:"❤️",casa:"🧹",remedio:"💊",agua:"💧",tela:"📵",leitura:"📖"};
 let qStep=0,qData={};
 function qGo(n){qStep=n;for(const s of document.querySelectorAll("#quick .qstep"))s.hidden=+s.dataset.s!==n;$("qBar").style.width=(n/4*100)+"%";$("qSync").textContent=n<4?"SINCRONIA "+Math.round(n/4*100)+"%":"SINCRONIA 100%";qHead();$("q_full").hidden=n>=4;
-  if(n===0)setTimeout(()=>$("q_name").focus(),120);if(n===3)qFocus();try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
+  if(n===0)setTimeout(()=>$("q_name").focus(),120);if(n===3)qFocus();
+  // 06/12 (testador "Caio", teclado/leitor): nas etapas 1-3 o foco caía no body; agora vai para a pergunta da etapa
+  if(n>=1&&n<=3)setTimeout(()=>{const h=$("q_h"+n);if(h&&!$("quick").hidden){if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true});}catch(e){}}},120);try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
 function qBtns(id,items,cb){const box=$(id);box.textContent="";for(const [v,l] of items){const b=document.createElement("button");b.type="button";b.textContent=(Q_ICON[v]||Q_FOC_ICON[v]||"")+" "+l;b.dataset.v=v;b.addEventListener("click",()=>cb(v,b));box.append(b);}}
 function qFocus(){const minor=qData.age==="kid"||qData.age==="teen";const pref=(OCC_SET[qData.occ]||{}).focus||[];
   const order=FOCI.map(x=>x[0]).sort((a,b)=>(pref.includes(b)-pref.includes(a)));const list=order.map(v=>FOCI.find(x=>x[0]===v)).filter(x=>!(minor&&(x[0]==="remedio"||x[0]==="carreira"))).slice(0,8);
-  qBtns("q_focus",list,(v,b)=>{const on=[...$("q_focus").querySelectorAll(".on")];if(!b.classList.contains("on")&&on.length>=3){on[0].classList.remove("on");}b.classList.toggle("on");if($("q_goalErr"))qErr($("q_goal"),"");});
-  for(const b of $("q_focus").children)if(pref.slice(0,2).includes(b.dataset.v))b.classList.add("on");
+  qBtns("q_focus",list,(v,b)=>{const on=[...$("q_focus").querySelectorAll(".on")];if(!b.classList.contains("on")&&on.length>=3){on[0].classList.remove("on");}b.classList.toggle("on");for(const x of $("q_focus").children)x.setAttribute("aria-pressed",x.classList.contains("on")?"true":"false");if($("q_goalErr"))qErr($("q_goal"),"");});
+  for(const b of $("q_focus").children){if(pref.slice(0,2).includes(b.dataset.v))b.classList.add("on");b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false");}
   $("q_goal").placeholder=minor?"Ou escreva a sua (ex.: passar de ano)":"Ou escreva a sua (ex.: emprego novo)";}
 function qPermSeen(){try{return !!localStorage.getItem("ascensao-perm");}catch(e){return true;}}
 const Q_RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -5204,7 +5222,9 @@ function tlPost(parts){const v=parts.map(tlClean).join("|");try{fetch(RK_POST,{m
 // Só com opt-in (aceite do painel ou "sim" do beta anônimo): sem consentimento, nada sai do celular.
 // Folga na LGPD: idade desconhecida conta como "não pode"; 14-17 só com a autorização do responsável gravada no próprio aceite.
 function tlTeenOk(o){return ageNow()!=="teen"||!!(o&&o.parent);}
-function tlAgeOk(){const a=ageNow();return !!a&&a!=="kid";}
+// 06/12 (testador "Theo", 12): trocar a idade para 18 em "Refazer perfil" abria o aceite no mesmo minuto, com o nome real.
+//    Quem já foi menor (prog.idade.mn) espera os mesmos 7 dias do 18+ (adWait, tools/idade.js) antes de o painel ser oferecido.
+function tlAgeOk(){const a=ageNow();if(!a||a==="kid")return false;try{if(typeof adWait==="function"&&prog&&prog.idade&&prog.idade.mn&&adWait()>0)return false;}catch(e){}return true;}
 function anonOk(){if(!tlAgeOk())return false;const t=tlGet();if(t.on&&tlTeenOk(t))return true;try{const b=JSON.parse(localStorage.getItem("ascensao-beta")||"{}")||{};return !!b.on&&tlTeenOk(b);}catch(e){return false;}}
 function anonId(){let id="";try{id=localStorage.getItem("asc-anon")||"";if(!id){id="a"+Math.random().toString(36).slice(2,10);localStorage.setItem("asc-anon",id);}}catch(e){id="a0";}return id;}
 function anon(step){if(!anonOk())return;const t=tlGet();t.an=t.an||{};const k=step+":"+tlDk();if(t.an[k])return;
@@ -5258,6 +5278,9 @@ function tlCohort(){try{if(!anonOk()||!cfg||cfg.blank||!cfg.quests||!cfg.quests.
 function tlInvited(){try{anon("13-convidou");}catch(e){}}
 function tlFunnel(){try{if(!anonOk()||!cfg||cfg.blank||!cfg.quests||!cfg.quests.length)return;const L=prog.log[todayKey()]||[];const ids=new Set(cfg.quests.map(q=>q.id));
   if(L.some(e=>ids.has(e.q))){anon("7-quest");const d=tlDays();if(d!=null&&d<=7)tlOnce("10-ativou","a1");}tlCohort();if(typeof bxReady==="function"&&bxReady())anon("8-fechou-dia");}catch(e){}}
+// 06/12: o painel "Seus dados e o criador" era montado só ao abrir o app, antes do perfil existir: no dia 1 quem tem até 13
+//    via "Liberar meu painel" (botão que não fazia nada). Agora se refaz toda vez que a aba Mais abre.
+document.addEventListener("click",e=>{try{if(e.target&&e.target.closest&&e.target.closest('#tabbar button[data-go="mais"]'))tlUI();}catch(err){}});
 function tlBoot(){try{anon(standalone()?"3-abriu-app":"2-abriu-navegador");if(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length){anon("4-perfil");tlDaily();tlZap();setTimeout(tlAsk,2500);}tlUI();tlFunnel();setInterval(tlFunnel,15000);document.addEventListener("visibilitychange",()=>{if(document.hidden)tlFunnel();});}catch(e){}}
 // Métrica dos desafios relâmpago (só com opt-in, anônima: id aleatório, sem apelido): 1 linha por dia sobre ONTEM.
 // A|id|6-desafios|dia de ontem|aparelho|app/navegador|feitos de 3|dupla 0/1|sensor 0/1|usou o app ontem 0/1
@@ -5513,7 +5536,7 @@ function ntVolta(){let c=$("ntVolta");const show=!ntVoltaOff&&ntMissed()&&!docum
   if(!c){c=document.createElement("section");c.id="ntVolta";c.className="panel ntvolta";c.dataset.tab="hoje";c.dataset.sf="1";c.setAttribute("aria-live","polite");}
   if(c.nextElementSibling!==first&&c!==first)first.before(c);
   c.hidden=false;c.textContent="";const h=document.createElement("h2");h.textContent="👋 Que bom te ver de volta";
-  const p=document.createElement("p");p.className="sm";p.textContent="Sem cobrança: ontem passou. Recomeçar leva 1 minuto"+(q?": "+(q.minTitle||q.title)+".":".");
+  const p=document.createElement("p");p.className="sm";p.textContent="Sem cobrança: o que passou, passou. Recomece pelo mínimo"+(q?": "+(q.minTitle?q.title+" ("+q.minTitle+")":q.title)+".":".");
   const row=document.createElement("div");row.className="row";const go=document.createElement("button");go.type="button";go.className="go";
   go.textContent=b?"▶ Começar agora":"Ver as tarefas de hoje";
   go.addEventListener("click",()=>{const bb=ntFreeMs();const tgt=bb||$("quests");if(!tgt)return;
@@ -7708,7 +7731,7 @@ let smPrev=null;
 function smClose(){clearInterval(smIv);const m=$("smSheet");const was=m&&!m.hidden;if(m)m.hidden=true;document.body.classList.remove("insm");smBar();
   if(!was)return;const p=smPrev;smPrev=null;const ae=document.activeElement;if(ae&&ae!==document.body&&ae.isConnected&&!(m&&m.contains(ae)))return;
   const t=p&&p.isConnected&&p.getClientRects().length?p:$("smBar");if(t)try{t.focus({preventScroll:true});}catch(e){}}
-function smShell(tag){const m=smSheet();if(m.hidden){const a=document.activeElement;smPrev=a&&a!==document.body&&!m.contains(a)?a:null;}m.hidden=false;document.body.classList.add("insm");setTimeout(smGuardOn,0);m.textContent="";const c=smEl("div","smcard");c.append(smEl("div","smtag","[ SISTEMA ] "+tag));m.append(c);
+function smShell(tag){const m=smSheet();if(m.hidden){const a=document.activeElement;smPrev=a&&a!==document.body&&!m.contains(a)?a:null;}m.hidden=false;m.dataset.tk=smTk();smStaleOn(m);document.body.classList.add("insm");setTimeout(smGuardOn,0);m.textContent="";const c=smEl("div","smcard");c.append(smEl("div","smtag","[ SISTEMA ] "+tag));m.append(c);
   const x=smEl("button","smx","✕");x.type="button";x.setAttribute("aria-label","Fechar e ver a lista");x.onclick=smClose;m.append(x);return c;}
 function smOpen(){smShow();}
 function smShow(){clearInterval(smIv);const s=smSt();
@@ -7753,7 +7776,11 @@ function smBusyRw(){return (typeof sysQ!=="undefined"&&sysQ.length)||[...documen
 function smAfter(fn,n){n=n||0;if(n===0){clearInterval(smIv);}if(smBusyRw()&&n<400){if(n===0){const m=$("smSheet");if(m)m.hidden=true;document.body.classList.remove("insm");}setTimeout(()=>smAfter(fn,n+1),300);return;}fn();}
 // só um diálogo ativo: com outro aria-modal visível por cima (prêmio, check-in, aviso), o Sistema fica inerte até ele fechar
 let smGuardIv=0;
-function smGuard(){const m=$("smSheet");if(!m||m.hidden||!document.body.classList.contains("insm")){if(m){m.inert=false;m.removeAttribute("aria-hidden");}clearInterval(smGuardIv);smGuardIv=0;return;}
+// 06/12 (testador simulado "Rafa"): folha aberta às 23h58 e tocada às 00h02 marcava a tarefa do dia NOVO ("Já fiz tudo ✓").
+//    A folha lembra o dia em que abriu; virou o dia, fecha sem gravar nada (o toque que chega atrasado é engolido).
+function smStale(m){return !!(m&&!m.hidden&&m.dataset.tk&&m.dataset.tk!==smTk());}
+function smStaleOn(m){if(m.dataset.stk)return;m.dataset.stk="1";m.addEventListener("click",e=>{if(!smStale(m))return;e.stopPropagation();e.preventDefault();smClose();toast("Virou o dia: a lista de hoje já está aqui.");},true);}
+function smGuard(){const m=$("smSheet");if(smStale(m)){smClose();return;}if(!m||m.hidden||!document.body.classList.contains("insm")){if(m){m.inert=false;m.removeAttribute("aria-hidden");}clearInterval(smGuardIv);smGuardIv=0;return;}
   const other=[...document.querySelectorAll('[aria-modal="true"]:not([hidden]),.sysmodal:not([hidden]),.levelup:not([hidden])')].some(e=>e!==m&&!m.contains(e)&&e.getClientRects().length);
   if(other!==!!m.inert){m.inert=other;if(other)m.setAttribute("aria-hidden","true");else{m.removeAttribute("aria-hidden");const g=m.querySelector(".smgo");if(g)try{g.focus();}catch(e){}}}}
 function smGuardOn(){if(!smGuardIv)smGuardIv=setInterval(smGuard,250);smGuard();}
@@ -7988,7 +8015,9 @@ setInterval(fdTick,5000);setTimeout(()=>{fdTick();fdBadge();},1500);
 // para a tela de trás e, ao fechar, o foco volta para onde estava. A Sala de foco (.froom, tela cheia) entra
 // na mesma regra: o foco vai para dentro, o Tab não cai no "Desistir" escondido atrás e o Esc sai da sala. Não muda visual, texto, XP nem dados.
 (function(){
-  const SEL=".sysmodal,.levelup,.froom";let n=0;const back=new WeakMap();
+  // 06/12 (testador "Caio", teclado): folhas do Sistema (.smsheet "Missões") e do relâmpago/missão (.mssheet) já se diziam
+  // aria-modal, mas o Tab escapava para a página escura atrás (22 de 25 Tabs). Entram na mesma regra das janelas.
+  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet";let n=0;const back=new WeakMap();
   const vis=m=>m.isConnected&&!m.hidden&&m.getClientRects().length>0;
   const open=()=>[...document.querySelectorAll(SEL)].filter(vis);
   const focaveis=m=>[...m.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);
@@ -9106,10 +9135,12 @@ function orKey(e){if(e.key==="Escape")orClose();}
 function orOpen(){if($("orModal"))return orShop();orPrev=document.activeElement;orArm="";
   const m=orEl("div","sysmodal ormodal");m.id="orModal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","orTitle");
   m.addEventListener("click",e=>{if(e.target===m)orClose();});document.body.append(m);document.addEventListener("keydown",orKey);orShop();
-  setTimeout(()=>{const b=$("orClose");if(b)try{b.focus({preventScroll:true});}catch(e){}},40);}
+  setTimeout(()=>{const b=$("orX")||$("orClose");if(b)try{b.focus({preventScroll:true});}catch(e){}},40);}
 function orShop(){const m=$("orModal");if(!m)return;const keep=document.activeElement&&m.contains(document.activeElement)?document.activeElement.dataset.or||document.activeElement.id:"";
   m.textContent="";orHook();const c=orEl("div","card orcard");const bal=orBal();
-  c.append(orEl("div","tag","[ SISTEMA ] LOJA DO OURO"));const h=orEl("h3","orbal","🪙 "+bal+" de Ouro");h.id="orTitle";c.append(h);
+  // 06/12 (testadores "Duda" e "Caio"): o único "Fechar" ficava no fim de ~5 telas de rolagem e recebia o foco fora da tela.
+  //    Agora há um ✕ no topo (ganha o foco ao abrir); o "Fechar" do fim continua.
+  {const hd=orEl("div","orhd");hd.append(orEl("div","tag","[ SISTEMA ] LOJA DO OURO"),orBtn("orx","✕",orClose,"orX"));const xb=hd.lastChild;xb.setAttribute("aria-label","Fechar a Loja");c.append(hd);}const h=orEl("h3","orbal","🪙 "+bal+" de Ouro");h.id="orTitle";c.append(h);
   const today=+orX().d[todayKey()]||0;c.append(orEl("div","sm muted","Hoje: +"+today+" de "+OR_CAP+" possíveis."));
   const how=orEl("details","orhow");how.append(orEl("summary",null,"Como ganhar Ouro"));const ul=orEl("ul","sm");
   for(const t of ["Dia com as tarefas principais feitas: +"+OR_G.dia,"Semana sem quebrar a sequência: +"+OR_G.sem,"Chefão derrotado: +"+OR_G.tb,"Desafio Forja 30 cumprido: +"+OR_G.f30+" e título","Subir 1 nível no Forja durante o desafio: +"+OR_G.f30lv,"Seu Ouro também paga as recompensas da vida real do Baú (Progresso)"])ul.append(orEl("li",null,t));
@@ -11621,6 +11652,8 @@ setTimeout(betaDaily,3000);setInterval(()=>{betaDaily();if($("today").dataset.k!
 $("today").dataset.k=todayKey();
 // voltar ao app depois da meia-noite (celular acordando de manhã): vira o dia na hora, sem esperar o relógio de 1 min
 {const dayWake=()=>{try{if(!document.hidden&&$("today").dataset.k!==todayKey()){$("today").dataset.k=todayKey();render();pull(true);}}catch(e){}};document.addEventListener("visibilitychange",dayWake);addEventListener("pageshow",dayWake);addEventListener("focus",dayWake);}
+// 06/12 (testadora "Nina", sem internet): o topo dizia "SISTEMA ONLINE" offline. Agora mostra que está offline e que nada se perde.
+{const net=()=>{try{const sp=document.querySelector(".hudtop span");const t=sp&&sp.lastChild;if(!t||t.nodeType!==3)return;const off=navigator.onLine===false;t.textContent=off?"OFFLINE · SALVO":"SISTEMA ONLINE";sp.parentNode.classList.toggle("offline",off);}catch(e){}};addEventListener("online",net);addEventListener("offline",net);net();}
 focusUI();
 function goTab(t){document.body.dataset.tab=t;for(const b of document.querySelectorAll("#tabbar button")){const on=b.dataset.go===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}window.scrollTo(0,0);try{sessionStorage.setItem("asc-tab",t);}catch(e){}}
 for(const b of document.querySelectorAll("#tabbar button"))b.addEventListener("click",()=>goTab(b.dataset.go));
@@ -11635,10 +11668,10 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch
   // ou logo ao abrir, se ninguém estiver digitando nem com janela aberta. Nunca no 1º acesso (sem controlador ainda).
   try{const sw=navigator.serviceWorker;const had=!!sw.controller;let vis=Date.now(),upd=0,rl=false,wait=false;
     const go=()=>{if(rl)return;rl=true;location.reload();};
-    const busy=()=>{const a=document.activeElement;return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))||!!document.querySelector(".sysmodal,[data-dlg]");};
+    const busy=()=>{const a=document.activeElement;return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))||[...document.querySelectorAll(".sysmodal,[data-dlg]")].some(m=>!m.hidden&&m.getClientRects().length);}; // só janela VISÍVEL segura (#secZen e outras ficam no DOM escondidas: antes a atualização nunca entrava ao abrir)
     // texto digitado e ainda não salvo (ex.: nova tarefa) segura o recarregar escondido: quem sai para copiar algo volta e o texto está lá.
     const typed=()=>{for(const e of document.querySelectorAll("input,textarea")){if(e.type&&!/^(text|search|url|email|tel|number)$/.test(e.type)&&e.tagName==="INPUT")continue;if(e.value.trim()&&e.value!==e.defaultValue&&e.getClientRects().length)return true;}return false;};
-    sw.addEventListener("controllerchange",()=>{if(!had)return;if((document.hidden&&!typed())||(Date.now()-vis<8000&&!busy()))go();else wait=true;});
+    sw.addEventListener("controllerchange",()=>{if(!had)return;if((document.hidden&&!typed())||(!document.hidden&&Date.now()-vis<8000&&!busy()&&!typed()))go();else wait=true;});
     document.addEventListener("visibilitychange",()=>{if(document.hidden){if(wait&&!typed())go();return;}vis=Date.now();
       if(Date.now()-upd>60000){upd=Date.now();sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});}});}catch(e){}}
 })();
