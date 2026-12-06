@@ -87,13 +87,14 @@ function fmSection(p,keep){const P=fmGet(),tk=todayKey();const d=stDetails("🎓
       if(r.teto){const w=stEl("div","sm fmerr","Passa do teto de "+fmNum(h.teto_semana_h)+" h/semana. Fale com a coordenação ou ajuste a data.");w.setAttribute("role","alert");box.append(w);}}
     else if(r)box.append(stEl("div","sm muted","Sem data limite: ritmo não calculado."));
     const f=stEl("div","stform fmform");const dt=stInput("fmD_"+k,"date");dt.value=tk;const hh=stInput("fmH_"+k,"number","Horas");hh.min="0";hh.step="0.5";
-    const ds=stInput("fmT_"+k,"text","Descrição",80),cp=stInput("fmC_"+k,"text","Nome do arquivo do comprovante (opcional)",80);
+    const ds=stInput("fmT_"+k,"text","Descrição",80),cp=stInput("fmC_"+k,"text","Nome do arquivo (opcional)",80);
     f.append(stField("Data",dt),stField("Horas",hh),stField("Descrição",ds),stField("Comprovante",cp));
     f.append(stBtn("+ Lançar horas","go",()=>{const n=+hh.value;if(!(n>0)){hh.focus();return;}if(dt.value&&!fmDate(dt.value)){dt.focus();return;}
       h.lanc=Array.isArray(h.lanc)?h.lanc:[];h.lanc.push({id:stId(),d:dt.value||tk,h:n,t:ds.value.trim(),c:cp.value.trim().split(/[\\/]/).pop().slice(0,80)});h.feito_h=Math.round(((+h.feito_h||0)+n)*10)/10;fmSave();stRender();toast("+"+fmNum(n)+" h em "+FM_HK[k]+".");},"Lançar horas de "+FM_HK[k]));
     const vv=stInput("fmV_"+k,"number","Horas validadas");vv.min="0";vv.value=+h.validado_h||"";
     f.append(stField("A faculdade validou (total)",vv),stBtn("Salvar validadas","ghost",()=>{h.validado_h=Math.max(0,+vv.value||0);fmSave();stRender();toast("Validadas: "+fmNum(h.validado_h)+" h.");},"Salvar horas validadas de "+FM_HK[k]));
-    box.append(f);d.append(box);}
+    // formulário recolhido: o contador fica de 3 linhas; abre só quando a pessoa vai lançar
+    const dl=stDetails("+ Lançar ou validar horas",keep["fmh_"+k]);dl.dataset.k="fmh_"+k;dl.append(f);box.append(dl);d.append(box);}
   // importar
   {const f=stEl("div","stform");const fi=document.createElement("input");fi.type="file";fi.id="fmFile";fi.accept=".json,application/json";
     const ta=document.createElement("textarea");ta.id="fmJson";ta.rows=3;ta.placeholder="Ou cole o JSON do plano aqui";

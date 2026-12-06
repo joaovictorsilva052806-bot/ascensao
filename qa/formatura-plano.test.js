@@ -59,9 +59,11 @@ for(const [nome,vp,rm] of [['390x844',{width:390,height:844},false],['390x844 re
   est=await p.evaluate(()=>{const b=document.querySelector('#stPanel .fmh[data-h="estagio"]');return b?b.textContent:'';});
   ok(nome+': [4] com teto 15 h mostra o aviso',/20 h\/semana/.test(est)&&/Passa do teto de 15 h/.test(est),est);
   // lançamento e validação (validado só muda pela pessoa)
+  await p.evaluate(()=>document.querySelector('#stPanel details[data-k="fmh_estagio"]').open=true);
   await p.fill('#fmH_estagio','4');await p.fill('#fmT_estagio','Plantão');await p.fill('#fmC_estagio','C:\\pasta\\comprovante.pdf');
   await p.evaluate(()=>document.querySelector('#stPanel .fmh[data-h="estagio"] button[aria-label="Lançar horas de Estágio"]').click());await W(p);pl=await PL(p);
   ok(nome+': lançar 4 h soma no feito e guarda só o nome do comprovante',pl.horas.estagio.feito_h===44&&pl.horas.estagio.lanc[0].c==='comprovante.pdf'&&pl.horas.estagio.validado_h===0,JSON.stringify(pl.horas.estagio));
+  await p.evaluate(()=>document.querySelector('#stPanel details[data-k="fmh_estagio"]').open=true);
   await p.fill('#fmV_estagio','30');await p.evaluate(()=>document.querySelector('#stPanel button[aria-label="Salvar horas validadas de Estágio"]').click());await W(p);pl=await PL(p);
   ok(nome+': "a faculdade validou" grava validado_h',pl.horas.estagio.validado_h===30&&pl.horas.estagio.feito_h===44);
   // concluir a última tarefa do marco: pergunta, não marca sozinho
