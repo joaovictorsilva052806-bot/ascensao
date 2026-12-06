@@ -284,6 +284,18 @@ input,select,textarea{font-size:16px!important}
 .stpanel select{min-height:44px}
 .stpanel .stcardx{flex-wrap:wrap;margin-top:8px}.stpanel .stcardx button{min-height:44px}.stpanel .stcardx .stx{padding:0 12px}
 .stpanel .stlist li.sthc{flex-wrap:wrap}.stpanel .stlist li.sthc>span:first-child{flex:1 1 100%}.stpanel .stlist li.sthc select{flex:1;max-width:none}
+.stpanel .fmsem{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border:1px solid rgba(80,220,150,.5);border-radius:12px;padding:8px 12px;margin:8px 0}
+.stpanel .fmsem.fm-amarelo{border-color:rgba(255,190,80,.7)}.stpanel .fmsem.fm-vermelho{border-color:rgba(255,90,90,.75)}
+.stpanel .fmline{list-style:none;margin:8px 0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.stpanel .fmline li{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding:6px 0 6px 6px}
+.stpanel .fmline li::before{content:"";position:absolute;left:-20px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.stpanel .fmline li>div{flex:1 1 100%}
+.stpanel .fmline li.fmnext{border:1px solid rgba(0,212,255,.55);border-radius:10px;background:rgba(0,212,255,.06);padding:8px}
+.stpanel .fmline li.fmnext::before{background:var(--accent)}
+.stpanel .fmline li.fm-feito::before{background:var(--good)}.stpanel .fmline li.fm-atrasado::before{background:#ff8a8a}.stpanel .fmline li.fm-atrasado>span{color:#ff8a8a}
+.stpanel .fmerr{color:#ff9d9d}.stpanel .fmritmo{color:#ffd28a;font-weight:600}
+.stpanel input[type=file]{min-height:44px}
+.stalert.fmalert{margin:0 0 10px}
 /* ---- Raízes (tools/raizes.*) ---- */
 .rzp{border-left:3px solid var(--good)}
 .rzintro{display:grid;gap:8px}
@@ -850,7 +862,7 @@ body.avmkon{overflow:hidden}
 .status .pills{row-gap:16px}
 /* apelido longo numa palavra só não pode alargar a página (iPhone) */
 .status .who,.status .who h1,#titleName,.sysmsg,.sysline,#sysTip,.hero .msg{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
-.status{min-width:0}.wrap{max-width:100%}
+.status{min-width:0}.wrap{min-width:0} /* antes max-width:100% esticava o app a 1280 px no computador; a coluna é a de 720/560 px do base.html */
 .avmkc{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));height:min(94dvh,calc(100dvh - env(safe-area-inset-top)))}
 .tmoff{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;border:1px dashed var(--line);border-radius:10px;margin:6px 0}
 /* Miniaturas do criador de avatar (tools/avthumb.*) */
@@ -1076,6 +1088,7 @@ body[data-tab=amigos] #frPanel .frlist{display:none}
 .tbhpn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 8px;border-radius:999px;background:rgba(6,10,16,.82);line-height:14px;white-space:nowrap;font-family:var(--f-mono,monospace);font-size:.72rem;font-weight:700;color:#fff;text-shadow:none}
 .tbsay{margin:8px 0 4px;text-align:center;font-style:italic;color:var(--muted,#9fb0c8);font-size:.88rem}
 .tbrule{text-align:center}
+.tbnew{text-align:center;color:var(--gold,#f2c14e);margin-top:4px}
 .tbm{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .tbm li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line,#1f2e4d)}
 .tbm li.me{border-color:var(--accent,#00d4ff)}
@@ -1775,6 +1788,11 @@ button.pill.ouro[hidden]{display:none}
 /* área de toque ≥ 44px sem mudar o visual (mesma faixa invisível dos selos 🔥/🛡️/classe; ARES #22 27/11: tinha 30px) */
 button.pill.ouro{position:relative}
 button.pill.ouro::before{content:"";position:absolute;left:-3px;right:-3px;top:-8px;bottom:-8px}
+
+/* ✕ no topo da Loja (06/12): alvo de 44 px, sem rolar até o fim para sair */
+.orhd{display:flex;align-items:center;justify-content:space-between;gap:8px}.orhd .tag{margin:0}
+.orx{flex:none;min-width:44px;min-height:44px;font:inherit;font-size:1.1rem;line-height:1;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--fg);cursor:pointer}
+.orx:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* ---- Loja do Ouro 2.0 (tools/loja.js): auras, efeitos, temas e temporada ---- */
 .orz{font-size:.68rem;letter-spacing:.06em;color:#7cf4ff;font-weight:700}
 .orpv.ljau{padding:3px;box-sizing:border-box;background:conic-gradient(from 0deg,var(--lja),transparent 40%,var(--lja) 60%,transparent);box-shadow:0 0 12px var(--lja)}
@@ -2453,6 +2471,9 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
    1280). A faixa do conteúdo (.wrap) ocupa a tela toda, então cortar o que passa da borda dela não esconde nada: a animação
    fica igual e a página não ganha rolagem lateral. clip (e não hidden) não cria rolagem própria: o sticky segue funcionando. */
 :root:root .wrap{overflow-x:clip}
+/* 06/12: no computador a .wrap voltou a ser a coluna de 720 px (tools/avatar.css); a sobra de cada lado cabe a inclinação,
+   então ali não corta (cortar na borda da coluna apagaria a ponta do painel na entrada). */
+@media (min-width:761px){:root:root .wrap{overflow-x:visible}}
 .bpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:6px 0}
 .bptile{border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.15);color:var(--fg)}
 .bptile b{font-size:1.25rem;color:var(--glow);font-variant-numeric:tabular-nums}.bptile span{font-size:.7rem;line-height:1.2}
@@ -3161,7 +3182,11 @@ function render(){
 
 function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2600);toastSr(msg);}
 // leitor de tela: o #toast aparece/some com hidden e não é região viva; o texto vai também para #toastSr (role=status, sempre no DOM)
-function toastSr(msg){const s=$("toastSr");if(!s)return;clearTimeout(toastSr._a);clearTimeout(toastSr._b);s.textContent="";toastSr._a=setTimeout(()=>{s.textContent=String(msg==null?"":msg);},50);toastSr._b=setTimeout(()=>{s.textContent="";},6000);}
+// 06/12 (testador "Caio", leitor de tela): avisos em rajada (+25 XP, conquista, sequência) se apagavam a 50 ms e só o último era lido.
+//    Agora junta o que chegar em 250 ms e lê tudo de uma vez ("+25 XP. Conquista… . Sequência iniciada").
+function toastSr(msg){const s=$("toastSr");if(!s)return;const m=String(msg==null?"":msg).trim();if(!m)return;const q=toastSr._q||(toastSr._q=[]);if(!q.includes(m))q.push(m);
+  clearTimeout(toastSr._a);clearTimeout(toastSr._b);clearTimeout(toastSr._c);
+  toastSr._a=setTimeout(()=>{s.textContent="";toastSr._c=setTimeout(()=>{s.textContent=q.length===1?q[0]:q.map(x=>/[.!?…]$/.test(x)?x:x+".").join(" ");q.length=0;},50);toastSr._b=setTimeout(()=>{s.textContent="";},6000);},250);}
 
 let lastPt=null;document.addEventListener("pointerdown",e=>{lastPt={x:e.clientX,y:e.clientY,el:e.target.closest(".quest")};},true);
 function fx(xp,gold){try{const ua=navigator.userActivation;if(navigator.vibrate&&(!ua||ua.hasBeenActive))navigator.vibrate(gold?[12,40,18]:12);}catch(e){}
@@ -3688,6 +3713,135 @@ function stAlert(){const host=document.querySelector('section[data-tab="hoje"].p
   // fora da aba Foco só o alerta de prazo é atualizado (o painel é refeito ao abrir a aba)
   if(document.body.dataset.tab!=="foco"||(p&&ae&&p.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))){stS();stAlert();return;}stRender();}catch(e){}};}
 
+// ---------- Plano de Formatura (aba Foco, dentro do Estudo): marcos, plano reverso e contadores de horas ----------
+// Spec do ATLAS (issue #22, 06/12/2026). Uma linha diz se a formatura está no prazo + o próximo marco; o "Hoje" do Estudo continua com no máximo 3.
+// Marcos e horas ficam numa chave própria (FM_K), como os flashcards: o progresso da planilha cabe numa célula (50 mil caracteres).
+// As tarefas do plano entram em prog.st.tasks (só ADICIONA objetos com campos novos: pid, mid, dur). Nada sai do aparelho.
+const FM_K="ascensao-stplan",FM_MAX=50000,FM_HK={estagio:"Estágio",complementares:"Complementares"};let fmP=null,fmMsg=null;
+function fmEmpty(){return {alvo:null,marcos:[],horas:{},ask:null};}
+function fmGet(){if(fmP)return fmP;try{fmP=JSON.parse(localStorage.getItem(FM_K)||"null");}catch(e){fmP=null;}
+  if(!fmP||typeof fmP!=="object"||Array.isArray(fmP))fmP=fmEmpty();if(!Array.isArray(fmP.marcos))fmP.marcos=[];if(!fmP.horas||typeof fmP.horas!=="object")fmP.horas={};return fmP;}
+function fmSave(){try{localStorage.setItem(FM_K,JSON.stringify(fmGet()));return true;}catch(e){toast("Sem espaço no aparelho para o plano.");return false;}}
+function fmDate(v){if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const [y,m,d]=v.split("-").map(Number);const x=new Date(y,m-1,d);return x.getFullYear()===y&&x.getMonth()===m-1&&x.getDate()===d;}
+function fmTasks(mid){return stS().tasks.filter(t=>t.mid===mid);}
+// status automático: atrasado quando hoje passou da data-alvo e o marco não foi marcado como feito
+function fmStatus(m){if(m.status==="feito")return "feito";const dd=stDays(m.data_alvo);return dd!=null&&dd<0?"atrasado":"pendente";}
+function fmNext(){return fmGet().marcos.filter(m=>fmStatus(m)!=="feito").sort((a,b)=>a.data_alvo<b.data_alvo?-1:a.data_alvo>b.data_alvo?1:0)[0]||null;}
+// semáforo: vermelho = marco atrasado; amarelo = marco a 7 dias ou menos com tarefa aberta; verde = resto
+function fmSem(){const ms=fmGet().marcos;if(ms.some(m=>fmStatus(m)==="atrasado"))return "vermelho";
+  if(ms.some(m=>{if(fmStatus(m)!=="pendente")return false;const dd=stDays(m.data_alvo);return dd!=null&&dd<=7&&fmTasks(m.id).some(t=>!t.done);}))return "amarelo";return "verde";}
+// ritmo necessário = (meta − feito) / semanas até a data limite; avisa se passar do teto semanal
+function fmRitmo(h){const meta=+h.meta_h||0,feito=+h.feito_h||0,falta=Math.max(0,meta-feito);if(!meta)return null;if(!falta)return {falta:0,sem:0,h:0,teto:false};
+  const lim=h.data_limite||fmGet().alvo;const dd=stDays(lim);if(dd==null)return {falta,sem:null,h:null,teto:false};
+  const sem=Math.max(dd,1)/7,r=Math.ceil(falta/sem*10)/10;return {falta,sem,h:r,teto:!!(+h.teto_semana_h)&&r>+h.teto_semana_h};}
+function fmNum(n){return String(n).replace(".",",");}
+// ---- importação: valida tudo antes; qualquer erro = nada muda ----
+function fmImport(txt){txt=String(txt||"");if(!txt.trim())return {err:"Cole ou escolha o arquivo do plano."};
+  if(txt.length>FM_MAX)return {err:"Arquivo grande demais (acima de 50 mil caracteres). Nada foi importado."};
+  let j;try{j=JSON.parse(txt);}catch(e){return {err:"Não é um JSON válido. Nada foi importado."};}
+  if(!j||typeof j!=="object"||Array.isArray(j))return {err:"Formato inesperado. Nada foi importado."};
+  const ms=Array.isArray(j.marcos)?j.marcos:[],ts=Array.isArray(j.tarefas)?j.tarefas:[];
+  if(j.data_alvo!=null&&!fmDate(j.data_alvo))return {err:"Data-alvo final inválida ("+j.data_alvo+"). Nada foi importado."};
+  const P=fmGet(),ids=new Set(P.marcos.map(m=>m.id));
+  for(const m of ms){if(!m||!m.id||!String(m.titulo||"").trim())return {err:"Marco sem id ou sem título. Nada foi importado."};
+    if(!fmDate(m.data_alvo))return {err:"Data inválida no marco \""+m.titulo+"\". Nada foi importado."};ids.add(String(m.id));}
+  for(const t of ts){if(!t||!t.id||!String(t.titulo||"").trim())return {err:"Tarefa sem id ou sem título. Nada foi importado."};
+    if(t.marco_id!=null&&!ids.has(String(t.marco_id)))return {err:"A tarefa \""+t.titulo+"\" aponta para um marco que não existe ("+t.marco_id+"). Nada foi importado."};
+    if(t.prazo!=null&&!fmDate(t.prazo))return {err:"Prazo inválido na tarefa \""+t.titulo+"\". Nada foi importado."};}
+  const hs=j.horas&&typeof j.horas==="object"?j.horas:{};
+  for(const k of Object.keys(hs)){if(!FM_HK[k])continue;const h=hs[k]||{};if(h.data_limite!=null&&!fmDate(h.data_limite))return {err:"Data limite inválida em "+FM_HK[k]+". Nada foi importado."};}
+  // tudo certo: aplica (importar de novo atualiza pelo id, não duplica)
+  if(j.data_alvo)P.alvo=j.data_alvo;let nm=0,nt=0;
+  for(const m of ms){const id=String(m.id);let o=P.marcos.find(x=>x.id===id);if(!o){o={id,status:"pendente",tarefas:[]};P.marcos.push(o);nm++;}
+    o.titulo=String(m.titulo).trim().slice(0,120);o.data_alvo=m.data_alvo;if(m.criterio_feito)o.criterio_feito=String(m.criterio_feito).slice(0,200);}
+  // plano reverso: tarefa sem prazo ganha um, de trás para frente, uma por semana antes da data do marco (nunca antes de hoje)
+  const semPrazo={};const s=stS();
+  for(const t of ts){const tid="p:"+t.id;let o=s.tasks.find(x=>x.id===tid);const mid=t.marco_id!=null?String(t.marco_id):null;
+    if(!o){o={id:tid,pid:String(t.id),w:2};s.tasks.push(o);nt++;}
+    o.t=String(t.titulo).trim().slice(0,80);o.mid=mid;o.type=/^adm/i.test(String(t.tipo||""))?"adm":"atividade";if(t.disciplina)o.disc=String(t.disciplina).slice(0,40);
+    o.dur=Math.max(5,Math.min(240,+t.duracao_min||25));o.blocks=Math.max(1,Math.round(o.dur/25));if(t.peso)o.w=Math.max(1,Math.min(3,+t.peso||2));
+    if(t.prazo)o.due=t.prazo;else if(mid){(semPrazo[mid]=semPrazo[mid]||[]).push(o);}else o.due=o.due||null;
+    if(mid){const m=P.marcos.find(x=>x.id===mid);if(m&&!m.tarefas.includes(tid))m.tarefas.push(tid);}}
+  const tk=todayKey();
+  for(const mid in semPrazo){const m=P.marcos.find(x=>x.id===mid);const L=semPrazo[mid];L.forEach((o,i)=>{let d=stAdd(m.data_alvo,-7*(L.length-1-i));if(d<tk)d=tk>m.data_alvo?m.data_alvo:tk;o.due=d;});}
+  for(const k of Object.keys(hs)){if(!FM_HK[k])continue;const h=hs[k]||{},o=P.horas[k]=P.horas[k]||{feito_h:0,validado_h:0,lanc:[]};
+    if(h.meta_h!=null)o.meta_h=Math.max(0,+h.meta_h||0);if(h.teto_semana_h!=null)o.teto_semana_h=Math.max(0,+h.teto_semana_h||0);if(h.data_limite)o.data_limite=h.data_limite;
+    if(h.feito_h!=null&&!(o.lanc&&o.lanc.length))o.feito_h=Math.max(0,+h.feito_h||0);if(o.validado_h==null)o.validado_h=0;if(!Array.isArray(o.lanc))o.lanc=[];}
+  if(!fmSave())return {err:"Sem espaço no aparelho. Nada foi importado."};save();
+  return {ok:true,nm,nt,nh:Object.keys(hs).filter(k=>FM_HK[k]).length};}
+// ---- tela: linha do semáforo no topo do Estudo + seção recolhível ----
+function fmLine(p){const P=fmGet();if(!P.marcos.length&&!Object.keys(P.horas).length)return;const sem=fmSem(),nx=fmNext();
+  const l=stEl("div","fmsem fm-"+sem);l.id="fmSem";l.setAttribute("role","status");
+  const ic={verde:"🟢",amarelo:"🟡",vermelho:"🔴"}[sem],tx={verde:"Formatura no prazo",amarelo:"Marco chegando",vermelho:"Marco atrasado"}[sem];
+  l.append(stEl("b",null,ic+" "+tx));if(nx)l.append(stEl("span","sm","Próximo: "+nx.titulo+" · "+stWhen(stDays(nx.data_alvo))));
+  const hd=p.querySelector(".qhead");if(hd)hd.after(l);else p.prepend(l);}
+function fmAsk(p){const P=fmGet();if(!P.ask)return;const m=P.marcos.find(x=>x.id===P.ask);if(!m||m.status==="feito"){P.ask=null;fmSave();return;}
+  const box=stEl("div","stbox stask fmask");box.setAttribute("role","status");box.append(stEl("b",null,"Todas as tarefas de \""+m.titulo+"\" feitas. Marco cumprido?"));
+  if(m.criterio_feito)box.append(stEl("div","sm muted","Critério: "+m.criterio_feito));
+  const r=stEl("div","row");r.append(stBtn("✓ Marco cumprido","go",()=>{m.status="feito";m.feito_em=todayKey();P.ask=null;fmSave();stRender();toast("Marco cumprido: "+m.titulo+". Um degrau a menos até a formatura.");}),
+    stBtn("Ainda não","ghost",()=>{P.ask=null;fmSave();stRender();}));box.append(r);
+  const l=$("fmSem")||p.querySelector(".qhead");if(l)l.after(box);else p.prepend(box);}
+function fmSection(p,keep){const P=fmGet(),tk=todayKey();const d=stDetails("🎓 Plano de formatura"+(P.marcos.length?" · "+P.marcos.filter(m=>m.status==="feito").length+"/"+P.marcos.length+" marcos":""),keep.fm);d.dataset.k="fm";
+  if(fmMsg){const m=stEl("div","sm "+(fmMsg.err?"fmerr":"stall"),fmMsg.err||fmMsg.ok);m.setAttribute("role",fmMsg.err?"alert":"status");d.append(m);}
+  // linha do tempo: do mês atual até a colação, próximo marco em destaque
+  if(P.marcos.length){const nx=fmNext();const ol=stEl("ol","fmline");
+    const ms=P.marcos.slice().sort((a,b)=>a.data_alvo<b.data_alvo?-1:a.data_alvo>b.data_alvo?1:0).filter(m=>m.data_alvo.slice(0,7)>=tk.slice(0,7)||fmStatus(m)!=="feito");
+    for(const m of ms){const st=fmStatus(m),ts=fmTasks(m.id),ab=ts.filter(t=>!t.done).length;const li=stEl("li","fm-"+st+(nx&&nx.id===m.id?" fmnext":""));
+      li.append(stEl("b",null,(st==="feito"?"✓ ":st==="atrasado"?"⚠️ ":"")+m.titulo),stEl("span","sm mono",st==="feito"?"feito":stWhen(stDays(m.data_alvo))));
+      li.append(stEl("div","sm muted",ts.length?(ts.length-ab)+"/"+ts.length+" tarefas":"sem tarefas"));ol.append(li);}
+    if(P.alvo){const li=stEl("li","fmend");li.append(stEl("b",null,"🎓 Colação"),stEl("span","sm mono",stWhen(stDays(P.alvo))));ol.append(li);}
+    d.append(ol);}
+  else d.append(stEl("div","sm muted","Importe o plano (marcos e tarefas) e o app diz se a formatura está no prazo e o que fazer hoje."));
+  // contadores de horas
+  for(const k of Object.keys(FM_HK)){const h=P.horas[k];if(!h)continue;const r=fmRitmo(h),box=stEl("div","stbox fmh");box.dataset.h=k;
+    box.append(stEl("b",null,FM_HK[k]+": "+fmNum(+h.feito_h||0)+(h.meta_h?"/"+fmNum(h.meta_h):"")+" h"));
+    if(h.meta_h){const bar=stEl("div","bar stbar");const iv=stEl("i");iv.style.width=Math.min(100,(+h.validado_h||0)/h.meta_h*100)+"%";const ic=stEl("i","stc");ic.style.width=Math.min(100,(+h.feito_h||0)/h.meta_h*100)+"%";bar.append(iv,ic);box.append(bar);}
+    box.append(stEl("div","sm muted",fmNum(+h.validado_h||0)+" h validadas pela faculdade"));
+    if(r&&r.falta===0)box.append(stEl("div","sm stall","Meta batida."));
+    else if(r&&r.h!=null){box.append(stEl("div","sm fmritmo",fmNum(r.h)+" h/semana para fechar no prazo"));
+      if(r.teto){const w=stEl("div","sm fmerr","Passa do teto de "+fmNum(h.teto_semana_h)+" h/semana. Fale com a coordenação ou ajuste a data.");w.setAttribute("role","alert");box.append(w);}}
+    else if(r)box.append(stEl("div","sm muted","Sem data limite: ritmo não calculado."));
+    const f=stEl("div","stform fmform");const dt=stInput("fmD_"+k,"date");dt.value=tk;const hh=stInput("fmH_"+k,"number","Horas");hh.min="0";hh.step="0.5";
+    const ds=stInput("fmT_"+k,"text","Descrição",80),cp=stInput("fmC_"+k,"text","Nome do arquivo (opcional)",80);
+    f.append(stField("Data",dt),stField("Horas",hh),stField("Descrição",ds),stField("Comprovante",cp));
+    f.append(stBtn("+ Lançar horas","go",()=>{const n=+hh.value;if(!(n>0)){hh.focus();return;}if(dt.value&&!fmDate(dt.value)){dt.focus();return;}
+      h.lanc=Array.isArray(h.lanc)?h.lanc:[];h.lanc.push({id:stId(),d:dt.value||tk,h:n,t:ds.value.trim(),c:cp.value.trim().split(/[\\/]/).pop().slice(0,80)});h.feito_h=Math.round(((+h.feito_h||0)+n)*10)/10;fmSave();stRender();toast("+"+fmNum(n)+" h em "+FM_HK[k]+".");},"Lançar horas de "+FM_HK[k]));
+    const vv=stInput("fmV_"+k,"number","Horas validadas");vv.min="0";vv.value=+h.validado_h||"";
+    f.append(stField("A faculdade validou (total)",vv),stBtn("Salvar validadas","ghost",()=>{h.validado_h=Math.max(0,+vv.value||0);fmSave();stRender();toast("Validadas: "+fmNum(h.validado_h)+" h.");},"Salvar horas validadas de "+FM_HK[k]));
+    // formulário recolhido: o contador fica de 3 linhas; abre só quando a pessoa vai lançar
+    const dl=stDetails("+ Lançar ou validar horas",keep["fmh_"+k]);dl.dataset.k="fmh_"+k;dl.append(f);box.append(dl);d.append(box);}
+  // importar
+  {const f=stEl("div","stform");const fi=document.createElement("input");fi.type="file";fi.id="fmFile";fi.accept=".json,application/json";
+    const ta=document.createElement("textarea");ta.id="fmJson";ta.rows=3;ta.placeholder="Ou cole o JSON do plano aqui";
+    const go=txt=>{const r=fmImport(txt);fmMsg=r.err?{err:r.err}:{ok:"Plano importado: "+r.nm+" marco"+(r.nm===1?"":"s")+" novo"+(r.nm===1?"":"s")+", "+r.nt+" tarefa"+(r.nt===1?"":"s")+" nova"+(r.nt===1?"":"s")+", "+r.nh+" contador"+(r.nh===1?"":"es")+"."};
+      stRender();setTimeout(()=>{const m=document.querySelector('#stPanel details[data-k="fm"] .fmerr,#stPanel details[data-k="fm"] .stall');if(m&&m.scrollIntoView)m.scrollIntoView({block:"nearest"});},30);};
+    fi.addEventListener("change",()=>{const x=fi.files&&fi.files[0];if(!x)return;if(x.size>FM_MAX*4){fmMsg={err:"Arquivo grande demais. Nada foi importado."};stRender();return;}x.text().then(go,()=>{fmMsg={err:"Não consegui ler o arquivo."};stRender();});});
+    f.append(stField("Importar plano (arquivo .json)",fi),stField("Ou colar",ta),stBtn("Importar plano","ghost",()=>go(ta.value)));
+    f.append(stEl("div","sm muted","O arquivo fica só neste aparelho. Importar de novo atualiza, não duplica."));d.append(f);}
+  const hc=p.querySelector('details[data-k="hc"]');if(hc)hc.before(d);else p.append(d);}
+// ---- avisos no topo do Hoje: marco a 7 dias com tarefa aberta; tarefa administrativa atrasada (vermelho fixo até concluir) ----
+function fmAlert(){const host=document.querySelector('section[data-tab="hoje"].panel');if(!host)return;let a=$("fmAlert");const P=fmGet();
+  const adm=stS().tasks.filter(t=>!t.done&&t.type==="adm"&&t.due&&stDays(t.due)<0).sort(stOrder)[0];
+  const mk=P.marcos.filter(m=>fmStatus(m)==="pendente"&&stDays(m.data_alvo)<=7&&fmTasks(m.id).some(t=>!t.done)).sort((x,y)=>x.data_alvo<y.data_alvo?-1:1)[0];
+  if(!adm&&!mk){if(a)a.remove();return;}
+  if(!a){a=stEl("button","stalert fmalert");a.type="button";a.id="fmAlert";a.addEventListener("click",()=>{if(typeof goTab==="function")goTab("foco");stRender();setTimeout(()=>{const p=$("stPanel");if(p)p.scrollIntoView({block:"start"});},50);});}
+  if(a.parentNode!==host||host.firstElementChild!==a)host.prepend(a);
+  a.className="stalert fmalert"+(adm?" late":" hot");
+  a.textContent=adm?"⚠️ Administrativo atrasado: "+adm.t+" ("+stWhen(stDays(adm.due))+")":"🎓 Marco "+mk.titulo+" "+stWhen(stDays(mk.data_alvo))+" · "+fmTasks(mk.id).filter(t=>!t.done).length+" tarefa(s) aberta(s)";}
+// ---- ganchos no Estudo que já existe ----
+{const _r=stRender;stRender=function(){const p=$("stPanel");const keep={};if(p)for(const d of p.querySelectorAll("details[data-k]"))keep[d.dataset.k]=d.open;
+  if(fmMsg&&p&&p.querySelector('details[data-k="fm"]'))keep.fm=true;
+  const ae=document.activeElement,fk=ae&&p&&p.contains(ae)&&ae.closest(".fmask,#fmSem,details[data-k=\"fm\"]")?ae.dataset.fk:null;
+  _r.apply(this,arguments);const q=$("stPanel");if(q){try{fmLine(q);fmAsk(q);fmSection(q,keep);}catch(e){}
+    // o painel é refeito a cada ação: devolve o foco ao botão do plano que a pessoa tocou
+    if(fk){const t=q.querySelector('[data-fk="'+CSS.escape(fk)+'"]');if(t)t.focus({preventScroll:true});}}
+  fmMsg=null;fmAlert();};}
+{const _a=stAlert;stAlert=function(){_a.apply(this,arguments);try{fmAlert();}catch(e){}};}
+// concluir a última tarefa de um marco: o app pergunta "Marco cumprido?" e não marca sozinho
+{const _d=stDone;stDone=function(t){if(t&&t.mid){const P=fmGet(),m=P.marcos.find(x=>x.id===t.mid);
+    if(m&&m.status!=="feito"&&fmTasks(m.id).every(x=>x===t||x.done)){P.ask=m.id;fmSave();}}
+  return _d.apply(this,arguments);};}
+
 // ---- ordem pela hora do dia (spec EVA 27/11, issue #22): manhã/tarde/noite pela rotina do jogador ----
 // quest.slot = manha|tarde|noite|livre (campo novo, opcional). Sem slot: deduz pelo ifThen/título, sem regravar a config.
 const SLOTS=["manha","tarde","noite"];
@@ -4067,9 +4221,13 @@ function rkTok(){const r=prog.rank;if(!r||!r.uid)return "";if(!/^tk[\w-]{22}$/.t
 function sendRank(ev,force){const r=prog.rank;if(!r||!r.on||ageNow()==="kid")return;/* até 13 anos nada sai do celular, mesmo com o ranking ligado de antes (idade corrigida depois) */const xp=weekXP(),ws=weekStart(todayKey()).replace(/-/g,"");
   if(!force&&r.lastXp===xp&&r.lastWk===ws)return;
   const dev=isMinor()?"-":IOS?"iPhone":AND?"Android":"Computador";if(!rankName())return;
+  // 06/12 (testadora "Nina", ônibus sem internet): o envio offline era dado como feito e o XP nunca subia. Agora fica pendente
+  //    (prog.rank.pend, campo novo) e vai quando a internet volta ou na próxima abertura.
+  if(navigator.onLine===false){if(!r.pend){r.pend=1;save();}return;}
   const v=["R",r.uid,rankName(),dev,ws,xp,levelOf(totalXP()),ev,rkTok()].join("|");
   try{fetch(RK_POST,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({"entry.807978446":v})}).catch(()=>{});}catch(e){}
-  if(r.sentWk!==ws){r.sentWk=ws;r.sent=[];}r.sent=(r.sent||[]).concat([xp]).slice(-60);r.lastXp=xp;r.lastWk=ws;r.last=new Date().toISOString();save();}
+  if(r.sentWk!==ws){r.sentWk=ws;r.sent=[];}r.sent=(r.sent||[]).concat([xp]).slice(-60);r.lastXp=xp;r.lastWk=ws;r.last=new Date().toISOString();if(r.pend)delete r.pend;save();}
+addEventListener("online",()=>{try{if(prog.rank&&prog.rank.pend)sendRank("voltou",true);}catch(e){}});
 // adulto sem apelido: nome + inicial do sobrenome, e número se já existir no ranking (dois "Ana" não viram a mesma pessoa)
 function rkAutoNick(){const w=String((cfg&&cfg.name)||"").trim().split(/\s+/).map(x=>x.replace(/[|,;"<>.]/g,"")).filter(Boolean);let b=cleanNick((w[0]||"Jogador").slice(0,12)+(w.length>1?" "+w[w.length-1][0].toUpperCase()+".":""));
   const taken=new Set((rankRows||[]).map(r=>String(r.n).trim().toLowerCase()));let n=b,i=2;if(!rankRows&&w.length<2)n=b+" "+(10+Math.floor(Math.random()*90));while(taken.has(n.toLowerCase())&&i<100)n=b+i++;return n;}
@@ -4520,12 +4678,14 @@ const Q_ICON={kid:"🧒",teen:"🎮",young:"⚡",adult:"💼",senior:"🌳",esco
 const Q_FOC_ICON={estudos:"📚",sono:"😴",corpo:"💪",carreira:"📈",dinheiro:"💰",relac:"❤️",casa:"🧹",remedio:"💊",agua:"💧",tela:"📵",leitura:"📖"};
 let qStep=0,qData={};
 function qGo(n){qStep=n;for(const s of document.querySelectorAll("#quick .qstep"))s.hidden=+s.dataset.s!==n;$("qBar").style.width=(n/4*100)+"%";$("qSync").textContent=n<4?"SINCRONIA "+Math.round(n/4*100)+"%":"SINCRONIA 100%";qHead();$("q_full").hidden=n>=4;
-  if(n===0)setTimeout(()=>$("q_name").focus(),120);if(n===3)qFocus();try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
+  if(n===0)setTimeout(()=>$("q_name").focus(),120);if(n===3)qFocus();
+  // 06/12 (testador "Caio", teclado/leitor): nas etapas 1-3 o foco caía no body; agora vai para a pergunta da etapa
+  if(n>=1&&n<=3)setTimeout(()=>{const h=$("q_h"+n);if(h&&!$("quick").hidden){if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true});}catch(e){}}},120);try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
 function qBtns(id,items,cb){const box=$(id);box.textContent="";for(const [v,l] of items){const b=document.createElement("button");b.type="button";b.textContent=(Q_ICON[v]||Q_FOC_ICON[v]||"")+" "+l;b.dataset.v=v;b.addEventListener("click",()=>cb(v,b));box.append(b);}}
 function qFocus(){const minor=qData.age==="kid"||qData.age==="teen";const pref=(OCC_SET[qData.occ]||{}).focus||[];
   const order=FOCI.map(x=>x[0]).sort((a,b)=>(pref.includes(b)-pref.includes(a)));const list=order.map(v=>FOCI.find(x=>x[0]===v)).filter(x=>!(minor&&(x[0]==="remedio"||x[0]==="carreira"))).slice(0,8);
-  qBtns("q_focus",list,(v,b)=>{const on=[...$("q_focus").querySelectorAll(".on")];if(!b.classList.contains("on")&&on.length>=3){on[0].classList.remove("on");}b.classList.toggle("on");if($("q_goalErr"))qErr($("q_goal"),"");});
-  for(const b of $("q_focus").children)if(pref.slice(0,2).includes(b.dataset.v))b.classList.add("on");
+  qBtns("q_focus",list,(v,b)=>{const on=[...$("q_focus").querySelectorAll(".on")];if(!b.classList.contains("on")&&on.length>=3){on[0].classList.remove("on");}b.classList.toggle("on");for(const x of $("q_focus").children)x.setAttribute("aria-pressed",x.classList.contains("on")?"true":"false");if($("q_goalErr"))qErr($("q_goal"),"");});
+  for(const b of $("q_focus").children){if(pref.slice(0,2).includes(b.dataset.v))b.classList.add("on");b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false");}
   $("q_goal").placeholder=minor?"Ou escreva a sua (ex.: passar de ano)":"Ou escreva a sua (ex.: emprego novo)";}
 function qPermSeen(){try{return !!localStorage.getItem("ascensao-perm");}catch(e){return true;}}
 const Q_RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -4850,7 +5010,8 @@ function msStart(q,min,kind){prog.focus={end:Date.now()+min*60000,min,q:q.id,ms:
 {const _ff=finishFocus;finishFocus=function(){const f=prog.focus;if(!(f&&f.ms))return _ff();
   prog.focus=null;clearInterval(focusTick);focusTick=null;try{noiseOff();noiseUI();if(!document.hidden){chime();haptic([20,60,20,60,40]);}}catch(e){}
   const q=msFind(f.q);save();focusUI();
-  if(q&&!msDone(q)){toggle(q,f.ms==="min"?"min":"full");}
+  // a causa antes das consequências: enquanto a tarefa é marcada, o "chefão caiu" espera o "Tempo cumprido" entrar na fila (tbCheckWin)
+  if(q&&!msDone(q)){window.__msEnd=1;try{toggle(q,f.ms==="min"?"min":"full");}finally{window.__msEnd=0;}}
   sysPop("MISSÃO",q?"Tempo cumprido":"Bloco concluído",q?("\""+q.title+"\" foi marcada. Respira um minuto antes da próxima."):"Bom trabalho.",null,"Continuar");
   msClose();};}
 // Timer fixo no canto enquanto a missão roda (toque para voltar para ela).
@@ -5063,7 +5224,9 @@ function tlPost(parts){const v=parts.map(tlClean).join("|");try{fetch(RK_POST,{m
 // Só com opt-in (aceite do painel ou "sim" do beta anônimo): sem consentimento, nada sai do celular.
 // Folga na LGPD: idade desconhecida conta como "não pode"; 14-17 só com a autorização do responsável gravada no próprio aceite.
 function tlTeenOk(o){return ageNow()!=="teen"||!!(o&&o.parent);}
-function tlAgeOk(){const a=ageNow();return !!a&&a!=="kid";}
+// 06/12 (testador "Theo", 12): trocar a idade para 18 em "Refazer perfil" abria o aceite no mesmo minuto, com o nome real.
+//    Quem já foi menor (prog.idade.mn) espera os mesmos 7 dias do 18+ (adWait, tools/idade.js) antes de o painel ser oferecido.
+function tlAgeOk(){const a=ageNow();if(!a||a==="kid")return false;try{if(typeof adWait==="function"&&prog&&prog.idade&&prog.idade.mn&&adWait()>0)return false;}catch(e){}return true;}
 function anonOk(){if(!tlAgeOk())return false;const t=tlGet();if(t.on&&tlTeenOk(t))return true;try{const b=JSON.parse(localStorage.getItem("ascensao-beta")||"{}")||{};return !!b.on&&tlTeenOk(b);}catch(e){return false;}}
 function anonId(){let id="";try{id=localStorage.getItem("asc-anon")||"";if(!id){id="a"+Math.random().toString(36).slice(2,10);localStorage.setItem("asc-anon",id);}}catch(e){id="a0";}return id;}
 function anon(step){if(!anonOk())return;const t=tlGet();t.an=t.an||{};const k=step+":"+tlDk();if(t.an[k])return;
@@ -5117,6 +5280,9 @@ function tlCohort(){try{if(!anonOk()||!cfg||cfg.blank||!cfg.quests||!cfg.quests.
 function tlInvited(){try{anon("13-convidou");}catch(e){}}
 function tlFunnel(){try{if(!anonOk()||!cfg||cfg.blank||!cfg.quests||!cfg.quests.length)return;const L=prog.log[todayKey()]||[];const ids=new Set(cfg.quests.map(q=>q.id));
   if(L.some(e=>ids.has(e.q))){anon("7-quest");const d=tlDays();if(d!=null&&d<=7)tlOnce("10-ativou","a1");}tlCohort();if(typeof bxReady==="function"&&bxReady())anon("8-fechou-dia");}catch(e){}}
+// 06/12: o painel "Seus dados e o criador" era montado só ao abrir o app, antes do perfil existir: no dia 1 quem tem até 13
+//    via "Liberar meu painel" (botão que não fazia nada). Agora se refaz toda vez que a aba Mais abre.
+document.addEventListener("click",e=>{try{if(e.target&&e.target.closest&&e.target.closest('#tabbar button[data-go="mais"]'))tlUI();}catch(err){}});
 function tlBoot(){try{anon(standalone()?"3-abriu-app":"2-abriu-navegador");if(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length){anon("4-perfil");tlDaily();tlZap();setTimeout(tlAsk,2500);}tlUI();tlFunnel();setInterval(tlFunnel,15000);document.addEventListener("visibilitychange",()=>{if(document.hidden)tlFunnel();});}catch(e){}}
 // Métrica dos desafios relâmpago (só com opt-in, anônima: id aleatório, sem apelido): 1 linha por dia sobre ONTEM.
 // A|id|6-desafios|dia de ontem|aparelho|app/navegador|feitos de 3|dupla 0/1|sensor 0/1|usou o app ontem 0/1
@@ -5372,7 +5538,7 @@ function ntVolta(){let c=$("ntVolta");const show=!ntVoltaOff&&ntMissed()&&!docum
   if(!c){c=document.createElement("section");c.id="ntVolta";c.className="panel ntvolta";c.dataset.tab="hoje";c.dataset.sf="1";c.setAttribute("aria-live","polite");}
   if(c.nextElementSibling!==first&&c!==first)first.before(c);
   c.hidden=false;c.textContent="";const h=document.createElement("h2");h.textContent="👋 Que bom te ver de volta";
-  const p=document.createElement("p");p.className="sm";p.textContent="Sem cobrança: ontem passou. Recomeçar leva 1 minuto"+(q?": "+(q.minTitle||q.title)+".":".");
+  const p=document.createElement("p");p.className="sm";p.textContent="Sem cobrança: o que passou, passou. Recomece pelo mínimo"+(q?": "+(q.minTitle?q.title+" ("+q.minTitle+")":q.title)+".":".");
   const row=document.createElement("div");row.className="row";const go=document.createElement("button");go.type="button";go.className="go";
   go.textContent=b?"▶ Começar agora":"Ver as tarefas de hoje";
   go.addEventListener("click",()=>{const bb=ntFreeMs();const tgt=bb||$("quests");if(!tgt)return;
@@ -6775,8 +6941,14 @@ function tbRows(){const me={n:rankName()||"Você",xp:tbMyXP(),me:true,av:""};try
   const rows=[me];let fr=[];try{if(tbSocial())fr=frSt().l;}catch(e){}
   for(const n of fr){const r=(rankRows||[]).find(x=>tbN(x.n)===tbN(n));if(!r)continue;const p=(typeof sqPub!=="undefined"&&sqPub[tbN(n)])||{};rows.push({n:r.n,xp:Math.max(0,+r.xp||0),av:p.av||""});}
   return rows.sort((a,b)=>b.xp-a.xp);}
-function tbState(){const rows=tbRows();const hp=TB_HP*rows.length;const dmg=rows.reduce((a,r)=>a+r.xp,0);const left=Math.max(0,hp-dmg);
-  return {rows,hp,dmg:Math.min(dmg,hp),left,pct:Math.round(left/hp*100),boss:tbBoss()};}
+// 1ª semana do jogador: quem chega no meio da semana pega o chefão com a vida proporcional aos dias que sobravam no 1º dia
+// (o 1º dia conta), arredondada para cima em dezenas. Quem entra no domingo à noite não encara 300 HP em 6 horas (luta perdida
+// antes de começar). O 1º dia é a data mais antiga entre o log e o cfg.startDate; nada novo é salvo. Da 2ª semana em diante: TB_HP inteiro.
+function tbFirstDay(){let m=cfg&&/^\d{4}-\d{2}-\d{2}$/.test(cfg.startDate||"")?cfg.startDate:"";for(const k in (prog&&prog.log)||{})if((prog.log[k]||[]).length&&(!m||k<m))m=k;return m||todayKey();}
+function tbBase(){const f=tbFirstDay();if(weekStart(f)!==tbWk())return TB_HP;const [y,mo,d]=f.split("-").map(Number);
+  const n=7-((new Date(y,mo-1,d).getDay()+6)%7);return n>=7?TB_HP:Math.max(10,Math.ceil(TB_HP*n/7/10)*10);}
+function tbState(){const rows=tbRows();const base=tbBase();const hp=base+TB_HP*(rows.length-1);const dmg=rows.reduce((a,r)=>a+r.xp,0);const left=Math.max(0,hp-dmg);
+  return {rows,hp,base,dmg:Math.min(dmg,hp),left,pct:Math.round(left/hp*100),boss:tbBoss()};}
 function tbEl(t,cl,x){const e=document.createElement(t);if(cl)e.className=cl;if(x!=null)e.textContent=x;return e;}
 function tbMotion(){return !matchMedia("(prefers-reduced-motion: reduce)").matches;}
 // --- arte original (SVG): dragão ou titã, com aura, olhos acesos e rachaduras quando está fraco ---
@@ -6814,7 +6986,7 @@ function tbArt(b,pct,dead){const [,,form,c1,c2]=b;const id="tb"+Math.random().to
 // --- dano novo desde a última vez que você olhou: número subindo e tremida ---
 function tbHitFx(box,n){if(!box||n<=0||!tbMotion())return;const f=tbEl("span","tbdmg","-"+n);box.append(f);box.classList.remove("tbhit");void box.offsetWidth;box.classList.add("tbhit");
   setTimeout(()=>f.remove(),1300);try{haptic([8,20,8]);}catch(e){}}
-function tbCheckWin(st){const s=tbSt();const ws=tbWk();if(st.left>0||s.won[ws]||st.rows.length<1)return;s.won[ws]=1;save();const b=st.boss;
+function tbCheckWin(st){if(window.__msEnd){setTimeout(()=>{try{tbCheckWin(tbState());}catch(e){}},0);return;}const s=tbSt();const ws=tbWk();if(st.left>0||s.won[ws]||st.rows.length<1)return;s.won[ws]=1;save();const b=st.boss;
   const solo=st.rows.length===1;if(!tbSocial())s.won[ws]=1;
   sysPop("CHEFÃO DERROTADO",b[0]+" caiu!",(solo?"Você derrubou o chefão sozinho.":"A guilda ("+st.rows.length+" pessoas) derrubou o chefão antes de domingo.")+" Recompensa: +"+TB_PRIZE+" XP e o título raro « Ruína de "+b[1]+" »"+(typeof clsGrantScroll==="function"&&!tbSt().scroll?" + 1 Pergaminho de Renascimento (1ª vitória).":"."),()=>{
     if(!entries().some(e=>e.q==="ach:tb:"+ws))addXP({q:"ach:tb:"+ws,kind:"full",xp:TB_PRIZE,stat:"foco",bonus:0,t:new Date().toISOString()},"Chefão derrotado: +"+TB_PRIZE+" XP");
@@ -6837,12 +7009,13 @@ function tbUI(){const p=tbPlace();if(!p)return;if(!tbOn()){p.hidden=true;tbStrip
   const lbl=tbEl("span","tbhpn",dead?"0 HP":st.left+" / "+st.hp+" HP");hp.append(lbl);p.append(hp);
   p.append(tbEl("p","tbsay",dead?"« Isso… não estava nos meus planos. »":"« "+b[5]+" »"));
   p.append(tbEl("div","sm muted tbrule",dead?"Recompensa coletada por quem estava na guilda. Novo chefão na segunda.":(tbSocial()?"Cada tarefa feita por alguém da guilda tira vida dele (1 XP = 1 de dano). Derrotem até domingo: +"+TB_PRIZE+" XP e título raro para cada um.":"Cada tarefa sua tira vida dele (1 XP = 1 de dano). Derrote até domingo: +"+TB_PRIZE+" XP e um título raro.")));
+  if(!dead&&st.base<TB_HP)p.append(tbEl("div","sm tbnew","Sua 1ª semana: ele chegou mais fraco ("+st.base+" de vida, não "+TB_HP+")."));
   // quem bateu mais
   const ol=tbEl("ol","tbm");const mx=Math.max(1,...st.rows.map(r=>r.xp));st.rows.slice(0,8).forEach((r,i)=>{const li=tbEl("li",r.me?"me":"");
     li.append(tbEl("span","tbmn",(i===0&&r.xp>0?"👑 ":"")+r.n+(r.me&&r.n!=="Você"?" (você)":"")),tbEl("span","tbmx",r.xp+" de dano"));
     const g=tbEl("div","tbmg");const gi=tbEl("i");gi.style.width=Math.round(r.xp/mx*100)+"%";g.append(gi);li.append(g);ol.append(li);});
   p.append(ol);
-  if(st.rows.length===1&&tbSocial()){const e=tbEl("div","tbsolo");e.append(tbEl("span",null,"Sozinho a vida dele é "+TB_HP+". Cada amigo soma "+TB_HP+" de vida e o dano dele também."));
+  if(st.rows.length===1&&tbSocial()){const e=tbEl("div","tbsolo");e.append(tbEl("span",null,"Sozinho a vida dele é "+st.base+". Cada amigo soma "+TB_HP+" de vida e o dano dele também."));
     const bt=tbEl("button","ghost","+ Chamar amigo para a luta");bt.type="button";bt.addEventListener("click",()=>{try{frAdd=true;frUI();}catch(e){}const f=$("frPanel");if(f){f.classList.remove("tmoff");f.scrollIntoView({block:"start",behavior:"smooth"});}});e.append(bt);p.append(e);}
   if(gain>0&&prev>0)tbHitFx(stage,gain);
   if(st.dmg!==prev){s.seen[ws]=st.dmg;for(const k in s.seen)if(k<ws)delete s.seen[k];save();}
@@ -7567,7 +7740,7 @@ let smPrev=null;
 function smClose(){clearInterval(smIv);const m=$("smSheet");const was=m&&!m.hidden;if(m)m.hidden=true;document.body.classList.remove("insm");smBar();
   if(!was)return;const p=smPrev;smPrev=null;const ae=document.activeElement;if(ae&&ae!==document.body&&ae.isConnected&&!(m&&m.contains(ae)))return;
   const t=p&&p.isConnected&&p.getClientRects().length?p:$("smBar");if(t)try{t.focus({preventScroll:true});}catch(e){}}
-function smShell(tag){const m=smSheet();if(m.hidden){const a=document.activeElement;smPrev=a&&a!==document.body&&!m.contains(a)?a:null;}m.hidden=false;document.body.classList.add("insm");setTimeout(smGuardOn,0);m.textContent="";const c=smEl("div","smcard");c.append(smEl("div","smtag","[ SISTEMA ] "+tag));m.append(c);
+function smShell(tag){const m=smSheet();if(m.hidden){const a=document.activeElement;smPrev=a&&a!==document.body&&!m.contains(a)?a:null;}m.hidden=false;m.dataset.tk=smTk();smStaleOn(m);document.body.classList.add("insm");setTimeout(smGuardOn,0);m.textContent="";const c=smEl("div","smcard");c.append(smEl("div","smtag","[ SISTEMA ] "+tag));m.append(c);
   const x=smEl("button","smx","✕");x.type="button";x.setAttribute("aria-label","Fechar e ver a lista");x.onclick=smClose;m.append(x);return c;}
 function smOpen(){smShow();}
 function smShow(){clearInterval(smIv);const s=smSt();
@@ -7612,7 +7785,11 @@ function smBusyRw(){return (typeof sysQ!=="undefined"&&sysQ.length)||[...documen
 function smAfter(fn,n){n=n||0;if(n===0){clearInterval(smIv);}if(smBusyRw()&&n<400){if(n===0){const m=$("smSheet");if(m)m.hidden=true;document.body.classList.remove("insm");}setTimeout(()=>smAfter(fn,n+1),300);return;}fn();}
 // só um diálogo ativo: com outro aria-modal visível por cima (prêmio, check-in, aviso), o Sistema fica inerte até ele fechar
 let smGuardIv=0;
-function smGuard(){const m=$("smSheet");if(!m||m.hidden||!document.body.classList.contains("insm")){if(m){m.inert=false;m.removeAttribute("aria-hidden");}clearInterval(smGuardIv);smGuardIv=0;return;}
+// 06/12 (testador simulado "Rafa"): folha aberta às 23h58 e tocada às 00h02 marcava a tarefa do dia NOVO ("Já fiz tudo ✓").
+//    A folha lembra o dia em que abriu; virou o dia, fecha sem gravar nada (o toque que chega atrasado é engolido).
+function smStale(m){return !!(m&&!m.hidden&&m.dataset.tk&&m.dataset.tk!==smTk());}
+function smStaleOn(m){if(m.dataset.stk)return;m.dataset.stk="1";m.addEventListener("click",e=>{if(!smStale(m))return;e.stopPropagation();e.preventDefault();smClose();toast("Virou o dia: a lista de hoje já está aqui.");},true);}
+function smGuard(){const m=$("smSheet");if(smStale(m)){smClose();return;}if(!m||m.hidden||!document.body.classList.contains("insm")){if(m){m.inert=false;m.removeAttribute("aria-hidden");}clearInterval(smGuardIv);smGuardIv=0;return;}
   const other=[...document.querySelectorAll('[aria-modal="true"]:not([hidden]),.sysmodal:not([hidden]),.levelup:not([hidden])')].some(e=>e!==m&&!m.contains(e)&&e.getClientRects().length);
   if(other!==!!m.inert){m.inert=other;if(other)m.setAttribute("aria-hidden","true");else{m.removeAttribute("aria-hidden");const g=m.querySelector(".smgo");if(g)try{g.focus();}catch(e){}}}}
 function smGuardOn(){if(!smGuardIv)smGuardIv=setInterval(smGuard,250);smGuard();}
@@ -7847,7 +8024,9 @@ setInterval(fdTick,5000);setTimeout(()=>{fdTick();fdBadge();},1500);
 // para a tela de trás e, ao fechar, o foco volta para onde estava. A Sala de foco (.froom, tela cheia) entra
 // na mesma regra: o foco vai para dentro, o Tab não cai no "Desistir" escondido atrás e o Esc sai da sala. Não muda visual, texto, XP nem dados.
 (function(){
-  const SEL=".sysmodal,.levelup,.froom";let n=0;const back=new WeakMap();
+  // 06/12 (testador "Caio", teclado): folhas do Sistema (.smsheet "Missões") e do relâmpago/missão (.mssheet) já se diziam
+  // aria-modal, mas o Tab escapava para a página escura atrás (22 de 25 Tabs). Entram na mesma regra das janelas.
+  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet";let n=0;const back=new WeakMap();
   const vis=m=>m.isConnected&&!m.hidden&&m.getClientRects().length>0;
   const open=()=>[...document.querySelectorAll(SEL)].filter(vis);
   const focaveis=m=>[...m.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);
@@ -8965,10 +9144,12 @@ function orKey(e){if(e.key==="Escape")orClose();}
 function orOpen(){if($("orModal"))return orShop();orPrev=document.activeElement;orArm="";
   const m=orEl("div","sysmodal ormodal");m.id="orModal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","orTitle");
   m.addEventListener("click",e=>{if(e.target===m)orClose();});document.body.append(m);document.addEventListener("keydown",orKey);orShop();
-  setTimeout(()=>{const b=$("orClose");if(b)try{b.focus({preventScroll:true});}catch(e){}},40);}
+  setTimeout(()=>{const b=$("orX")||$("orClose");if(b)try{b.focus({preventScroll:true});}catch(e){}},40);}
 function orShop(){const m=$("orModal");if(!m)return;const keep=document.activeElement&&m.contains(document.activeElement)?document.activeElement.dataset.or||document.activeElement.id:"";
   m.textContent="";orHook();const c=orEl("div","card orcard");const bal=orBal();
-  c.append(orEl("div","tag","[ SISTEMA ] LOJA DO OURO"));const h=orEl("h3","orbal","🪙 "+bal+" de Ouro");h.id="orTitle";c.append(h);
+  // 06/12 (testadores "Duda" e "Caio"): o único "Fechar" ficava no fim de ~5 telas de rolagem e recebia o foco fora da tela.
+  //    Agora há um ✕ no topo (ganha o foco ao abrir); o "Fechar" do fim continua.
+  {const hd=orEl("div","orhd");hd.append(orEl("div","tag","[ SISTEMA ] LOJA DO OURO"),orBtn("orx","✕",orClose,"orX"));const xb=hd.lastChild;xb.setAttribute("aria-label","Fechar a Loja");c.append(hd);}const h=orEl("h3","orbal","🪙 "+bal+" de Ouro");h.id="orTitle";c.append(h);
   const today=+orX().d[todayKey()]||0;c.append(orEl("div","sm muted","Hoje: +"+today+" de "+OR_CAP+" possíveis."));
   const how=orEl("details","orhow");how.append(orEl("summary",null,"Como ganhar Ouro"));const ul=orEl("ul","sm");
   for(const t of ["Dia com as tarefas principais feitas: +"+OR_G.dia,"Semana sem quebrar a sequência: +"+OR_G.sem,"Chefão derrotado: +"+OR_G.tb,"Desafio Forja 30 cumprido: +"+OR_G.f30+" e título","Subir 1 nível no Forja durante o desafio: +"+OR_G.f30lv,"Seu Ouro também paga as recompensas da vida real do Baú (Progresso)"])ul.append(orEl("li",null,t));
@@ -11480,6 +11661,8 @@ setTimeout(betaDaily,3000);setInterval(()=>{betaDaily();if($("today").dataset.k!
 $("today").dataset.k=todayKey();
 // voltar ao app depois da meia-noite (celular acordando de manhã): vira o dia na hora, sem esperar o relógio de 1 min
 {const dayWake=()=>{try{if(!document.hidden&&$("today").dataset.k!==todayKey()){$("today").dataset.k=todayKey();render();pull(true);}}catch(e){}};document.addEventListener("visibilitychange",dayWake);addEventListener("pageshow",dayWake);addEventListener("focus",dayWake);}
+// 06/12 (testadora "Nina", sem internet): o topo dizia "SISTEMA ONLINE" offline. Agora mostra que está offline e que nada se perde.
+{const net=()=>{try{const sp=document.querySelector(".hudtop span");const t=sp&&sp.lastChild;if(!t||t.nodeType!==3)return;const off=navigator.onLine===false;t.textContent=off?"OFFLINE · SALVO":"SISTEMA ONLINE";sp.parentNode.classList.toggle("offline",off);}catch(e){}};addEventListener("online",net);addEventListener("offline",net);net();}
 focusUI();
 function goTab(t){document.body.dataset.tab=t;for(const b of document.querySelectorAll("#tabbar button")){const on=b.dataset.go===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}window.scrollTo(0,0);try{sessionStorage.setItem("asc-tab",t);}catch(e){}}
 for(const b of document.querySelectorAll("#tabbar button"))b.addEventListener("click",()=>goTab(b.dataset.go));
@@ -11494,10 +11677,10 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch
   // ou logo ao abrir, se ninguém estiver digitando nem com janela aberta. Nunca no 1º acesso (sem controlador ainda).
   try{const sw=navigator.serviceWorker;const had=!!sw.controller;let vis=Date.now(),upd=0,rl=false,wait=false;
     const go=()=>{if(rl)return;rl=true;location.reload();};
-    const busy=()=>{const a=document.activeElement;return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))||!!document.querySelector(".sysmodal,[data-dlg]");};
+    const busy=()=>{const a=document.activeElement;return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))||[...document.querySelectorAll(".sysmodal,[data-dlg]")].some(m=>!m.hidden&&m.getClientRects().length);}; // só janela VISÍVEL segura (#secZen e outras ficam no DOM escondidas: antes a atualização nunca entrava ao abrir)
     // texto digitado e ainda não salvo (ex.: nova tarefa) segura o recarregar escondido: quem sai para copiar algo volta e o texto está lá.
     const typed=()=>{for(const e of document.querySelectorAll("input,textarea")){if(e.type&&!/^(text|search|url|email|tel|number)$/.test(e.type)&&e.tagName==="INPUT")continue;if(e.value.trim()&&e.value!==e.defaultValue&&e.getClientRects().length)return true;}return false;};
-    sw.addEventListener("controllerchange",()=>{if(!had)return;if((document.hidden&&!typed())||(Date.now()-vis<8000&&!busy()))go();else wait=true;});
+    sw.addEventListener("controllerchange",()=>{if(!had)return;if((document.hidden&&!typed())||(!document.hidden&&Date.now()-vis<8000&&!busy()&&!typed()))go();else wait=true;});
     document.addEventListener("visibilitychange",()=>{if(document.hidden){if(wait&&!typed())go();return;}vis=Date.now();
       if(Date.now()-upd>60000){upd=Date.now();sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});}});}catch(e){}}
 })();

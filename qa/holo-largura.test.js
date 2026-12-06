@@ -33,7 +33,8 @@ for(const [vp,rm,vt] of [[{width:320,height:640},0,'320'],[{width:390,height:844
   ok(T+'trocar de aba com painel alto não dá rolagem lateral',pior<=0,[...visto].join(', '));
   const a=await p.evaluate(()=>{const P=document.getElementById('stPanel');const c=getComputedStyle(P);return {o:c.transformOrigin,n:c.animationName};});
   ok(T+(rm?'reduce: painel sem animação':'painel ainda tem a entrada holo'),rm?a.n==='none':a.n==='holo',a.n);
-  if(!rm)ok(T+'a faixa do conteúdo corta só o que passa da tela (ocupa a largura toda)',await p.evaluate(()=>{const w=document.querySelector('.wrap');const r=w.getBoundingClientRect();return getComputedStyle(w).overflowX==='clip'&&r.left<=0&&r.right>=document.documentElement.clientWidth;}));
+  // 06/12: no computador a .wrap é a coluna de 720 px (não corta: a inclinação cabe na sobra); no celular ocupa a tela e corta só o que passa dela
+  if(!rm)ok(T+'a faixa do conteúdo corta só o que passa da tela (celular) ou não corta (coluna do computador)',await p.evaluate(()=>{const w=document.querySelector('.wrap');const r=w.getBoundingClientRect(),cw=document.documentElement.clientWidth,o=getComputedStyle(w).overflowX;return cw>760?(o==='visible'&&r.width<=720&&r.left>0):(o==='clip'&&r.left<=0&&r.right>=cw);}));
   ok(T+(rm?'reduce: Torre sem animação':'Torre segue com a entrada dela (sem 3D)'),await p.evaluate(()=>getComputedStyle(document.getElementById('arPanel')).animationName)===(rm?'none':'arIn'));
   ok(T+'console limpo',!errs.length,errs.join(' | '));
   await ctx.close();}

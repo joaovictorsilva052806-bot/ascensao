@@ -36,9 +36,13 @@ function rkTok(){const r=prog.rank;if(!r||!r.uid)return "";if(!/^tk[\w-]{22}$/.t
 function sendRank(ev,force){const r=prog.rank;if(!r||!r.on||ageNow()==="kid")return;/* até 13 anos nada sai do celular, mesmo com o ranking ligado de antes (idade corrigida depois) */const xp=weekXP(),ws=weekStart(todayKey()).replace(/-/g,"");
   if(!force&&r.lastXp===xp&&r.lastWk===ws)return;
   const dev=isMinor()?"-":IOS?"iPhone":AND?"Android":"Computador";if(!rankName())return;
+  // 06/12 (testadora "Nina", ônibus sem internet): o envio offline era dado como feito e o XP nunca subia. Agora fica pendente
+  //    (prog.rank.pend, campo novo) e vai quando a internet volta ou na próxima abertura.
+  if(navigator.onLine===false){if(!r.pend){r.pend=1;save();}return;}
   const v=["R",r.uid,rankName(),dev,ws,xp,levelOf(totalXP()),ev,rkTok()].join("|");
   try{fetch(RK_POST,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({"entry.807978446":v})}).catch(()=>{});}catch(e){}
-  if(r.sentWk!==ws){r.sentWk=ws;r.sent=[];}r.sent=(r.sent||[]).concat([xp]).slice(-60);r.lastXp=xp;r.lastWk=ws;r.last=new Date().toISOString();save();}
+  if(r.sentWk!==ws){r.sentWk=ws;r.sent=[];}r.sent=(r.sent||[]).concat([xp]).slice(-60);r.lastXp=xp;r.lastWk=ws;r.last=new Date().toISOString();if(r.pend)delete r.pend;save();}
+addEventListener("online",()=>{try{if(prog.rank&&prog.rank.pend)sendRank("voltou",true);}catch(e){}});
 // adulto sem apelido: nome + inicial do sobrenome, e número se já existir no ranking (dois "Ana" não viram a mesma pessoa)
 function rkAutoNick(){const w=String((cfg&&cfg.name)||"").trim().split(/\s+/).map(x=>x.replace(/[|,;"<>.]/g,"")).filter(Boolean);let b=cleanNick((w[0]||"Jogador").slice(0,12)+(w.length>1?" "+w[w.length-1][0].toUpperCase()+".":""));
   const taken=new Set((rankRows||[]).map(r=>String(r.n).trim().toLowerCase()));let n=b,i=2;if(!rankRows&&w.length<2)n=b+" "+(10+Math.floor(Math.random()*90));while(taken.has(n.toLowerCase())&&i<100)n=b+i++;return n;}
