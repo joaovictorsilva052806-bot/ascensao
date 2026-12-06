@@ -468,6 +468,8 @@ body:not([data-tab=criador]) .wrap>section[data-tab=criador]{display:none}
 .crdata{margin:6px 0}.crscroll{overflow-x:auto;max-width:100%;margin-top:6px;border:1px solid var(--line);border-radius:8px}
 .crtbl{border-collapse:collapse;font-size:.74rem;white-space:nowrap}.crtbl th,.crtbl td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}.crtbl th{color:var(--glow);position:sticky;top:0;background:var(--panel)}
 .quick{position:fixed;inset:0;z-index:55;background:var(--bg);overflow:auto;padding:max(28px,env(safe-area-inset-top)) 18px 28px;display:flex;flex-direction:column;gap:16px}
+/* tela pequena (06/12): a coluna flex espremia a barra de SINCRONIA para 0 px e cortava o percentual quando a pergunta passava da altura da tela; o conteúdo rola, nada encolhe */
+.quick>:not(.qperm){flex-shrink:0}
 .quick .qbar{height:4px;background:rgba(0,212,255,.15);border-radius:2px;overflow:hidden}.quick .qbar i{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 10px var(--glow);transition:width .4s}
 .qstep{display:flex;flex-direction:column;gap:14px;animation:sysIn .4s cubic-bezier(.2,.9,.3,1.2)}
 .qstep .tag{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.2em;color:var(--accent)}
