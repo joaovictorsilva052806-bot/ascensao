@@ -710,6 +710,12 @@ body:has(.sysmodal:not([hidden]),#levelup:not([hidden])) #toast{visibility:hidde
 .toast,.much{margin-bottom:var(--ntdg,0px)}
 /* Mais › Ajustes e backup (e outros <details> simples de painel): resumo com 22px virava alvo difícil no celular. Agora 44px de toque; a margem negativa usa o respiro que já existia, então nada sai do lugar e a seta continua */
 .panel>details:not([class])>summary{padding-block:11px;margin-block:-11px;line-height:22px}
+
+/* aviso de memória cheia (save falhou): fixo no topo, acima das folhas e janelas, sem animação */
+.savefull{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:300;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#2a0b0b;border:1px solid #ff6b6b;border-radius:4px;color:#fff;font-size:.9rem;line-height:1.3;box-shadow:0 0 18px rgba(255,107,107,.35)}
+.savefull[hidden]{display:none}
+.savefull span{flex:1 1 200px}
+.savefull button{min-height:44px;flex:0 0 auto}
 /* ---- Quebrar correntes (tools/chain.*) ---- */
 .chc{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#0f1d38,#0a1222);margin-bottom:10px}
 .chc.done{border-color:var(--good)}
@@ -5305,7 +5311,9 @@ function ntAttach(){const t=$("toast");if(!t||!ntPend||Date.now()>ntPend.until||
   t.append(row);clearTimeout(toast._t);toast._t=setTimeout(ntTick,Math.max(1500,ntPend.until-Date.now()));}
 // Janela do Sistema aberta (atributo, nível, baú) cobre o aviso: o "Desfazer" não some atrás dela.
 // Os 5 s recomeçam quando a última janela fecha (antes: a 1ª missão do dia 1 abria "Intelecto nível 2" e o Desfazer expirava escondido).
-function ntCovered(){return [...document.querySelectorAll(".sysmodal,#levelup,.avmk")].some(m=>!m.hidden&&m.getClientRects().length);}
+// 06/12: as folhas de missão (.smsheet "Embalou?", .mssheet do relâmpago, Forja, segredo) também cobrem o aviso; antes o
+//    "Sequência iniciada" e o "Tasks Lendárias abertas" do 1º Feito venciam escondidos atrás do "Embalou?" e ninguém via.
+function ntCovered(){return [...document.querySelectorAll(".sysmodal,#levelup,.avmk,.smsheet,.mssheet,.fjsheet,.secsheet")].some(m=>!m.hidden&&m.getClientRects().length);}
 function ntTick(){const t=$("toast");if(!t||t.hidden||!ntPend||!t.querySelector(".ntundo"))return;
   if(ntCovered()){ntPend.until=Date.now()+5000;toast._t=setTimeout(ntTick,400);return;}
   const left=ntPend.until-Date.now();if(left>50){toast._t=setTimeout(ntTick,left);return;}t.hidden=true;}
@@ -5316,10 +5324,18 @@ function ntUndo(q,kind){ntPend={q,kind,until:Date.now()+5000};setTimeout(()=>{tr
 let ntHeld=0;
 function ntHold(){const t=$("toast");if(!t||t.hidden||t.querySelector(".ntundo")){ntHeld=0;return;}
   if(ntCovered()&&ntHeld<150){ntHeld++;clearTimeout(toast._t);toast._t=setTimeout(ntHold,400);return;} // no máximo ~1 min esperando
-  if(ntHeld){ntHeld=0;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;},2600);}}
+  if(ntHeld){ntHeld=0;ntGuardTo=Date.now()+2600;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;},2600);}}
+// 06/12: o aviso que esperou a janela fechar ganha os 2,6 s inteiros; o próximo (ex.: "Check-in do dia 1" logo depois) entra
+//    na fila e aparece em seguida, em vez de apagar o "Tasks Lendárias abertas" com 0,3 s na tela. Fila curta: só os 2
+//    últimos (o mais novo é o estado de agora; uma rajada de 5 avisos não vira 13 s de leitura).
+let ntGuardTo=0;const ntQ=[];
+function ntFlush(){ntQ._t=0;ntGuardTo=0;const a=ntQ.shift();if(!a)return;toast.apply(null,a);if(ntQ.length){ntGuardTo=Date.now()+2600;ntQ._t=setTimeout(ntFlush,2600);}}
 setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntHeld=0;ntHold();}catch(e){}return r;};},0);
 // outro aviso no meio dos 5 s (conquista, baú, check-in) não some com o "Desfazer"
 setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntAttach();}catch(e){}return r;};},0);
+// a fila do aviso protegido fica por fora: um aviso que espera não ganha o "Desfazer" de outro
+setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const w=ntGuardTo-Date.now();
+  if(w>50&&!ntCovered()){if(ntQ.length>=2)ntQ.shift();ntQ.push([...arguments]);if(!ntQ._t)ntQ._t=setTimeout(ntFlush,w);return;}return _to.apply(this,arguments);};},0);
 setTimeout(()=>{if(typeof toggle!=="function")return;const _t=toggle;toggle=function(q,kind){let had=true;try{had=(prog.log[todayKey()]||[]).some(e=>e.q===q.id);}catch(e){}
   const r=_t.apply(this,arguments);ntTgAt=Date.now();try{const now=(prog.log[todayKey()]||[]).find(e=>e.q===q.id);if(!had&&now)ntUndo(q,now.kind);}catch(e){}return r;};},0);
 // 5) Volta depois de faltar um dia: antes a 1ª tela não tinha nenhuma tarefa (ranking, avatar, chefe, desafios) e a primeira
@@ -11335,9 +11351,19 @@ setTimeout(()=>{try{cmHook();if(prog.cm)cmPay();cmRender();}catch(e){}},90);
 
 let saveTimer=null, SYNC="";
 try{SYNC=localStorage.getItem("ascensao-sync")||"";}catch(e){}
+// memória do aparelho cheia (fotos, listas): o save() falhava calado e o progresso sumia ao fechar o app.
+// Agora libera só cache que se baixa de novo (lista do ranking) e tenta de novo; se não der, avisa na hora e oferece o backup. Nunca apaga dado do jogador.
+function saveFull(){let freed=false;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf("rkcache:")===0){localStorage.removeItem(k);freed=true;}}}catch(e){}
+  if(freed){try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));saveOk();return;}catch(e){}}
+  let b=document.getElementById("saveFull");if(!b){b=document.createElement("div");b.id="saveFull";b.className="savefull";b.setAttribute("role","alert");
+    const t=document.createElement("span");t.textContent="⚠️ Memória do aparelho cheia: o progresso de agora não foi salvo.";
+    const k=document.createElement("button");k.type="button";k.className="go";k.textContent="Copiar backup";k.addEventListener("click",()=>{const c=document.getElementById("bkCopy");if(c)c.click();});
+    b.append(t,k);document.body.append(b);}
+  b.hidden=false;}
+function saveOk(){const b=document.getElementById("saveFull");if(b&&!b.hidden)b.hidden=true;}
 function save(){
   prog.updatedAt=new Date().toISOString();
-  try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));}catch(e){}
+  try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));saveOk();}catch(e){saveFull();}
   if(!SYNC)return;
   if(syncFirst())return; // 1ª ligação neste aparelho: nada sobe antes de baixar a planilha
   if(!syncPulled)return; // nada sobe antes do 1º pull desta sessão (aparelho velho não sobrescreve a planilha); o pull decide e sobe depois
