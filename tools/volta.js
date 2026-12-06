@@ -38,14 +38,22 @@ function vtUI(){let c=$("vtCard");const show=vtShow();
   const bar=$("smBar"),qs=$("quests"),sec=qs&&qs.closest("section");const at=bar||sec;if(!at)return;
   if(!c){c=vtEl("section","panel vtcard");c.id="vtCard";c.dataset.tab="hoje";c.setAttribute("aria-label","Amanhã te espera");}
   if(bar){if(bar.nextElementSibling!==c)bar.after(c);}else if(sec.previousElementSibling!==c)sec.before(c);
-  c.hidden=false;c.textContent="";
+  c.hidden=false;
+  // Só redesenha quando o conteúdo muda: o render roda várias vezes e trocar os botões no meio jogava o foco
+  // do teclado/leitor de tela no topo da página (ex.: Esc na oferta do aviso aberta pelo "Me chama amanhã").
+  const sk=(()=>{try{return typeof streakDays==="function"?streakDays():0;}catch(e){return 0;}})();
+  const lo=vtLembOn(),lb=$("lembMais"),sig=[sk,lo?1:0,lb?1:0].join("|");
+  if(c.dataset.sig===sig&&c.firstChild)return;
+  const fo=document.activeElement,fk=fo&&c.contains(fo)?fo.className:"";
+  c.dataset.sig=sig;c.textContent="";
   const hd=vtEl("div","vthd");hd.append(vtEl("span","vtt","🌅 AMANHÃ TE ESPERA"));const x=vtEl("button","vtx","✕");x.type="button";x.setAttribute("aria-label","Fechar o cartão de amanhã");
-  x.onclick=()=>{vtSt().x=todayKey();save();vtUI();};hd.append(x);c.append(hd);
+  // ✕ some com o cartão: o foco vai para a barra do Sistema logo acima, em vez de cair no topo da página.
+  x.onclick=()=>{vtSt().x=todayKey();save();vtUI();const t=$("smBar");if(t&&t.getClientRects().length)try{t.focus({preventScroll:true});}catch(e){}};hd.append(x);c.append(hd);
   const ul=vtEl("ul","vtl");
   ul.append(vtEl("li",null,"🪙 +"+VT_OURO+" de Ouro só por abrir o app amanhã"));
-  const sk=(()=>{try{return typeof streakDays==="function"?streakDays():0;}catch(e){return 0;}})();
   ul.append(vtEl("li",null,"🔥 1 tarefa amanhã e a sequência vira "+(Math.max(1,sk)+1)+" dias"));
   ul.append(vtEl("li",null,"⚡ 3 desafios relâmpago novos"));c.append(ul);
-  if(vtLembOn())c.append(vtEl("div","vtok","⏰ Aviso diário ligado ✓"));
-  else{const lb=$("lembMais");if(lb){const b=vtEl("button","vtgo","⏰ Me chama amanhã");b.type="button";b.onclick=()=>{try{lb.click();}catch(e){}};c.append(b);}}}
+  if(lo)c.append(vtEl("div","vtok","⏰ Aviso diário ligado ✓"));
+  else{if(lb){const b=vtEl("button","vtgo","⏰ Me chama amanhã");b.type="button";b.onclick=()=>{const l=$("lembMais");try{(l||lb).click();}catch(e){}};c.append(b);}}
+  if(fk){const n=c.getElementsByClassName(fk.split(" ")[0])[0]||c.querySelector("button");if(n)try{n.focus({preventScroll:true});}catch(e){}}}
 {const _r=render;render=function(){_r.apply(this,arguments);try{vtPay();}catch(e){}try{vtUI();}catch(e){}};}

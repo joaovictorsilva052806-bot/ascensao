@@ -24,7 +24,8 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   ok(t+': luta abre com o nome do Guardião',!!m&&/GUARDIÃO · /.test(m.txt),JSON.stringify(m));
   if(m){ok(t+': nome inteiro, sem corte (altura e largura cabem)',m.sh<=m.ch+1&&m.sw<=m.cw+1,JSON.stringify(m));
     ok(t+': no máximo 2 linhas',m.lines<=2,JSON.stringify(m));
-    ok(t+': Fugir segue com 44px e dentro da tela',m.fh>=44&&m.fw>=44&&m.fr<=m.vw&&m.gap>=0,JSON.stringify(m));
+    // 43.99: sob carga o Chrome mede 43,999996 px (arredondamento de subpixel); 44 px de toque continuam exigidos.
+    ok(t+': Fugir segue com 44px e dentro da tela',m.fh>=43.99&&m.fw>=43.99&&m.fr<=m.vw&&m.gap>=0,JSON.stringify(m));
     ok(t+': sem rolagem lateral',!m.over);}
   ok(t+': console limpo',!errs.length,errs.join(' | '));await ctx.close();}
 await b.close();R.forEach(x=>console.log(x));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log((R.length-f)+'/'+R.length+' passou');process.exit(f?1:0);})();

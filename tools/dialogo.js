@@ -1,8 +1,9 @@
 // Janelas do Sistema acessíveis (.sysmodal e .levelup): o leitor de tela anuncia "janela, <título>",
 // o foco vai para o botão principal quando a janela abre (Enter/Espaço já confirmam), o Tab não escapa
-// para a tela de trás e, ao fechar, o foco volta para onde estava. Não muda visual, texto, XP nem dados.
+// para a tela de trás e, ao fechar, o foco volta para onde estava. A Sala de foco (.froom, tela cheia) entra
+// na mesma regra: o foco vai para dentro, o Tab não cai no "Desistir" escondido atrás e o Esc sai da sala. Não muda visual, texto, XP nem dados.
 (function(){
-  const SEL=".sysmodal,.levelup";let n=0;const back=new WeakMap();
+  const SEL=".sysmodal,.levelup,.froom";let n=0;const back=new WeakMap();
   const vis=m=>m.isConnected&&!m.hidden&&m.getClientRects().length>0;
   const open=()=>[...document.querySelectorAll(SEL)].filter(vis);
   const focaveis=m=>[...m.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);
@@ -15,9 +16,14 @@
     const a=document.activeElement;if(a&&a!==document.body&&!m.contains(a))back.set(m,a);
     setTimeout(()=>{if(!vis(m)||m.contains(document.activeElement))return;
       const b=focaveis(m).find(e=>e.matches("button.go"))||focaveis(m)[0];if(b)try{b.focus({preventScroll:true});}catch(e){}},60);}
+  // Ao fechar: sem outra janela aberta, o foco volta para onde estava. Com outra janela ainda aberta (2 empilhadas),
+  // o foco vai para a janela que ficou por cima (onde estava, se era nela; senão o botão principal) e não cai no fundo da página.
   function disarm(m){if(!m.dataset.dlg)return;delete m.dataset.dlg;const a=back.get(m);back.delete(m);
-    setTimeout(()=>{const ae=document.activeElement;if(open().length||(ae&&ae!==document.body&&ae.isConnected))return;
-      if(a&&a.isConnected&&a.getClientRects().length)try{a.focus({preventScroll:true});}catch(e){}},0);}
+    setTimeout(()=>{const ae=document.activeElement,o=open();const ok=e=>e&&e.isConnected&&e.getClientRects().length;
+      if(o.length){const t=o[o.length-1];if(ok(ae)&&t.contains(ae))return;
+        const b=(ok(a)&&t.contains(a)&&a)||focaveis(t).find(e=>e.matches("button.go"))||focaveis(t)[0];if(b)try{b.focus({preventScroll:true});}catch(e){}return;}
+      if(ae&&ae!==document.body&&ok(ae))return;
+      if(ok(a))try{a.focus({preventScroll:true});}catch(e){}},0);}
   function scan(){document.querySelectorAll(SEL).forEach(m=>vis(m)?arm(m):disarm(m));}
   // desempenho (03/12): medir janela (getClientRects) no meio de uma mutação força o navegador a montar a tela inteira na hora.
   // Na abertura isso acontecia dezenas de vezes (~360 ms num celular lento). Agora junta tudo e mede 1x, no próximo quadro.
@@ -40,5 +46,11 @@
   document.addEventListener("keydown",e=>{if(e.defaultPrevented||e.repeat||(e.key!=="Enter"&&e.key!==" ")||e.altKey||e.ctrlKey||e.metaKey)return;
     const t=e.target;if(!t||t.nodeType!==1||!t.matches('[role="button"]')||t.isContentEditable||/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(t.tagName))return;
     if(t.getAttribute("aria-disabled")==="true")return;e.preventDefault();t.click();});
+  // grupo de opções (role=radiogroup) feito de botões: setas/Home/End trocam a opção como num rádio nativo (padrão ARIA); quem já trata as setas (ex.: lembrete) chama preventDefault antes
+  document.addEventListener("keydown",e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||!/^(Arrow(Right|Left|Up|Down)|Home|End)$/.test(e.key))return;
+    const t=e.target;if(!t||t.nodeType!==1||!t.matches('[role="radio"]')||t.tagName==="INPUT")return;const g=t.closest('[role="radiogroup"]');if(!g)return;
+    const L=[...g.querySelectorAll('[role="radio"]')].filter(b=>!b.disabled&&b.getAttribute("aria-disabled")!=="true"&&b.getClientRects().length);const i=L.indexOf(t);if(i<0||L.length<2)return;
+    const k=e.key,n=k==="Home"?L[0]:k==="End"?L[L.length-1]:L[(i+(k==="ArrowRight"||k==="ArrowDown"?1:L.length-1))%L.length];
+    e.preventDefault();n.click();n.focus();});
   setTimeout(scan,0);
 })();
