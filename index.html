@@ -6575,9 +6575,14 @@ function gtSheet(id){const g=gtSt();const novo=!id;const t=novo?{id:"",n:"",e:GT
       g.l=g.l.filter(x=>x!==t);g.cur=g.l[0].id;save();close();tmUI();toast("Guilda apagada. Os amigos continuam na sua lista.");});c.append(del);}
   m.append(c);document.body.append(m);setTimeout(()=>(novo?inp:ok).focus(),60);}
 function gtBar(){const g=gtSt();const bar=gtEl("div","gtbar");bar.setAttribute("role","tablist");bar.setAttribute("aria-label","Suas guildas");
-  for(const t of g.l){const on=t.id===g.cur;const b=gtEl("button","gtchip"+(on?" on":""));b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",on?"true":"false");b.dataset.t=t.id;
+  for(const t of g.l){const on=t.id===g.cur;const b=gtEl("button","gtchip"+(on?" on":""));b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",on?"true":"false");b.dataset.t=t.id;b.tabIndex=on?0:-1;
     b.append(gtEl("span","gte",t.e),gtEl("span","gtn",t.n),gtEl("span","gtc",String(t.m.length)));
     b.addEventListener("click",()=>{if(on)gtSheet(t.id);else gtGo(t.id);});bar.append(b);}
+  // teclado (padrão ARIA de abas): só a guilda aberta entra no Tab; ←/→/Home/End abrem a vizinha e o foco segue (o painel é redesenhado, então refoca por data-t)
+  bar.addEventListener("keydown",e=>{const k=e.key;if(!["ArrowRight","ArrowLeft","Home","End"].includes(k)||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+    const T=[...bar.querySelectorAll('[role="tab"]')];const i=T.indexOf(document.activeElement);if(i<0||T.length<2)return;e.preventDefault();
+    const j=k==="Home"?0:k==="End"?T.length-1:(i+(k==="ArrowRight"?1:-1)+T.length)%T.length;const id=T[j].dataset.t;if(id!==g.cur)gtGo(id);
+    const f=document.querySelector('#tmPanel .gtbar [role="tab"][data-t="'+id+'"]')||T[j];try{f.focus({preventScroll:false});}catch(x){}});
   if(g.l.length<GT_MAX){const nb=gtEl("button","gtchip gtnew","+ Nova guilda");nb.type="button";nb.addEventListener("click",()=>gtSheet());bar.append(nb);}
   return bar;}
 // pódio: os 3 primeiros em destaque, com avatar grande
