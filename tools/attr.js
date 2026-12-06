@@ -64,8 +64,11 @@ function atSt(){if(!prog.attr||typeof prog.attr!=="object")prog.attr={};const a=
 function atEl(t,cl,x){const e=document.createElement(t);if(cl)e.className=cl;if(x!=null)e.textContent=x;return e;}
 // --- de que atributos é uma tarefa ---
 let atQ=null;function atQuests(){const m={};for(const q of ((cfg&&cfg.quests)||[]))m[q.id]=q;for(const d in (prog.extra||{}))for(const q of (prog.extra[d]||[]))m[q.id]=q;return m;}
+// ⚡ a regra por título é pura (mesmo título + mesmo atributo = mesma resposta): guardada por texto, o regex roda 1x por título, não 1x por registro.
+const atMemo=new Map();
 function atOf(q,stat){if(q&&Array.isArray(q.attrs)&&q.attrs.length)return q.attrs.filter(a=>AT_BY[a]).slice(0,2);const t=String((q&&q.title)||"")+" "+String((q&&q.minTitle)||"");
-  for(const [re,a] of AT_RULES)if(re.test(t))return a;return AT_OLD[(q&&q.stat)||stat]||["disc"];}
+  const mk=t+"\u0001"+((q&&q.stat)||stat);let r=atMemo.get(mk);if(r)return r;
+  r=null;for(const [re,a] of AT_RULES)if(re.test(t)){r=a;break;}if(!r)r=AT_OLD[(q&&q.stat)||stat]||["disc"];if(atMemo.size>2000)atMemo.clear();atMemo.set(mk,r);return r;}
 function atOfEntry(e,Q){const id=String(e.q||"");
   if(/^checkin|^q_checkin|^q_fe$/.test(id))return ["sabed"];if(/^tip:/.test(id))return ["intel"];if(/^zap:/.test(id))return ["forca","disc"];
   if(/^ch:/.test(id))return ["disc","vital"];if(id==="q_mit")return ["disc"];if(/^dun:|^sq:|^duo:/.test(id))return ["disc","caris"];

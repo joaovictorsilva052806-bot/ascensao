@@ -99,9 +99,11 @@ function secClock(){if(!secReady()||document.hidden)return;const d=new Date(),h=
   secProg();}
 // --- gatilhos de progresso: 11 dias jogados, 42 quests, mais de 9000 XP ---
 function secQuests(){let n=0;for(const k in prog.log)for(const e of (prog.log[k]||[]))if(!/^(ach|checkin|tip|dun|sq|zap|ch|adm|tb):/.test(String(e.q))&&(e.kind==="full"||e.kind==="min"))n++;return n;}
-function secProg(){if(!secReady())return;try{if(activeDays()>=11&&unlockSec("s_carta"))return;}catch(e){}
-  if(secQuests()>=42&&unlockSec("s_42"))return;
-  try{if(totalXP()>9000)unlockSec("s_9000");}catch(e){}}
+// ⚡ segredo já achado não refaz a conta do histórico inteiro (unlockSec já recusava; aqui só pulamos o cálculo inútil)
+function secHas(id){return !!(prog.sec&&prog.sec[id]);}
+function secProg(){if(!secReady())return;try{if(!secHas("s_carta")&&activeDays()>=11&&unlockSec("s_carta"))return;}catch(e){}
+  if(!secHas("s_42")&&secQuests()>=42&&unlockSec("s_42"))return;
+  try{if(!secHas("s_9000")&&totalXP()>9000)unlockSec("s_9000");}catch(e){}}
 // --- gatilhos de quest: madrugada, aurora, fênix, speedrun, indeciso ---
 const secS={done:[],flip:{}};
 const _secToggle=toggle;

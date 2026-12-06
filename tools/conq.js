@@ -57,8 +57,10 @@ function cqCnt(k){try{return +CQ_N[k]()||0;}catch(e){return 0;}}
 // desbloqueio: fora do ACH, em lote e depois do render (o ACH libera 1 por render e re-renderiza a cada uma, o que
 // atropelava as janelas do Sistema quando várias conquistas antigas abrem de uma vez). Mesmo formato: prog.ach[id] + entrada "ach:<id>".
 let cqBusy=false;
-function cqCheck(){if(cqBusy||!cfg||cfg.blank)return;prog.ach=prog.ach||{};const got=[];
-  for(const [id,f,n,d,k,t,xp] of CQ){if(prog.ach[id]||!cqOk(f)||cqCnt(k)<t)continue;got.push([id,n,xp]);}
+// ⚡ cqCnt1: dentro de UMA varredura (nada muda no meio dela) cada contador roda 1x e é reaproveitado pelas conquistas da mesma faixa.
+function cqMemo(){const M={};return k=>(k in M)?M[k]:(M[k]=cqCnt(k));}
+function cqCheck(){if(cqBusy||!cfg||cfg.blank)return;prog.ach=prog.ach||{};const got=[];const cnt=cqMemo();
+  for(const [id,f,n,d,k,t,xp] of CQ){if(prog.ach[id]||!cqOk(f)||cnt(k)<t)continue;got.push([id,n,xp]);}
   if(!got.length&&prog.cqT0)return;cqBusy=true;try{const tk=todayKey();let sum=0;
     // 1ª vez neste save: o que já estava cumprido entra como "antes" (figurinha colada, sem XP retroativo), como os marcos
     // da sequência (prog.shield.ms). O log antigo fica intacto. Daqui pra frente cada conquista nova paga o XP dela.
@@ -70,11 +72,11 @@ function cqCheck(){if(cqBusy||!cfg||cfg.blank)return;prog.ach=prog.ach||{};const
     save();if(!first){try{cqAchUI();muAlbumUI();}catch(e){}if(sum&&typeof toast==="function")toast("🏆 "+(got.length>1?got.length+" conquistas novas":"Conquista: "+got[0][1])+" · +"+sum+" XP");}}finally{cqBusy=false;}}
 function cqNew(id){const s=prog.cqSeen||{};return !!(prog.ach&&prog.ach[id]&&prog.ach[id]!=="antes"&&!s[id]&&CQ.some(c=>c[0]===id));}
 // lista unificada para a tela: {id, f, n, d, xp, e, r, cur, tgt, on}
-function cqAll(){prog.ach=prog.ach||{};const L=[];let base=[];try{base=(typeof achList==="function"?achList():ACH)||[];}catch(e){base=[];}
+function cqAll(){prog.ach=prog.ach||{};const L=[];let base=[];const cnt=cqMemo();try{base=(typeof achList==="function"?achList():ACH)||[];}catch(e){base=[];}
   for(const a of base){const [id,n,d,xp]=a;
     const o=CQ_OLD[id]||["jorn","🏅",1],on=!!prog.ach[id],pn=CQ_OLDN[id];
-    L.push({id,f:o[0],n,d,xp,e:o[1],r:o[2],cur:on?1:pn?cqCnt(pn[0]):0,tgt:pn?pn[1]:1,on});}
-  for(const [id,f,n,d,k,t,xp,e,r] of CQ)if(cqOk(f))L.push({id,f,n,d,xp,e,r,cur:cqCnt(k),tgt:t,on:!!prog.ach[id]});
+    L.push({id,f:o[0],n,d,xp,e:o[1],r:o[2],cur:on?1:pn?cnt(pn[0]):0,tgt:pn?pn[1]:1,on});}
+  for(const [id,f,n,d,k,t,xp,e,r] of CQ)if(cqOk(f))L.push({id,f,n,d,xp,e,r,cur:cnt(k),tgt:t,on:!!prog.ach[id]});
   for(const c of L){if(c.on)c.cur=Math.max(c.cur,c.tgt);c.cur=Math.min(c.cur,c.tgt);}
   return L;}
 function cqEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
