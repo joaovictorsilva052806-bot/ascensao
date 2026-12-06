@@ -710,6 +710,12 @@ body:has(.sysmodal:not([hidden]),#levelup:not([hidden])) #toast{visibility:hidde
 .toast,.much{margin-bottom:var(--ntdg,0px)}
 /* Mais › Ajustes e backup (e outros <details> simples de painel): resumo com 22px virava alvo difícil no celular. Agora 44px de toque; a margem negativa usa o respiro que já existia, então nada sai do lugar e a seta continua */
 .panel>details:not([class])>summary{padding-block:11px;margin-block:-11px;line-height:22px}
+
+/* aviso de memória cheia (save falhou): fixo no topo, acima das folhas e janelas, sem animação */
+.savefull{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:300;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#2a0b0b;border:1px solid #ff6b6b;border-radius:4px;color:#fff;font-size:.9rem;line-height:1.3;box-shadow:0 0 18px rgba(255,107,107,.35)}
+.savefull[hidden]{display:none}
+.savefull span{flex:1 1 200px}
+.savefull button{min-height:44px;flex:0 0 auto}
 /* ---- Quebrar correntes (tools/chain.*) ---- */
 .chc{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#0f1d38,#0a1222);margin-bottom:10px}
 .chc.done{border-color:var(--good)}
@@ -10791,9 +10797,19 @@ try{mkTab(document.body.dataset.tab||"hoje");}catch(e){}
 
 let saveTimer=null, SYNC="";
 try{SYNC=localStorage.getItem("asc-u-sync")||"";}catch(e){}
+// memória do aparelho cheia (fotos, listas): o save() falhava calado e o progresso sumia ao fechar o app.
+// Agora libera só cache que se baixa de novo (lista do ranking) e tenta de novo; se não der, avisa na hora e oferece o backup. Nunca apaga dado do jogador.
+function saveFull(){let freed=false;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf("rkcache:")===0){localStorage.removeItem(k);freed=true;}}}catch(e){}
+  if(freed){try{localStorage.setItem("asc-u-prog",JSON.stringify(prog));saveOk();return;}catch(e){}}
+  let b=document.getElementById("saveFull");if(!b){b=document.createElement("div");b.id="saveFull";b.className="savefull";b.setAttribute("role","alert");
+    const t=document.createElement("span");t.textContent="⚠️ Memória do aparelho cheia: o progresso de agora não foi salvo.";
+    const k=document.createElement("button");k.type="button";k.className="go";k.textContent="Copiar backup";k.addEventListener("click",()=>{const c=document.getElementById("bkCopy");if(c)c.click();});
+    b.append(t,k);document.body.append(b);}
+  b.hidden=false;}
+function saveOk(){const b=document.getElementById("saveFull");if(b&&!b.hidden)b.hidden=true;}
 function save(){
   prog.updatedAt=new Date().toISOString();
-  try{localStorage.setItem("asc-u-prog",JSON.stringify(prog));}catch(e){}
+  try{localStorage.setItem("asc-u-prog",JSON.stringify(prog));saveOk();}catch(e){saveFull();}
   if(!SYNC)return;
   if(syncFirst())return; // 1ª ligação neste aparelho: nada sobe antes de baixar a planilha
   if(!syncPulled)return; // nada sobe antes do 1º pull desta sessão (aparelho velho não sobrescreve a planilha); o pull decide e sobe depois
