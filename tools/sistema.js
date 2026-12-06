@@ -50,7 +50,7 @@ let smPrev=null;
 function smClose(){clearInterval(smIv);const m=$("smSheet");const was=m&&!m.hidden;if(m)m.hidden=true;document.body.classList.remove("insm");smBar();
   if(!was)return;const p=smPrev;smPrev=null;const ae=document.activeElement;if(ae&&ae!==document.body&&ae.isConnected&&!(m&&m.contains(ae)))return;
   const t=p&&p.isConnected&&p.getClientRects().length?p:$("smBar");if(t)try{t.focus({preventScroll:true});}catch(e){}}
-function smShell(tag){const m=smSheet();if(m.hidden){const a=document.activeElement;smPrev=a&&a!==document.body&&!m.contains(a)?a:null;}m.hidden=false;document.body.classList.add("insm");setTimeout(smGuardOn,0);m.textContent="";const c=smEl("div","smcard");c.append(smEl("div","smtag","[ SISTEMA ] "+tag));m.append(c);
+function smShell(tag){const m=smSheet();if(m.hidden){const a=document.activeElement;smPrev=a&&a!==document.body&&!m.contains(a)?a:null;}m.hidden=false;m.dataset.tk=smTk();smStaleOn(m);document.body.classList.add("insm");setTimeout(smGuardOn,0);m.textContent="";const c=smEl("div","smcard");c.append(smEl("div","smtag","[ SISTEMA ] "+tag));m.append(c);
   const x=smEl("button","smx","✕");x.type="button";x.setAttribute("aria-label","Fechar e ver a lista");x.onclick=smClose;m.append(x);return c;}
 function smOpen(){smShow();}
 function smShow(){clearInterval(smIv);const s=smSt();
@@ -95,7 +95,11 @@ function smBusyRw(){return (typeof sysQ!=="undefined"&&sysQ.length)||[...documen
 function smAfter(fn,n){n=n||0;if(n===0){clearInterval(smIv);}if(smBusyRw()&&n<400){if(n===0){const m=$("smSheet");if(m)m.hidden=true;document.body.classList.remove("insm");}setTimeout(()=>smAfter(fn,n+1),300);return;}fn();}
 // só um diálogo ativo: com outro aria-modal visível por cima (prêmio, check-in, aviso), o Sistema fica inerte até ele fechar
 let smGuardIv=0;
-function smGuard(){const m=$("smSheet");if(!m||m.hidden||!document.body.classList.contains("insm")){if(m){m.inert=false;m.removeAttribute("aria-hidden");}clearInterval(smGuardIv);smGuardIv=0;return;}
+// 06/12 (testador simulado "Rafa"): folha aberta às 23h58 e tocada às 00h02 marcava a tarefa do dia NOVO ("Já fiz tudo ✓").
+//    A folha lembra o dia em que abriu; virou o dia, fecha sem gravar nada (o toque que chega atrasado é engolido).
+function smStale(m){return !!(m&&!m.hidden&&m.dataset.tk&&m.dataset.tk!==smTk());}
+function smStaleOn(m){if(m.dataset.stk)return;m.dataset.stk="1";m.addEventListener("click",e=>{if(!smStale(m))return;e.stopPropagation();e.preventDefault();smClose();toast("Virou o dia: a lista de hoje já está aqui.");},true);}
+function smGuard(){const m=$("smSheet");if(smStale(m)){smClose();return;}if(!m||m.hidden||!document.body.classList.contains("insm")){if(m){m.inert=false;m.removeAttribute("aria-hidden");}clearInterval(smGuardIv);smGuardIv=0;return;}
   const other=[...document.querySelectorAll('[aria-modal="true"]:not([hidden]),.sysmodal:not([hidden]),.levelup:not([hidden])')].some(e=>e!==m&&!m.contains(e)&&e.getClientRects().length);
   if(other!==!!m.inert){m.inert=other;if(other)m.setAttribute("aria-hidden","true");else{m.removeAttribute("aria-hidden");const g=m.querySelector(".smgo");if(g)try{g.focus();}catch(e){}}}}
 function smGuardOn(){if(!smGuardIv)smGuardIv=setInterval(smGuard,250);smGuard();}

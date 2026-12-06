@@ -82,10 +82,12 @@ function orKey(e){if(e.key==="Escape")orClose();}
 function orOpen(){if($("orModal"))return orShop();orPrev=document.activeElement;orArm="";
   const m=orEl("div","sysmodal ormodal");m.id="orModal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","orTitle");
   m.addEventListener("click",e=>{if(e.target===m)orClose();});document.body.append(m);document.addEventListener("keydown",orKey);orShop();
-  setTimeout(()=>{const b=$("orClose");if(b)try{b.focus({preventScroll:true});}catch(e){}},40);}
+  setTimeout(()=>{const b=$("orX")||$("orClose");if(b)try{b.focus({preventScroll:true});}catch(e){}},40);}
 function orShop(){const m=$("orModal");if(!m)return;const keep=document.activeElement&&m.contains(document.activeElement)?document.activeElement.dataset.or||document.activeElement.id:"";
   m.textContent="";orHook();const c=orEl("div","card orcard");const bal=orBal();
-  c.append(orEl("div","tag","[ SISTEMA ] LOJA DO OURO"));const h=orEl("h3","orbal","🪙 "+bal+" de Ouro");h.id="orTitle";c.append(h);
+  // 06/12 (testadores "Duda" e "Caio"): o único "Fechar" ficava no fim de ~5 telas de rolagem e recebia o foco fora da tela.
+  //    Agora há um ✕ no topo (ganha o foco ao abrir); o "Fechar" do fim continua.
+  {const hd=orEl("div","orhd");hd.append(orEl("div","tag","[ SISTEMA ] LOJA DO OURO"),orBtn("orx","✕",orClose,"orX"));const xb=hd.lastChild;xb.setAttribute("aria-label","Fechar a Loja");c.append(hd);}const h=orEl("h3","orbal","🪙 "+bal+" de Ouro");h.id="orTitle";c.append(h);
   const today=+orX().d[todayKey()]||0;c.append(orEl("div","sm muted","Hoje: +"+today+" de "+OR_CAP+" possíveis."));
   const how=orEl("details","orhow");how.append(orEl("summary",null,"Como ganhar Ouro"));const ul=orEl("ul","sm");
   for(const t of ["Dia com as tarefas principais feitas: +"+OR_G.dia,"Semana sem quebrar a sequência: +"+OR_G.sem,"Chefão derrotado: +"+OR_G.tb,"Desafio Forja 30 cumprido: +"+OR_G.f30+" e título","Subir 1 nível no Forja durante o desafio: +"+OR_G.f30lv,"Seu Ouro também paga as recompensas da vida real do Baú (Progresso)"])ul.append(orEl("li",null,t));

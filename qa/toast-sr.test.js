@@ -1,4 +1,5 @@
 // Leitor de tela: todo toast ("+XP", "Convite enviado", conquista...) é anunciado por uma região viva fixa (#toastSr, role=status).
+// 06/12: avisos em rajada (250 ms) são lidos juntos; o texto do toast visual é um deles.
 // O #toast visual aparece/some com hidden, então sozinho ele não é anunciado. Vale no /comecar/ e no app da raiz.
 // Rode com: python3 -m http.server 8000 & node qa/toast-sr.test.js
 const {chromium}=require('playwright');const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
@@ -29,7 +30,7 @@ for(const [nome,url,pre] of ROUTES)for(const rm of ['no-preference','reduce']){c
   await p.waitForTimeout(400);
   const r=await p.evaluate(()=>({t:document.getElementById('toast').textContent,vis:!document.getElementById('toast').hidden,s:(document.getElementById('toastSr')||{}).textContent||''}));
   ok(`${tag}: toast visual apareceu`,r.vis&&r.t.length>0,JSON.stringify(r));
-  ok(`${tag}: leitor de tela recebe o mesmo texto do toast`,r.s.length>0&&r.t.startsWith(r.s),JSON.stringify(r));
+  ok(`${tag}: leitor de tela recebe o mesmo texto do toast`,r.s.length>0&&(r.t.startsWith(r.s)||r.s.split(/(?<=[.!?…]) /).some(x=>r.t.startsWith(x))),JSON.stringify(r));
   // segundo toast: a região esvazia e reenche (é isso que faz o leitor falar de novo, mesmo com texto igual)
   await p.evaluate(()=>{const s=document.getElementById('toastSr');window.__seen=[];if(!s)return;new MutationObserver(()=>window.__seen.push(s.textContent)).observe(s,{childList:true,characterData:true,subtree:true});});
   await p.evaluate(()=>document.querySelectorAll('.sysmodal').forEach(m=>m.hidden=true));
