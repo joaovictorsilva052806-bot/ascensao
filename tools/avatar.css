@@ -95,6 +95,6 @@ body.avmkon{overflow:hidden}
 .status .pills{row-gap:16px}
 /* apelido longo numa palavra só não pode alargar a página (iPhone) */
 .status .who,.status .who h1,#titleName,.sysmsg,.sysline,#sysTip,.hero .msg{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
-.status{min-width:0}.wrap{max-width:100%}
+.status{min-width:0}.wrap{min-width:0} /* antes max-width:100% esticava o app a 1280 px no computador; a coluna é a de 720/560 px do base.html */
 .avmkc{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));height:min(94dvh,calc(100dvh - env(safe-area-inset-top)))}
 .tmoff{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;border:1px dashed var(--line);border-radius:10px;margin:6px 0}

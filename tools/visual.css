@@ -181,3 +181,6 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
    1280). A faixa do conteúdo (.wrap) ocupa a tela toda, então cortar o que passa da borda dela não esconde nada: a animação
    fica igual e a página não ganha rolagem lateral. clip (e não hidden) não cria rolagem própria: o sticky segue funcionando. */
 :root:root .wrap{overflow-x:clip}
+/* 06/12: no computador a .wrap voltou a ser a coluna de 720 px (tools/avatar.css); a sobra de cada lado cabe a inclinação,
+   então ali não corta (cortar na borda da coluna apagaria a ponta do painel na entrada). */
+@media (min-width:761px){:root:root .wrap{overflow-x:visible}}

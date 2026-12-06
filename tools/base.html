@@ -547,7 +547,11 @@ function render(){
 
 function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2600);toastSr(msg);}
 // leitor de tela: o #toast aparece/some com hidden e não é região viva; o texto vai também para #toastSr (role=status, sempre no DOM)
-function toastSr(msg){const s=$("toastSr");if(!s)return;clearTimeout(toastSr._a);clearTimeout(toastSr._b);s.textContent="";toastSr._a=setTimeout(()=>{s.textContent=String(msg==null?"":msg);},50);toastSr._b=setTimeout(()=>{s.textContent="";},6000);}
+// 06/12 (testador "Caio", leitor de tela): avisos em rajada (+25 XP, conquista, sequência) se apagavam a 50 ms e só o último era lido.
+//    Agora junta o que chegar em 250 ms e lê tudo de uma vez ("+25 XP. Conquista… . Sequência iniciada").
+function toastSr(msg){const s=$("toastSr");if(!s)return;const m=String(msg==null?"":msg).trim();if(!m)return;const q=toastSr._q||(toastSr._q=[]);if(!q.includes(m))q.push(m);
+  clearTimeout(toastSr._a);clearTimeout(toastSr._b);clearTimeout(toastSr._c);
+  toastSr._a=setTimeout(()=>{s.textContent="";toastSr._c=setTimeout(()=>{s.textContent=q.length===1?q[0]:q.map(x=>/[.!?…]$/.test(x)?x:x+".").join(" ");q.length=0;},50);toastSr._b=setTimeout(()=>{s.textContent="";},6000);},250);}
 
 let lastPt=null;document.addEventListener("pointerdown",e=>{lastPt={x:e.clientX,y:e.clientY,el:e.target.closest(".quest")};},true);
 function fx(xp,gold){try{const ua=navigator.userActivation;if(navigator.vibrate&&(!ua||ua.hasBeenActive))navigator.vibrate(gold?[12,40,18]:12);}catch(e){}
@@ -850,6 +854,8 @@ setInterval(()=>{if($("today").dataset.k!==todayKey()){$("today").dataset.k=toda
 $("today").dataset.k=todayKey();
 // voltar ao app depois da meia-noite (celular acordando de manhã): vira o dia na hora, sem esperar o relógio de 1 min
 {const dayWake=()=>{try{if(!document.hidden&&$("today").dataset.k!==todayKey()){$("today").dataset.k=todayKey();render();pull(true);}}catch(e){}};document.addEventListener("visibilitychange",dayWake);addEventListener("pageshow",dayWake);addEventListener("focus",dayWake);}
+// 06/12 (testadora "Nina", sem internet): o topo dizia "SISTEMA ONLINE" offline. Agora mostra que está offline e que nada se perde.
+{const net=()=>{try{const sp=document.querySelector(".hudtop span");const t=sp&&sp.lastChild;if(!t||t.nodeType!==3)return;const off=navigator.onLine===false;t.textContent=off?"OFFLINE · SALVO":"SISTEMA ONLINE";sp.parentNode.classList.toggle("offline",off);}catch(e){}};addEventListener("online",net);addEventListener("offline",net);net();}
 focusUI();
 function goTab(t){document.body.dataset.tab=t;for(const b of document.querySelectorAll("#tabbar button")){const on=b.dataset.go===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}window.scrollTo(0,0);try{sessionStorage.setItem("asc-tab",t);}catch(e){}}
 for(const b of document.querySelectorAll("#tabbar button"))b.addEventListener("click",()=>goTab(b.dataset.go));
@@ -864,10 +870,10 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch
   // ou logo ao abrir, se ninguém estiver digitando nem com janela aberta. Nunca no 1º acesso (sem controlador ainda).
   try{const sw=navigator.serviceWorker;const had=!!sw.controller;let vis=Date.now(),upd=0,rl=false,wait=false;
     const go=()=>{if(rl)return;rl=true;location.reload();};
-    const busy=()=>{const a=document.activeElement;return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))||!!document.querySelector(".sysmodal,[data-dlg]");};
+    const busy=()=>{const a=document.activeElement;return !!(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))||[...document.querySelectorAll(".sysmodal,[data-dlg]")].some(m=>!m.hidden&&m.getClientRects().length);}; // só janela VISÍVEL segura (#secZen e outras ficam no DOM escondidas: antes a atualização nunca entrava ao abrir)
     // texto digitado e ainda não salvo (ex.: nova tarefa) segura o recarregar escondido: quem sai para copiar algo volta e o texto está lá.
     const typed=()=>{for(const e of document.querySelectorAll("input,textarea")){if(e.type&&!/^(text|search|url|email|tel|number)$/.test(e.type)&&e.tagName==="INPUT")continue;if(e.value.trim()&&e.value!==e.defaultValue&&e.getClientRects().length)return true;}return false;};
-    sw.addEventListener("controllerchange",()=>{if(!had)return;if((document.hidden&&!typed())||(Date.now()-vis<8000&&!busy()))go();else wait=true;});
+    sw.addEventListener("controllerchange",()=>{if(!had)return;if((document.hidden&&!typed())||(!document.hidden&&Date.now()-vis<8000&&!busy()&&!typed()))go();else wait=true;});
     document.addEventListener("visibilitychange",()=>{if(document.hidden){if(wait&&!typed())go();return;}vis=Date.now();
       if(Date.now()-upd>60000){upd=Date.now();sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});}});}catch(e){}}
 })();

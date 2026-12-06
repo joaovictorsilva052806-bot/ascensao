@@ -49,3 +49,8 @@ button.pill.ouro[hidden]{display:none}
 /* área de toque ≥ 44px sem mudar o visual (mesma faixa invisível dos selos 🔥/🛡️/classe; ARES #22 27/11: tinha 30px) */
 button.pill.ouro{position:relative}
 button.pill.ouro::before{content:"";position:absolute;left:-3px;right:-3px;top:-8px;bottom:-8px}
+
+/* ✕ no topo da Loja (06/12): alvo de 44 px, sem rolar até o fim para sair */
+.orhd{display:flex;align-items:center;justify-content:space-between;gap:8px}.orhd .tag{margin:0}
+.orx{flex:none;min-width:44px;min-height:44px;font:inherit;font-size:1.1rem;line-height:1;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--fg);cursor:pointer}
+.orx:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

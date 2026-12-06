@@ -14,7 +14,9 @@ function tlPost(parts){const v=parts.map(tlClean).join("|");try{fetch(RK_POST,{m
 // Só com opt-in (aceite do painel ou "sim" do beta anônimo): sem consentimento, nada sai do celular.
 // Folga na LGPD: idade desconhecida conta como "não pode"; 14-17 só com a autorização do responsável gravada no próprio aceite.
 function tlTeenOk(o){return ageNow()!=="teen"||!!(o&&o.parent);}
-function tlAgeOk(){const a=ageNow();return !!a&&a!=="kid";}
+// 06/12 (testador "Theo", 12): trocar a idade para 18 em "Refazer perfil" abria o aceite no mesmo minuto, com o nome real.
+//    Quem já foi menor (prog.idade.mn) espera os mesmos 7 dias do 18+ (adWait, tools/idade.js) antes de o painel ser oferecido.
+function tlAgeOk(){const a=ageNow();if(!a||a==="kid")return false;try{if(typeof adWait==="function"&&prog&&prog.idade&&prog.idade.mn&&adWait()>0)return false;}catch(e){}return true;}
 function anonOk(){if(!tlAgeOk())return false;const t=tlGet();if(t.on&&tlTeenOk(t))return true;try{const b=JSON.parse(localStorage.getItem("asc-u-beta")||"{}")||{};return !!b.on&&tlTeenOk(b);}catch(e){return false;}}
 function anonId(){let id="";try{id=localStorage.getItem("asc-anon")||"";if(!id){id="a"+Math.random().toString(36).slice(2,10);localStorage.setItem("asc-anon",id);}}catch(e){id="a0";}return id;}
 function anon(step){if(!anonOk())return;const t=tlGet();t.an=t.an||{};const k=step+":"+tlDk();if(t.an[k])return;
@@ -68,6 +70,9 @@ function tlCohort(){try{if(!anonOk()||!cfg||cfg.blank||!cfg.quests||!cfg.quests.
 function tlInvited(){try{anon("13-convidou");}catch(e){}}
 function tlFunnel(){try{if(!anonOk()||!cfg||cfg.blank||!cfg.quests||!cfg.quests.length)return;const L=prog.log[todayKey()]||[];const ids=new Set(cfg.quests.map(q=>q.id));
   if(L.some(e=>ids.has(e.q))){anon("7-quest");const d=tlDays();if(d!=null&&d<=7)tlOnce("10-ativou","a1");}tlCohort();if(typeof bxReady==="function"&&bxReady())anon("8-fechou-dia");}catch(e){}}
+// 06/12: o painel "Seus dados e o criador" era montado só ao abrir o app, antes do perfil existir: no dia 1 quem tem até 13
+//    via "Liberar meu painel" (botão que não fazia nada). Agora se refaz toda vez que a aba Mais abre.
+document.addEventListener("click",e=>{try{if(e.target&&e.target.closest&&e.target.closest('#tabbar button[data-go="mais"]'))tlUI();}catch(err){}});
 function tlBoot(){try{anon(standalone()?"3-abriu-app":"2-abriu-navegador");if(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length){anon("4-perfil");tlDaily();tlZap();setTimeout(tlAsk,2500);}tlUI();tlFunnel();setInterval(tlFunnel,15000);document.addEventListener("visibilitychange",()=>{if(document.hidden)tlFunnel();});}catch(e){}}
 // Métrica dos desafios relâmpago (só com opt-in, anônima: id aleatório, sem apelido): 1 linha por dia sobre ONTEM.
 // A|id|6-desafios|dia de ontem|aparelho|app/navegador|feitos de 3|dupla 0/1|sensor 0/1|usou o app ontem 0/1

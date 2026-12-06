@@ -1,3 +1,4 @@
+// 06/12: janelas ESCONDIDAS (#secZen etc.) ficam no DOM, como para o usuário real; antes o teste apagava todas e não via que elas seguravam a atualização.
 // App se atualiza sozinho quando sai versão nova (controllerchange em tools/base.html). Rode com: node qa/auto-atualiza.test.js
 // Monta uma cópia do site em pasta temporária (SW só registra em https; aqui o teste tira essa trava na cópia) e serve na porta 8011.
 const {chromium,devices}=require('playwright');const fs=require('fs');const os=require('os');const path=require('path');const cp=require('child_process');
@@ -14,7 +15,7 @@ await p.goto('http://localhost:8011/comecar/');await p.evaluate(()=>navigator.se
 await p.reload();await p.waitForTimeout(1500);
 L('reloaded-once');const ctl=await p.evaluate(()=>!!navigator.serviceWorker.controller);
 await p.evaluate(()=>{window.__marca=1;});
-if(!busy)await p.evaluate(()=>{window.__had=[...document.querySelectorAll('.sysmodal,[data-dlg]')].map(e=>e.id||e.className).join(',');document.querySelectorAll('.sysmodal,[data-dlg]').forEach(e=>e.remove());});if(busy){await p.evaluate(()=>{const i=document.createElement('input');i.id='tmpin';document.body.prepend(i);i.focus();});}
+if(!busy)await p.evaluate(()=>{window.__had=[...document.querySelectorAll('.sysmodal,[data-dlg]')].map(e=>e.id||e.className).join(',');document.querySelectorAll('.sysmodal,[data-dlg]').forEach(e=>{if(!e.hidden&&e.getClientRects().length)e.remove();});window.__oc=document.querySelectorAll('.sysmodal[hidden]').length;});if(busy){await p.evaluate(()=>{const i=document.createElement('input');i.id='tmpin';document.body.prepend(i);i.focus();});}
 fs.writeFileSync(path.join(T,'comecar/sw.js'),fs.readFileSync(path.join(ROOT,'comecar/sw.js'),'utf8').replace(/ascensao-u-v\d+/,'ascensao-u-v9999'));
 await p.evaluate(()=>{let h=false;Object.defineProperty(document,'hidden',{configurable:true,get:()=>h});window.__setH=v=>{h=v;document.dispatchEvent(new Event('visibilitychange'));};window.__setH(true);window.__setH(false);});
 L('vis toggled');await p.waitForTimeout(4000);L('after wait');
