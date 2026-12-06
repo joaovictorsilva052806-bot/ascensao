@@ -2911,7 +2911,11 @@ const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
 const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const todayKey=()=>dkey(new Date());
-function weekStart(key){const [y,m,d]=key.split("-").map(Number);const dt=new Date(y,m-1,d);const wd=(dt.getDay()+6)%7;dt.setDate(dt.getDate()-wd);return dkey(dt);}
+// ⚡ weekStart é função pura da data ("2026-12-06" → segunda da semana) e roda milhares de vezes por abertura (XP da semana,
+// chefe, ranking): guarda o resultado por data. Mesma resposta, sem recriar Date a cada chamada. Fuso não muda com o app aberto.
+const wsMemo=new Map();
+function weekStart(key){let r=wsMemo.get(key);if(r!==undefined)return r;const [y,m,d]=key.split("-").map(Number);const dt=new Date(y,m-1,d);const wd=(dt.getDay()+6)%7;dt.setDate(dt.getDate()-wd);r=dkey(dt);
+  if(wsMemo.size>5000)wsMemo.clear();wsMemo.set(key,r);return r;}
 // Nível n exige 50*n*(n-1) XP acumulado: 0,100,300,600,1000...
 const xpFor=n=>50*n*(n-1);
 // conta fechada (o laço antigo travava a tela com XP gigante vindo de backup ou de armazenamento corrompido)
@@ -2924,7 +2928,17 @@ function sanProg(p){if(!p||typeof p!=="object"||Array.isArray(p))return null;con
 function sanCfg(c){if(!c||typeof c!=="object"||Array.isArray(c))return null;if(!Array.isArray(c.quests))return null;c.quests=c.quests.filter(q=>q&&typeof q==="object"&&q.id!=null);return c;}
 function rankOf(l){let r=RANKS[0];for(const x of RANKS)if(l>=x[0])r=x;return r;}
 
-function entries(){const out=[];for(const k in prog.log){for(const e of (prog.log[k]||[]))out.push(Object.assign({date:k},e));}return out;}
+// ⚡ entries() achata o histórico inteiro (1 cópia por registro) e era chamada ~200x numa abertura (XP, conquistas, chefe, semana).
+// Agora a lista montada vale só até o fim da tarefa atual (microtarefa limpa) e só se o histórico estiver idêntico: mesmo objeto,
+// mesmos registros na mesma ordem e mesmos q/xp/bonus/kind/stat. Qualquer mudança remonta. Cada chamada recebe um array novo
+// (slice), então quem ordena ou filtra não mexe na lista dos outros. Nada é salvo; o histórico não muda.
+let entC=null,entS=null,entD=null,entL=null;
+function entOk(L){if(!entC||entL!==L)return false;let i=0;
+  for(const k in L){for(const e of (L[k]||[])){const c=entC[i];if(entS[i]!==e||entD[i]!==k||!c||c.q!==e.q||c.xp!==e.xp||c.bonus!==e.bonus||c.kind!==e.kind||c.stat!==e.stat)return false;i++;}}
+  return i===entC.length;}
+function entries(){const L=prog.log;if(entOk(L))return entC.slice();
+  const out=[],src=[],day=[];for(const k in L){for(const e of (L[k]||[])){out.push(Object.assign({date:k},e));src.push(e);day.push(k);}}
+  if(!entC)queueMicrotask(()=>{entC=entS=entD=entL=null;});entC=out;entS=src;entD=day;entL=L;return out.slice();}
 function earnedXP(){return entries().reduce((s,e)=>s+(e.xp||0)+(e.bonus||0),0);}
 // Punição leve e recuperável: cada quest principal não feita (nem no mínimo) num dia passado = -10 XP.
 // Redenção: fazer todas as principais no dia seguinte perdoa a dívida do dia anterior.
@@ -4546,9 +4560,11 @@ function secClock(){if(!secReady()||document.hidden)return;const d=new Date(),h=
   secProg();}
 // --- gatilhos de progresso: 11 dias jogados, 42 quests, mais de 9000 XP ---
 function secQuests(){let n=0;for(const k in prog.log)for(const e of (prog.log[k]||[]))if(!/^(ach|checkin|tip|dun|sq|zap|ch|adm|tb):/.test(String(e.q))&&(e.kind==="full"||e.kind==="min"))n++;return n;}
-function secProg(){if(!secReady())return;try{if(activeDays()>=11&&unlockSec("s_carta"))return;}catch(e){}
-  if(secQuests()>=42&&unlockSec("s_42"))return;
-  try{if(totalXP()>9000)unlockSec("s_9000");}catch(e){}}
+// ⚡ segredo já achado não refaz a conta do histórico inteiro (unlockSec já recusava; aqui só pulamos o cálculo inútil)
+function secHas(id){return !!(prog.sec&&prog.sec[id]);}
+function secProg(){if(!secReady())return;try{if(!secHas("s_carta")&&activeDays()>=11&&unlockSec("s_carta"))return;}catch(e){}
+  if(!secHas("s_42")&&secQuests()>=42&&unlockSec("s_42"))return;
+  try{if(!secHas("s_9000")&&totalXP()>9000)unlockSec("s_9000");}catch(e){}}
 // --- gatilhos de quest: madrugada, aurora, fênix, speedrun, indeciso ---
 const secS={done:[],flip:{}};
 const _secToggle=toggle;
@@ -7092,8 +7108,11 @@ function atSt(){if(!prog.attr||typeof prog.attr!=="object")prog.attr={};const a=
 function atEl(t,cl,x){const e=document.createElement(t);if(cl)e.className=cl;if(x!=null)e.textContent=x;return e;}
 // --- de que atributos é uma tarefa ---
 let atQ=null;function atQuests(){const m={};for(const q of ((cfg&&cfg.quests)||[]))m[q.id]=q;for(const d in (prog.extra||{}))for(const q of (prog.extra[d]||[]))m[q.id]=q;return m;}
+// ⚡ a regra por título é pura (mesmo título + mesmo atributo = mesma resposta): guardada por texto, o regex roda 1x por título, não 1x por registro.
+const atMemo=new Map();
 function atOf(q,stat){if(q&&Array.isArray(q.attrs)&&q.attrs.length)return q.attrs.filter(a=>AT_BY[a]).slice(0,2);const t=String((q&&q.title)||"")+" "+String((q&&q.minTitle)||"");
-  for(const [re,a] of AT_RULES)if(re.test(t))return a;return AT_OLD[(q&&q.stat)||stat]||["disc"];}
+  const mk=t+"\u0001"+((q&&q.stat)||stat);let r=atMemo.get(mk);if(r)return r;
+  r=null;for(const [re,a] of AT_RULES)if(re.test(t)){r=a;break;}if(!r)r=AT_OLD[(q&&q.stat)||stat]||["disc"];if(atMemo.size>2000)atMemo.clear();atMemo.set(mk,r);return r;}
 function atOfEntry(e,Q){const id=String(e.q||"");
   if(/^checkin|^q_checkin|^q_fe$/.test(id))return ["sabed"];if(/^tip:/.test(id))return ["intel"];if(/^zap:/.test(id))return ["forca","disc"];
   if(/^ch:/.test(id))return ["disc","vital"];if(id==="q_mit")return ["disc"];if(/^dun:|^sq:|^duo:/.test(id))return ["disc","caris"];
@@ -9739,8 +9758,10 @@ function cqCnt(k){try{return +CQ_N[k]()||0;}catch(e){return 0;}}
 // desbloqueio: fora do ACH, em lote e depois do render (o ACH libera 1 por render e re-renderiza a cada uma, o que
 // atropelava as janelas do Sistema quando várias conquistas antigas abrem de uma vez). Mesmo formato: prog.ach[id] + entrada "ach:<id>".
 let cqBusy=false;
-function cqCheck(){if(cqBusy||!cfg||cfg.blank)return;prog.ach=prog.ach||{};const got=[];
-  for(const [id,f,n,d,k,t,xp] of CQ){if(prog.ach[id]||!cqOk(f)||cqCnt(k)<t)continue;got.push([id,n,xp]);}
+// ⚡ cqCnt1: dentro de UMA varredura (nada muda no meio dela) cada contador roda 1x e é reaproveitado pelas conquistas da mesma faixa.
+function cqMemo(){const M={};return k=>(k in M)?M[k]:(M[k]=cqCnt(k));}
+function cqCheck(){if(cqBusy||!cfg||cfg.blank)return;prog.ach=prog.ach||{};const got=[];const cnt=cqMemo();
+  for(const [id,f,n,d,k,t,xp] of CQ){if(prog.ach[id]||!cqOk(f)||cnt(k)<t)continue;got.push([id,n,xp]);}
   if(!got.length&&prog.cqT0)return;cqBusy=true;try{const tk=todayKey();let sum=0;
     // 1ª vez neste save: o que já estava cumprido entra como "antes" (figurinha colada, sem XP retroativo), como os marcos
     // da sequência (prog.shield.ms). O log antigo fica intacto. Daqui pra frente cada conquista nova paga o XP dela.
@@ -9752,11 +9773,11 @@ function cqCheck(){if(cqBusy||!cfg||cfg.blank)return;prog.ach=prog.ach||{};const
     save();if(!first){try{cqAchUI();muAlbumUI();}catch(e){}if(sum&&typeof toast==="function")toast("🏆 "+(got.length>1?got.length+" conquistas novas":"Conquista: "+got[0][1])+" · +"+sum+" XP");}}finally{cqBusy=false;}}
 function cqNew(id){const s=prog.cqSeen||{};return !!(prog.ach&&prog.ach[id]&&prog.ach[id]!=="antes"&&!s[id]&&CQ.some(c=>c[0]===id));}
 // lista unificada para a tela: {id, f, n, d, xp, e, r, cur, tgt, on}
-function cqAll(){prog.ach=prog.ach||{};const L=[];let base=[];try{base=(typeof achList==="function"?achList():ACH)||[];}catch(e){base=[];}
+function cqAll(){prog.ach=prog.ach||{};const L=[];let base=[];const cnt=cqMemo();try{base=(typeof achList==="function"?achList():ACH)||[];}catch(e){base=[];}
   for(const a of base){const [id,n,d,xp]=a;
     const o=CQ_OLD[id]||["jorn","🏅",1],on=!!prog.ach[id],pn=CQ_OLDN[id];
-    L.push({id,f:o[0],n,d,xp,e:o[1],r:o[2],cur:on?1:pn?cqCnt(pn[0]):0,tgt:pn?pn[1]:1,on});}
-  for(const [id,f,n,d,k,t,xp,e,r] of CQ)if(cqOk(f))L.push({id,f,n,d,xp,e,r,cur:cqCnt(k),tgt:t,on:!!prog.ach[id]});
+    L.push({id,f:o[0],n,d,xp,e:o[1],r:o[2],cur:on?1:pn?cnt(pn[0]):0,tgt:pn?pn[1]:1,on});}
+  for(const [id,f,n,d,k,t,xp,e,r] of CQ)if(cqOk(f))L.push({id,f,n,d,xp,e,r,cur:cnt(k),tgt:t,on:!!prog.ach[id]});
   for(const c of L){if(c.on)c.cur=Math.max(c.cur,c.tgt);c.cur=Math.min(c.cur,c.tgt);}
   return L;}
 function cqEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
