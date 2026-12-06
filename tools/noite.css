@@ -35,3 +35,9 @@ body:has(.sysmodal:not([hidden]),#levelup:not([hidden])) #toast{visibility:hidde
 .toast,.much{margin-bottom:var(--ntdg,0px)}
 /* Mais › Ajustes e backup (e outros <details> simples de painel): resumo com 22px virava alvo difícil no celular. Agora 44px de toque; a margem negativa usa o respiro que já existia, então nada sai do lugar e a seta continua */
 .panel>details:not([class])>summary{padding-block:11px;margin-block:-11px;line-height:22px}
+
+/* aviso de memória cheia (save falhou): fixo no topo, acima das folhas e janelas, sem animação */
+.savefull{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:300;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#2a0b0b;border:1px solid #ff6b6b;border-radius:4px;color:#fff;font-size:.9rem;line-height:1.3;box-shadow:0 0 18px rgba(255,107,107,.35)}
+.savefull[hidden]{display:none}
+.savefull span{flex:1 1 200px}
+.savefull button{min-height:44px;flex:0 0 auto}

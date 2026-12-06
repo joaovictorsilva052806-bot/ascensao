@@ -761,9 +761,19 @@ $("calIcs").addEventListener("click",()=>{const blob=new Blob([buildICS()],{type
 
 let saveTimer=null, SYNC="";
 try{SYNC=localStorage.getItem("ascensao-sync")||"";}catch(e){}
+// memória do aparelho cheia (fotos, listas): o save() falhava calado e o progresso sumia ao fechar o app.
+// Agora libera só cache que se baixa de novo (lista do ranking) e tenta de novo; se não der, avisa na hora e oferece o backup. Nunca apaga dado do jogador.
+function saveFull(){let freed=false;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf("rkcache:")===0){localStorage.removeItem(k);freed=true;}}}catch(e){}
+  if(freed){try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));saveOk();return;}catch(e){}}
+  let b=document.getElementById("saveFull");if(!b){b=document.createElement("div");b.id="saveFull";b.className="savefull";b.setAttribute("role","alert");
+    const t=document.createElement("span");t.textContent="⚠️ Memória do aparelho cheia: o progresso de agora não foi salvo.";
+    const k=document.createElement("button");k.type="button";k.className="go";k.textContent="Copiar backup";k.addEventListener("click",()=>{const c=document.getElementById("bkCopy");if(c)c.click();});
+    b.append(t,k);document.body.append(b);}
+  b.hidden=false;}
+function saveOk(){const b=document.getElementById("saveFull");if(b&&!b.hidden)b.hidden=true;}
 function save(){
   prog.updatedAt=new Date().toISOString();
-  try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));}catch(e){}
+  try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));saveOk();}catch(e){saveFull();}
   if(!SYNC)return;
   if(syncFirst())return; // 1ª ligação neste aparelho: nada sobe antes de baixar a planilha
   if(!syncPulled)return; // nada sobe antes do 1º pull desta sessão (aparelho velho não sobrescreve a planilha); o pull decide e sobe depois

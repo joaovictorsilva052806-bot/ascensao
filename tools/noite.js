@@ -40,7 +40,9 @@ function ntAttach(){const t=$("toast");if(!t||!ntPend||Date.now()>ntPend.until||
   t.append(row);clearTimeout(toast._t);toast._t=setTimeout(ntTick,Math.max(1500,ntPend.until-Date.now()));}
 // Janela do Sistema aberta (atributo, nível, baú) cobre o aviso: o "Desfazer" não some atrás dela.
 // Os 5 s recomeçam quando a última janela fecha (antes: a 1ª missão do dia 1 abria "Intelecto nível 2" e o Desfazer expirava escondido).
-function ntCovered(){return [...document.querySelectorAll(".sysmodal,#levelup,.avmk")].some(m=>!m.hidden&&m.getClientRects().length);}
+// 06/12: as folhas de missão (.smsheet "Embalou?", .mssheet do relâmpago, Forja, segredo) também cobrem o aviso; antes o
+//    "Sequência iniciada" e o "Tasks Lendárias abertas" do 1º Feito venciam escondidos atrás do "Embalou?" e ninguém via.
+function ntCovered(){return [...document.querySelectorAll(".sysmodal,#levelup,.avmk,.smsheet,.mssheet,.fjsheet,.secsheet")].some(m=>!m.hidden&&m.getClientRects().length);}
 function ntTick(){const t=$("toast");if(!t||t.hidden||!ntPend||!t.querySelector(".ntundo"))return;
   if(ntCovered()){ntPend.until=Date.now()+5000;toast._t=setTimeout(ntTick,400);return;}
   const left=ntPend.until-Date.now();if(left>50){toast._t=setTimeout(ntTick,left);return;}t.hidden=true;}
@@ -51,10 +53,18 @@ function ntUndo(q,kind){ntPend={q,kind,until:Date.now()+5000};setTimeout(()=>{tr
 let ntHeld=0;
 function ntHold(){const t=$("toast");if(!t||t.hidden||t.querySelector(".ntundo")){ntHeld=0;return;}
   if(ntCovered()&&ntHeld<150){ntHeld++;clearTimeout(toast._t);toast._t=setTimeout(ntHold,400);return;} // no máximo ~1 min esperando
-  if(ntHeld){ntHeld=0;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;},2600);}}
+  if(ntHeld){ntHeld=0;ntGuardTo=Date.now()+2600;clearTimeout(toast._t);toast._t=setTimeout(()=>{t.hidden=true;},2600);}}
+// 06/12: o aviso que esperou a janela fechar ganha os 2,6 s inteiros; o próximo (ex.: "Check-in do dia 1" logo depois) entra
+//    na fila e aparece em seguida, em vez de apagar o "Tasks Lendárias abertas" com 0,3 s na tela. Fila curta: só os 2
+//    últimos (o mais novo é o estado de agora; uma rajada de 5 avisos não vira 13 s de leitura).
+let ntGuardTo=0;const ntQ=[];
+function ntFlush(){ntQ._t=0;ntGuardTo=0;const a=ntQ.shift();if(!a)return;toast.apply(null,a);if(ntQ.length){ntGuardTo=Date.now()+2600;ntQ._t=setTimeout(ntFlush,2600);}}
 setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntHeld=0;ntHold();}catch(e){}return r;};},0);
 // outro aviso no meio dos 5 s (conquista, baú, check-in) não some com o "Desfazer"
 setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const r=_to.apply(this,arguments);try{ntAttach();}catch(e){}return r;};},0);
+// a fila do aviso protegido fica por fora: um aviso que espera não ganha o "Desfazer" de outro
+setTimeout(()=>{if(typeof toast!=="function")return;const _to=toast;toast=function(){const w=ntGuardTo-Date.now();
+  if(w>50&&!ntCovered()){if(ntQ.length>=2)ntQ.shift();ntQ.push([...arguments]);if(!ntQ._t)ntQ._t=setTimeout(ntFlush,w);return;}return _to.apply(this,arguments);};},0);
 setTimeout(()=>{if(typeof toggle!=="function")return;const _t=toggle;toggle=function(q,kind){let had=true;try{had=(prog.log[todayKey()]||[]).some(e=>e.q===q.id);}catch(e){}
   const r=_t.apply(this,arguments);ntTgAt=Date.now();try{const now=(prog.log[todayKey()]||[]).find(e=>e.q===q.id);if(!had&&now)ntUndo(q,now.kind);}catch(e){}return r;};},0);
 // 5) Volta depois de faltar um dia: antes a 1ª tela não tinha nenhuma tarefa (ranking, avatar, chefe, desafios) e a primeira
