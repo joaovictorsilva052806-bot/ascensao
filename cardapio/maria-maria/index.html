@@ -500,7 +500,16 @@ h2{color:var(--accent)}
 
   <h2>Produtos</h2>
   <p class="sub">Cadastre, mude preço ou foto e marque o que tem hoje. Muda na hora no cardápio do cliente.</p>
-  <button class="btn butter" id="pNovo">+ Novo produto</button>
+  <div class="row2"><button class="btn butter" id="pNovo">+ Novo produto</button><button class="btn ghost" id="pLote">📋 Colar lista</button></div>
+  <div class="box" id="pLoteBox" hidden style="margin-top:10px">
+    <h3 style="margin:0">Cadastrar vários de uma vez</h3>
+    <p class="note" style="margin:0">Um produto por linha, com o preço no fim. Ex.:<br>Coxinha 7,00<br>Pão de queijo R$ 4,50<br>Se o nome já existe, só o preço muda.</p>
+    <label class="f">Lista<textarea id="plTxt" rows="6" placeholder="Coxinha 7,00"></textarea></label>
+    <label class="f">Categoria<select id="plCat"></select></label>
+    <label class="f" id="plCatNovaL" hidden>Nome da nova categoria<input id="plCatNova" maxlength="24"></label>
+    <p class="err" id="plErr" hidden></p>
+    <div class="row2"><button class="btn" id="plAdd">Adicionar ao cardápio</button><button class="btn ghost" id="plCancel">Cancelar</button></div>
+  </div>
   <div class="box" id="pForm" hidden style="margin-top:10px">
     <h3 id="pTit" style="margin:0">Novo produto</h3>
     <div style="display:flex;gap:12px;align-items:center"><div class="fotoprev" id="pFotoPrev">🥐</div><label class="f" style="flex:1">Foto (opcional)<input type="file" id="pFoto" accept="image/*"></label></div>
@@ -510,7 +519,7 @@ h2{color:var(--accent)}
     <label class="f">Categoria<select id="pCat"></select></label>
     <label class="f" id="pCatNovaL" hidden>Nome da nova categoria<input id="pCatNova" maxlength="24"></label>
     <label class="f">Descrição (opcional)<input id="pDesc" maxlength="60" placeholder="Ex.: Recheado de frango"></label>
-    <div class="row2"><label class="f">Quantidade em estoque (opcional)<input id="pEst" inputmode="numeric" placeholder="Ex.: 30"></label><label class="f">Validade (opcional)<input type="date" id="pVal"></label></div>
+    <div class="row2" id="pEstRow"><label class="f">Quantidade em estoque (opcional)<input id="pEst" inputmode="numeric" placeholder="Ex.: 30"></label><label class="f">Validade (opcional)<input type="date" id="pVal"></label></div>
     <label class="chk"><input type="checkbox" id="pDisp" checked> Disponível hoje</label>
     <p class="err" id="pErr" hidden></p>
     <div class="row2"><button class="btn" id="pSalvar">Salvar</button><button class="btn ghost" id="pCancelar">Cancelar</button></div>
@@ -531,6 +540,12 @@ h2{color:var(--accent)}
   <h2>Acabou hoje</h2>
   <p class="sub">Marcou, o item some do pedido na hora.</p>
   <div class="box" id="outList" style="gap:0"></div>
+
+  <h2>Recursos extras</h2>
+  <div class="box">
+    <label class="chk"><input type="checkbox" id="estqOn"> Controle de estoque e validade</label>
+    <p class="note" style="margin:0">Desligado deixa o app mais leve: some a aba Estoque e a baixa automática. Nada é apagado; ligou de novo, volta tudo.</p>
+  </div>
 
   <h2>Testar com o seu WhatsApp</h2>
   <div class="box">
@@ -556,6 +571,7 @@ const $=id=>document.getElementById(id);
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+let ESTQ=!!ST.get("estq",false); /* estoque/validade: desligado no modo enxuto (07/12), religa no Painel */
 const CFG=Object.assign({nome:"Maria Maria Padaria",wpp:"5537991972904"},ST.get("cfg",{}));
 const HOR={0:["06:30","12:00"],1:["06:00","21:00"],2:["06:00","21:00"],3:["06:00","21:00"],4:["06:00","21:00"],5:["06:00","21:00"],6:["06:30","20:00"]};
 const FORNADAS=["06:00","09:00","15:30","17:30"];
@@ -780,9 +796,9 @@ function paintDono(){paintTop();
   $("kpis").innerHTML=`<div class="kpi"><b>${brl(cx.tot).replace(",00","")}</b><small>fechado nas comandas hoje · ${cx.n} contas</small></div>
   <div class="kpi"><b>${Object.keys(COM).length}</b><small>comandas abertas agora</small></div>
   <div class="kpi"><b>${sob.pct.toFixed(0)}%</b><small>dos salgados viraram sobra nesta semana <span class="pill ex">exemplo</span></small></div>
-  <div class="kpi"><b style="color:var(--bad)">${LOTES.filter(l=>!l.ret&&l.q>0&&dias(l.val)<=3).length}</b><small>itens vencem em até 3 dias · <a href="#validades">abrir Estoque</a></small></div>
+  ${ESTQ?`<div class="kpi"><b style="color:var(--bad)">${LOTES.filter(l=>!l.ret&&l.q>0&&dias(l.val)<=3).length}</b><small>itens vencem em até 3 dias · <a href="#validades">abrir Estoque</a></small></div>`:""}
   <div class="kpi"><b>${PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)).length}</b><small>pedidos do WhatsApp na fila · <a href="#pedidos">abrir</a></small></div>
-  <div class="kpi"><b style="color:#B4520C">${Object.keys(ITEM).filter(promoOn).length}/${queimaCands(LOTES.filter(l=>!l.ret&&l.q>0)).length}</b><small>queimas ativas hoje / sugeridas · <a href="#validades">ativar</a></small></div>
+  ${ESTQ?`<div class="kpi"><b style="color:#B4520C">${Object.keys(ITEM).filter(promoOn).length}/${queimaCands(LOTES.filter(l=>!l.ret&&l.q>0)).length}</b><small>queimas ativas hoje / sugeridas · <a href="#validades">ativar</a></small></div>`:""}
   <div class="kpi"><b>27</b><small>pedidos pelo WhatsApp hoje <span class="pill ex">exemplo</span></small></div>
   <div class="kpi"><b>${brl(totEnc).replace(",00","")}</b><small>em encomendas de festas</small></div>
   <div class="kpi"><b>${ativos+56}</b><small>cartões Café Fiel ativos</small></div>
@@ -837,7 +853,7 @@ $("comPag").onchange=()=>{$("trocoBox").hidden=$("comPag").value!=="Dinheiro";ca
 function calcTroco(){const c=COM[comAtual];if(!c)return;const r=parseFloat(($("recebido").value||"").replace(",","."))||0,t=comTot(c);$("troco").textContent=r?(r>=t?"Troco: "+brl(r-t):"Falta "+brl(t-r)):""}
 $("recebido").oninput=calcTroco;
 $("balcao").onclick=()=>{let n=1;while(COM["Balcão "+n])n++;abrir("Balcão "+n)};
-$("resetDemo").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("pad_")&&k!=="pad_big"&&k!=="pad__sync").forEach(k=>localStorage.removeItem(k))}catch(e){}location.hash="comanda";location.reload()};
+$("resetDemo").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("pad_")&&k!=="pad_big"&&k!=="pad__sync").forEach(k=>localStorage.removeItem(k))}catch(e){}location.hash="pedidos";location.reload()};
 $("fecharCom").onclick=()=>{const c=COM[comAtual];if(!c)return;const t=comTot(c);
   if(t&&Date.now()-armado>4000){armado=Date.now();$("fecharCom").textContent="Confirmar "+brl(t);toast("Toque de novo para fechar");setTimeout(()=>$("fecharCom").textContent="Fechar conta",4000);return}
   armado=0;$("fecharCom").textContent="Fechar conta";$("recebido").value="";$("troco").textContent="";
@@ -897,14 +913,34 @@ function paintProd(){
   $("pCat").innerHTML=MENU.map(c=>`<option>${esc(c.cat)}</option>`).join("")+'<option value="__nova">+ Nova categoria…</option>';
 }
 function findP(id){for(const c of MENU){const k=c.itens.findIndex(x=>x[0]===id);if(k>=0)return{c,k}}return null}
-function openP(id){pEdit=id;$("pErr").hidden=true;$("pForm").hidden=false;$("pCatNovaL").hidden=true;
+function openP(id){pEdit=id;$("pEstRow").hidden=!ESTQ;$("pErr").hidden=true;$("pForm").hidden=false;$("pCatNovaL").hidden=true;
   const f=id&&findP(id),it=f?f.c.itens[f.k]:null;pFotoData=it&&it[5]||"";
   $("pTit").textContent=it?"Editar produto":"Novo produto";$("pNome").value=it?it[1]:"";$("pPreco").value=it?String(it[3]).replace(".",","):"";$("pDesc").value=it?it[2]:"";
   $("pEmoji").value=it?it[4]:"🥐";if(it)$("pCat").value=f.c.cat;$("pDisp").checked=!(it&&OUT.includes(id));$("pFoto").value="";
   $("pFotoPrev").innerHTML=pFotoData?`<img src="${pFotoData}" alt="">`:esc($("pEmoji").value);
   const lt=id&&LOTES.filter(l=>l.prod===id&&!l.ret).sort((a,b)=>a.val<b.val?-1:1)[0];$("pEst").value=lt?lt.q:"";$("pVal").value=lt?lt.val:"";
   $("pRemover").hidden=!it;$("pForm").scrollIntoView({behavior:"smooth",block:"start"})}
-$("pNovo").onclick=()=>openP(null);
+$("pNovo").onclick=()=>{$("pLoteBox").hidden=true;openP(null)};
+/* lista rápida: "nome preço" por linha (modo enxuto 07/12) */
+function parseLista(t){const ok=[],bad=[];t.split(/\r?\n/).forEach(l=>{const x=l.replace(/^[\s•\-*·]+/,"").trim();if(!x)return;
+  const m=x.match(/^(.*?)[\s:=\-–—.]*(?:R\$\s*)?(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:reais|real)?\s*$/i);
+  const nome=m&&m[1].replace(/[\s:=\-–—.]+$/,"").trim(),preco=m&&parseFloat(m[2].replace(",","."));
+  if(nome&&preco>0)ok.push([nome.slice(0,40),Math.round(preco*100)/100]);else bad.push(x)});return{ok,bad}}
+function emojiDe(n){n=n.toLowerCase();const r=[[/caf[eé]|capuc|cappu|expresso|leite/,"☕"],[/suco|polpa/,"🧃"],[/refri|coca|guaran|[aá]gua|lata|soda/,"🥤"],[/bolo/,"🎂"],[/torta|quiche|empad/,"🥧"],[/p[aã]o de queijo|queijo/,"🧀"],[/p[aã]o|baguete|bisnag|broa/,"🍞"],[/sandu|misto|bauru|lanche|hamb/,"🥪"],[/brigad|chocol|bombom|doce|trufa|pav[eê]|mousse/,"🍫"],[/sonho|rosquinha|donut/,"🍩"],[/coxinha|frango|kibe|quibe/,"🍗"],[/past[eé]l|risole|enrolad|esfirr|salgad/,"🥟"],[/ovo|omelete/,"🍳"],[/cesta|kit/,"🧺"]];for(const[k,e]of r)if(k.test(n))return e;return "🥐"}
+$("pLote").onclick=()=>{$("pForm").hidden=true;pEdit=null;const b=$("pLoteBox");b.hidden=false;$("plErr").hidden=true;$("plCatNovaL").hidden=true;
+  $("plCat").innerHTML=MENU.map(c=>`<option>${esc(c.cat)}</option>`).join("")+'<option value="__nova">+ Nova categoria…</option>';$("plTxt").focus()};
+$("plCat").onchange=()=>{$("plCatNovaL").hidden=$("plCat").value!=="__nova"};
+$("plCancel").onclick=()=>{$("pLoteBox").hidden=true};
+$("plAdd").onclick=()=>{const err=$("plErr"),fail=m=>{err.textContent=m;err.hidden=false};err.hidden=true;
+  const {ok,bad}=parseLista($("plTxt").value);if(!ok.length)return fail(bad.length?`Não achei o preço em: ${bad.slice(0,3).join(" · ")}. Coloque o preço no fim da linha, ex.: Coxinha 7,00`:"Cole a lista: um produto por linha, com o preço no fim.");
+  let cat=$("plCat").value;if(cat==="__nova"){cat=$("plCatNova").value.trim();if(!cat)return fail("Dê um nome para a nova categoria.")}
+  let c=MENU.find(x=>x.cat===cat);if(!c){c={cat,itens:[]};MENU.push(c)}
+  let novos=0,atu=0;ok.forEach(([nome,preco],i)=>{let hit=null;for(const cc of MENU){const it=cc.itens.find(x=>x[1].toLowerCase()===nome.toLowerCase());if(it){hit=it;break}}
+    if(hit){hit[3]=preco;atu++}else{c.itens.push(["u"+Date.now().toString(36)+i,nome,"",preco,emojiDe(nome)]);novos++}});
+  MENU=MENU.filter(x=>x.itens.length);saveMenu();$("plTxt").value="";$("pLoteBox").hidden=true;
+  toast(`${novos} novo${novos===1?"":"s"}${atu?`, ${atu} com preço atualizado`:""}${bad.length?` · ${bad.length} linha${bad.length===1?"":"s"} sem preço ficou de fora`:""}`)};
+$("estqOn").checked=ESTQ;
+$("estqOn").onchange=()=>{ESTQ=$("estqOn").checked;ST.set("estq",ESTQ);bar(tab);paintDono();toast(ESTQ?"Estoque ligado: aba Estoque de volta":"Estoque desligado. Nada foi apagado")};
 $("pCancelar").onclick=()=>{$("pForm").hidden=true;pEdit=null};
 $("pList").addEventListener("click",e=>{const b=e.target.closest("[data-pe]");if(b)openP(b.dataset.pe)});
 $("pCat").onchange=()=>{$("pCatNovaL").hidden=$("pCat").value!=="__nova"};
@@ -963,7 +999,7 @@ if(!LOTES)LOTES=[
  {id:"e9",nome:"Sonho",prod:"sn",custo:2,q:6,local:"Vitrine",ent:addD(0),val:addD(1),ex:1}];
 const saveLotes=()=>ST.set("lotes",LOTES);
 const cls=d=>d<3?"r":d<=7?"y":"g";
-function baixaLote(id,q){const ls=LOTES.filter(l=>l.prod===id&&!l.ret).sort((a,b)=>a.val<b.val?-1:1);if(!ls.length)return;
+function baixaLote(id,q){if(!ESTQ)return;const ls=LOTES.filter(l=>l.prod===id&&!l.ret).sort((a,b)=>a.val<b.val?-1:1);if(!ls.length)return;
   if(q>0){const l=ls.find(x=>x.q>0);if(!l)return;l.q-=q;if(l.q<=0)toast(`${ITEM[id]?ITEM[id][1]:l.nome}: lote acabou no estoque`)}else{ls[0].q-=q}saveLotes()}
 function vencTxt(d){return d<0?`venceu há ${-d} dia${d===-1?"":"s"}`:d===0?"vence HOJE":d===1?"vence amanhã":`vence em ${d} dias`}
 function paintVal(){
@@ -1182,11 +1218,12 @@ if(SY.url)setTimeout(syRun,800);
 
 /* abas */
 let tab="cardapio";
-const TABS={cli:[["cardapio","🥐","Cardápio"],["encomendas","🎄","Encomendas"],["fidelidade","☕","Café Fiel"]],eq:[["comanda","🧾","Comanda"],["pedidos","📲","Pedidos"],["salgados","🥟","Salgados"],["validades","📦","Estoque"],["dono","📊","Painel"]]};
-const ALL=[...TABS.cli,...TABS.eq].map(x=>x[0]);
+const TABS={cli:[["cardapio","🥐","Cardápio"],["encomendas","🎄","Encomendas"],["fidelidade","☕","Café Fiel"]],get eq(){return [["pedidos","📲","Pedidos"],["comanda","🧾","Comanda"],["salgados","🥟","Salgados"],["validades","📦","Estoque"],["dono","📊","Painel"]].filter(x=>x[0]!=="validades"||ESTQ)}};
+const EQALL=["pedidos","comanda","salgados","validades","dono"];
+const ALL=[...TABS.cli.map(x=>x[0]),...EQALL];
 function bar(t){const m=TABS.cli.some(x=>x[0]===t)?"cli":"eq",o=m==="cli"?"eq":"cli";
   const nv=PEDS.filter(p=>p.st==="novo").length;$("tabbar").innerHTML=TABS[m].map(x=>`<button data-go="${x[0]}"${x[0]===t?' aria-current="page"':""}><span aria-hidden="true">${x[1]}</span>${x[2]}${x[0]==="pedidos"&&nv?`<i class="bdg" aria-label="${nv} novos">${nv}</i>`:""}</button>`).join("")+`<button class="sw2" data-go="${TABS[o][0][0]}"><span aria-hidden="true">${m==="cli"?"👩‍🍳":"🙋"}</span>${m==="cli"?"Equipe":"Cliente"}</button>`}
-function go(t){tab=t;bar(t);document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.id!=="tab-"+t);
+function go(t){if(t==="validades"&&!ESTQ)t="dono";tab=t;bar(t);document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.id!=="tab-"+t);
   if(t==="comanda")paintMesas();if(t==="salgados")paintSalg();if(t==="dono")paintDono();if(t==="validades")paintVal();if(t==="pedidos")paintPeds();if(t==="dono")paintSy();
   $("fornada").hidden=t!=="cardapio";window.scrollTo(0,0);upd();if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
