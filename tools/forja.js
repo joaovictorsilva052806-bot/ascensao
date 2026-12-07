@@ -3,7 +3,8 @@
 // e quests opcionais dos 4 pilares (Alimentação, Rotina, Exercício, Sono). Nada sai do aparelho.
 // Só ADICIONA dados: prog.forja = {lv, last, ses, ok, dias, pil, pt, cur}. Nenhum campo antigo muda.
 // XP: "forja:<AAAA-MM-DD>" (1 treino com XP por dia), "forja:lv:<mov>:<n>" (subida, uma vez por nível),
-// "forja:sem:<segunda>" (3 treinos na semana). Base: Schoenfeld 2017, Kikuchi & Nakazato 2017, Refalo 2023, OMS 2020.
+// "forja:sem:<segunda>" (3 treinos na semana), "forja:volta:<dia>" (voltou depois de faltar, 1x/semana; spec ARES 07/12).
+// Semanas seguidas com coringa (spec ARES 07/12): prog.forja.wk = {n, cor, usado:{<segunda>:1}} é recalculado de f.ses. Base: Schoenfeld 2017, Kikuchi & Nakazato 2017, Refalo 2023, OMS 2020.
 const FJ_MOV={
   push:{n:"Empurrar",m:"peito",L:["Flexão na parede","Flexão na mesa/bancada","Flexão de joelhos","Flexão completa","Flexão com pés elevados"],t:"Consegue 8 flexões de joelho?"},
   pull:{n:"Puxar",m:"costas",L:["Remada com toalha na porta, corpo quase em pé","Remada com toalha, corpo mais inclinado","Remada embaixo de mesa firme, joelhos dobrados","Remada embaixo da mesa, pernas esticadas","Remada embaixo da mesa, descida em 3 s"],t:"Consegue 8 remadas embaixo de uma mesa firme, joelhos dobrados?"},
@@ -22,7 +23,7 @@ const FJ_HOW={
 const FJ_WARM="Aquecimento de 2 min: 20 círculos de braço, 10 agachamentos leves e 20 s de polichinelo leve.";
 const FJ_TR={A:["push","pull","omb","perna","core"],B:["pull","push","omb","ponte","core"]};
 const FJ_SETS=3,FJ_LO=8,FJ_HI=12,FJ_SLO=20,FJ_SHI=45,FJ_SSTEP=5,FJ_REST=90,FJ_REST_CORE=60;
-const FJ_XP={full:40,ruim:20,lv:30,sem:25};
+const FJ_XP={full:40,ruim:20,lv:30,sem:25,volta:15};
 const FJ_DN=["seg","ter","qua","qui","sex","sáb","dom"];
 const FJ_SAFE="Pare na hora se sentir dor ou aperto no peito, coração disparado ou batendo irregular, tontura, falta de ar fora do normal ou visão turva. Sente, beba água e procure atendimento se não passar. Tem algum problema de saúde ou usa remédio contínuo? Converse com um profissional de saúde antes de começar. Este app não substitui orientação médica.";
 const FJ_WALK=20,FJ_WALK_MIN=10; // caminhada: meta 20 min, conta a partir de 10 (regra do Desafio Forja 30)
@@ -163,6 +164,7 @@ function fjRestUI(){const el=$("fjRest"),ok=$("fjRestOk");const cu=prog.forja&&p
 function fjFinish(){const f=fjS(),cu=f.cur;if(!cu)return;const tk=todayKey();const ex=FJ_TR[cu.tipo];
   const any=ex.some(m=>(cu.sets[m]||[]).length);if(!any&&!cu.dor){f.cur=null;save();fjClose();return;}
   const full=!cu.ruim&&!cu.dor&&ex.every(m=>(cu.sets[m]||[]).length>=FJ_SETS);
+  const volta=!cu.dor&&!f.ses.some(s=>s&&s.d===tk)&&!!fjMissed(f);
   fjOffers=[];
   const dl={};
   for(const m of ex){const a=cu.sets[m]||[];if(!a.length)continue;const pv=f.last[m];const had=Array.isArray(pv)&&pv.length;
@@ -178,14 +180,36 @@ function fjFinish(){const f=fjS(),cu=f.cur;if(!cu)return;const tk=todayKey();con
   // semana forjada: 3 dias de treino na mesma semana
   const ws=weekStart(tk),wk=fjWeekDays(f,ws);
   if(wk>=3&&!entries().some(e=>e.q==="forja:sem:"+ws)){fjRes.sem=1;addXP({q:"forja:sem:"+ws,kind:"full",xp:FJ_XP.sem,stat:"corpo",bonus:0,t:iso},"");}
+  // voltou depois de faltar num dia de treino: +15, no máximo 1x por semana (Milkman 2021: bônus por voltar)
+  if(volta&&!entries().some(e=>/^forja:volta:/.test(e.q)&&weekStart(String(e.q).slice(12))===ws)){fjRes.volta=1;addXP({q:"forja:volta:"+tk,kind:"full",xp:FJ_XP.volta,stat:"corpo",bonus:0,t:iso},"");}
   if(fjAco(f)&&typeof unlockSec==="function")setTimeout(()=>{try{unlockSec("s_aco");}catch(e){}},400);
   fjView="done";const m=$("fjSheet");if(!m||m.hidden)fjOpenDone();else fjRender();fjUI();}
 function fjOpenDone(){const m=$("fjSheet");if(m){m.hidden=false;document.body.classList.add("inforja","inmission");fjRender();}}
 function fjWeekDays(f,ws){return new Set(f.ses.filter(s=>s&&s.d&&s.tipo!=="C"&&weekStart(s.d)===ws).map(s=>s.d)).size;}
-function fjAco(f){const d=new Date();for(let w=0;w<4;w++){const x=new Date(d);x.setDate(x.getDate()-7*w);if(fjWeekDays(f,weekStart(dkey(x)))<3)return false;}return true;}
+// semanas seguidas (segunda a domingo) com treinos >= dias marcados; a semana atual só conta ao fechar.
+// Coringa: 1 a cada 4 semanas completas (máx. 1). Semana com algum treino, mínimo ou caminhada abaixo da meta gasta o coringa;
+// semana vazia (ou sem coringa) recomeça a contagem. XP e níveis nunca mudam por isso. Base: Sharif & Shu; Silverman & Barasch 2023.
+function fjWkGoal(f){return Math.max(1,Math.min(7,(f.dias||[]).length||3));}
+function fjWeeks(f){const g=fjWkGoal(f),cw=weekStart(todayKey());const r={n:0,cor:0,usado:{},g,cur:fjWeekDays(f,cw),closed:0};
+  const ds=f.ses.filter(s=>s&&/^\d{4}-\d{2}-\d{2}$/.test(s.d||"")).map(s=>s.d).sort();
+  if(ds.length){let ws=weekStart(ds[0]),full=0,guard=0;
+    while(ws<cw&&guard++<600){const tr=fjWeekDays(f,ws),any=f.ses.some(s=>s&&s.d&&weekStart(s.d)===ws);r.closed++;
+      if(tr>=g){r.n++;full++;if(full>=4){full=0;r.cor=1;}}
+      else if(any&&r.cor){r.cor=0;r.usado[ws]=1;}
+      else{r.n=0;full=0;}
+      const [y,m,d]=ws.split("-").map(Number);ws=dkey(new Date(y,m-1,d+7));}}
+  const w={n:r.n,cor:r.cor,usado:r.usado};try{if(JSON.stringify(f.wk)!==JSON.stringify(w))f.wk=w;}catch(e){}
+  return r;}
+function fjWkLine(f,goal){const w=fjWeeks(f);let t="";
+  if(w.n)t="🔥 "+w.n+(w.n>1?" semanas seguidas":" semana seguida")+(w.cor?" · 🛡️ coringa guardado":"");
+  else if(w.closed)t="Semana 1 começa hoje";
+  if(!goal)t+=(t?" · ":"")+"esta semana: "+w.cur+" de "+w.g;
+  const e=fjEl("div","sm fjwk",t);e.id="fjWk";return e;}
+function fjAco(f){try{if(fjWeeks(f).n>=4)return true;}catch(e){}const d=new Date();for(let w=0;w<4;w++){const x=new Date(d);x.setDate(x.getDate()-7*w);if(fjWeekDays(f,weekStart(dkey(x)))<3)return false;}return true;}
 function fjDoneV(c,f){const r=fjRes||{};
   c.append(fjEl("h3",null,r.dor?"Dia contado. Cuide-se 🛡️":r.walk?"Caminhada feita: "+r.min+" min 🚶":r.full?"Treino "+r.tipo+" forjado 🔥":"Mínimo feito. Sequência protegida 🛡️"));
   if(r.dor)c.append(fjEl("blockquote","fjsafe",FJ_DOR));
+  if(r.volta)c.append(fjEl("div","sm fjok fjvolta","Voltou. É isso que constrói o hábito. +"+FJ_XP.volta+" XP"));
   c.append(fjEl("div","fjxp",r.xp?"+"+r.xp+" XP"+(r.sem?" · +"+FJ_XP.sem+" Semana forjada":""):"Treino registrado. O XP do Forja de hoje já tinha entrado."));
   const ul=fjEl("ul","sm fjsum");for(const [m,a] of r.sets||[])if(a.length)ul.append(fjEl("li",null,FJ_MOV[m].n+": "+a.join(" / ")+" "+fjUnit(m)+(r.dl&&r.dl[m]>0?" (↑ +"+r.dl[m]+" vs. a última vez)":"")));c.append(ul);
   const up=Object.values(r.dl||{}).filter(v=>v>0).length;if(up)c.append(fjEl("div","sm fjok","Você melhorou em "+up+(up>1?" movimentos":" movimento")+" desde a última vez."));
@@ -236,7 +260,7 @@ function fjCard(){let p=$("fjCard");const q=$("quests");const anchor=q&&q.closes
   if(fjEdit){fjDays(p);fjHoraIn(p);}
   if(f.walk&&!cu){p.append(fjEl("div","sm","Caminhada em andamento · "+Math.floor(fjWalkMin(f))+" min"));p.append(fjBtn("go fjbig","Continuar caminhada",()=>fjOpen(),"fjResume"));return;}
   if(cu){p.append(fjEl("div","sm","Treino "+cu.tipo+" em andamento · exercício "+(cu.i+1)+" de "+FJ_TR[cu.tipo].length));p.append(fjBtn("go fjbig","Continuar treino",()=>fjOpen(),"fjResume"));return;}
-  if(feito){const hj=f.ses.filter(s=>s&&s.d===todayKey()),so=hj.length&&hj.every(s=>s.tipo==="C");p.append(fjEl("div","sm fjok",(so?"Caminhada de hoje feita ✓":"Treino de hoje feito ✓")+" · próximo: Treino "+t+(fjNextDay(f)?" ("+fjNextDay(f)+")":"")));return;}
+  if(feito){const hj=f.ses.filter(s=>s&&s.d===todayKey()),so=hj.length&&hj.every(s=>s.tipo==="C");p.append(fjEl("div","sm fjok",(so?"Caminhada de hoje feita ✓":"Treino de hoje feito ✓")+" · próximo: Treino "+t+(fjNextDay(f)?" ("+fjNextDay(f)+")":"")));p.append(fjWkLine(f));return;}
   const wk=fjWeekDays(f,weekStart(todayKey())),ms=fjMissed(f);
   // 1º treino: começa pequeno (10 min, sem equipamento); o completo fica a 1 toque
   if(!f.ses.length){p.append(fjEl("div","sm fjline","1º treino: 10 min, sem equipamento."));
@@ -245,9 +269,10 @@ function fjCard(){let p=$("fjCard");const q=$("quests");const anchor=q&&q.closes
   else if(dia){p.append(fjEl("div","sm fjline","Treino "+t+" · 5 exercícios · ~30 min"));
     if(ms)p.append(fjEl("div","sm fjback","Faltou "+(ms==="ontem"?"ontem":"na "+ms)+"? Normal. Um dia não quebra o hábito; o que pesa é faltar dois seguidos. Hoje vale até o Dia ruim."));
     else if(wk===2)p.append(fjEl("div","sm fjgoal","2 de 3 treinos na semana. Falta 1 para a Semana forjada (+"+FJ_XP.sem+" XP)."));
+    p.append(fjWkLine(f,!ms&&wk===2));
     const row=fjEl("div","row fjrow");row.append(fjBtn("go","Começar",()=>fjOpen(false),"fjStart"),fjBtn("ghost","Dia ruim (10 min)",()=>fjOpen(true),"fjRuim"));p.append(row);
     p.append(fjBtn("link fjwalk","🚶 Hoje só uma caminhada de "+FJ_WALK+" min",fjWalk,"fjWalk"));}
-  else{p.append(fjEl("div","sm muted","Hoje é descanso. Próximo: Treino "+t+(fjNextDay(f)?" ("+fjNextDay(f)+")":"")+"."));
+  else{p.append(fjWkLine(f));p.append(fjEl("div","sm muted","Hoje é descanso. Próximo: Treino "+t+(fjNextDay(f)?" ("+fjNextDay(f)+")":"")+"."));
     const row=fjEl("div","row fjrow");row.append(fjBtn("ghost","Treinar mesmo assim",()=>fjOpen(false),"fjStart"),fjBtn("link","Dia ruim (10 min)",()=>fjOpen(true),"fjRuim"));p.append(row);
     p.append(fjBtn("link fjwalk","🚶 Caminhada de "+FJ_WALK+" min",fjWalk,"fjWalk"));}}
 // ---------- Mais: Forja, meus níveis ----------

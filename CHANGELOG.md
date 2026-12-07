@@ -3,6 +3,14 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
+
+### Adicionado
+- O card da Forja mostra "🔥 N semanas seguidas" (semanas de segunda a domingo com treinos ≥ dias marcados; a semana atual só conta ao fechar) e "esta semana: x de 3".
+- Coringa: 1 a cada 4 semanas completas (máx. 1 guardado). Semana com algum treino abaixo da meta gasta o coringa e a contagem continua. Semana vazia recomeça com "Semana 1 começa hoje", sem vermelho e sem perder XP ou nível.
+- Bônus "Voltou": o 1º treino (completo ou Dia ruim) depois de faltar num dia marcado dá +15 XP (`forja:volta:<dia>`), no máximo 1x por semana.
+- Só adiciona `prog.forja.wk = {n, cor, usado}` (recalculado do histórico). A conquista "Aço" também abre com 4 semanas no contador. Caches `ascensao-v804` / `ascensao-u-v816`. Teste: `node qa/forja-semanas.test.js`. Spec do ARES (#22, ajuste de adesão nº 1).
+
 ## Estudo: baralhos prontos e simulado (06/12/2026, esperando a revisão da ATENA e o "pode publicar" do JV)
 
 ### Adicionado
