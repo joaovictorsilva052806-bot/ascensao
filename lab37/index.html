@@ -103,6 +103,9 @@ var Q=new URLSearchParams(location.search);
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function load(){try{return JSON.parse(localStorage.getItem(K))||null}catch(e){return null}}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+// cópia guardada antes de um link de progresso trocar o deste celular (caminho de volta)
+function guardar(o){try{localStorage.setItem(K+"-pre-link",JSON.stringify(o))}catch(e){}}
+function guardado(){try{var o=JSON.parse(localStorage.getItem(K+"-pre-link"));return o&&typeof o.nome==="string"&&typeof o.xp==="number"?o:null}catch(e){return null}}
 function today(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function addDays(iso,n){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);return today(d)}
 function diffDays(a,b){var pa=a.split("-"),pb=b.split("-");return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2])-new Date(+pa[0],+pa[1]-1,+pa[2]))/864e5)}
@@ -386,6 +389,7 @@ function relatorio(){
 }
 // ---------- perfil ----------
 function perfil(){
+  var gp=guardado();
   var lv=nivel(S.xp),set={};S.feitos.forEach(function(d){set[d]=1});
   var dias="",ini=addDays(today(),-13);
   for(var i=0;i<14;i++){var d=addDays(ini,i);var cg=(S.congelados||[]).indexOf(d)>=0;dias+='<span class="'+(set[d]?"d":"")+(d===today()?" t":"")+'">'+(cg?'🛡️':(+d.slice(8)))+'</span>'}
@@ -395,11 +399,12 @@ function perfil(){
   '<div class="card"><h3>⏰ Lembrete diário</h3><p class="mu sm">Coloca a missão na agenda do celular, todo dia no mesmo horário. Mesmo horário todo dia vira hábito mais rápido.</p><label>Horário</label><br><input type="time" id="hr" value="'+(S.lembrete||"19:00")+'"><button class="btn sec" id="ics">Adicionar à agenda</button></div>'+
   '<div class="card"><h3>Instalar no celular</h3><p class="mu sm">iPhone: Safari → Compartilhar → Adicionar à Tela de Início.<br>Android: Chrome → ⋮ → Instalar app.</p></div>'+
   '<div class="card"><h3>📋 Relatório para o '+esc(C.professor)+'</h3><p class="mu sm">Manda seu resumo da semana para o professor saber onde você trava e preparar a correção.</p><button class="btn" id="rel">Enviar relatório da semana</button></div>'+
-  '<div class="card"><h3>💾 Levar meu progresso</h3><p class="mu sm">Trocou de celular ou de navegador? Gere seu link pessoal e abra no aparelho novo: ofensiva, XP e palavras vão junto.</p><button class="btn sec" id="bk">Gerar meu link de progresso</button></div>'+
+  '<div class="card"><h3>💾 Levar meu progresso</h3><p class="mu sm">Trocou de celular ou de navegador? Gere seu link pessoal e abra no aparelho novo: ofensiva, XP e palavras vão junto.</p><button class="btn sec" id="bk">Gerar meu link de progresso</button>'+(gp?'<button class="btn sec" id="bkv">↶ Voltar ao progresso guardado ('+esc(gp.nome)+', '+gp.xp+' XP)</button>':'')+'</div>'+
   '<button class="btn sec" id="rs">Apagar meus dados deste celular</button>';
   $("#rel").onclick=function(){compartilhar(relatorio())};
   $("#bk").onclick=function(){var d=JSON.stringify(S),b=btoa(unescape(encodeURIComponent(d))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
     compartilhar("Meu progresso no "+C.appNome+" (abra no celular novo): "+location.href.split(/[?#]/)[0]+"#p="+b)};
+  if(gp)$("#bkv").onclick=function(){var atual=S;S=gp;save();guardar(atual);aplicarEscudos();toast("↶ Progresso de "+S.nome+" de volta");perfil()};
   $("#ics").onclick=function(){var h=$("#hr").value||"19:00";S.lembrete=h;save();
     var d=today().replace(/-/g,""),hm=h.replace(":","")+"00";
     var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Guilda//PT","BEGIN:VEVENT","UID:guilda-"+Date.now()+"@guilda","DTSTAMP:"+d+"T000000","DTSTART:"+d+"T"+hm,"DURATION:PT5M","RRULE:FREQ=DAILY","SUMMARY:⚔️ Missão de inglês da Guilda (5 min)","DESCRIPTION:"+location.href.split("?")[0],"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Missão da Guilda","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
@@ -414,8 +419,10 @@ if(Q.get("demo")==="1"&&!S){S={nome:"JV",nivel:2,obj:"Trabalho",inicio:addDays(t
 (function(){var m=location.hash.match(/[#&]p=([A-Za-z0-9_-]+)/);if(!m)return;
   try{var j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));
     if(j&&typeof j.nome==="string"&&Array.isArray(j.feitos)&&typeof j.xp==="number"){
-      var ok=!S||(S.xp<=j.xp)||confirm("Trocar o progresso deste celular ("+S.xp+" XP) pelo do link ("+j.xp+" XP)?");
-      if(ok){S=j;save();setTimeout(function(){toast("💾 Progresso de "+j.nome+" carregado!")},300)}}}catch(e){}
+      // mesmo aluno com mais XP no link: troca direto; outro nome ou menos XP: pergunta. Nos dois casos o atual fica guardado (dá para voltar no Perfil)
+      var igual=S&&JSON.stringify(S)===JSON.stringify(j);
+      var ok=!S||igual||(S.nome===j.nome&&S.xp<=j.xp)||confirm("Este celular já tem o progresso de "+S.nome+" ("+S.xp+" XP). Trocar pelo de "+j.nome+" ("+j.xp+" XP)? O atual fica guardado e volta pelo Perfil.");
+      if(ok){if(S&&!igual)guardar(S);S=j;save();setTimeout(function(){toast("💾 Progresso de "+j.nome+" carregado!")},300)}}}catch(e){}
   history.replaceState(null,"",location.pathname+location.search)})();
 if(S){aplicarEscudos();go(Q.get("t")||"hoje")}else onboarding();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
