@@ -3,6 +3,12 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Forja: temporadas de 4 semanas (07/12/2026)
+
+### Adicionado
+- A cada 4 segundas desde 07/12/2026 (04/01, 01/02, 01/03/2027...), na 1ª abertura da temporada nova, o card da Forja mostra "Nova temporada da Forja": treinos feitos x planejados nas últimas 4 semanas, níveis subidos e 1 quest nova de um rodízio (tela fora antes de deitar → caminhada pós-almoço → ombro em W na porta → alongar peitoral), já colocada em Hoje. 1 tela, 1 botão ("Bora"), 1x por temporada; nunca por cima de treino aberto.
+- Só adiciona `prog.forja.temp = {k, d, q, ok}`. Caches `ascensao-v812` / `ascensao-u-v824`. Teste: `node qa/forja-temporada.test.js`. Spec do ARES (#22, ajuste de adesão nº 3, parte 1).
+
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
 ### Adicionado
