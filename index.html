@@ -4327,11 +4327,15 @@ $("newsIntro").addEventListener("click",()=>{showIntro(true);});
 $("newsClose").addEventListener("click",newsDone);
 $("introMais").addEventListener("click",()=>showIntro(true));
 // Começar do zero: o backup fica a 1 toque (wipeBk) e o 2º toque some sozinho em 5 s; antes de apagar, 1 cópia de segurança fica em asc-wipe-bk (fora do prefixo asc-u-)
-let wipeArmed=0,wipeT0="";
+// A cópia é por app (o site é 1 origem: raiz e /comecar/ dividem o localStorage): /comecar/ = asc-wipe-bk, raiz = asc-wipe-bk-raiz
+// ("ascensao-" vira "ascensao-" na raiz, por isso o tamanho). Apagar de novo um perfil sem nenhum Feito não troca a cópia boa por uma vazia.
+let wipeArmed=0,wipeT0="";const wipeP="ascensao-",wipeK=wipeP.length===6?"asc-wipe-bk":"asc-wipe-bk-raiz";
+function wipeFeitos(o){try{const g=JSON.parse(o[wipeP+"prog"]||"{}");return Object.values(g.log||{}).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0);}catch(e){return 0;}}
 $("wipeBk").addEventListener("click",()=>{const c=$("bkCopy");if(c)c.click();});
 $("wipe").addEventListener("click",()=>{const b=$("wipe");
   if(Date.now()-wipeArmed>5000){wipeArmed=Date.now();wipeT0=wipeT0||b.textContent;b.textContent="Tem certeza? Toque de novo para apagar";setTimeout(()=>{if(b.isConnected&&Date.now()-wipeArmed>=5000)b.textContent=wipeT0;},5000);return;}
-  try{const ks=Object.keys(localStorage).filter(k=>k.startsWith("ascensao-"));const o={};ks.forEach(k=>{o[k]=localStorage.getItem(k);});try{localStorage.setItem("asc-wipe-bk",JSON.stringify({t:Date.now(),keys:o}));}catch(e){}
+  try{const ks=Object.keys(localStorage).filter(k=>k.startsWith(wipeP));const o={};ks.forEach(k=>{o[k]=localStorage.getItem(k);});
+    try{if(wipeFeitos(o)>0||!localStorage.getItem(wipeK))localStorage.setItem(wipeK,JSON.stringify({t:Date.now(),keys:o}));}catch(e){}
     ks.forEach(k=>localStorage.removeItem(k));}catch(e){}
   location.replace(location.pathname);});
 setTimeout(showNews,0);
