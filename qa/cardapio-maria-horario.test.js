@@ -33,7 +33,7 @@ async function pedir(p){await p.click('.item[data-id] .add');await p.fill('#cNom
   ok('fechada: console limpo',s.errs.length===0,s.errs.join(' | '));await s.ctx.close();
   // painel: mínimo de entrega + horário editável
   s=await abre(b,'2026-12-08T10:05:00-03:00',320,640);
-  await s.p.goto(U+'#dono');await s.p.waitForTimeout(300);
+  await s.p.goto(U+'#dono');await s.p.waitForTimeout(300);await s.p.evaluate(()=>document.querySelectorAll('details.cfg').forEach(d=>d.open=true));
   await s.p.fill('#tMin','30');await s.p.click('#bSave');
   await s.p.uncheck('#ha_2');await s.p.click('#horSave');await s.p.waitForTimeout(200);
   ok('painel: horário salvo com terça fechada',JSON.parse(await s.p.evaluate(()=>localStorage.getItem('pad_hor')))['2']===null);
@@ -47,7 +47,7 @@ async function pedir(p){await p.click('.item[data-id] .add');await p.fill('#cNom
   await s.p.click('#send');await s.p.waitForTimeout(200);
   ok('entrega abaixo do mínimo é barrada',(await s.p.isVisible('#cErr'))&&/Faltam/.test(await s.p.textContent('#cErr'))&&!s.msg());
   ok('painel 320px: sem rolagem lateral',await s.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await s.p.goto(U+'#dono');await s.p.waitForTimeout(300);
+  await s.p.goto(U+'#dono');await s.p.waitForTimeout(300);await s.p.evaluate(()=>document.querySelectorAll('details.cfg').forEach(d=>d.open=true));
   const small=await s.p.$$eval('#horBox input[type=time],#horBox button,#horBox label.chk',es=>es.filter(e=>{const r=e.getBoundingClientRect();return r.height&&r.height<43.99}).map(e=>e.id+' '+Math.round(e.getBoundingClientRect().height)));
   ok('horário: toques ≥ 44 px',small.length===0,small.join(','));
   ok('painel 320px: sem rolagem lateral (horário)',await s.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

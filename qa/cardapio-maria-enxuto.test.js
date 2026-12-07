@@ -22,7 +22,7 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   // comanda não mexe em lote com estoque desligado
   const antes=await p.evaluate(()=>localStorage.getItem('pad_lotes'));
   // cadastro em lista
-  await p.click('#pLote');
+  await p.evaluate(()=>document.querySelectorAll('details.cfg').forEach(d=>d.open=true));await p.click('#pLote');
   await p.fill('#plTxt','Coxinha de costela 8,50\nPão de queijo R$ 4,50\n• Suco de laranja - 9\nsem preço aqui');
   await p.selectOption('#plCat',{index:0});await p.click('#plAdd');await p.waitForTimeout(300);
   const toast=await p.textContent('#toast');
@@ -39,7 +39,7 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   await p.goto(U+'#cardapio');await p.waitForTimeout(300);
   ok(tag+': produto da lista aparece no cardápio do cliente',await p.evaluate(()=>/Coxinha de costela/.test(document.getElementById('tab-cardapio').textContent)));
   // form de produto sem campos de estoque
-  await p.goto(U+'#dono');await p.waitForTimeout(300);await p.click('#pNovo');
+  await p.goto(U+'#dono');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelectorAll('details.cfg').forEach(d=>d.open=true));await p.click('#pNovo');
   ok(tag+': formulário do produto sem estoque/validade',await p.evaluate(()=>document.getElementById('pEstRow').hidden));
   await p.click('#pCancelar');
   // religar

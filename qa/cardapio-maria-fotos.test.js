@@ -11,7 +11,7 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true});
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_/.test(m.text()))errs.push(m.text())});
-  await p.goto(U+'#dono');await p.waitForTimeout(500);
+  await p.goto(U+'#dono');await p.waitForTimeout(500);await p.evaluate(()=>document.querySelectorAll('details.cfg').forEach(d=>d.open=true));
   // foto grande de celular (3000x2000) feita no próprio navegador
   const b64=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=3000;c.height=2000;const x=c.getContext('2d');for(let i=0;i<60;i++){x.fillStyle=`hsl(${i*6},70%,50%)`;x.fillRect(i*50,0,50,2000)}x.fillStyle='#fff';x.font='300px sans-serif';x.fillText('PÃO',900,1100);return c.toDataURL('image/jpeg',.95).split(',')[1]});
   const foto={name:'IMG_2034.jpg',mimeType:'image/jpeg',buffer:Buffer.from(b64,'base64')};

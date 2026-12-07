@@ -30,7 +30,7 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   ok(tag+': + do destaque soma igual nos dois lugares',qs.length===2&&qs.every(x=>x==='1'),qs.join(','));
   ok(tag+': sacola mostra 1 item',/1 item/.test(await p.textContent('#bagQ')));
   // painel: marcar destaque
-  await p.goto(U+'#dono');await p.waitForTimeout(300);
+  await p.goto(U+'#dono');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelectorAll('details.cfg').forEach(d=>d.open=true));
   const pe=p.locator('#pList [data-pe]').nth(4);const pid=await pe.getAttribute('data-pe');await pe.click();
   await p.check('#pDest');await p.click('#pSalvar');await p.waitForTimeout(200);
   ok(tag+': destaque salvo',JSON.parse(await p.evaluate(()=>localStorage.getItem('pad_dest'))).includes(pid));
