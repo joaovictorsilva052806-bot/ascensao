@@ -77,6 +77,7 @@ nav.cats a{flex:none;min-height:38px;display:flex;align-items:center;padding:0 1
 .qty .n{min-width:20px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:.88em;font-weight:600;color:var(--muted)}
+label.f{min-width:0}.fech input{min-width:0;width:100%;box-sizing:border-box}label.f input{min-width:0;max-width:100%;box-sizing:border-box}input[type=date]{-webkit-appearance:none;appearance:none;min-height:44px}
 input,select,textarea{font:inherit;font-size:max(16px,1em);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px;min-height:46px;width:100%}
 textarea{min-height:64px;resize:vertical}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -97,7 +98,7 @@ textarea{min-height:64px;resize:vertical}
 .bag button{max-width:528px;margin:0 auto 8px;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-fg);font-weight:800;padding:0 16px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 /* abas */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
-.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs div{max-width:560px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
 .tabs button.sw2{color:var(--fg);border-left:1px solid var(--line)}
 .tabs button{background:none;border:0;min-height:64px;color:var(--muted);font-size:.76em;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabs button span{font-size:1.5em;line-height:1}
@@ -157,7 +158,7 @@ th{color:var(--muted);font-weight:700;font-size:.85em}
 .bars i{display:block;width:100%;background:var(--bad);opacity:.75;border-radius:6px 6px 0 0}
 .bars i.good{background:var(--ok)}
 .bars small{font-size:.72em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.fech{display:grid;grid-template-columns:1fr 64px 64px 72px;gap:6px 8px;align-items:center;font-size:.88em;font-variant-numeric:tabular-nums}
+.fech{display:grid;grid-template-columns:minmax(0,1fr) 52px 56px 64px;gap:6px 8px;align-items:center;font-size:.88em;font-variant-numeric:tabular-nums}
 .fech input{min-height:40px;padding:6px;text-align:center}
 .fech .h{color:var(--muted);font-weight:700;font-size:.82em}
 .hero2{background:var(--soft);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
@@ -191,6 +192,18 @@ h2{color:var(--accent)}
 .brow input{min-height:42px;padding:8px}
 .fotoprev{width:72px;height:72px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:30px;overflow:hidden}
 .fotoprev img{width:100%;height:100%;object-fit:cover}
+.lote{display:grid;grid-template-columns:6px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lote:last-child{border-bottom:0}
+.lote .st{align-self:stretch;border-radius:3px;background:var(--ok)}
+.lote.y .st{background:#C98A12}.lote.r .st{background:var(--bad)}
+.lote b{display:block}.lote small{display:block;color:var(--muted);font-size:.82em}
+.lote .dd{font-weight:800;font-variant-numeric:tabular-nums;font-size:.85em}
+.lote.y .dd{color:#9A6A0C}.lote.r .dd{color:var(--bad)}.lote.g .dd{color:var(--ok)}
+.resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.resumo div{border-radius:12px;padding:10px;text-align:center;background:var(--card);border:1px solid var(--line)}
+.resumo b{display:block;font-family:var(--display);font-size:1.8em;line-height:1}
+.resumo .r b{color:var(--bad)}.resumo .y b{color:#9A6A0C}.resumo .g b{color:var(--ok)}
+.resumo small{font-size:.75em;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -368,6 +381,29 @@ h2{color:var(--accent)}
   </div>
 </section>
 
+<!-- ABA VALIDADES -->
+<section id="tab-validades" data-tab hidden>
+  <h2>Validades</h2>
+  <p class="sub">Freezer, geladeira e estoque. Quem vence antes aparece primeiro.</p>
+  <div class="resumo" id="vResumo"></div>
+  <div class="box" style="margin-top:10px">
+    <pre class="xepa" id="vTexto"></pre>
+    <button class="btn butter" id="vCopiar">Copiar resumo do dia</button>
+  </div>
+  <h2>No estoque</h2>
+  <div class="box" id="vList" style="gap:0"></div>
+  <h2>Entrou mercadoria</h2>
+  <div class="box">
+    <label class="f">Item<input id="vNome" list="vProds" maxlength="40" placeholder="Ex.: Coxinha congelada (pacote)"></label>
+    <datalist id="vProds"></datalist>
+    <div class="row2"><label class="f">Quantidade<input id="vQ" inputmode="numeric" value="1"></label><label class="f">Onde<select id="vLocal"><option>Freezer</option><option>Geladeira</option><option>Estoque seco</option><option>Vitrine</option></select></label></div>
+    <div class="row2"><label class="f">Entrada<input type="date" id="vEnt"></label><label class="f">Vence em<input type="date" id="vVal"></label></div>
+    <p class="err" id="vErr" hidden></p>
+    <button class="btn" id="vAdd">Guardar no estoque</button>
+    <p class="note">Item que também está no cardápio baixa sozinho quando é lançado na comanda, sempre do lote que vence antes.</p>
+  </div>
+</section>
+
 <!-- ABA DONO -->
 <section id="tab-dono" data-tab hidden>
   <h2>Painel da dona</h2>
@@ -393,6 +429,7 @@ h2{color:var(--accent)}
     <label class="f">Categoria<select id="pCat"></select></label>
     <label class="f" id="pCatNovaL" hidden>Nome da nova categoria<input id="pCatNova" maxlength="24"></label>
     <label class="f">Descrição (opcional)<input id="pDesc" maxlength="60" placeholder="Ex.: Recheado de frango"></label>
+    <div class="row2"><label class="f">Quantidade em estoque (opcional)<input id="pEst" inputmode="numeric" placeholder="Ex.: 30"></label><label class="f">Validade (opcional)<input type="date" id="pVal"></label></div>
     <label class="chk"><input type="checkbox" id="pDisp" checked> Disponível hoje</label>
     <p class="err" id="pErr" hidden></p>
     <div class="row2"><button class="btn" id="pSalvar">Salvar</button><button class="btn ghost" id="pCancelar">Cancelar</button></div>
@@ -656,6 +693,7 @@ function paintDono(){paintTop();
   $("kpis").innerHTML=`<div class="kpi"><b>${brl(cx.tot).replace(",00","")}</b><small>fechado nas comandas hoje · ${cx.n} contas</small></div>
   <div class="kpi"><b>${Object.keys(COM).length}</b><small>comandas abertas agora</small></div>
   <div class="kpi"><b>${sob.pct.toFixed(0)}%</b><small>dos salgados viraram sobra nesta semana <span class="pill ex">exemplo</span></small></div>
+  <div class="kpi"><b style="color:var(--bad)">${LOTES.filter(l=>!l.ret&&l.q>0&&dias(l.val)<=3).length}</b><small>itens vencem em até 3 dias · veja Validades</small></div>
   <div class="kpi"><b>27</b><small>pedidos pelo WhatsApp hoje <span class="pill ex">exemplo</span></small></div>
   <div class="kpi"><b>${brl(totEnc).replace(",00","")}</b><small>em encomendas de festas</small></div>
   <div class="kpi"><b>${ativos+56}</b><small>cartões Café Fiel ativos</small></div>
@@ -698,8 +736,8 @@ $("mesas").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(
 $("abrirCom").onclick=()=>{let n=$("novaCom").value.trim();if(!n){toast("Digite um nome ou número");return}if(/^\d+$/.test(n))n="Comanda "+n;$("novaCom").value="";abrir(n)};
 function abrir(k){if(!COM[k]){COM[k]={i:{},t:Date.now()};saveCom()}comAtual=k;$("comBox").hidden=false;paintCom();paintMesas();$("comBox").scrollIntoView({behavior:"smooth",block:"start"})}
 $("quick").innerHTML=QUICK.filter(id=>ITEM[id]).map(id=>`<button data-q="${id}" aria-label="Lançar ${esc(ITEM[id][1])}"><span aria-hidden="true">${ITEM[id][4]}</span>${esc(ITEM[id][1].replace(/ \(.*\)/,"").replace(" de frango","").replace(" de salsicha",""))}</button>`).join("");
-$("quick").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b||!comAtual)return;const c=COM[comAtual],id=b.dataset.q;if(SALG.includes(id)&&(VIT[id]?VIT[id].q:0)<=0)toast("Acabou "+ITEM[id][1]+" na vitrine: suba mais");c.i[id]=(c.i[id]||0)+1;if(SALG.includes(id))vender(id,1);saveCom();paintCom();paintMesas()});
-$("comSum").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const c=COM[comAtual],id=b.dataset.rm;c.i[id]--;if(SALG.includes(id)){VIT[id]=VIT[id]||{q:0,t:Date.now()};VIT[id].q++;HOJE.vend[id]=Math.max(0,(HOJE.vend[id]||0)-1);saveS()}if(!c.i[id])delete c.i[id];saveCom();paintCom();paintMesas()});
+$("quick").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b||!comAtual)return;const c=COM[comAtual],id=b.dataset.q;if(SALG.includes(id)&&(VIT[id]?VIT[id].q:0)<=0)toast("Acabou "+ITEM[id][1]+" na vitrine: suba mais");c.i[id]=(c.i[id]||0)+1;if(SALG.includes(id))vender(id,1);baixaLote(id,1);saveCom();paintCom();paintMesas()});
+$("comSum").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const c=COM[comAtual],id=b.dataset.rm;c.i[id]--;baixaLote(id,-1);if(SALG.includes(id)){VIT[id]=VIT[id]||{q:0,t:Date.now()};VIT[id].q++;HOJE.vend[id]=Math.max(0,(HOJE.vend[id]||0)-1);saveS()}if(!c.i[id])delete c.i[id];saveCom();paintCom();paintMesas()});
 function paintCom(){const c=COM[comAtual];if(!c)return;calcTroco();$("comTit").textContent=comAtual;$("comAge").textContent="aberta há "+mins(c.t)+" min";
   const ids=Object.keys(c.i);let h=ids.map(id=>`<div><span><button class="rm" data-rm="${id}" aria-label="Tirar um ${esc(ITEM[id][1])}">−</button>${c.i[id]}× ${esc(ITEM[id][1])}</span><span>${brl(c.i[id]*ITEM[id][3])}</span></div>`).join("");
   if(!ids.length)h='<div class="note">Toque nos itens acima para lançar.</div>';
@@ -775,6 +813,7 @@ function openP(id){pEdit=id;$("pErr").hidden=true;$("pForm").hidden=false;$("pCa
   $("pTit").textContent=it?"Editar produto":"Novo produto";$("pNome").value=it?it[1]:"";$("pPreco").value=it?String(it[3]).replace(".",","):"";$("pDesc").value=it?it[2]:"";
   $("pEmoji").value=it?it[4]:"🥐";if(it)$("pCat").value=f.c.cat;$("pDisp").checked=!(it&&OUT.includes(id));$("pFoto").value="";
   $("pFotoPrev").innerHTML=pFotoData?`<img src="${pFotoData}" alt="">`:esc($("pEmoji").value);
+  const lt=id&&LOTES.filter(l=>l.prod===id&&!l.ret).sort((a,b)=>a.val<b.val?-1:1)[0];$("pEst").value=lt?lt.q:"";$("pVal").value=lt?lt.val:"";
   $("pRemover").hidden=!it;$("pForm").scrollIntoView({behavior:"smooth",block:"start"})}
 $("pNovo").onclick=()=>openP(null);
 $("pCancelar").onclick=()=>{$("pForm").hidden=true;pEdit=null};
@@ -794,6 +833,10 @@ $("pSalvar").onclick=()=>{
   if(old&&old.c===c)c.itens.splice(old.k,0,it);else c.itens.push(it);
   MENU=MENU.filter(x=>x.itens.length);
   OUT=$("pDisp").checked?OUT.filter(x=>x!==id):[...new Set([...OUT,id])];if(!$("pDisp").checked)delete cart[id];ST.set("out",OUT);
+  const eq=parseInt($("pEst").value),ev=$("pVal").value;
+  if(eq>=0&&!isNaN(eq)||ev){let l=LOTES.filter(x=>x.prod===id&&!x.ret).sort((a,b)=>a.val<b.val?-1:1)[0];
+    if(!l){l={id:"l"+Date.now().toString(36),nome:nome,prod:id,q:0,local:"Estoque seco",ent:hojeISO(),val:ev||addD(30)};LOTES.push(l)}
+    if(!isNaN(eq))l.q=eq;if(ev)l.val=ev;l.nome=nome;saveLotes()}
   try{saveMenu()}catch(e){return fail("A foto ficou grande demais para este celular. Tente outra.")}
   $("pForm").hidden=true;pEdit=null;toast(old?"Produto atualizado":"Produto no cardápio")};
 $("pRemover").onclick=()=>{const b=$("pRemover");if(!pEdit)return;
@@ -811,14 +854,63 @@ $("bAddB").onclick=()=>{BAIRROS=readBairros();BAIRROS.push(["",5]);paintBairros(
 $("bSave").onclick=()=>{BAIRROS=readBairros();if(!BAIRROS.length)BAIRROS=[["Outro bairro (a combinar)",0]];PREP.ret=Math.max(5,parseInt($("tRet").value)||20);PREP.ent=Math.max(10,parseInt($("tEnt").value)||45);
   ST.set("bairros",BAIRROS);ST.set("prep",PREP);paintBairros();paintBairroSel();eta();upd();toast("Entrega salva")};
 
+/* ===== validades e estoque ===== */
+const pad2=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+const hojeISO=()=>iso(new Date());
+const addD=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const dias=v=>Math.round((new Date(v+"T12:00:00")-new Date(hojeISO()+"T12:00:00"))/864e5);
+const brD=v=>v.slice(8,10)+"/"+v.slice(5,7);
+let LOTES=ST.get("lotes",null);
+if(!LOTES)LOTES=[
+ {id:"e1",nome:"Coxinha congelada (un.)",prod:"cx",q:30,local:"Freezer",ent:addD(-20),val:addD(1),ex:1},
+ {id:"e2",nome:"Coxinha congelada (un.)",prod:"cx",q:120,local:"Freezer",ent:addD(-3),val:addD(40),ex:1},
+ {id:"e3",nome:"Presunto fatiado (kg)",q:2,local:"Geladeira",ent:addD(-4),val:addD(0),ex:1},
+ {id:"e4",nome:"Creme de leite (caixa)",q:12,local:"Estoque seco",ent:addD(-30),val:addD(5),ex:1},
+ {id:"e5",nome:"Massa folhada (pacote)",q:8,local:"Freezer",ent:addD(-10),val:addD(-1),ex:1},
+ {id:"e6",nome:"Polpa de maracujá (kg)",q:5,local:"Freezer",ent:addD(-6),val:addD(12),ex:1},
+ {id:"e7",nome:"Queijo muçarela (kg)",q:4,local:"Geladeira",ent:addD(-2),val:addD(3),ex:1},
+ {id:"e8",nome:"Pavê no pote",prod:"pv1",q:10,local:"Vitrine",ent:addD(-1),val:addD(2),ex:1}];
+const saveLotes=()=>ST.set("lotes",LOTES);
+const cls=d=>d<3?"r":d<=7?"y":"g";
+function baixaLote(id,q){const ls=LOTES.filter(l=>l.prod===id&&!l.ret).sort((a,b)=>a.val<b.val?-1:1);if(!ls.length)return;
+  if(q>0){const l=ls.find(x=>x.q>0);if(!l)return;l.q-=q;if(l.q<=0)toast(`${ITEM[id]?ITEM[id][1]:l.nome}: lote acabou no estoque`)}else{ls[0].q-=q}saveLotes()}
+function vencTxt(d){return d<0?`venceu há ${-d} dia${d===-1?"":"s"}`:d===0?"vence HOJE":d===1?"vence amanhã":`vence em ${d} dias`}
+function paintVal(){
+  const at=LOTES.filter(l=>!l.ret&&l.q>0).sort((a,b)=>a.val<b.val?-1:a.val>b.val?1:0);
+  const venc=at.filter(l=>dias(l.val)<0),hoje=at.filter(l=>dias(l.val)===0),tres=at.filter(l=>{const d=dias(l.val);return d>0&&d<=3});
+  $("vResumo").innerHTML=`<div class="r"><b>${venc.length+hoje.length}</b><small>vencidos ou vencem hoje</small></div><div class="y"><b>${tres.length}</b><small>vencem em até 3 dias</small></div><div class="g"><b>${at.length}</b><small>itens no estoque</small></div>`;
+  const ln=l=>`• ${l.nome} (${l.q}, ${l.local.toLowerCase()})`;
+  let t=`❄️ Validades · Maria Maria · ${brD(hojeISO())}\n`;
+  if(venc.length)t+=`\nTIRAR JÁ (vencido):\n${venc.map(ln).join("\n")}\n`;
+  if(hoje.length)t+=`\nVENCE HOJE:\n${hoje.map(ln).join("\n")}\n`;
+  if(tres.length)t+=`\nVENCE EM ATÉ 3 DIAS (usar primeiro):\n${tres.map(l=>ln(l)+" · "+brD(l.val)).join("\n")}\n`;
+  if(!venc.length&&!hoje.length&&!tres.length)t+="\nNada vencendo nos próximos 3 dias. ✅";
+  $("vTexto").textContent=t.trim();
+  $("vList").innerHTML=at.length?at.map(l=>{const d=dias(l.val);return `<div class="lote ${cls(d)}"><span class="st"></span><div><b>${esc(l.nome)}</b><small>${l.q} un. · ${esc(l.local)} · entrou ${brD(l.ent)}${l.ex?' · <span class="pill ex">ex.</span>':""}</small><span class="dd">${vencTxt(d)} · ${brD(l.val)}</span></div><button class="abig" data-ret="${l.id}" style="min-height:40px">Retirado</button></div>`}).join(""):'<p class="note">Nada no estoque. Use "Entrou mercadoria" abaixo.</p>';
+  $("vProds").innerHTML=MENU.flatMap(c=>c.itens).map(i=>`<option value="${esc(i[1])}">`).join("");
+  if(!$("vEnt").value)$("vEnt").value=hojeISO();
+}
+$("vList").addEventListener("click",e=>{const b=e.target.closest("[data-ret]");if(!b)return;const l=LOTES.find(x=>x.id===b.dataset.ret);if(!l)return;
+  if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Confirmar";setTimeout(()=>{if(b.isConnected){b.dataset.arm="";b.textContent="Retirado"}},3500);return}
+  l.ret=Date.now();saveLotes();paintVal();toast(l.nome+" retirado do estoque")});
+$("vCopiar").onclick=()=>{const t=$("vTexto").textContent;try{navigator.clipboard.writeText(t).then(()=>toast("Resumo copiado. Cole no WhatsApp"),()=>sel())}catch(e){sel()}function sel(){const r=document.createRange();r.selectNodeContents($("vTexto"));const s2=getSelection();s2.removeAllRanges();s2.addRange(r);toast("Texto selecionado: copie")}};
+$("vAdd").onclick=()=>{const err=$("vErr"),fail=m=>{err.textContent=m;err.hidden=false};err.hidden=true;
+  const nome=$("vNome").value.trim(),q=parseInt($("vQ").value),val=$("vVal").value,ent=$("vEnt").value||hojeISO();
+  if(!nome)return fail("Diga qual item entrou.");if(!(q>0))return fail("Quantidade precisa ser 1 ou mais.");if(!val)return fail("Coloque a data de validade da embalagem.");
+  if(val<ent)return fail("A validade está antes da entrada. Confira a data.");
+  const pr=MENU.flatMap(c=>c.itens).find(i=>i[1].toLowerCase()===nome.toLowerCase());
+  LOTES.push({id:"l"+Date.now().toString(36),nome,prod:pr?pr[0]:undefined,q,local:$("vLocal").value,ent,val});saveLotes();
+  $("vNome").value="";$("vQ").value="1";$("vVal").value="";paintVal();toast(`Guardado · ${vencTxt(dias(val))}`)};
+
 /* abas */
 let tab="cardapio";
-const TABS={cli:[["cardapio","🥐","Cardápio"],["encomendas","🎄","Encomendas"],["fidelidade","☕","Café Fiel"]],eq:[["comanda","🧾","Comanda"],["salgados","🥟","Salgados"],["dono","📊","Painel"]]};
+const TABS={cli:[["cardapio","🥐","Cardápio"],["encomendas","🎄","Encomendas"],["fidelidade","☕","Café Fiel"]],eq:[["comanda","🧾","Comanda"],["salgados","🥟","Salgados"],["validades","❄️","Validades"],["dono","📊","Painel"]]};
 const ALL=[...TABS.cli,...TABS.eq].map(x=>x[0]);
 function bar(t){const m=TABS.cli.some(x=>x[0]===t)?"cli":"eq",o=m==="cli"?"eq":"cli";
   $("tabbar").innerHTML=TABS[m].map(x=>`<button data-go="${x[0]}"${x[0]===t?' aria-current="page"':""}><span aria-hidden="true">${x[1]}</span>${x[2]}</button>`).join("")+`<button class="sw2" data-go="${TABS[o][0][0]}"><span aria-hidden="true">${m==="cli"?"👩‍🍳":"🙋"}</span>${m==="cli"?"Equipe":"Cliente"}</button>`}
 function go(t){tab=t;bar(t);document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.id!=="tab-"+t);
-  if(t==="comanda")paintMesas();if(t==="salgados")paintSalg();if(t==="dono")paintDono();
+  if(t==="comanda")paintMesas();if(t==="salgados")paintSalg();if(t==="dono")paintDono();if(t==="validades")paintVal();
   $("fornada").hidden=t!=="cardapio";window.scrollTo(0,0);upd();if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(ALL.includes(h))go(h)});
