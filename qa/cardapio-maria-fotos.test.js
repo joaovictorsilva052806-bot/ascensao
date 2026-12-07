@@ -37,7 +37,7 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   await p.click('#pCancelar');
   // cardápio do cliente
   await p.goto(U+'#cardapio');await p.waitForTimeout(400);
-  const z=p.locator(`[data-zoom="${id}"]`);ok(tag+': cardápio mostra a foto do produto',await z.count()===1);
+  const z=p.locator(`#menu [data-zoom="${id}"]`);ok(tag+': cardápio mostra a foto do produto',await z.count()===1);
   const zb=await z.boundingBox();ok(tag+': foto do cardápio maior (≥ 80 px)',zb&&zb.width>=80,JSON.stringify(zb));
   await z.click();await p.waitForTimeout(200);
   ok(tag+': toque abre a foto grande',await p.evaluate(()=>document.getElementById('zoom').open));

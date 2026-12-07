@@ -182,6 +182,12 @@ h2{color:var(--accent)}
 .cardf{border-color:var(--gold)!important}
 .cup.on{border-color:var(--accent)}
 .pic img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+/* busca + destaques (07/12) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.busca{padding:10px 0 0}.busca input{width:100%;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font:inherit;padding:0 18px;box-sizing:border-box}
+.dest{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.dest::-webkit-scrollbar{display:none}
+.dest .item{flex:0 0 82%;scroll-snap-align:start}
+.vazio{padding:18px;text-align:center;color:var(--muted)}
 /* fotos reais (07/12): foto maior no cardápio, toque abre grande */
 .item .pic.ft{width:84px;height:84px;padding:0;border:0;cursor:zoom-in}
 .zoom{border:0;border-radius:18px;padding:0;max-width:min(92vw,480px);width:100%;background:var(--card);color:var(--fg)}
@@ -265,7 +271,9 @@ h2{color:var(--accent)}
 
 <!-- ABA CARDÁPIO -->
 <section id="tab-cardapio" data-tab>
+  <div class="busca"><label for="busca" class="sr">Buscar no cardápio</label><input id="busca" type="search" placeholder="🔎 Buscar: coxinha, bolo, café…" autocomplete="off" enterkeyhint="search"></div>
   <nav class="cats" id="cats" aria-label="Categorias"></nav>
+  <div id="destBox"></div>
   <div id="menu"></div>
   <dialog class="zoom" id="zoom" aria-labelledby="zNome"><img id="zImg" alt=""><div class="zb"><b id="zNome" style="font-size:1.15em"></b><small id="zDesc" class="note"></small><span id="zPreco" class="price"></span><div class="row2"><button class="btn" id="zAdd">Pôr no pedido</button><button class="btn ghost" id="zFechar">Fechar</button></div></div></dialog>
 
@@ -533,6 +541,7 @@ h2{color:var(--accent)}
     <label class="f">Descrição (opcional)<input id="pDesc" maxlength="60" placeholder="Ex.: Recheado de frango"></label>
     <div class="row2" id="pEstRow"><label class="f">Quantidade em estoque (opcional)<input id="pEst" inputmode="numeric" placeholder="Ex.: 30"></label><label class="f">Validade (opcional)<input type="date" id="pVal"></label></div>
     <label class="chk"><input type="checkbox" id="pDisp" checked> Disponível hoje</label>
+    <label class="chk"><input type="checkbox" id="pDest"> ⭐ Destaque no topo do cardápio</label>
     <p class="err" id="pErr" hidden></p>
     <div class="row2"><button class="btn" id="pSalvar">Salvar</button><button class="btn ghost" id="pCancelar">Cancelar</button></div>
     <button class="btn ghost" id="pRemover" style="border-color:var(--bad);color:var(--bad)" hidden>Remover do cardápio</button>
@@ -596,6 +605,7 @@ let ESTQ=!!ST.get("estq",false); /* estoque/validade: desligado no modo enxuto (
 const CFG=Object.assign({nome:"Maria Maria Padaria",wpp:"5537991972904"},ST.get("cfg",{}));
 const HOR0={0:["06:30","12:00"],1:["06:00","21:00"],2:["06:00","21:00"],3:["06:00","21:00"],4:["06:00","21:00"],5:["06:00","21:00"],6:["06:30","20:00"]};
 let HOR=Object.assign({},HOR0,ST.get("hor",{})); /* horário editável no Painel (07/12); null = fechado no dia */
+let DEST=ST.get("dest",["pf","pq","cx","cb"]); /* destaques da casa no topo do cardápio (07/12) */
 const FORNADAS=["06:00","09:00","15:30","17:30"];
 let BAIRROS=ST.get("bairros",null)||[["Aparecida",4],["Centro",5],["Rosário",5],["Bela Vista",6],["São Sebastião",6],["Outro bairro (a combinar)",0]];
 
@@ -687,10 +697,17 @@ function head(){
 }
 
 /* cardápio */
+const norm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function paintMenu(){
-  $("cats").innerHTML=MENU.map((c,i)=>`<a href="#c${i}" data-c="${i}">${esc(c.cat)}</a>`).join("");
-  $("menu").innerHTML=MENU.map((c,i)=>`<h2 id="c${i}">${esc(c.cat)}</h2><div class="list">${c.itens.map(it=>card(it,cart)).join("")}</div>`).join("");
+  const q=norm(($("busca")&&$("busca").value||"").trim());
+  const cs=MENU.map((c,i)=>({c,i,it:q?c.itens.filter(it=>norm(it[1]+" "+it[2]+" "+c.cat).includes(q)):c.itens})).filter(x=>x.it.length);
+  $("cats").innerHTML=cs.map(x=>`<a href="#c${x.i}" data-c="${x.i}">${esc(x.c.cat)}</a>`).join("");
+  $("menu").innerHTML=cs.length?cs.map(x=>`<h2 id="c${x.i}">${esc(x.c.cat)}</h2><div class="list">${x.it.map(it=>card(it,cart)).join("")}</div>`).join("")
+    :`<div class="vazio">Nada com “${esc($("busca").value.trim())}” no cardápio.<br>Manda no WhatsApp que a padaria te responde.</div>`;
+  const d=q?[]:DEST.map(id=>ITEM[id]).filter(it=>it&&MENU.some(c=>c.itens.includes(it)));
+  $("destBox").innerHTML=d.length?`<h2>⭐ Destaques da casa</h2><div class="dest" role="list">${d.map(it=>card(it,cart)).join("")}</div>`:"";
 }
+$("busca").addEventListener("input",()=>{paintMenu();window.scrollTo(0,$("tab-cardapio").offsetTop)});
 function card(it,store){
   const[id,n,d,p,e]=it,q=store[id]||0,out=OUT.includes(id);
   return `<div class="item${q?" sel":""}${out?" out":""}" data-id="${id}">${it[5]?`<button class="pic ft" data-zoom="${id}" aria-label="Ver foto de ${esc(n)}"><img src="${it[5]}" alt="" loading="lazy"></button>`:`<div class="pic" aria-hidden="true">${e}</div>`}<div class="t"><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:""}${out?'<span class="tagout">Acabou hoje</span>':promoOn(id)?`<span class="promo">🔥 Só hoje</span><span class="price"><s>${brl(p)}</s><span class="pp">${brl(pv(id))}</span></span>`:`<span class="price">${brl(p)}</span>`}</div>
@@ -700,7 +717,7 @@ document.addEventListener("click",ev=>{
   const b=ev.target.closest(".qty button");if(!b)return;
   const row=b.closest(".item"),id=row.dataset.id,store=ENC.some(e=>e[0]===id)?enc:cart;
   store[id]=Math.max(0,(store[id]||0)+(b.dataset.a==="+"?1:-1));if(!store[id])delete store[id];
-  row.outerHTML=card(ITEM[id],store);
+  document.querySelectorAll(`.item[data-id="${id}"]`).forEach(r=>r.outerHTML=card(ITEM[id],store));
   store===cart?upd():updEnc();
 });
 /* foto grande no cardápio */
@@ -956,7 +973,7 @@ let pEdit=null,pFotoData="";
 const SALGSET=new Set(["cx","ea","pa","em","bq"]);
 function saveMenu(){ST.set("menu",MENU);ST.set("rem",REM);ITEM=idx();paintMenu();paintOut();paintProd();upd()}
 function paintProd(){
-  $("pList").innerHTML=MENU.map((c,ci)=>`<div class="note" style="padding:10px 0 4px;font-weight:700;color:var(--accent)">${esc(c.cat)}</div>`+c.itens.map(it=>`<div class="sw"><div class="pic" aria-hidden="true">${it[5]?`<img src="${it[5]}" alt="">`:it[4]}</div><div class="grow"><b>${esc(it[1])}</b><small>${brl(it[3])}${OUT.includes(it[0])?' · <span class="warn">indisponível hoje</span>':""}</small></div><button class="abig qf" data-qf="${it[0]}" aria-label="${it[5]?"Trocar a foto de":"Pôr foto em"} ${esc(it[1])}">📷</button><button class="abig" data-pe="${it[0]}" style="min-height:44px">Editar</button></div>`).join("")).join("");
+  $("pList").innerHTML=MENU.map((c,ci)=>`<div class="note" style="padding:10px 0 4px;font-weight:700;color:var(--accent)">${esc(c.cat)}</div>`+c.itens.map(it=>`<div class="sw"><div class="pic" aria-hidden="true">${it[5]?`<img src="${it[5]}" alt="">`:it[4]}</div><div class="grow"><b>${DEST.includes(it[0])?'<span aria-label="Destaque">⭐ </span>':""}${esc(it[1])}</b><small>${brl(it[3])}${OUT.includes(it[0])?' · <span class="warn">indisponível hoje</span>':""}</small></div><button class="abig qf" data-qf="${it[0]}" aria-label="${it[5]?"Trocar a foto de":"Pôr foto em"} ${esc(it[1])}">📷</button><button class="abig" data-pe="${it[0]}" style="min-height:44px">Editar</button></div>`).join("")).join("");
   const sem=MENU.reduce((a,c)=>a+c.itens.filter(i=>!i[5]).length,0),tot=MENU.reduce((a,c)=>a+c.itens.length,0);
   $("pSem").textContent=sem?`📷 ${sem} de ${tot} produtos ainda sem foto. Toque no 📷 do lado do produto: tira ou escolhe a foto e já salva.`:"✅ Todos os produtos com foto.";
   $("pCat").innerHTML=MENU.map(c=>`<option>${esc(c.cat)}</option>`).join("")+'<option value="__nova">+ Nova categoria…</option>';
@@ -965,7 +982,7 @@ function findP(id){for(const c of MENU){const k=c.itens.findIndex(x=>x[0]===id);
 function openP(id){pEdit=id;$("pEstRow").hidden=!ESTQ;$("pErr").hidden=true;$("pForm").hidden=false;$("pCatNovaL").hidden=true;
   const f=id&&findP(id),it=f?f.c.itens[f.k]:null;pFotoData=it&&it[5]||"";$("pSemFoto").hidden=!pFotoData;
   $("pTit").textContent=it?"Editar produto":"Novo produto";$("pNome").value=it?it[1]:"";$("pPreco").value=it?String(it[3]).replace(".",","):"";$("pDesc").value=it?it[2]:"";
-  $("pEmoji").value=it?it[4]:"🥐";if(it)$("pCat").value=f.c.cat;$("pDisp").checked=!(it&&OUT.includes(id));$("pFoto").value="";$("pFotoG").value="";
+  $("pEmoji").value=it?it[4]:"🥐";if(it)$("pCat").value=f.c.cat;$("pDisp").checked=!(it&&OUT.includes(id));$("pDest").checked=!!(id&&DEST.includes(id));$("pFoto").value="";$("pFotoG").value="";
   $("pFotoPrev").innerHTML=pFotoData?`<img src="${pFotoData}" alt="">`:esc($("pEmoji").value);
   const lt=id&&LOTES.filter(l=>l.prod===id&&!l.ret).sort((a,b)=>a.val<b.val?-1:1)[0];$("pEst").value=lt?lt.q:"";$("pVal").value=lt?lt.val:"";
   $("pRemover").hidden=!it;$("pForm").scrollIntoView({behavior:"smooth",block:"start"})}
@@ -1020,6 +1037,7 @@ $("pSalvar").onclick=()=>{
   let c=MENU.find(x=>x.cat===cat);if(!c){c={cat,itens:[]};MENU.push(c)}
   if(old&&old.c===c)c.itens.splice(old.k,0,it);else c.itens.push(it);
   MENU=MENU.filter(x=>x.itens.length);
+  DEST=$("pDest").checked?[...new Set([...DEST,id])]:DEST.filter(x=>x!==id);ST.set("dest",DEST);
   OUT=$("pDisp").checked?OUT.filter(x=>x!==id):[...new Set([...OUT,id])];if(!$("pDisp").checked)delete cart[id];ST.set("out",OUT);
   const eq=parseInt($("pEst").value),ev=$("pVal").value;
   if(eq>=0&&!isNaN(eq)||ev){let l=LOTES.filter(x=>x.prod===id&&!x.ret).sort((a,b)=>a.val<b.val?-1:1)[0];
@@ -1202,7 +1220,7 @@ $("pdList").addEventListener("click",e=>{const b=e.target.closest("[data-pn],[da
   copiar(resposta(p,nx),nx==="entregue"?(COM[comNome(p)]?"Entregue. Feche a conta na Comanda. Agradecimento copiado":"Entregue. Agradecimento copiado"):nx==="aceito"&&COM[comNome(p)]?"Aceito e lançado na Comanda. Resposta copiada: cole no WhatsApp":"Resposta copiada: cole no WhatsApp do cliente")});
 
 /* ===== planilha da equipe (Google Sheets) ===== */
-const SK=["bairros","cards","cfg","com","encs","hist","hoje","lotes","menu","out","perda","prep","promo","rem","vend","vit","peds","hor"];
+const SK=["bairros","cards","cfg","com","encs","hist","hoje","lotes","menu","out","perda","prep","promo","rem","vend","vit","peds","hor","dest"];
 const SY=(()=>{try{return JSON.parse(localStorage.getItem("pad__sync")||"null")}catch(e){return null}})()||{};
 SY.ver=SY.ver||{};SY.base=SY.base||{};
 const sySave=()=>{try{localStorage.setItem("pad__sync",JSON.stringify(SY))}catch(e){}};
@@ -1247,6 +1265,7 @@ async function syRun(){if(!SY.url)return;if(syBusy){syAgain=true;return}if(navig
 function syApply(ks){const g=(k,d)=>ST.get(k,d),antes=new Set(PEDS.map(p=>p.id));
   ks.forEach(k=>{switch(k){case"bairros":BAIRROS=g(k,BAIRROS);break;case"cards":CARDS=g(k,CARDS);break;case"cfg":Object.assign(CFG,g(k,{}));break;
     case"com":COM=g(k,COM);break;case"vend":VEND=g(k,[]);break;case"hist":HIST=g(k,HIST);break;case"hoje":HOJE=g(k,HOJE);break;case"lotes":LOTES=g(k,LOTES);break;
+    case"dest":DEST=g(k,DEST);try{paintMenu();paintProd()}catch(e){}break;
     case"hor":HOR=Object.assign({},HOR0,g(k,{}));try{paintHor();head();horas()}catch(e){}break;
     case"menu":MENU=g(k,MENU);break;case"rem":REM=g(k,[]);break;case"out":OUT=g(k,[]);break;case"perda":PERDA=g(k,{});break;case"prep":Object.assign(PREP,g(k,{}));break;
     case"promo":PROMO=g(k,{});break;case"vit":VIT=g(k,VIT);break;case"peds":PEDS=g(k,[]);break}});
