@@ -158,10 +158,13 @@ $("newsRedo").addEventListener("click",()=>{newsDone();openOnb();});
 $("newsIntro").addEventListener("click",()=>{showIntro(true);});
 $("newsClose").addEventListener("click",newsDone);
 $("introMais").addEventListener("click",()=>showIntro(true));
-let wipeArmed=0;
+// Começar do zero: o backup fica a 1 toque (wipeBk) e o 2º toque some sozinho em 5 s; antes de apagar, 1 cópia de segurança fica em asc-wipe-bk (fora do prefixo asc-u-)
+let wipeArmed=0,wipeT0="";
+$("wipeBk").addEventListener("click",()=>{const c=$("bkCopy");if(c)c.click();});
 $("wipe").addEventListener("click",()=>{const b=$("wipe");
-  if(Date.now()-wipeArmed>5000){wipeArmed=Date.now();b.textContent="Tem certeza? Toque de novo para apagar";return;}
-  try{Object.keys(localStorage).filter(k=>k.startsWith("asc-u-")).forEach(k=>localStorage.removeItem(k));}catch(e){}
+  if(Date.now()-wipeArmed>5000){wipeArmed=Date.now();wipeT0=wipeT0||b.textContent;b.textContent="Tem certeza? Toque de novo para apagar";setTimeout(()=>{if(b.isConnected&&Date.now()-wipeArmed>=5000)b.textContent=wipeT0;},5000);return;}
+  try{const ks=Object.keys(localStorage).filter(k=>k.startsWith("asc-u-"));const o={};ks.forEach(k=>{o[k]=localStorage.getItem(k);});try{localStorage.setItem("asc-wipe-bk",JSON.stringify({t:Date.now(),keys:o}));}catch(e){}
+    ks.forEach(k=>localStorage.removeItem(k));}catch(e){}
   location.replace(location.pathname);});
 setTimeout(showNews,0);
 // Recuperar pela planilha: o link /exec colado aqui liga o app, baixa a planilha primeiro (nada sobe antes) e fecha o cadastro quando as tarefas chegam
