@@ -1621,6 +1621,10 @@ body.infz .sysmodal:not([hidden]),body.infz .levelup:not([hidden]){z-index:90}
 .fjwalk{min-height:44px;width:100%;text-align:left}
 .fjwt{font-size:2.2rem}
 .fjhome .fjwk{color:var(--gold);margin:2px 0 6px}
+/* temporada da Forja: 1 tela, 1 botão (sem animação, nada a desligar no reduce-motion) */
+.fjtemp{border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-top:6px;display:grid;gap:8px}
+.fjtemp h3{margin:0;font-size:1rem;color:var(--gold)}
+.fjtemp .fjbig{width:100%;min-height:46px}
 .lemb .lembchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .lemb .lembchip{min-width:56px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#0a1222;color:var(--fg);font:inherit;font-weight:600;cursor:pointer}
 .lemb .lembchip.on{border-color:var(--accent);background:rgba(0,212,255,.16);color:var(--glow);box-shadow:0 0 0 1px var(--accent)}
@@ -8242,7 +8246,7 @@ setInterval(fdTick,5000);setTimeout(()=>{fdTick();fdBadge();},1500);
 // ---------- Forja: treino em casa, sem equipamento, que evolui sozinho (tools/forja.*) ----------
 // Escada de 5 níveis por movimento + dupla progressão (8 a 12 repetições; core 20 a 45 s), mínimo viável de 10 min
 // e quests opcionais dos 4 pilares (Alimentação, Rotina, Exercício, Sono). Nada sai do aparelho.
-// Só ADICIONA dados: prog.forja = {lv, last, ses, ok, dias, pil, pt, cur}. Nenhum campo antigo muda.
+// Só ADICIONA dados: prog.forja = {lv, last, ses, ok, dias, pil, pt, cur, wk, temp}. Nenhum campo antigo muda.
 // XP: "forja:<AAAA-MM-DD>" (1 treino com XP por dia), "forja:lv:<mov>:<n>" (subida, uma vez por nível),
 // "forja:sem:<segunda>" (3 treinos na semana), "forja:volta:<dia>" (voltou depois de faltar, 1x/semana; spec ARES 07/12).
 // Semanas seguidas com coringa (spec ARES 07/12): prog.forja.wk = {n, cor, usado:{<segunda>:1}} é recalculado de f.ses. Base: Schoenfeld 2017, Kikuchi & Nakazato 2017, Refalo 2023, OMS 2020.
@@ -8484,6 +8488,36 @@ function fjHora(f){return /^\d{2}:\d{2}$/.test(f.hora||"")?f.hora:"";}
 function fjHoraIn(box){const f=fjS();const l=fjEl("label","sm fjhr");l.append(document.createTextNode("Horário fixo (opcional) "));const i=fjEl("input");i.type="time";i.value=fjHora(f);i.id=box.id==="fjCard"?"fjHoraC":"fjHoraP";
   i.addEventListener("change",()=>{const v=String(i.value||"");f.hora=/^\d{2}:\d{2}$/.test(v)?v:"";save();if(f.pil===true)fjEnsure();render();toast(f.hora?"Treino marcado para "+f.hora+". Mesmo horário vira hábito mais rápido.":"Horário tirado.");});l.append(i);box.append(l);}
 function fjDays(box){const r=fjEl("div","fjdays");for(let d=0;d<7;d++){const on=fjS().dias.includes(d);const b=fjBtn("fjday"+(on?" on":""),FJ_DN[d],()=>fjSetDay(d));b.setAttribute("aria-pressed",on?"true":"false");b.dataset.d=d;r.append(b);}box.append(r);}
+// ---------- Temporada da Forja (spec ARES 07/12, adesão nº 3): a cada 4 segundas desde 07/12/2026 ----------
+// Na 1ª abertura do dia na temporada nova, o card mostra 1 tela com 1 botão: treinos feitos x planejados nas 4 semanas,
+// níveis subidos e 1 quest nova de um rodízio fixo, já colocada em Hoje (sem decisão). Marco = "fresh start" (Dai 2014);
+// o efeito da novidade cai em semanas (Mazeas 2022). Só ADICIONA prog.forja.temp = {k, d, q, ok}.
+const FJ_T0="2026-12-07";
+const FJ_TQ=[
+  {id:"fjt_tela",title:"Tela fora 30 min antes de deitar",xp:15,stat:"corpo",minTitle:"10 min",ifThen:"Quando der o horário, celular no carregador longe da cama.",fj:1,alt:"fj_tela"},
+  {id:"fjt_cam",title:"Caminhada de 10 min depois do almoço",xp:10,stat:"corpo",minTitle:"5 min",ifThen:"Quando terminar o almoço, tênis no pé e porta afora.",fj:1},
+  {id:"fjt_ombw",title:"Ombro em W na porta: 10 deslizes",xp:10,stat:"corpo",ifThen:"Quando passar pela porta do quarto, costas no batente e 10 deslizes em W.",fj:1},
+  {id:"fjt_peit",title:"Alongar o peitoral no batente: 1 min",xp:10,stat:"corpo",ifThen:"Quando levantar da cadeira, antebraço no batente e 30 s de cada lado.",fj:1}];
+function fjDay(k){const [y,m,d]=k.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5;}
+function fjAdd(k,n){const [y,m,d]=k.split("-").map(Number);return dkey(new Date(y,m-1,d+n));}
+function fjTk(k){return Math.floor((fjDay(k)-fjDay(FJ_T0))/28);}
+// devolve os dados da tela da temporada se ela deve aparecer hoje; grava o 1º dia e a quest nova uma vez por temporada
+function fjTemp(f){const hj=todayKey(),k=fjTk(hj);if(k<1||!f.ses.length)return null;const ini=fjAdd(FJ_T0,28*k),ant=fjAdd(ini,-28);
+  if(!f.ses.some(s=>s&&s.d&&s.d<ini))return null; // só para quem já usava a Forja antes da temporada começar
+  let t=f.temp&&typeof f.temp==="object"?f.temp:null;
+  if(t&&t.k===k&&(t.ok||t.d!==hj))return null;
+  if(!t||t.k!==k){let q=null;const has=id=>cfg&&Array.isArray(cfg.quests)&&cfg.quests.some(x=>x.id===id);
+    for(let i=0;i<FJ_TQ.length&&!q;i++){const c=FJ_TQ[(k-1+i)%FJ_TQ.length];if(!has(c.id)&&!(c.alt&&has(c.alt)))q=c;}
+    if(q&&cfg&&Array.isArray(cfg.quests)){const o=Object.assign({},q);delete o.alt;cfg.quests.push(o);fjCfgSave();}
+    t=f.temp={k,d:hj,q:q?q.id:"",ok:0};setTimeout(()=>{try{save();}catch(e){}},0);}
+  const feitos=new Set(f.ses.filter(s=>s&&s.d&&s.tipo!=="C"&&s.d>=ant&&s.d<ini).map(s=>s.d)).size;
+  let niv=0;try{niv=entries().filter(e=>/^forja:lv:/.test(e.q)&&String(e.date)>=ant&&String(e.date)<ini).length;}catch(e){}
+  const q=FJ_TQ.find(x=>x.id===t.q);return {k,feitos,plan:fjWkGoal(f)*4,niv,q:q?q.title:""};}
+function fjTempV(p,r){const b=fjEl("div","fjtemp");b.id="fjTemp";b.setAttribute("role","group");b.setAttribute("aria-labelledby","fjTempH");
+  const h=fjEl("h3",null,"Nova temporada da Forja");h.id="fjTempH";b.append(h);
+  const ul=fjEl("ul","sm fjsum");ul.append(fjEl("li",null,"Últimas 4 semanas: "+r.feitos+" de "+r.plan+" treinos"),fjEl("li",null,r.niv?r.niv+(r.niv>1?" níveis subidos":" nível subido"):"Níveis: firmes no lugar"));b.append(ul);
+  if(r.q)b.append(fjEl("div","sm fjok","Quest nova já está em Hoje: "+r.q));
+  b.append(fjBtn("go fjbig","Bora",()=>{const f=fjS();if(f.temp)f.temp.ok=1;save();fjCard();try{const s=$("fjStart")||$("fjFirst");if(s)s.focus({preventScroll:true});}catch(e){}},"fjTempOk"));p.append(b);}
 // ---------- card em Hoje ----------
 let fjEdit=false;
 function fjReady(){const hid=id=>{const e=$(id);return !e||e.hidden;};return !!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length)&&hid("quick")&&hid("onb")&&!document.body.classList.contains("onboarding");}
@@ -8501,6 +8535,8 @@ function fjCard(){let p=$("fjCard");const q=$("quests");const anchor=q&&q.closes
   if(fjEdit){fjDays(p);fjHoraIn(p);}
   if(f.walk&&!cu){p.append(fjEl("div","sm","Caminhada em andamento · "+Math.floor(fjWalkMin(f))+" min"));p.append(fjBtn("go fjbig","Continuar caminhada",()=>fjOpen(),"fjResume"));return;}
   if(cu){p.append(fjEl("div","sm","Treino "+cu.tipo+" em andamento · exercício "+(cu.i+1)+" de "+FJ_TR[cu.tipo].length));p.append(fjBtn("go fjbig","Continuar treino",()=>fjOpen(),"fjResume"));return;}
+  // temporada nova (1 tela, 1 botão); nunca por cima de treino aberto ou de outra janela (inmission)
+  if(!document.body.classList.contains("inmission")){let r=null;try{r=fjTemp(f);}catch(e){}if(r){fjTempV(p,r);return;}}
   if(feito){const hj=f.ses.filter(s=>s&&s.d===todayKey()),so=hj.length&&hj.every(s=>s.tipo==="C");p.append(fjEl("div","sm fjok",(so?"Caminhada de hoje feita ✓":"Treino de hoje feito ✓")+" · próximo: Treino "+t+(fjNextDay(f)?" ("+fjNextDay(f)+")":"")));p.append(fjWkLine(f));return;}
   const wk=fjWeekDays(f,weekStart(todayKey())),ms=fjMissed(f);
   // 1º treino: começa pequeno (10 min, sem equipamento); o completo fica a 1 toque

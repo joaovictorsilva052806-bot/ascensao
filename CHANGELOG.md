@@ -16,6 +16,11 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 - Atalho v2 com a hora (`|h=HH:mm`); o v1 continua valendo.
 - Meta de passos "Auto": percentil 60 dos últimos 9 dias com dado (múltiplo de 250, entre 5 e 10 mil; com menos de 5 dias, 7.000), recalculada 1 vez por dia.
 - Dados: só adiciona `garrafa`, `passosAuto`, `autoMeta`, `dias[d].quente`, `dias[d].hSaude` e `dias[d].bateu` na chave do Corpo (fora da planilha). Spec do ARES (#22, v2 e adesão nº 2). Caches `ascensao-v808` / `ascensao-u-v820`. Teste: `node qa/corpo.test.js`.
+## Forja: temporadas de 4 semanas (07/12/2026)
+
+### Adicionado
+- A cada 4 segundas desde 07/12/2026 (04/01, 01/02, 01/03/2027...), na 1ª abertura da temporada nova, o card da Forja mostra "Nova temporada da Forja": treinos feitos x planejados nas últimas 4 semanas, níveis subidos e 1 quest nova de um rodízio (tela fora antes de deitar → caminhada pós-almoço → ombro em W na porta → alongar peitoral), já colocada em Hoje. 1 tela, 1 botão ("Bora"), 1x por temporada; nunca por cima de treino aberto.
+- Só adiciona `prog.forja.temp = {k, d, q, ok}`. Caches `ascensao-v812` / `ascensao-u-v824`. Teste: `node qa/forja-temporada.test.js`. Spec do ARES (#22, ajuste de adesão nº 3, parte 1).
 
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
