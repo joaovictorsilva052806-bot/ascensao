@@ -159,3 +159,7 @@ Hoje o app é PWA (instala pelo navegador, grátis). Para entrar nas lojas depoi
 ## Cobrar com Pix (só no Criador)
 
 `tools/pix.js` e `tools/pix.css` (só no app da raiz, aba Criador): gera o Pix copia e cola (BR Code do Banco Central, com CRC16) e o QR Code no próprio aparelho, com valor e descrição, mais a mensagem pronta para o WhatsApp. Sem servidor, sem taxa de plataforma e sem dependência (o QR é escrito à mão: byte, correção M, versões 1 a 10). Chave Pix, nome e cobranças ficam só em `ascensao-pix`, fora do progresso, e nada vai para a rede. "Recebi" e "Apagar" pedem 2 toques; o recibo sai com a data real de emissão. Teste: `node qa/pix.test.js`.
+
+## Portão do dia (no máximo 1 janela antes da 1ª ação)
+
+`tools/portao.js` (entra por último no `gen.py`, embrulha `sysPop`, `openCls` e `avAskNow`): até a 1ª ação real do dia (tarefa, mínimo, relâmpago), o check-in entra sozinho com o mesmo XP e bônus, a única janela é a folha do Sistema com a próxima missão e os avisos automáticos (galeria de classes, atributo, segredo, marco, convite do avatar) esperam numa fila só na memória. Depois de cada ação real sai no máximo 1 aviso da fila, com a tela livre há 2,5 s; um toque traz no máximo 2 avisos na hora. O que a pessoa pede (trocar de classe, Loja, códigos) abre na hora. Não grava nada. Robôs de teste (`navigator.webdriver`) seguem o fluxo antigo, a não ser com `asc-gate-qa`=1. Teste: `node qa/portao-dia.test.js` (saves reais em `qa/fixtures/portao-*.json`).

@@ -13,7 +13,7 @@ async function ctxNew(b,opt){const ctx=await b.newContext(Object.assign({viewpor
 async function seed(p,cfg,prog,extra){await p.goto('http://localhost:8000/privacidade/');
   await p.evaluate(([c,o,x])=>{localStorage.clear();if(c)localStorage.setItem('asc-u-cfg',JSON.stringify(c));if(o)localStorage.setItem('asc-u-prog',JSON.stringify(o));localStorage.setItem('asc-u-season','2');
     localStorage.setItem('asc-u-perm','1');localStorage.setItem('asc-u-intro','1');for(const k in (x||{}))localStorage.setItem(k,x[k]);},[cfg,prog,extra]);}
-const closeSys=async p=>{for(let i=0;i<8;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal')].filter(x=>!x.hidden&&x.getClientRects().length&&x.id!=='tlModal').pop();if(!m)return 0;const b=m.querySelector('[data-esc]')||m.querySelector('button.ghost')||m.querySelector('button.go');if(b)b.click();return 1;});if(!n)break;await p.waitForTimeout(250);}};
+const closeSys=async p=>{for(let i=0;i<8;i++){const n=await p.evaluate(()=>{const sm=document.getElementById('smSheet');if(sm&&!sm.hidden){const x=sm.querySelector('.smx');if(x){x.click();return 1;}}const m=[...document.querySelectorAll('.sysmodal')].filter(x=>!x.hidden&&x.getClientRects().length&&x.id!=='tlModal').pop();if(!m)return 0;const b=m.querySelector('[data-esc]')||m.querySelector('button.ghost')||m.querySelector('button.go');if(b)b.click();return 1;});if(!n)break;await p.waitForTimeout(250);}};
 (async()=>{const b=await chromium.launch();const errsAll=[];
 // 1) Marcos, 1280 px: o app fica na coluna de 720 px (antes esticava a 1280)
 {const ctx=await ctxNew(b,{viewport:{width:1280,height:800}});const p=await ctx.newPage();p.on('pageerror',e=>errsAll.push('1:'+e.message));
@@ -88,8 +88,8 @@ for(const [nome,idade,quer] of [['já foi menor, trocou para 18 hoje',{mn:1,up:'
   await ctx.route('https://docs.google.com/**',r=>r.fulfill({status:200,contentType:'text/csv',body:'nome,xp\n'}));
   await p.clock.install({time:new Date('2026-12-07T10:00:00-03:00')});
   const pg=PROG({idade});pg.log['2026-12-07']=[{q:'q1',kind:'full',xp:15,stat:'mente',bonus:0,t:'x'}];
-  await seed(p,CFG('young'),pg);await p.goto(U);await p.waitForTimeout(800);await closeSys(p);await p.clock.runFor(6000);await p.waitForTimeout(400);await closeSys(p);await p.clock.runFor(6000);await p.waitForTimeout(300);
-  const tl=await p.evaluate(()=>!!document.getElementById('tlModal'));ok('aceite do painel: '+nome+(quer?' → aparece':' → não aparece'),tl===quer,tl);await ctx.close();}
+  await seed(p,CFG('young'),pg);await p.goto(U);await p.waitForTimeout(800);let tl=false;
+  for(let i=0;i<12&&!tl;i++){await closeSys(p);await p.clock.runFor(3000);await p.waitForTimeout(150);tl=await p.evaluate(()=>!!document.getElementById('tlModal'));}ok('aceite do painel: '+nome+(quer?' → aparece':' → não aparece'),tl===quer,tl);await ctx.close();}
 // 8) Theo, 12: painel "Seus dados" refeito ao abrir Mais (perfil criado na mesma sessão)
 {const ctx=await ctxNew(b);const p=await ctx.newPage();p.on('pageerror',e=>errsAll.push('8:'+e.message));
   await seed(p,null,null);await p.goto(U);await p.waitForTimeout(1000);
