@@ -7,7 +7,11 @@
 <meta name="theme-color" content="#0b1020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="LAB 37">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Teu inglês, em modo falado. 5 minutos por dia com o professor.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#0b1020;--card:#151c33;--card2:#1c2545;--line:#2a3560;--tx:#eef1fb;--mu:#9aa4c7;--gold:#f5c451;--gold2:#e0a526;--ok:#3ddc97;--bad:#ff6b6b;--blue:#5aa9ff}
@@ -218,7 +222,7 @@ function missao(m,i,st){
     html+='<h2>Ouça e escolha</h2><p class="mu sm">Qual frase você ouviu? Sem olhar o texto antes.</p><button class="btn sec" id="ouv">🔊 Ouvir de novo</button><button class="btn sec" id="dev" style="margin-top:10px">🐢 Mais devagar</button>';
     ops.forEach(function(o,k){html+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'});
     html+='<div class="score" id="sc"></div><button class="btn hide" id="nx">Continuar</button>';
-    app.innerHTML=html;setTimeout(function(){falar(alvo)},300);var res=false;
+    app.innerHTML=html;falar(alvo);var res=false;
     $("#ouv").onclick=function(){falar(alvo)};$("#dev").onclick=function(){falar(alvo,.6)};
     [].forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){if(res)return;res=true;
       var k=+b.dataset.k;document.querySelectorAll(".opt")[ops.indexOf(alvo)].classList.add("right");
