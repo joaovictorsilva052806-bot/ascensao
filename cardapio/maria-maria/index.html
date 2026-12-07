@@ -182,6 +182,14 @@ h2{color:var(--accent)}
 .cardf{border-color:var(--gold)!important}
 .cup.on{border-color:var(--accent)}
 .pic img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+/* fotos reais (07/12): foto maior no cardápio, toque abre grande */
+.item .pic.ft{width:84px;height:84px;padding:0;border:0;cursor:zoom-in}
+.zoom{border:0;border-radius:18px;padding:0;max-width:min(92vw,480px);width:100%;background:var(--card);color:var(--fg)}
+.zoom::backdrop{background:rgba(0,0,0,.6)}
+.zoom img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.zoom .zb{padding:14px;display:flex;flex-direction:column;gap:10px}
+.fotobtns{display:flex;flex-wrap:wrap;gap:8px}.fotobtns .btn{flex:1 1 9em;min-height:44px}
+.plist .sw .qf{min-height:44px;min-width:44px}
 .eta{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:600}
 .eta b{font-family:var(--display);font-size:1.25em;color:var(--accent)}
 .plist .sw{gap:8px}
@@ -259,6 +267,7 @@ h2{color:var(--accent)}
 <section id="tab-cardapio" data-tab>
   <nav class="cats" id="cats" aria-label="Categorias"></nav>
   <div id="menu"></div>
+  <dialog class="zoom" id="zoom" aria-labelledby="zNome"><img id="zImg" alt=""><div class="zb"><b id="zNome" style="font-size:1.15em"></b><small id="zDesc" class="note"></small><span id="zPreco" class="price"></span><div class="row2"><button class="btn" id="zAdd">Pôr no pedido</button><button class="btn ghost" id="zFechar">Fechar</button></div></div></dialog>
 
   <h2 id="finalizar">Finalizar pedido</h2>
   <div class="box" id="checkout">
@@ -514,7 +523,8 @@ h2{color:var(--accent)}
   </div>
   <div class="box" id="pForm" hidden style="margin-top:10px">
     <h3 id="pTit" style="margin:0">Novo produto</h3>
-    <div style="display:flex;gap:12px;align-items:center"><div class="fotoprev" id="pFotoPrev">🥐</div><label class="f" style="flex:1">Foto (opcional)<input type="file" id="pFoto" accept="image/*"></label></div>
+    <div style="display:flex;gap:12px;align-items:center"><div class="fotoprev" id="pFotoPrev">🥐</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="note" style="margin:0">Foto do produto (a de verdade vende mais)</span><div class="fotobtns"><button type="button" class="btn ghost" id="pCam">📷 Tirar foto</button><button type="button" class="btn ghost" id="pGal">🖼️ Da galeria</button><button type="button" class="btn ghost" id="pSemFoto" hidden>Tirar a foto</button></div></div></div>
+    <input type="file" id="pFoto" accept="image/*" capture="environment" hidden><input type="file" id="pFotoG" accept="image/*" hidden><input type="file" id="qFoto" accept="image/*" hidden>
     <label class="f">Nome<input id="pNome" maxlength="40" placeholder="Ex.: Pão de batata"></label>
     <div class="row2"><label class="f">Preço (R$)<input id="pPreco" inputmode="decimal" placeholder="Ex.: 6,50"></label>
     <label class="f">Ícone<select id="pEmoji"><option>🥐</option><option>🥖</option><option>🍞</option><option>🧀</option><option>🍗</option><option>🥟</option><option>🥧</option><option>🍰</option><option>🎂</option><option>🍩</option><option>🍫</option><option>☕</option><option>🥤</option><option>🧃</option><option>🥪</option><option>🍳</option><option>🧺</option><option>🎁</option></select></label></div>
@@ -527,6 +537,7 @@ h2{color:var(--accent)}
     <div class="row2"><button class="btn" id="pSalvar">Salvar</button><button class="btn ghost" id="pCancelar">Cancelar</button></div>
     <button class="btn ghost" id="pRemover" style="border-color:var(--bad);color:var(--bad)" hidden>Remover do cardápio</button>
   </div>
+  <p class="note" id="pSem" style="margin:10px 0 0"></p>
   <div class="box plist" id="pList" style="gap:0;margin-top:10px"></div>
 
   <h2>Entrega</h2>
@@ -682,7 +693,7 @@ function paintMenu(){
 }
 function card(it,store){
   const[id,n,d,p,e]=it,q=store[id]||0,out=OUT.includes(id);
-  return `<div class="item${q?" sel":""}${out?" out":""}" data-id="${id}"><div class="pic" aria-hidden="true">${it[5]?`<img src="${it[5]}" alt="">`:e}</div><div class="t"><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:""}${out?'<span class="tagout">Acabou hoje</span>':promoOn(id)?`<span class="promo">🔥 Só hoje</span><span class="price"><s>${brl(p)}</s><span class="pp">${brl(pv(id))}</span></span>`:`<span class="price">${brl(p)}</span>`}</div>
+  return `<div class="item${q?" sel":""}${out?" out":""}" data-id="${id}">${it[5]?`<button class="pic ft" data-zoom="${id}" aria-label="Ver foto de ${esc(n)}"><img src="${it[5]}" alt="" loading="lazy"></button>`:`<div class="pic" aria-hidden="true">${e}</div>`}<div class="t"><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:""}${out?'<span class="tagout">Acabou hoje</span>':promoOn(id)?`<span class="promo">🔥 Só hoje</span><span class="price"><s>${brl(p)}</s><span class="pp">${brl(pv(id))}</span></span>`:`<span class="price">${brl(p)}</span>`}</div>
   <div class="qty"><button class="m" data-a="-" aria-label="Tirar ${esc(n)}" ${q?"":"hidden"}>−</button><span class="n" ${q?"":"hidden"}>${q}</span><button class="add" data-a="+" aria-label="Pôr ${esc(n)}" ${out?"disabled":""}>+</button></div></div>`;
 }
 document.addEventListener("click",ev=>{
@@ -692,6 +703,14 @@ document.addEventListener("click",ev=>{
   row.outerHTML=card(ITEM[id],store);
   store===cart?upd():updEnc();
 });
+/* foto grande no cardápio */
+let zId=null;
+document.addEventListener("click",e=>{const z=e.target.closest("[data-zoom]");if(!z)return;const it=ITEM[z.dataset.zoom];if(!it||!it[5])return;zId=it[0];
+  $("zImg").src=it[5];$("zNome").textContent=it[1];$("zDesc").textContent=it[2]||"";$("zPreco").textContent=brl(pv(it[0]));$("zAdd").disabled=OUT.includes(it[0]);
+  const d=$("zoom");if(d.showModal)d.showModal();else d.setAttribute("open","");$("zFechar").focus()});
+$("zFechar").onclick=()=>$("zoom").close();
+$("zoom").addEventListener("click",e=>{if(e.target===$("zoom"))$("zoom").close()});
+$("zAdd").onclick=()=>{if(zId){const e=ENC.some(x=>x[0]===zId),st=e?enc:cart;st[zId]=(st[zId]||0)+1;if(e){paintEnc();updEnc()}else{paintMenu();upd()}toast(ITEM[zId][1]+" no pedido")}$("zoom").close()};
 $("cats").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();document.getElementById("c"+a.dataset.c).scrollIntoView({behavior:"smooth",block:"start"})});
 
 function totals(){let q=0,t=0;for(const id in cart){q+=cart[id];t+=cart[id]*pv(id)}return{q,t}}
@@ -937,14 +956,16 @@ let pEdit=null,pFotoData="";
 const SALGSET=new Set(["cx","ea","pa","em","bq"]);
 function saveMenu(){ST.set("menu",MENU);ST.set("rem",REM);ITEM=idx();paintMenu();paintOut();paintProd();upd()}
 function paintProd(){
-  $("pList").innerHTML=MENU.map((c,ci)=>`<div class="note" style="padding:10px 0 4px;font-weight:700;color:var(--accent)">${esc(c.cat)}</div>`+c.itens.map(it=>`<div class="sw"><div class="pic" aria-hidden="true">${it[5]?`<img src="${it[5]}" alt="">`:it[4]}</div><div class="grow"><b>${esc(it[1])}</b><small>${brl(it[3])}${OUT.includes(it[0])?' · <span class="warn">indisponível hoje</span>':""}</small></div><button class="abig" data-pe="${it[0]}" style="min-height:44px">Editar</button></div>`).join("")).join("");
+  $("pList").innerHTML=MENU.map((c,ci)=>`<div class="note" style="padding:10px 0 4px;font-weight:700;color:var(--accent)">${esc(c.cat)}</div>`+c.itens.map(it=>`<div class="sw"><div class="pic" aria-hidden="true">${it[5]?`<img src="${it[5]}" alt="">`:it[4]}</div><div class="grow"><b>${esc(it[1])}</b><small>${brl(it[3])}${OUT.includes(it[0])?' · <span class="warn">indisponível hoje</span>':""}</small></div><button class="abig qf" data-qf="${it[0]}" aria-label="${it[5]?"Trocar a foto de":"Pôr foto em"} ${esc(it[1])}">📷</button><button class="abig" data-pe="${it[0]}" style="min-height:44px">Editar</button></div>`).join("")).join("");
+  const sem=MENU.reduce((a,c)=>a+c.itens.filter(i=>!i[5]).length,0),tot=MENU.reduce((a,c)=>a+c.itens.length,0);
+  $("pSem").textContent=sem?`📷 ${sem} de ${tot} produtos ainda sem foto. Toque no 📷 do lado do produto: tira ou escolhe a foto e já salva.`:"✅ Todos os produtos com foto.";
   $("pCat").innerHTML=MENU.map(c=>`<option>${esc(c.cat)}</option>`).join("")+'<option value="__nova">+ Nova categoria…</option>';
 }
 function findP(id){for(const c of MENU){const k=c.itens.findIndex(x=>x[0]===id);if(k>=0)return{c,k}}return null}
 function openP(id){pEdit=id;$("pEstRow").hidden=!ESTQ;$("pErr").hidden=true;$("pForm").hidden=false;$("pCatNovaL").hidden=true;
-  const f=id&&findP(id),it=f?f.c.itens[f.k]:null;pFotoData=it&&it[5]||"";
+  const f=id&&findP(id),it=f?f.c.itens[f.k]:null;pFotoData=it&&it[5]||"";$("pSemFoto").hidden=!pFotoData;
   $("pTit").textContent=it?"Editar produto":"Novo produto";$("pNome").value=it?it[1]:"";$("pPreco").value=it?String(it[3]).replace(".",","):"";$("pDesc").value=it?it[2]:"";
-  $("pEmoji").value=it?it[4]:"🥐";if(it)$("pCat").value=f.c.cat;$("pDisp").checked=!(it&&OUT.includes(id));$("pFoto").value="";
+  $("pEmoji").value=it?it[4]:"🥐";if(it)$("pCat").value=f.c.cat;$("pDisp").checked=!(it&&OUT.includes(id));$("pFoto").value="";$("pFotoG").value="";
   $("pFotoPrev").innerHTML=pFotoData?`<img src="${pFotoData}" alt="">`:esc($("pEmoji").value);
   const lt=id&&LOTES.filter(l=>l.prod===id&&!l.ret).sort((a,b)=>a.val<b.val?-1:1)[0];$("pEst").value=lt?lt.q:"";$("pVal").value=lt?lt.val:"";
   $("pRemover").hidden=!it;$("pForm").scrollIntoView({behavior:"smooth",block:"start"})}
@@ -970,10 +991,24 @@ $("plAdd").onclick=()=>{const err=$("plErr"),fail=m=>{err.textContent=m;err.hidd
 $("estqOn").checked=ESTQ;
 $("estqOn").onchange=()=>{ESTQ=$("estqOn").checked;ST.set("estq",ESTQ);bar(tab);paintDono();toast(ESTQ?"Estoque ligado: aba Estoque de volta":"Estoque desligado. Nada foi apagado")};
 $("pCancelar").onclick=()=>{$("pForm").hidden=true;pEdit=null};
-$("pList").addEventListener("click",e=>{const b=e.target.closest("[data-pe]");if(b)openP(b.dataset.pe)});
+$("pList").addEventListener("click",e=>{const q=e.target.closest("[data-qf]");if(q){qId=q.dataset.qf;$("qFoto").click();return}const b=e.target.closest("[data-pe]");if(b)openP(b.dataset.pe)});
 $("pCat").onchange=()=>{$("pCatNovaL").hidden=$("pCat").value!=="__nova"};
 $("pEmoji").onchange=()=>{if(!pFotoData)$("pFotoPrev").textContent=$("pEmoji").value};
-$("pFoto").onchange=()=>{const f=$("pFoto").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const S=180,cv=document.createElement("canvas");cv.width=cv.height=S;const k=Math.max(S/im.width,S/im.height),w=im.width*k,h=im.height*k;cv.getContext("2d").drawImage(im,(S-w)/2,(S-h)/2,w,h);pFotoData=cv.toDataURL("image/jpeg",.72);$("pFotoPrev").innerHTML=`<img src="${pFotoData}" alt="">`};im.src=r.result};r.readAsDataURL(f)};
+/* foto: corta quadrado, 320 px, JPEG que cabe em ~25 KB (leve no celular e na planilha) */
+function fotoLeve(f){return new Promise((ok,no)=>{if(!f)return no();const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);const S=320,cv=document.createElement("canvas");cv.width=cv.height=S;const x=cv.getContext("2d");
+    const m=Math.min(im.naturalWidth,im.naturalHeight);x.fillStyle="#fff";x.fillRect(0,0,S,S);x.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,S,S);
+    let q=.78,d=cv.toDataURL("image/jpeg",q);while(d.length>34000&&q>.4){q-=.1;d=cv.toDataURL("image/jpeg",q)}ok(d)};
+  im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+const fotoErr=()=>toast("Não deu pra abrir essa foto. Tente outra ou tire de novo.");
+function pFotoSet(d){pFotoData=d;$("pFotoPrev").innerHTML=d?`<img src="${d}" alt="">`:esc($("pEmoji").value);$("pSemFoto").hidden=!d}
+["pFoto","pFotoG"].forEach(i=>$(i).onchange=e=>{const f=e.target.files[0];e.target.value="";fotoLeve(f).then(pFotoSet,fotoErr)});
+$("pCam").onclick=()=>$("pFoto").click();$("pGal").onclick=()=>$("pFotoG").click();$("pSemFoto").onclick=()=>pFotoSet("");
+/* foto direto da lista, sem abrir o formulário */
+let qId=null;
+$("qFoto").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!qId)return;const id=qId;qId=null;
+  fotoLeve(f).then(d=>{const x=findP(id);if(!x)return;const it=x.c.itens[x.k];const old=it[5];it[5]=d;saveMenu();if(!menuGravado()){if(old)it[5]=old;else it.length=5;saveMenu();toast("O celular está sem espaço para mais fotos.");return}toast("Foto salva: "+it[1])},fotoErr)};
+function menuGravado(){try{return localStorage.getItem("pad_menu")===JSON.stringify(MENU)}catch(e){return false}}
 $("pSalvar").onclick=()=>{
   const err=$("pErr"),fail=m=>{err.textContent=m;err.hidden=false};err.hidden=true;
   const nome=$("pNome").value.trim(),preco=parseFloat($("pPreco").value.replace(/\./g,"").replace(",","."));
