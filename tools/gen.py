@@ -13,8 +13,9 @@ rep('Ao terminar, o XP entra e a quest é marcada.</div>\n','Ao terminar, o XP e
 rep('<div class="toast" id="toast" hidden></div>',R('foco-room.html')+'<div class="toast" id="toast" hidden></div>')
 rep('document.addEventListener("visibilitychange",()=>{if(!document.hidden)focusUI();});','document.addEventListener("visibilitychange",()=>{if(!document.hidden)focusUI();});\n'+R('foco.js'))
 # estudo na aba Foco: Hoje com 3 tarefas, prazos com alerta, flashcards e horas complementares (tools/estudo.*; aqui em cima para não colidir com os PRs que mexem no fim deste arquivo)
-rep('</style></head>',R('estudo.css')+'</style></head>')
-rep('\nlet saveTimer=null, SYNC="";','\n'+R('estudo.js')+'\nlet saveTimer=null, SYNC="";')
+rep('</style></head>',R('estudo.css')+R('formatura.css')+'</style></head>')
+# Plano de Formatura (spec do ATLAS, #22): marcos, plano reverso e horas de estágio/complementares numa chave própria (tools/formatura.*)
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('estudo.js')+'\n'+R('formatura.js')+'\nlet saveTimer=null, SYNC="";')
 # ordem pela hora do dia e pela rotina (tools/slot.js; usado no render() e no smCands() do Modo Sistema)
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('slot.js')+'\nlet saveTimer=null, SYNC="";')
 # Raízes: o jogador planta uma muda de verdade e ela evolui no app com fotos em D7/D30/D90 (tools/raizes.*; aqui em cima para não colidir com os PRs do fim); só adiciona prog.rz, foto fica no aparelho
