@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAZA · o fogo que deu nome ao Brasil</title>
+<meta name="description" content="BRAZA: isqueiros gravados com o seu nome, drops numerados e kits de presente. Só acessórios, só para maiores de 18. Pedido pelo WhatsApp, Pix na encomenda.">
+<meta property="og:type" content="website"><meta property="og:title" content="BRAZA · o fogo que deu nome ao Brasil"><meta property="og:description" content="Isqueiro gravado com o seu nome. Os 20 primeiros por R$ 69. Só acessórios, 18+."><meta property="og:image" content="https://joaovictorsilva052806-bot.github.io/ascensao/braza/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0b0a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230e0b0a%22/%3E%3Cpath d=%22M50 18c10 14 18 22 18 36a18 18 0 0 1-36 0c0-9 5-14 9-20 1 7 4 10 8 11-3-9-2-18 1-27z%22 fill=%22%23d8b25a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Instrument+Sans:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direta, brasileira e fina; nada de glamour do fumo (Lei 9.294, art. 3º §1º). Só acessório, 18+.
+   IDEA: o pau-brasil, madeira cor de brasa que deu nome ao país. PICTURE: isqueiro gravado + ramo de pau-brasil.
+   COLOUR and TYPE: carvão, vermelho pau-brasil, brasa #FF6A2B. Anton + Fraunces + Instrument Sans. */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe8,#0e0b0a);--card:light-dark(#fff,#1a1412);--ink:light-dark(#16100e,#f3eee6);--mut:light-dark(#6b5f58,#b5a99f);--line:light-dark(#e4dbd1,#33261f);--wine:#1a0f0c;--wine2:#0e0b0a;--brass:#ff6a2b;--brass-tx:light-dark(#b3261e,#ff8a55);--ok:light-dark(#1f6b4a,#7fd0a8);--serif:"Fraunces",Georgia,serif;--disp:"Anton",Impact,"Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.01em}h3{font-family:var(--serif);font-weight:650}h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;line-height:1.2}
+/* Topo e vitrine */
+.hero,footer,.atv{background:radial-gradient(120% 90% at 85% 0%,#7a1d12 0%,#3a110b 34%,#0e0b0a 100%);color:#f2efe6}.hero{position:relative;overflow:hidden}.hero::before{content:"";position:absolute;inset:0;opacity:.07;background:repeating-radial-gradient(circle at 30% 40%,#fff 0 1px,transparent 1px 4px);pointer-events:none}.hero .in{position:relative}.gold{color:var(--brass)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,36px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 30px/1 var(--disp);letter-spacing:.06em}
+.logo small{font:600 13px/1 "Instrument Sans";opacity:.8}
+.age{font-size:13px;border:1px solid #f6ece755;border-radius:999px;padding:6px 12px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:17px;max-width:56ch;opacity:.92}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid transparent;text-decoration:none;font-weight:600;cursor:pointer}
+.b1{background:var(--brass);color:#1a0702}.b2{border-color:#f6ece788;color:#f6ece7;background:transparent}
+.shelf{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px #0006)}
+.loja{margin-top:18px;background:#ffffff14;border:1px solid #f6ece733;border-radius:12px;padding:12px 14px;font-size:15px}
+.loja b{color:var(--brass)}
+/* Barra */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .in{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 240px;min-height:44px;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%}
+.chips button{flex:none;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:14px}
+.chips button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+/* Etiquetas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.item .hd{display:flex;gap:12px;align-items:center}
+.ic{width:52px;height:52px;flex:none;border-radius:12px;background:light-dark(#f4ece9,#2a1a1e);display:grid;place-items:center}
+.ic svg{width:34px;height:34px}
+.cat{font-size:13px;color:var(--brass-tx);font-weight:600}
+.item p{margin:0;font-size:15px}
+.chk{margin:0;padding:10px 12px;border-radius:10px;background:light-dark(#faf6f4,#25171a);font-size:14px;list-style:none}
+.chk li{padding-left:20px;position:relative}.chk li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:5px;border:solid var(--ok);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.warn{font-size:13px;color:var(--mut)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btns a{flex:1 1 120px;min-height:44px;font-size:14px;border:1px solid var(--line);background:var(--card)}
+.btns a.pri{background:var(--wine);color:#fff;border-color:var(--wine)}
+.btns a.wa{background:#1f6b4a;color:#fff;border-color:#1f6b4a}
+.dc{background:var(--wine);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}
+.pr b{font:650 22px/1 var(--serif)}.pr span{font-size:13px;color:var(--mut)}
+.casa{margin-top:16px;border:1px solid var(--brass);border-radius:12px;padding:12px 14px;background:light-dark(#fdf8ec,#241a0d);font-size:15px}
+.atelie{background:light-dark(#fff,#170d10)}
+.at{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:18px;align-items:start}
+.atv{border-radius:16px;padding:16px;position:sticky;top:120px}.atv svg{width:100%;height:auto;display:block}.atv .warn{color:#f6ece7cc;margin:6px 0 0}
+.atf{display:grid;gap:12px}.atf fieldset{border:0;padding:0;margin:0}.atf legend,.atf label{font-weight:600;font-size:14px}
+.atf input{display:block;width:100%;margin-top:6px;min-height:44px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.atf .opts{margin:6px 0 0}.atpr b{font:650 28px/1 var(--serif)}.atpr span{color:var(--mut);font-size:14px}
+.err{color:#b3261e;font-size:14px;margin:0}.btn.wa{background:#1f6b4a;color:#fff}
+@media(max-width:760px){.at{grid-template-columns:1fr}.atv{position:static}}
+.drops{background:light-dark(#fff,#140f0d)}
+.promo{background:var(--brass);color:#1a0702;border-radius:12px;padding:10px 14px;margin-bottom:22px;font-size:15px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:16px}
+.drop{background:radial-gradient(120% 90% at 85% 0%,#7a1d12 0%,#3a110b 40%,#0e0b0a 100%);color:#f3eee6;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.drop .selo{align-self:flex-start;border:1px solid #ff6a2b;color:#ff8a55;border-radius:999px;padding:2px 10px;font-size:12px;letter-spacing:.04em}
+.drop h3{font:400 28px/1 var(--disp);text-transform:uppercase}.drop p{margin:0;font-size:15px;opacity:.9}
+.drop .pz{font:400 30px/1 var(--disp)}.drop svg{width:100%;height:120px}
+.kick{font:600 13px/1 "Instrument Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--brass-tx);margin:0 0 10px}
+.hist{background:var(--bg)}.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.tl>div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}.tl .n{font:400 40px/1 var(--disp);color:var(--brass-tx);display:block;margin-bottom:8px}.tl p{margin:6px 0 0;color:var(--mut);max-width:38ch}
+.sel{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:22px 0 0}.sel li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--card)}.sel b{color:var(--brass-tx)}
+.d3{background:light-dark(#efe7de,#120d0b)}.d3 .drop{background:var(--card);color:var(--ink);border:1px solid var(--line)}.d3 .drop p{opacity:1;color:var(--mut)}.d3 .drop .selo{color:var(--brass-tx);border-color:var(--brass-tx)}.d3 .drop .pz{font:600 18px/1.2 "Instrument Sans";color:var(--mut)}
+.d3 .b1{background:transparent;border-color:var(--brass-tx);color:var(--brass-tx)}
+.empty{padding:24px;text-align:center;color:var(--mut)}
+/* Presente */
+.gift{background:light-dark(#f3ebe8,#1b1013)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.opts button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.opts button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.res a{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.res small{display:block;color:var(--mut)}
+/* Regras, saúde, rodapé */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.box ul{margin:8px 0 0;padding-left:18px}.box li{margin:4px 0}
+.quit{border-color:var(--ok)}.quit b{color:var(--ok)}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+footer{font-size:14px}footer p{max-width:80ch}footer a{color:var(--brass)}
+/* Portão 18+ */
+.gate{position:fixed;inset:0;z-index:20;background:#050806f0;display:grid;place-items:center;padding:20px}
+.gate .card{background:var(--card);color:var(--ink);max-width:420px;border-radius:16px;padding:24px;text-align:center}
+.gate .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.demo{position:fixed;right:12px;bottom:12px;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;cursor:pointer;box-shadow:0 6px 18px #0003}
+@media(max-width:480px){.logo small{display:none}}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.shelf{max-width:520px;margin:0 auto}}
+@media(prefers-reduced-motion:no-preference){.flame{animation:fl 2.4s ease-in-out infinite;transform-origin:50% 100%}@keyframes fl{50%{transform:scaleY(1.12) scaleX(.94)}}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="card"><h2 id="gt">Você tem 18 anos ou mais?</h2><p>Esta vitrine é de acessórios de tabacaria e é só para adultos.</p>
+  <div class="row"><button class="btn b1" id="sim">Sim, tenho 18+</button><a class="btn" style="border-color:var(--line)" href="https://www.gov.br/inca/pt-br">Não</a></div></div>
+</div>
+
+<section class="hero band">
+ <div class="in">
+  <div class="top"><a class="logo" href="#" id="marca"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#ff6a2b" stroke-width="3"/><path class="flame" d="M50 10c12 16 22 26 22 42a22 22 0 0 1-44 0c0-11 6-17 11-24 1 8 5 12 10 13-4-11-3-21 1-31z" fill="#ff6a2b"/></svg><span id="nome">BRAZA</span> <small id="sub">acessórios · drops · gravação</small></a><span class="age">Só para maiores de 18</span></div>
+  <div class="hgrid">
+   <div>
+    <h1 id="h1">O fogo que deu <span class="gold">nome ao Brasil.</span></h1>
+    <p id="lead">Brasil vem de pau-brasil, a madeira cor de brasa. A BRAZA faz acessórios que você não acha em qualquer lugar: isqueiros gravados com o seu nome, drops numerados com arte brasileira e kits de presente.</p>
+    <div class="cta"><a class="btn b1" href="#drops">Ver os drops</a><a class="btn b2" href="#atelie">Gravar meu isqueiro</a></div>
+    <div class="loja" id="lojaBox" hidden></div>
+   </div>
+   <svg class="shelf" viewBox="0 0 560 420" role="img" aria-label="Isqueiro de latão gravado com BRAZA, chama acesa e ramo de pau-brasil">
+    <defs><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#f3d79a"/><stop offset=".45" stop-color="#c99a3a"/><stop offset="1" stop-color="#7d5a1c"/></linearGradient>
+     <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".55"/><stop offset=".5" stop-color="#b3261e" stop-opacity=".18"/><stop offset="1" stop-color="#b3261e" stop-opacity="0"/></radialGradient>
+     <linearGradient id="fl" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#ff6a2b"/><stop offset="1" stop-color="#b3261e"/></linearGradient>
+     <linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#5a160e"/><stop offset="1" stop-color="#2a0c07"/></linearGradient></defs>
+    <circle cx="300" cy="150" r="190" fill="url(#glow)"/>
+    <circle cx="300" cy="210" r="168" fill="none" stroke="#ff6a2b" stroke-opacity=".18"/><circle cx="300" cy="210" r="186" fill="none" stroke="#ff6a2b" stroke-opacity=".08"/>
+    <!-- ramo de pau-brasil -->
+    <g fill="none" stroke="#c94a2a" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M40 400C110 330 150 260 170 170"/><path d="M110 330c-30-6-46-20-52-40M132 296c26-14 38-30 40-52M148 252c-28-8-42-24-46-44M160 210c22-14 30-32 30-52"/></g>
+    <g fill="#8e2a17"><ellipse cx="58" cy="290" rx="16" ry="8" transform="rotate(-50 58 290)"/><ellipse cx="172" cy="244" rx="16" ry="8" transform="rotate(-70 172 244)"/><ellipse cx="102" cy="208" rx="16" ry="8" transform="rotate(-40 102 208)"/><ellipse cx="190" cy="158" rx="16" ry="8" transform="rotate(-80 190 158)"/></g>
+    <g fill="#e0a33a"><circle cx="78" cy="320" r="5"/><circle cx="90" cy="312" r="4"/><circle cx="150" cy="190" r="4"/></g>
+    <!-- base de madeira -->
+    <rect x="190" y="372" width="240" height="22" rx="6" fill="url(#wd)"/><rect x="190" y="372" width="240" height="3" rx="1.5" fill="#a5452a"/>
+    <ellipse cx="310" cy="372" rx="88" ry="7" fill="#0007"/>
+    <!-- isqueiro -->
+    <rect x="250" y="168" width="120" height="204" rx="14" fill="url(#br)"/>
+    <rect x="250" y="168" width="120" height="58" rx="14" fill="#e9c877"/><rect x="250" y="224" width="120" height="4" fill="#6e4f16"/>
+    <rect x="258" y="176" width="12" height="188" rx="6" fill="#fff" opacity=".32"/>
+    <rect x="282" y="134" width="56" height="38" rx="4" fill="#d9dde2"/><g fill="#7a8088"><circle cx="294" cy="146" r="3"/><circle cx="310" cy="146" r="3"/><circle cx="326" cy="146" r="3"/><circle cx="294" cy="160" r="3"/><circle cx="310" cy="160" r="3"/><circle cx="326" cy="160" r="3"/></g>
+    <circle cx="352" cy="146" r="12" fill="#9aa3a8"/><circle cx="352" cy="146" r="5" fill="#5f666d"/>
+    <path class="flame" d="M310 30c22 28 36 46 36 72a36 36 0 0 1-72 0c0-18 10-30 18-42 2 13 8 20 16 22-6-18-5-34 2-52z" fill="url(#fl)"/>
+    <path d="M310 78c8 10 12 17 12 25a12 12 0 0 1-24 0c0-8 6-15 12-25z" fill="#fff3c4" opacity=".85"/>
+    <text x="310" y="292" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="34" letter-spacing="3" fill="#5b3f10" opacity=".85">BRAZA</text>
+    <text x="310" y="318" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="13" fill="#5b3f10" opacity=".8">Nº 001 / 030</text>
+    <!-- fagulhas -->
+    <g fill="#ff8a55"><circle cx="372" cy="70" r="2.5"/><circle cx="392" cy="40" r="1.8"/><circle cx="246" cy="58" r="2"/><circle cx="420" cy="96" r="1.5"/><circle cx="226" cy="104" r="1.6"/><circle cx="452" cy="60" r="1.2"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band drops" id="drops"><div class="in">
+ <div class="promo"><b>Lançamento:</b> os 20 primeiros isqueiros gravados saem por <b>R$ 69</b> (depois, R$ 79).</div>
+ <h2>Drops</h2>
+ <p>Coleções pequenas, numeradas e com data para acabar. Encomenda com Pix; nada fica parado em estoque.</p>
+ <div class="dgrid" id="dg"></div>
+ <p class="warn">Preços de lançamento sujeitos à confirmação do fornecedor. Imagens ilustrativas.</p>
+</div></section>
+
+<section class="band hist" id="historia"><div class="in">
+ <p class="kick">A história do nome</p>
+ <h2>Antes de ser Brasil, era brasa.</h2>
+ <div class="tl">
+  <div><span class="n">1500</span><h3>Pau-brasil</h3><p>Os portugueses chamaram a madeira de "brasil" porque o miolo dela tinha a cor da brasa e virava tinta vermelha.</p></div>
+  <div><span class="n">séc. XVI</span><h3>Brasileiro</h3><p>Antes de virar o nome de quem nasce aqui, "brasileiro" era o ofício de quem cortava e negociava o pau-brasil.</p></div>
+  <div><span class="n">hoje</span><h3>BRAZA</h3><p>A gente pega essa cor e esse fogo e põe em peça pequena, gravada e numerada. Pensado no interior de Minas, feito sob encomenda.</p></div>
+ </div>
+ <ul class="sel"><li><b>Gravado</b> com o seu nome</li><li><b>Numerado</b> em drops curtos</li><li><b>Sob encomenda</b>: nada parado em estoque</li><li><b>Só acessório</b>, só 18+</li></ul>
+</div></section>
+
+<section class="band d3" id="braza3d"><div class="in">
+ <p class="kick">Coleção BRAZA 3D</p>
+ <h2>Impresso aqui, peça por peça.</h2>
+ <p>Peças de mesa feitas em impressora 3D por um parceiro da região, na cor e no nome que você quiser. Nada que vai na boca ou perto do calor: plástico de impressão amolece a partir de uns 60 °C.</p>
+ <div class="dgrid" id="d3g"></div>
+ <p class="warn">Preço sob consulta: cada peça é orçada pelo tamanho e pelo tempo de impressão. Você aprova a cor e o nome antes.</p>
+</div></section>
+
+<div class="bar"><div class="in">
+ <input class="search" id="q" type="search" placeholder="Buscar: isqueiro, cortador, mangueira, cinzeiro…" aria-label="Buscar acessório">
+ <div class="chips" id="f" role="toolbar" aria-label="Filtrar por categoria"></div>
+</div></div>
+
+<main class="band" id="vitrine"><div class="in">
+ <h2>A vitrine</h2>
+ <p class="warn" id="nota">Sem fotos de fabricante: os desenhos são ilustrativos. Preço, frete e garantia são da loja; confira antes de fechar.</p>
+ <div class="casa" id="casaBox" hidden><b>Da casa, em pré-venda.</b> Você faz o Pix na encomenda, a gente compra do fornecedor com nota fiscal e entrega em mão em <span id="cid"></span>. Comprou pela internet, tem 7 dias para desistir (CDC, art. 49).</div>
+ <div class="grid" id="g"></div>
+ <div class="empty" id="empty" hidden>Nada com esse nome na vitrine. Tente "isqueiro" ou "limpeza".</div>
+</div></main>
+
+<section class="band atelie" id="atelie"><div class="in">
+ <h2>Ateliê: grave um nome</h2>
+ <p>Escolha a peça, escreva o nome ou as iniciais e veja a gravação na hora. A gente faz sob encomenda: nada fica em estoque.</p>
+ <div class="at">
+  <div class="atv"><svg id="atsvg" viewBox="0 0 320 300" role="img" aria-label="Prévia da gravação"></svg><p class="warn" id="atnota"></p></div>
+  <form class="atf" id="atf">
+   <fieldset><legend>Peça</legend><div class="opts" id="atp"></div></fieldset>
+   <label>Nome ou iniciais <input id="att" maxlength="14" value="Rafael" autocomplete="off"></label>
+   <label>Segunda linha (opcional) <input id="att2" maxlength="18" value="12.2026" autocomplete="off"></label>
+   <fieldset><legend>Letra</legend><div class="opts" id="atfo"></div></fieldset>
+   <fieldset id="atacf"><legend>Acabamento</legend><div class="opts" id="atac"></div></fieldset>
+   <p class="atpr"><b id="atpreco"></b> <span id="atpz"></span></p>
+   <p class="err" id="aterr" hidden>Esse texto não dá para gravar. Use um nome, iniciais ou uma data.</p>
+   <a class="btn wa" id="atbtn" href="#" rel="noopener" target="_blank">Encomendar no WhatsApp</a>
+   <p class="warn">Você aprova a arte antes da gravação. Pix na encomenda. Prazo conta a partir da aprovação.</p>
+  </form>
+ </div>
+ <h3 style="margin-top:28px">Kits presente</h3>
+ <div class="res" id="kits"></div>
+</div></section>
+
+<section class="band gift" id="presente"><div class="in">
+ <h2>Presente para quem?</h2>
+ <p>Um toque e a vitrine separa três peças que costumam agradar quem já usa.</p>
+ <div class="opts" id="gq"></div>
+ <div class="res" id="gres" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="regras"><div class="in">
+ <h2>Regras da casa</h2>
+ <div class="cols">
+  <div class="box"><h3>O que tem aqui</h3><ul><li>Só acessórios: isqueiros, cinzeiros, cortadores, umidores, cachimbo, palha de milho sem fumo e peças e limpeza de narguilé.</li><li>Só para maiores de 18 anos.</li><li>Sem fotos que glamourizam o fumo, sem promoção de consumo.</li></ul></div>
+  <div class="box"><h3>O que não tem, nem vai ter</h3><ul><li>Cigarro, charuto, fumo, palheiro pronto (com fumo) ou essência de narguilé: a lei proíbe anunciar e vender pela internet (Lei 9.294/1996, art. 3º-A; RDC Anvisa 840/2023, arts. 6º e 9º).</li><li>Cigarro eletrônico, pod ou refil: proibidos no Brasil (RDC Anvisa 855/2024).</li><li>Nada ligado a drogas. Pedido de gravação com esse tipo de referência é recusado.</li></ul></div>
+  <div class="box quit"><h3>Quer parar? <b>Tem ajuda grátis.</b></h3><p>O SUS oferece tratamento gratuito para parar de fumar, com apoio e remédio. Ligue <b>136</b> (Disque Saúde) ou procure a unidade de saúde do seu bairro. Uma sessão de narguilé pode equivaler à fumaça de dezenas de cigarros, segundo o INCA.</p><p><a href="https://www.gov.br/inca/pt-br">Tratamento no SUS (INCA)</a></p></div>
+ </div>
+ <h2 style="margin-top:36px">Perguntas</h2>
+ <details><summary>Vocês vendem essência ou tabaco?</summary><p>Não. Produto fumígeno só pode ser exposto no balcão da loja física. Aqui é só acessório.</p></details>
+ <details><summary>Isqueiro maçarico ou elétrico?</summary><p>Maçarico (jato) acende carvão e charuto sem cheiro de fluido e aguenta vento. Elétrico (arco) dispensa gás, mas não serve para carvão. Isqueiro a fluido é o mais durável e presenteável, mas deixa cheiro.</p></details>
+ <details><summary>Carvão de narguilé é seguro?</summary><p>Carvão aceso solta monóxido de carbono, um gás sem cheiro. Use sempre em lugar ventilado e nunca em ambiente fechado.</p></details>
+ <details><summary>Como funciona o pedido?</summary><p>Peças da BRAZA (gravados, drops, 3D): você chama no WhatsApp, aprova a arte, paga por Pix e recebe em mão. Itens da vitrine: o botão leva para a busca da Amazon ou do Mercado Livre e você compra direto na loja.</p></details>
+ <details><summary>E os meus dados?</summary><p>Este site não tem cadastro, não usa cookies de rastreio e não guarda nada seu. A única coisa salva, e só no seu aparelho, é a confirmação de 18+. Seu nome e telefone ficam só na conversa do WhatsApp, usados para o pedido.</p></details>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p><b id="fnome">BRAZA</b> · o fogo que deu nome ao Brasil. Acessórios para maiores de 18 anos.</p>
+ <p id="faviso">Aviso: links de afiliado. Se você comprar por eles, podemos ganhar uma pequena comissão, sem custo a mais para você. Como associado da Amazon, recebo por compras qualificadas. Nenhum produto fumígeno é anunciado ou vendido nesta página.</p>
+ <p>Lista revisada em <span id="rev"></span>.</p>
+</div></footer>
+<button class="demo" id="demo" type="button">Ver como loja cliente</button>
+
+<script>
+{
+/* ===== CONFIG =====
+   AFIL.amazon = ID de associado (ex.: "xxxx-20"); o site precisa estar cadastrado na conta de Associados.
+   AFIL.ml = link de afiliado do ML por item (campo ml no item); vazio = busca normal.
+   LOJA = modo loja cliente (tabacaria física): troca os botões de afiliado pelo WhatsApp da loja. */
+const AFIL = {amazon:""};
+/* CASA = produtos próprios em PRÉ-VENDA (sem estoque): Pix na encomenda, compra no fornecedor com NF, entrega em mão.
+   Para ligar um item: own:{preco:"R$ 89", prazo:"5 dias úteis"}. Nunca isqueiro a gás sem selo Inmetro; gás e fluido não vão pelo correio. */
+const CASA = {wa:"5537991972904", cidades:"Divinópolis e Oliveira"};
+const EXEMPLO_CASA = {fluido:{preco:"R$ 89",prazo:"5 dias úteis"},tampa:{preco:"R$ 69",prazo:"5 dias úteis"},guilho:{preco:"R$ 49",prazo:"5 dias úteis"},escova:{preco:"R$ 39",prazo:"5 dias úteis"}};
+let MODO = "afil"; /* afil · casa (exemplo) · loja */
+const LOJA = {on:false, nome:"Tabacaria Exemplo", wa:"5537991972904", end:"Rua de exemplo, 100, Centro, Divinópolis-MG", hora:"seg a sáb, 9h às 19h"};
+const REV = "07/12/2026";
+/* Ícones próprios (traço simples). */
+const I = {
+ isq:'<rect x="8" y="10" width="18" height="24" rx="3" fill="#c99a3a"/><rect x="8" y="10" width="18" height="8" rx="3" fill="#e9c877"/><path d="M17 2c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 2-4 4-7z" fill="#d8562a"/>',
+ cin:'<ellipse cx="17" cy="20" rx="15" ry="7" fill="#9aa8ad"/><ellipse cx="17" cy="18" rx="10" ry="4" fill="#3a2a2a"/><rect x="2" y="17" width="8" height="3" rx="1.5" fill="#3a2a2a"/>',
+ cha:'<rect x="3" y="14" width="22" height="7" rx="3.5" fill="#8a5631"/><rect x="20" y="14" width="3" height="7" fill="#c99a3a"/><circle cx="28" cy="17.5" r="4" fill="none" stroke="#6c6c72" stroke-width="2"/>',
+ cac:'<path d="M5 12h12v8a6 6 0 0 1-12 0z" fill="#7a4a2c"/><path d="M17 16h12" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>',
+ nar:'<path d="M11 32c-5-3-5-11 0-14h12c5 3 5 11 0 14z" fill="#5d8f9b"/><rect x="15" y="7" width="4" height="12" fill="#c99a3a"/><path d="M12 4h10l-2 4h-6z" fill="#b8643a"/><path d="M19 13c7 0 10 4 11 10" stroke="#222" stroke-width="2" fill="none"/>',
+ enr:'<rect x="4" y="12" width="26" height="10" rx="2" fill="#efe6d8" stroke="#8a7a70"/><rect x="24" y="12" width="6" height="10" fill="#d8b25a"/>',
+ amb:'<path d="M17 4c-6 8-9 13-9 18a9 9 0 0 0 18 0c0-5-3-10-9-18z" fill="#7fb8a0"/><path d="M13 24a4 4 0 0 0 4 4" stroke="#fff" stroke-width="2" fill="none"/>'
+};
+const CAT = [["tudo","Tudo"],["top","Os 10 essenciais"],["casa","Da casa"],["isq","Isqueiros"],["cin","Cinzeiros"],["cha","Charutaria"],["cac","Cachimbo"],["nar","Narguilé (peças)"],["enr","Enrolar"],["amb","Cheiro e ambiente"]];
+const CN = Object.fromEntries(CAT);
+/* id · c categoria · n nome · w por que · k o que conferir · a aviso · q busca · p perfis do presente */
+const itens = [
+ {id:"macarico",c:"isq",n:"Isqueiro maçarico recarregável",w:"Chama de jato que não apaga no vento. Acende carvão e charuto por igual.",k:["Chama dupla ou tripla com regulagem","Recarga de butano com visor de nível","Trava de segurança no gatilho"],a:"Guarde longe de crianças e de calor.",q:"isqueiro maçarico recarregável chama tripla",p:["cha","nar"]},
+ {id:"fluido",c:"isq",n:"Isqueiro a fluido de latão",w:"O clássico de tampa basculante: dura décadas e aceita gravação. O presente mais certeiro.",k:["Corpo de latão ou aço, não de liga leve","Pedra e pavio trocáveis","Caixa para presente"],q:"isqueiro latão fluido tampa flip",p:["cig","cac","x"]},
+ {id:"arco",c:"isq",n:"Isqueiro elétrico de arco (USB-C)",w:"Sem gás e sem fluido: carrega no cabo do celular.",k:["Entrada USB-C","Indicador de bateria","Arco duplo; não serve para carvão"],q:"isqueiro elétrico plasma usb-c",p:["cig","x"]},
+ {id:"butano",c:"isq",n:"Gás butano refinado para recarga",w:"Gás limpo entope menos o bico do maçarico.",k:["Escrito refinado ou várias filtragens","Vem com bicos adaptadores","Lata dentro da validade"],a:"Recarregue com o isqueiro frio e longe de chama.",q:"gás butano refinado recarga isqueiro",p:["cha"]},
+ {id:"tampa",c:"cin",n:"Cinzeiro com tampa giratória",w:"Aperta o botão e a bituca desce; a tampa segura o cheiro na varanda.",k:["Inox (não pinta nem enferruja)","Copo interno removível","Base pesada que não tomba"],q:"cinzeiro inox tampa giratória",p:["cig","x"]},
+ {id:"vidro",c:"cin",n:"Cinzeiro de vidro grosso",w:"Pesado, lava na pia e não pega cheiro como o plástico.",k:["Vidro de 1 cm ou mais na base","Apoios fundos para o cigarro não cair","Diâmetro de 12 cm ou mais"],q:"cinzeiro vidro grosso pesado",p:["cig"]},
+ {id:"carro",c:"cin",n:"Cinzeiro de carro com tampa",w:"Encaixa no porta-copo e fecha o cheiro dentro.",k:["Diâmetro do porta-copo do seu carro","Tampa com mola","Material antichama"],q:"cinzeiro carro porta copo tampa",p:["cig"]},
+ {id:"cinchar",c:"cin",n:"Cinzeiro para charuto",w:"Apoio largo para o charuto descansar sem apagar.",k:["Apoios largos (anel 50+)","Cerâmica ou vidro pesado","Fácil de lavar"],q:"cinzeiro para charuto cerâmica",p:["cha"]},
+ {id:"guilho",c:"cha",n:"Cortador guilhotina de lâmina dupla",w:"Corte limpo e reto, sem desfiar a capa.",k:["Lâmina dupla de aço inox","Abertura para o anel que você usa","Mola firme"],q:"cortador charuto guilhotina lâmina dupla inox",p:["cha"]},
+ {id:"umidor",c:"cha",n:"Umidor de cedro com higrômetro",w:"Mantém a umidade certa: charuto seco racha e queima torto.",k:["Interior de cedro espanhol","Higrômetro e umidificador inclusos","Tampa que fecha sem folga"],a:"Calibre o higrômetro antes de usar.",q:"umidor charuto cedro higrômetro",p:["cha"]},
+ {id:"estojo",c:"cha",n:"Estojo de couro para charutos",w:"Leva 2 ou 3 sem amassar no bolso.",k:["Couro legítimo ou sintético grosso","Tamanho do seu charuto","Forro interno"],q:"estojo couro charuto 3 unidades",p:["cha","x"]},
+ {id:"limpcac",c:"cac",n:"Kit de limpeza para cachimbo",w:"Limpadores e socador 3 em 1: cachimbo limpo dura mais e não amarga.",k:["Limpadores de algodão (cerdas finas)","Socador de metal 3 em 1","Pacote com 50 ou mais"],q:"limpador de cachimbo kit socador 3 em 1",p:["cac"]},
+ {id:"suporte",c:"cac",n:"Descanso para cachimbos",w:"Guarda de pé, deixa secar entre um uso e outro.",k:["Madeira maciça","Número de vagas","Base com feltro"],q:"suporte descanso para cachimbo madeira",p:["cac","x"]},
+ {id:"mang",c:"nar",n:"Mangueira de silicone lavável",w:"Lava com água e não guarda cheiro como a de couro.",k:["Silicone grau alimentício","Bocal de alumínio ou inox","Comprimento de 1,5 m ou mais"],q:"mangueira silicone narguilé lavável",p:["nar"]},
+ {id:"rosh",c:"nar",n:"Rosh de cerâmica",w:"Peça de reposição: cerâmica segura melhor o calor.",k:["Cerâmica ou argila esmaltada","Encaixe do seu stem","Furação central"],q:"rosh cerâmica narguilé",p:["nar"]},
+ {id:"calor",c:"nar",n:"Controlador de calor",w:"Dispensa papel-alumínio e deixa o calor estável.",k:["Alumínio grosso","Tampa com regulagem","Compatível com o rosh"],q:"controlador de calor narguilé alumínio",p:["nar"]},
+ {id:"piteira",c:"nar",n:"Piteiras higiênicas individuais",w:"Cada um com a sua: narguilé compartilhado passa doença pela boca.",k:["Embaladas uma a uma","Encaixe universal","Pacote com 50 ou mais"],q:"piteira higiênica descartável narguilé",p:["nar"]},
+ {id:"escova",c:"nar",n:"Kit de escovas de limpeza",w:"Escova longa para o stem e a base: tira o resíduo que amarga.",k:["Escova longa (40 cm ou mais)","Cerdas de nylon","Escova pequena para o rosh"],q:"kit escova limpeza narguilé",p:["nar"]},
+ {id:"fogareiro",c:"nar",n:"Fogareiro elétrico para carvão",w:"Acende o carvão sem chama aberta.",k:["Potência de 800 W ou mais","Grelha removível","Desligamento por superaquecimento"],a:"Use em lugar ventilado: carvão aceso solta monóxido de carbono.",q:"fogareiro elétrico carvão narguilé",p:["nar"]},
+ {id:"narg",c:"nar",n:"Narguilé médio completo (sem essência)",w:"Inox, vaso de vidro grosso e mola de retorno: puxada leve e limpeza fácil.",k:["Stem de aço inox","Vaso de vidro grosso com base larga","Mangueira lavável inclusa"],a:"Vendido sem essência. Use em lugar ventilado.",q:"narguilé médio inox completo",p:["nar"]},
+ {id:"bandeja",c:"enr",n:"Bandeja de metal para enrolar",w:"Segura o papel e a palha no lugar, sem sujar a mesa.",k:["Metal com borda alta","Tamanho médio (27 × 16 cm)","Cantos arredondados"],q:"bandeja metal enrolar média",p:["cig","x"]},
+ {id:"enrola",c:"enr",n:"Enroladora manual",w:"Enrola por igual e economiza papel.",k:["Tamanho do papel (curto ou king size)","Lona trocável","Corpo de metal ou plástico grosso"],q:"enroladora manual cigarro de palha papel",p:["cig"]},
+ {id:"palha",c:"enr",n:"Palha de milho para enrolar (sem fumo)",w:"Palha de milho cortada e seca, do jeito artesanal do interior. Vem só a palha, em pacote fechado.",k:["Palha lisa, sem manchas nem mofo","Corte no tamanho certo para enrolar","Pacote fechado, guardado em lugar seco"],a:"Só a palha, sem fumo. Venda para maiores de 18.",q:"palha de milho para enrolar pacote",p:["cig"]},
+ {id:"tabaq",c:"enr",n:"Tabaqueira de couro",w:"Estojo que guarda papel, piteiras e isqueiro juntos.",k:["Couro legítimo ou sintético grosso","Divisórias internas","Fecho magnético"],q:"tabaqueira couro porta papel",p:["cig","x"]},
+ {id:"purif",c:"amb",n:"Purificador de ar com filtro de carvão",w:"Tira o cheiro do quarto ou da sala.",k:["Filtro HEPA + carvão ativado","Área indicada maior que o cômodo","Preço do filtro de troca"],q:"purificador de ar hepa carvão ativado",p:["x","cig"]},
+ {id:"vela",c:"amb",n:"Vela neutralizadora de odor",w:"Neutraliza o cheiro em vez de só disfarçar.",k:["Escrito neutralizador, não só aromatizante","Cera vegetal","Tempo de queima"],q:"vela neutralizadora de odor",p:["x"]}
+];
+const TOP = ["macarico","fluido","arco","tampa","guilho","narg","mang","piteira","tabaq","cinchar"];
+const GQ = [["cha","Fuma charuto"],["cac","Usa cachimbo"],["nar","Tem narguilé"],["cig","Fuma cigarro ou enrola"],["x","Não sei"]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const ico = c => `<svg viewBox="0 0 34 34" aria-hidden="true">${I[c]}</svg>`;
+const amz = q => "https://www.amazon.com.br/s?k=" + encodeURIComponent(q) + (AFIL.amazon ? "&tag=" + encodeURIComponent(AFIL.amazon) : "");
+const ml = i => i.ml || "https://lista.mercadolivre.com.br/" + encodeURIComponent(norm(i.q).replace(/\s+/g,"-"));
+const wa = i => "https://wa.me/" + LOJA.wa + "?text=" + encodeURIComponent("Oi! Vi na vitrine: tem " + i.n.toLowerCase() + " na loja?");
+const a = (h,c,t) => `<a class="btn ${c}" href="${esc(h)}" rel="sponsored noopener" target="_blank">${t}</a>`;
+const own = i => MODO === "casa" ? (i.own || EXEMPLO_CASA[i.id]) : (MODO === "afil" ? i.own : null);
+const waCasa = (i,o) => "https://wa.me/" + CASA.wa + "?text=" + encodeURIComponent("Oi! Quero o " + i.n.toLowerCase() + " da casa (" + o.preco + "). Como faço o Pix da encomenda?");
+function card(i){
+ const o = own(i);
+ const b = LOJA.on ? a(wa(i),"wa","Tem na loja?") : (o ? a(waCasa(i,o),"wa","Encomendar · Pix") : "") + a(amz(i.q),o?"":"pri","Amazon") + a(ml(i),"","Mercado Livre");
+ return `<article class="item" id="${i.id}"><div class="hd"><div class="ic">${ico(i.c)}</div><div><div class="cat">${esc(CN[i.c])}${o ? ' · <span class="dc">Da casa</span>' : ""}</div><h3>${esc(i.n)}</h3></div></div>
+ ${o ? `<div class="pr"><b>${esc(o.preco)}</b> <span>pré-venda · entrega em ${esc(o.prazo)}${MODO==="casa" && !i.own ? " · preço de exemplo" : ""}</span></div>` : ""}
+ <p>${esc(i.w)}</p><ul class="chk" aria-label="O que conferir">${i.k.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+ ${i.a ? `<p class="warn">${esc(i.a)}</p>` : ""}<div class="btns">${b}</div></article>`;
+}
+/* ATELIÊ: personalizados sob encomenda. Preços = EXEMPLO até cotar o fornecedor (ver tabacaria/personalizados-fornecedores-v1.md). */
+const AT = [
+ {id:"isq",n:"Isqueiro a fluido",preco:"R$ 79",ac:[["Latão","#d2a54a","#6e4f16"],["Cromado","#c9cdd2","#55595e"],["Preto fosco","#2b2b2f","#d8b25a"]]},
+ {id:"cin",n:"Cinzeiro inox com tampa",preco:"",ac:[["Inox","#c9cdd2","#55595e"],["Preto","#2b2b2f","#d8b25a"]]},
+ {id:"cor",n:"Cortador de charuto",preco:"",ac:[["Inox","#c9cdd2","#55595e"],["Grafite","#3d3f45","#d8b25a"]]},
+ {id:"est",n:"Estojo de couro",preco:"",ac:[["Caramelo","#9a5b2e","#4a2410"],["Café","#4b2a1a","#c58d5a"]]}
+];
+const FO = [["Clássica","Fraunces, Georgia, serif"],["Moderna","'Instrument Sans', system-ui, sans-serif"],["Manuscrita","'Great Vibes', cursive"]];
+const KITS = [
+ {i:"isq",n:"Kit Clássico",d:"Isqueiro a fluido gravado + cinzeiro de vidro, em caixa",p:"sob consulta"},
+ {i:"cha",n:"Kit Charuto",d:"Cortador gravado + estojo de couro com iniciais",p:"sob consulta"},
+ {i:"nar",n:"Kit Narguilé em dia",d:"Mangueira lavável + escovas + 50 piteiras individuais",p:"sob consulta"}
+];
+const BLOQ = /(maconh|cannab|weed|420|ganja|kush|baseado|\bbeck\b|\bthc\b|erva|skunk|haxix|cocain)/i;
+const at = {p:"isq",f:0,a:0};
+function atDraw(){
+ const P = AT.find(x => x.id===at.p), ac = P.ac[at.a] || P.ac[0], fo = FO[at.f][1];
+ const t1 = $("att").value.trim(), t2 = $("att2").value.trim(), bad = BLOQ.test(t1+" "+t2);
+ $("aterr").hidden = !bad; $("atbtn").toggleAttribute("aria-disabled", bad); $("atbtn").style.opacity = bad ? .4 : 1;
+ const tx = (y,sz,v) => v ? `<text x="160" y="${y}" text-anchor="middle" font-size="${sz}" fill="${ac[2]}" font-family="${esc(fo)}" opacity=".92">${esc(v)}</text>` : "";
+ const sh = `<ellipse cx="160" cy="276" rx="110" ry="10" fill="#0006"/>`;
+ const shapes = {
+  isq:`${sh}<rect x="100" y="40" width="120" height="230" rx="14" fill="${ac[1]}"/><rect x="100" y="40" width="120" height="70" rx="14" fill="${ac[1]}" stroke="#0003"/><rect x="100" y="108" width="120" height="4" fill="#0004"/><rect x="108" y="48" width="14" height="214" rx="7" fill="#fff" opacity=".28"/>${tx(190,at.f===2?34:26,t1)}${tx(222,15,t2)}`,
+  cin:`${sh}<ellipse cx="160" cy="150" rx="130" ry="120" fill="${ac[1]}"/><ellipse cx="160" cy="150" rx="104" ry="96" fill="#0002"/><circle cx="160" cy="150" r="30" fill="#0003"/><ellipse cx="120" cy="100" rx="40" ry="18" fill="#fff" opacity=".22"/>${tx(108,at.f===2?30:22,t1)}${tx(210,14,t2)}`,
+  cor:`${sh}<rect x="40" y="96" width="240" height="120" rx="60" fill="${ac[1]}"/><circle cx="160" cy="156" r="34" fill="#140b0d"/><rect x="60" y="104" width="200" height="10" rx="5" fill="#fff" opacity=".25"/>${tx(146,at.f===2?24:17,t1).replace('x="160"','x="88"')}${tx(176,11,t2).replace('x="160"','x="88"')}`,
+  est:`${sh}<rect x="96" y="20" width="128" height="252" rx="40" fill="${ac[1]}"/><path d="M96 92h128" stroke="#0004" stroke-width="3" stroke-dasharray="6 5"/><rect x="104" y="30" width="12" height="230" rx="6" fill="#fff" opacity=".15"/>${tx(180,at.f===2?32:24,t1)}${tx(212,14,t2)}`
+ };
+ $("atsvg").innerHTML = shapes[P.id];
+ $("atnota").textContent = "Simulação. A gravação real é " + (P.id==="est" ? "em baixo-relevo no couro." : "a laser no metal.");
+ $("atp").innerHTML = AT.map(x => `<button type="button" class="${x.id===at.p?"on":""}" data-p="${x.id}">${esc(x.n)}</button>`).join("");
+ $("atfo").innerHTML = FO.map((x,k) => `<button type="button" class="${k===at.f?"on":""}" data-f="${k}" style="font-family:${esc(x[1])}">${esc(x[0])}</button>`).join("");
+ $("atac").innerHTML = P.ac.map((x,k) => `<button type="button" class="${k===at.a?"on":""}" data-a="${k}">${esc(x[0])}</button>`).join("");
+ $("atpreco").textContent = P.preco || "Sob consulta"; $("atpz").textContent = P.preco ? "gravado a laser · entrega em mão · pronto em até 7 dias" : "a gente te passa o valor no WhatsApp";
+ const w = LOJA.on ? LOJA.wa : CASA.wa;
+ const msg = `Oi! Quero personalizar: ${P.n} (${ac[0]}), letra ${FO[at.f][0]}. Texto: "${t1}"${t2 ? ` / "${t2}"` : ""}. Pode me mandar a arte e o valor final?`;
+ $("atbtn").href = bad ? "#atelie" : "https://wa.me/" + w + "?text=" + encodeURIComponent(msg);
+}
+$("atf").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+ if (b.dataset.p) { at.p = b.dataset.p; at.a = 0; } if (b.dataset.f) at.f = +b.dataset.f; if (b.dataset.a) at.a = +b.dataset.a; atDraw(); });
+$("atf").addEventListener("input", atDraw); $("atf").addEventListener("submit", e => e.preventDefault());
+$("atbtn").addEventListener("click", e => { if ($("atbtn").hasAttribute("aria-disabled")) e.preventDefault(); });
+$("kits").innerHTML = KITS.map(k => `<a href="#atelie"><span class="ic">${ico(k.i)}</span><span><b>${esc(k.n)} · ${esc(k.p)}</b><small>${esc(k.d)}</small></span></a>`).join("");
+const DROPS = [
+ {n:"Drop 001 · Ferro",selo:"em breve · 30 peças numeradas",d:"Isqueiro de metal com arte de artista brasileiro, gravado a laser e numerado de 1 a 30.",p:"R$ 89",i:"isq"},
+ {n:"Drop 002 · Hotel",selo:"kit com 3 caixas",d:"Caixas de fósforos pretas, estilo hotel, com o seu nome. O presente barato que todo mundo fotografa.",p:"R$ 29",i:"enr"},
+ {n:"Kit Natal",selo:"até 20/12",d:"Isqueiro com o seu nome + caixa de fósforos + cartão escrito à mão, em caixa preta.",p:"R$ 119",i:"isq"}
+];
+$("dg").innerHTML = DROPS.map(d => `<article class="drop"><span class="selo">${esc(d.selo)}</span><svg viewBox="0 0 34 34" aria-hidden="true">${I[d.i]}</svg><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="pz">${esc(d.p)}</div><a class="btn b1" href="https://wa.me/${CASA.wa}?text=${encodeURIComponent((/breve/.test(d.selo) ? "Oi! Quero entrar na lista de espera do " : "Oi! Quero o ") + d.n + " da BRAZA.")}" rel="noopener" target="_blank">${/breve/.test(d.selo) ? "Entrar na lista" : "Quero esse"}</a></article>`).join("");
+const D3 = [
+ {n:"Suporte de isqueiro",selo:"com o seu nome",d:"Base de mesa que deixa o isqueiro em pé e à mão. Nome em relevo na frente."},
+ {n:"Organizador de mesa",selo:"3 nichos",d:"Isqueiro, cortador e piteiras guardados no mesmo lugar, sem bagunça na mesa."},
+ {n:"Porta-carvão de narguilé",selo:"só para guardar frio",d:"Caixa com tampa para o carvão ainda NÃO aceso. Nunca use com carvão quente."},
+ {n:"Placa BRAZA para tabacaria",selo:"para lojas",d:"Placa de balcão com a logo da sua loja e o aviso de venda só para maiores de 18."}
+];
+$("d3g").innerHTML = D3.map(d => `<article class="drop"><span class="selo">${esc(d.selo)}</span><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="pz">Sob consulta</div><a class="btn b1" href="https://wa.me/${CASA.wa}?text=${encodeURIComponent("Oi! Quero orçar a peça 3D: " + d.n + " (BRAZA).")}" rel="noopener" target="_blank">Pedir orçamento</a></article>`).join("");
+let cur = "tudo", termo = "";
+function draw(){
+ $("casaBox").hidden = LOJA.on || !itens.some(own);
+ $("f").innerHTML = CAT.filter(([k]) => k!=="casa" || itens.some(own)).map(([k,l]) => `<button type="button" class="${k===cur?"on":""}" data-c="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join("");
+ const L = itens.filter(i => (cur==="tudo" || i.c===cur || (cur==="top" && TOP.includes(i.id)) || (cur==="casa" && own(i))) && (!termo || norm([i.n,i.w,CN[i.c],i.k.join(" ")].join(" ")).includes(norm(termo))));
+ $("g").innerHTML = L.map(card).join(""); $("empty").hidden = L.length > 0;
+}
+$("f").addEventListener("click", e => { const c = e.target.closest("button")?.dataset.c; if (c) { cur = c; draw(); } });
+$("q").addEventListener("input", e => { termo = e.target.value.trim(); draw(); });
+$("gq").innerHTML = GQ.map(([k,l]) => `<button type="button" data-g="${k}">${esc(l)}</button>`).join("");
+$("gq").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+ $("gq").querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b));
+ const r = itens.filter(i => i.p.includes(b.dataset.g)).slice(0,3);
+ $("gres").innerHTML = r.map(i => `<a href="#${i.id}"><span class="ic">${ico(i.c)}</span><span><b>${esc(i.n)}</b><small>${esc(CN[i.c])}</small></span></a>`).join(""); });
+function modo(){
+ const on = LOJA.on, box = $("lojaBox");
+ $("nome").textContent = on ? LOJA.nome : "BRAZA"; $("fnome").textContent = on ? LOJA.nome : "BRAZA";
+ $("sub").textContent = on ? "acessórios" : "acessórios · drops · gravação";
+ box.hidden = !on;
+ box.innerHTML = on ? `<b>Na loja:</b> ${esc(LOJA.end)} · ${esc(LOJA.hora)}.<br>Produtos de tabaco e essências: só no balcão da loja física, para maiores de 18. Não anunciamos nem vendemos pela internet.` : "";
+ $("faviso").textContent = on ? "Vitrine de acessórios da loja. Produtos fumígenos não são anunciados nem vendidos pela internet (Lei 9.294/1996, art. 3º-A; RDC Anvisa 840/2023). Venda proibida a menores de 18 anos." : (AFIL.amazon ? "Aviso: links de afiliado. Se você comprar por eles, podemos ganhar uma pequena comissão, sem custo a mais para você. Como associado da Amazon, recebo por compras qualificadas. " : "Os botões da vitrine levam para a busca da Amazon e do Mercado Livre; preço, frete e garantia são da loja. ") + "Nenhum produto fumígeno é anunciado ou vendido nesta página.";
+ atDraw();
+ $("demo").textContent = {afil:"Ver com produtos da casa", casa:"Ver como loja cliente", loja:"Ver como vitrine de afiliado"}[MODO];
+ draw();
+}
+$("demo").addEventListener("click", () => { MODO = {afil:"casa", casa:"loja", loja:"afil"}[MODO]; LOJA.on = MODO === "loja"; if (cur==="casa") cur="tudo"; modo(); });
+if (LOJA.on) MODO = "loja";
+$("demo").hidden = !/demo/.test(location.hash);
+$("rev").textContent = REV; $("cid").textContent = CASA.cidades;
+let ok = false; try { ok = localStorage.getItem("braza18") === "1"; } catch(e) {}
+$("gate").hidden = ok;
+$("sim").addEventListener("click", () => { try { localStorage.setItem("braza18","1"); } catch(e) {} $("gate").hidden = true; });
+modo();
+if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude/.test(location.host)) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
