@@ -1,8 +1,8 @@
-const C="ascensao-u-v802";const FILES=["./","manifest.webmanifest","../icon-192.png","../icon-512.png","../icon-180.png","../fonts/inter.woff2","../fonts/hud.woff2","../fonts/chakra-500.woff2","../fonts/chakra-600.woff2","../fonts/chakra-700.woff2","../fonts/jbmono.woff2"];
+const C="ascensao-u-v812";const FILES=["./","manifest.webmanifest","../icon-192.png","../icon-512.png","../icon-180.png","../fonts/inter.woff2","../fonts/hud.woff2","../fonts/chakra-500.woff2","../fonts/chakra-600.woff2","../fonts/chakra-700.woff2","../fonts/jbmono.woff2"];
 // a página entra só como "./": "index.html" era o MESMO arquivo baixado 2x a cada versão (offline: navegação para index.html cai no "./" abaixo)
 try{importScripts("../sw-push.js");}catch(e){} // aviso diário com o app fechado (Web Push)
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=="asc-fonts").map(k=>caches.delete(k)))));self.clients.claim();});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k.startsWith("ascensao-u-v")).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;
   // fontes do Google: cache primeiro e atualiza por trás (carrega instantâneo e funciona offline)
   if(u.host==="fonts.googleapis.com"||u.host==="fonts.gstatic.com"){e.respondWith(caches.open("asc-fonts").then(c=>c.match(e.request).then(hit=>{const net=fetch(e.request).then(r=>{if(r&&(r.ok||r.type==="opaque"))c.put(e.request,r.clone());return r;}).catch(()=>hit);return hit||net;})));return;}

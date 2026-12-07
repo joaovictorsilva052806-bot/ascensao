@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- MODELO DE APP (docs/PADRAO-APPS.md). Copie esta pasta, troque NOME/cores/textos e mantenha as regras marcadas com ★. -->
+<!-- ★ CSP por <meta> (o GitHub Pages não deixa mudar cabeçalhos). Libere só o que o app usa. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#02070d">
+<meta name="color-scheme" content="dark">
+<title>Modelo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg"><!-- iPhone ignora SVG aqui: no app real, use um PNG 180x180 -->
+<style>
+/* ★ Tokens: cores com contraste AA sobre o fundo (texto ≥ 4,5:1), tempos e curva de animação num lugar só */
+:root{--bg:#02070d;--panel:#0a1622;--line:#1d3446;--text:#e8f4ff;--muted:#9db4c8;--accent:#00d4ff;--good:#35d49a;
+  --ease:cubic-bezier(.2,.8,.2,1);--t1:.15s;--t2:.3s;--r:10px;--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(24px + var(--safe-b))}
+h1{font-size:1.35rem;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 12px;animation:entra var(--t2) var(--ease) both}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ★ Toque de 44 px ou mais, foco sempre visível */
+button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:var(--r);border:1px solid var(--line);background:#0f2233;color:var(--text);cursor:pointer}
+button.go{background:var(--accent);color:#021018;border-color:var(--accent);font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tarefa{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.tarefa[aria-pressed="true"]{border-color:var(--good);background:#0c2a22}
+.tarefa[aria-pressed="true"] .marca{background:var(--good);color:#02110b}
+.marca{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--good)}
+.feito{animation:pop var(--t2) var(--ease)}
+@keyframes pop{40%{transform:scale(1.03)}}
+.toast{position:fixed;left:50%;bottom:calc(16px + var(--safe-b));transform:translateX(-50%);background:#0f2233;border:1px solid var(--good);padding:10px 16px;border-radius:var(--r);max-width:calc(100% - 32px)}
+.toast:empty{display:none}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--r);max-width:min(92vw,420px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ★ Reduce-motion: toda animação tem a versão sem movimento */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <h1>Hoje</h1>
+  <p class="sub" id="resumo">Toque numa tarefa quando terminar.</p>
+  <!-- ★ Uma coisa principal por tela: a próxima ação aparece primeiro -->
+  <section class="panel" aria-labelledby="hTarefas">
+    <h2 class="sr" id="hTarefas">Tarefas</h2>
+    <div id="lista"></div>
+  </section>
+  <section class="panel">
+    <button type="button" id="abrirAjuda">Como funciona</button>
+    <button type="button" id="exportar">Copiar backup</button>
+  </section>
+</main>
+<!-- ★ Feedback anunciado ao leitor de tela -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="ajuda" aria-labelledby="ajudaT">
+  <h2 id="ajudaT">Como funciona</h2>
+  <p>Cada tarefa feita vale XP. Errou? Toque de novo para desfazer. Nada sai do seu aparelho.</p>
+  <button type="button" class="go" data-esc>Entendi</button>
+</dialog>
+<script>
+(()=>{"use strict";
+// ★ Prefixo único por app: dois apps no mesmo domínio dividem o localStorage
+const P="modelo-";const $=id=>document.getElementById(id);
+// ★ DADOS: versão + migração que só ADICIONA campos; backup antes de migrar; nunca apaga o que existe
+const VERSAO=2;
+function ler(k,padrao){try{const v=localStorage.getItem(P+k);return v==null?padrao:JSON.parse(v);}catch(e){return padrao;}}
+function gravar(k,v){try{localStorage.setItem(P+k,JSON.stringify(v));return true;}catch(e){aviso("Memória do aparelho cheia: copie o backup.");return false;}}
+function migrar(p){
+  if(!p||typeof p!=="object")return {v:VERSAO,log:{},xp:0};
+  if((p.v||1)<VERSAO){gravar("prog-pre-v"+VERSAO,p);   // backup com nome fixo: caminho de volta
+    if(p.v==null||p.v<2){if(typeof p.xp!=="number")p.xp=Object.values(p.log||{}).reduce((n,d)=>n+(d||[]).length*10,0);}
+    p.v=VERSAO;}
+  if(!p.log)p.log={};return p;}
+const prog=migrar(ler("prog",null));gravar("prog",prog);
+const TAREFAS=[{id:"agua",t:"Beber um copo d'água",xp:10},{id:"andar",t:"Andar 10 minutos",xp:10},{id:"ler",t:"Ler 1 página",xp:10}];
+const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+let tt=0;function aviso(m){const t=$("toast");t.textContent="";clearTimeout(tt);requestAnimationFrame(()=>{t.textContent=m;tt=setTimeout(()=>t.textContent="",3500);});}
+function render(){const feitos=prog.log[hoje()]||[];const L=$("lista");L.textContent="";
+  // próxima tarefa primeiro; feitas descem (vitória fica à vista, sem roubar o lugar da próxima)
+  const ord=[...TAREFAS].sort((a,b)=>feitos.includes(a.id)-feitos.includes(b.id));
+  for(const q of ord){const on=feitos.includes(q.id);const b=document.createElement("button");b.type="button";b.className="tarefa";
+    b.setAttribute("aria-pressed",String(on));b.dataset.id=q.id;
+    const m=document.createElement("span");m.className="marca";m.setAttribute("aria-hidden","true");m.textContent=on?"✓":"";
+    const s=document.createElement("span");s.textContent=q.t+" · +"+q.xp+" XP";   // ★ texto sempre como texto, nunca innerHTML
+    b.append(m,s);L.append(b);}
+  $("resumo").textContent=feitos.length===TAREFAS.length?"Dia completo. Descansa, você mereceu.":feitos.length?feitos.length+" de "+TAREFAS.length+" feitas. Segue a próxima.":"Toque numa tarefa quando terminar.";}
+$("lista").addEventListener("click",e=>{const b=e.target.closest(".tarefa");if(!b)return;const id=b.dataset.id,k=hoje();
+  const d=prog.log[k]=prog.log[k]||[];const q=TAREFAS.find(x=>x.id===id);
+  if(d.includes(id)){prog.log[k]=d.filter(x=>x!==id);prog.xp-=q.xp;aviso("Desfeito. Sem problema.");}   // ★ sem culpa: desfazer é 1 toque
+  else{d.push(id);prog.xp+=q.xp;aviso("+"+q.xp+" XP");}                                                     // ★ feedback na hora
+  gravar("prog",prog);render();const nb=$("lista").querySelector('[data-id="'+id+'"]');
+  if(nb){nb.focus();if(prog.log[k].includes(id)){nb.classList.add("feito");nb.addEventListener("animationend",()=>nb.classList.remove("feito"),{once:true});}}});
+// ★ Janela: <dialog> nativo prende o foco; Esc fecha; o foco volta para quem abriu
+let volta=null;$("abrirAjuda").addEventListener("click",()=>{volta=document.activeElement;$("ajuda").showModal();});
+$("ajuda").addEventListener("click",e=>{if(e.target.closest("[data-esc]"))$("ajuda").close();});
+$("ajuda").addEventListener("close",()=>{if(volta)volta.focus();});
+$("exportar").addEventListener("click",async()=>{const txt=JSON.stringify(prog);try{await navigator.clipboard.writeText(txt);aviso("Backup copiado.");}catch(e){aviso("Não deu para copiar aqui.");}});
+render();
+// ★ Service worker: só em https/localhost; troque o nome do cache em sw.js a cada versão
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>

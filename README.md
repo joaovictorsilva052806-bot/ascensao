@@ -6,6 +6,8 @@ App de rotina em formato de jogo: quests diárias com XP, níveis (ranks E → S
 - **Convite (só ensina a instalar):** https://joaovictorsilva052806-bot.github.io/ascensao/convite/ detecta iPhone/Android, mostra os passos e usa o botão nativo de instalar quando o navegador oferece. Aberto pelo ícone, vai direto para `/comecar/`.
 - **Link quebrado (`404.html`):** endereço errado dentro de `/ascensao/` (maiúscula, acento, "começar", link cortado) leva sozinho para a página certa guardando `?` e `#`; sem palpite, mostra 1 botão "Abrir o Ascension". Fora do service worker, não grava nada. Teste: `node qa/pagina-404.test.js`.
 
+Para mexer no código: leia o [`CLAUDE.md`](CLAUDE.md) (onde editar, regras, testes). Para criar um app novo no mesmo padrão: [`docs/PADRAO-APPS.md`](docs/PADRAO-APPS.md) e o esqueleto [`docs/modelo-app/`](docs/modelo-app/).
+
 ## Estrutura
 
 | Arquivo | O que é |

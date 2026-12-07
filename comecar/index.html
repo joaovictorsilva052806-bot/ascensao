@@ -1507,6 +1507,12 @@ body.insm{overflow:hidden}
 .smbar .smbg{flex:none;font-weight:700;color:var(--accent);font-size:.85rem}
 /* tela estreita (≤ 359px): o selo [ SISTEMA ] vai para cima e o nome usa a largura toda */
 @media (max-width:359px){.smbar{flex-wrap:wrap;row-gap:2px}.smbar .smbt{flex-basis:100%}}
+/* tela baixa ou estreita (07/12): a folha centralizada cortava em cima e embaixo sem rolar (celular deitado: título e
+   "Ver todas as tarefas" fora da tela) e o ✕ cobria o selo [ SISTEMA ] em 320/360 px. Agora a folha rola, o cartão
+   centraliza com margin:auto (que nunca corta) e, no celular em pé, o topo guarda a faixa do ✕. */
+.smsheet{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.smsheet>.smcard{margin:auto}
+@media (max-width:540px){.smsheet{padding-top:calc(max(12px,env(safe-area-inset-top)) + 52px)}}
 @media (prefers-reduced-motion:reduce){.smsheet{backdrop-filter:none}}
 /* recompensa (atributo, nível, conquista) sempre por cima do Sistema: o jogador vê o prêmio, toca em Aceitar e volta para a missão */
 body.insm .sysmodal:not([hidden]),body.insm .levelup:not([hidden]){z-index:90}
@@ -2603,7 +2609,7 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
     <label class="chk"><input type="checkbox" id="o_faith"> Quero o painel de coragem e gratidão (tem espaço para fé, se quiser)</label>
     <label class="chk" id="o_pingRow"><input type="checkbox" id="o_ping"> 🏆 Entrar no ranking da semana (aparece só seu primeiro nome e seu XP)</label>
     <details class="sm" id="o_bkBox"><summary>Já usava o app? Restaurar backup</summary>
-      <textarea id="o_bk" aria-label="Texto do backup" rows="2" placeholder="Cole aqui o backup ou o link da planilha que a Eva mandou"></textarea>
+      <textarea id="o_bk" aria-label="Texto do backup" rows="2" placeholder="Cole aqui o backup que você copiou"></textarea>
       <div class="row"><button class="ghost" type="button" id="o_bkGo">Restaurar</button></div></details>
     <div class="row sticky"><button class="go" type="button" id="o_go">Criar meu jogo</button><button class="ghost" type="button" id="o_cancel" hidden>Cancelar</button></div>
     <div class="sm muted" id="o_msg"></div>
@@ -2915,7 +2921,7 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
     <details>
       <summary>Começar do zero</summary>
       <p>Apaga perfil, tarefas, XP e histórico deste aparelho e mostra a apresentação de novo. Não dá para desfazer: copie o backup antes, se quiser guardar.</p>
-      <div class="row"><button type="button" class="ghost" id="wipe">Apagar tudo e começar do zero</button></div>
+      <div class="row"><button type="button" class="go" id="wipeBk">Copiar backup antes</button><button type="button" class="ghost" id="wipe">Apagar tudo e começar do zero</button></div>
       <div class="row"><button type="button" class="link" id="seasonUndo" hidden>Recuperar meu progresso da temporada anterior</button></div>
     </details>
     <details>
@@ -4174,14 +4180,17 @@ $("newsRedo").addEventListener("click",()=>{newsDone();openOnb();});
 $("newsIntro").addEventListener("click",()=>{showIntro(true);});
 $("newsClose").addEventListener("click",newsDone);
 $("introMais").addEventListener("click",()=>showIntro(true));
-let wipeArmed=0;
+// Começar do zero: o backup fica a 1 toque (wipeBk) e o 2º toque some sozinho em 5 s; antes de apagar, 1 cópia de segurança fica em asc-wipe-bk (fora do prefixo asc-u-)
+let wipeArmed=0,wipeT0="";
+$("wipeBk").addEventListener("click",()=>{const c=$("bkCopy");if(c)c.click();});
 $("wipe").addEventListener("click",()=>{const b=$("wipe");
-  if(Date.now()-wipeArmed>5000){wipeArmed=Date.now();b.textContent="Tem certeza? Toque de novo para apagar";return;}
-  try{Object.keys(localStorage).filter(k=>k.startsWith("asc-u-")).forEach(k=>localStorage.removeItem(k));}catch(e){}
+  if(Date.now()-wipeArmed>5000){wipeArmed=Date.now();wipeT0=wipeT0||b.textContent;b.textContent="Tem certeza? Toque de novo para apagar";setTimeout(()=>{if(b.isConnected&&Date.now()-wipeArmed>=5000)b.textContent=wipeT0;},5000);return;}
+  try{const ks=Object.keys(localStorage).filter(k=>k.startsWith("asc-u-"));const o={};ks.forEach(k=>{o[k]=localStorage.getItem(k);});try{localStorage.setItem("asc-wipe-bk",JSON.stringify({t:Date.now(),keys:o}));}catch(e){}
+    ks.forEach(k=>localStorage.removeItem(k));}catch(e){}
   location.replace(location.pathname);});
 setTimeout(showNews,0);
 // Recuperar pela planilha: o link /exec colado aqui liga o app, baixa a planilha primeiro (nada sobe antes) e fecha o cadastro quando as tarefas chegam
-async function bkLink(raw){const m=String(raw||"").match(/https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec/);if(!m||typeof setSync!=="function")return false;
+async function bkLink(raw){const m=String(raw||"").match(/https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec/);if(true)return false;
   $("o_msg").textContent="Ligando à sua planilha e trazendo seu progresso…";if(!setSync(m[0]))return true;
   for(let i=0;i<40&&!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length);i++)await new Promise(r=>setTimeout(r,250));
   if(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length){$("o_bk").value="";try{localStorage.setItem("asc-u-news",NEWS_V);}catch(e){}$("quick").hidden=true;closeOnb();render();goTab("hoje");toast("Tudo de volta: tarefas, pontos e histórico da planilha.");}

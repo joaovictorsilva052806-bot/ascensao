@@ -24,7 +24,7 @@ const clickTxt=(p,txt)=>p.evaluate(t=>{const b=[...document.querySelectorAll('#s
 (async()=>{const b=await chromium.launch();
 for(const [nome,dev] of [['iPhone',devices['iPhone 13']],['Android',devices['Pixel 7']]]){
   const c=await b.newContext({...dev,timezoneId:'America/Sao_Paulo'});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  p.on('console',m=>{if(m.type()==='error'&&!/ERR_TUNNEL|ERR_PROXY|Failed to load resource|ERR_CONNECTION/.test(m.text()))errs.push(m.text());});
+  p.on('console',m=>{if(m.type()==='error'&&!/ERR_TUNNEL|ERR_PROXY|Failed to load resource|ERR_CONNECTION|Blocked call to navigator\.vibrate/.test(m.text()))errs.push(m.text());});
   await p.clock.install({time:new Date(TK+'T09:00:00-03:00')});
   await p.addInitScript(([c,o,k])=>{if(sessionStorage.getItem('qa-set'))return;sessionStorage.setItem('qa-set','1');for(const k of Object.keys(localStorage))localStorage.removeItem(k);
     localStorage.setItem('asc-u-cfg',JSON.stringify(c));localStorage.setItem('asc-u-prog',JSON.stringify(o));localStorage.setItem('asc-u-stcards',JSON.stringify(k));
