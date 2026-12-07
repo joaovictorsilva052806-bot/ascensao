@@ -2,6 +2,9 @@
 // na PRÓXIMA abertura do app, como 1ª janela do dia seguinte, antes do check-in e longe da ação que o causou.
 // Agora o aviso sai logo depois do check-in que fez o atributo subir; no dia seguinte a 1ª janela volta a ser o check-in.
 // Desde 02/12 13h23 o ATRIBUTO pode vir junto na janela da HABILIDADE (.sysx, qa/avisos-juntos): conta igual.
+// 06/12 (portão do dia, tools/portao.js): o check-in entra sozinho e antes da 1ª ação só abre a Missão; avisos automáticos
+//    (como o ATRIBUTO que o check-in fez subir) saem logo depois da 1ª tarefa do dia. O teste toca 1 tarefa por dia e confere
+//    que o aviso sai no MESMO dia, depois da ação, e não repete.
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/atributo-na-hora.test.js
 const {chromium}=require('playwright');const U=(process.env.QA_URL||'http://localhost:8000/')+'comecar/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
@@ -28,22 +31,24 @@ for(const [tag,vp,rm] of [['390x844',{width:390,height:844},false],['390x844 red
   const seqs={};
   for(const dia of ['2026-11-29','2026-11-30','2026-12-01']){
     await p.goto(U.replace(/comecar\/$/,'privacidade/'));await p.clock.setSystemTime(new Date(dia+'T10:00:00'));await p.goto(U);
-    const seq=[];
-    for(let i=0;i<45;i++){await p.clock.runFor(500);
-      const v=await p.evaluate(VIS=>[...document.querySelectorAll(VIS)].filter(m=>!m.hidden&&m.getClientRects().length).map(m=>/CHECK-IN DIÁRIO/.test(m.textContent)?'checkin':(/\[ SISTEMA \] ATRIBUTO/.test(m.textContent)||[...m.querySelectorAll('.sysx>.tag')].some(t=>t.textContent==='ATRIBUTO'))?'atributo':m.id==='smSheet'?'missao':m.id==='clsModal'?'galeria':(m.id||m.className.split(' ').pop())),VIS);
+    const seq=[];let fez=-1;
+    for(let i=0;i<60;i++){await p.clock.runFor(500);
+      const v=await p.evaluate(VIS=>[...document.querySelectorAll(VIS)].filter(m=>!m.hidden&&m.getClientRects().length).map(m=>/CHECK-IN DIÁRIO/.test(m.textContent)?'checkin':(/\[ SISTEMA \] ATRIBUTO/.test(m.textContent)||[...m.querySelectorAll('.sysx>.tag')].some(t=>t.textContent==='ATRIBUTO'))?'atributo:'+((/(\S+) nível \d+/.exec(m.textContent)||[])[0]||''):m.id==='smSheet'?'missao':m.id==='clsModal'?'galeria':(m.id||m.className.split(' ').pop())),VIS);
       for(const k of v)if(!seq.includes(k))seq.push(k);
       if(i%3==2)await p.evaluate(VIS=>{const ms=[...document.querySelectorAll(VIS)].filter(m=>!m.hidden&&m.getClientRects().length);const m=ms[ms.length-1];if(!m)return;
         const bs=[...m.querySelectorAll('button')].filter(b=>b.getClientRects().length);
         const b=/CHECK-IN DIÁRIO/.test(m.textContent)?bs.find(b=>/Pegar|check-in/i.test(b.textContent)):bs.find(b=>/Agora não|Depois|Fechar|Continuar|Entendi|OK|Mais tarde|Escolher depois|Parar aqui|^×$|^✕$/.test(b.textContent.trim()));(b||bs[bs.length-1]).click();},VIS);
-      if(seq.includes('missao')&&i>24)break;}
+      if(seq.includes('missao')&&fez<0&&i%3==0&&!(await p.evaluate(VIS=>[...document.querySelectorAll(VIS)].some(m=>!m.hidden&&m.getClientRects().length),VIS))){
+        if(await p.evaluate(()=>{const b=document.querySelector('.quest:not(.done) button.go');if(!b)return false;b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));b.click();return true;})){fez=i;seq.push('acao');}}
+      if(fez>=0&&i>fez+24)break;}
     seqs[dia]=seq.filter(k=>k!=='galeria');}
   const at=await p.evaluate(()=>JSON.parse(localStorage.getItem('asc-u-prog')).attr||{});
   const s3=seqs['2026-11-30'],s4=seqs['2026-12-01'],all=Object.values(seqs).flat();
   ok(tag+': o check-in sobe um atributo (cenário válido)',at.seen&&Object.values(at.seen).some(n=>n>=2),JSON.stringify(at));
-  ok(tag+': o aviso de atributo sai no mesmo dia do check-in que o causou',s3.includes('atributo')||seqs['2026-11-29'].includes('atributo'),JSON.stringify(seqs));
-  ok(tag+': o aviso vem DEPOIS do check-in, não antes',['2026-11-29','2026-11-30'].every(d=>{const s=seqs[d];return !s.includes('atributo')||s.indexOf('checkin')<s.indexOf('atributo');}),JSON.stringify(seqs));
-  ok(tag+': no dia seguinte a 1ª janela é o check-in',s4[0]==='checkin',s4.join(' → '));
-  ok(tag+': o mesmo aviso não repete',all.filter(k=>k==='atributo').length===1,JSON.stringify(seqs));
+  ok(tag+': o aviso de atributo sai no mesmo dia do check-in que o causou (depois da 1ª ação)',s3.some(k=>/^atributo/.test(k))||seqs['2026-11-29'].some(k=>/^atributo/.test(k)),JSON.stringify(seqs));
+  ok(tag+': o aviso vem DEPOIS da 1ª ação, nunca antes da Missão',Object.values(seqs).every(s=>{const i=s.findIndex(k=>/^atributo/.test(k));return i<0||s.indexOf('acao')<i;}),JSON.stringify(seqs));
+  ok(tag+': no dia seguinte a 1ª janela é a Missão (check-in entra sozinho)',s4[0]==='missao'&&!s4.includes('checkin'),s4.join(' → '));
+  {const A=all.filter(k=>/^atributo/.test(k));ok(tag+': o mesmo aviso não repete (cada atributo/nível 1 vez)',A.length>=1&&new Set(A).size===A.length,JSON.stringify(seqs));}
   const st=await p.evaluate(()=>{const P=JSON.parse(localStorage.getItem('asc-u-prog'));return Object.keys(P.log).filter(k=>(P.log[k]||[]).some(e=>String(e.q).startsWith('checkin:'))).length;});
   ok(tag+': os 4 check-ins continuam salvos',st===4,String(st));
   ok(tag+': sem erro de JS',!errs.length,errs.join(' | '));await ctx.close();}
