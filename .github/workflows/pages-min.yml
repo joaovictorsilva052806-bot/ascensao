@@ -6,8 +6,10 @@
 # Para voltar ao jeito antigo: Source de volta para "Deploy from a branch" (main, /root).
 name: "Pages: publicar app minificado"
 # Se o Source ainda estiver em "Deploy from a branch", o GitHub roda também o "pages build and deployment"
-# (sem minificar) a cada push, e ele costuma terminar DEPOIS deste, deixando o site sem minificar.
-# Por isso este workflow roda de novo quando aquele termina com sucesso: o minificado sempre publica por último.
+# (sem minificar) a cada push, e ele terminava DEPOIS deste, deixando o site sem minificar.
+# O gatilho workflow_run abaixo NUNCA disparou (06/12: 40 execuções, 0 por workflow_run; o deploy da branch é um
+# workflow "dinâmico" do GitHub e não acorda workflow_run). Conserto: antes de publicar, o passo "Esperar o deploy
+# da branch" aguarda aquele deploy deste mesmo commit terminar (até 8 min). Assim o minificado sempre publica por último.
 on:
   push:
     branches: [main]
@@ -17,6 +19,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -47,6 +50,22 @@ jobs:
           cd "$RUNNER_TEMP/site"
           for f in index.html comecar/index.html sw.js comecar/sw.js manifest.webmanifest privacidade/index.html; do test -s "$f" || { echo "faltou $f"; exit 1; }; done
           grep -q "</html>" index.html && grep -q "</html>" comecar/index.html
+      # Espera o "pages build and deployment" deste commit terminar (se existir). Sem ele (Source = GitHub Actions)
+      # ou passado o teto, segue. Só lê a lista de execuções; não muda nada.
+      - name: Esperar o deploy da branch terminar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          for i in $(seq 1 48); do
+            st=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=$SHA&per_page=50" \
+              --jq '[.workflow_runs[] | select(.name=="pages build and deployment")] | if length==0 then "nenhum" else (map(.status) | if all(.=="completed") then "pronto" else "rodando" end) end' || echo erro)
+            echo "deploy da branch: $st (tentativa $i)"
+            if [ "$st" = "pronto" ]; then exit 0; fi
+            if [ "$st" = "nenhum" ] && [ "$i" -ge 12 ]; then exit 0; fi
+            sleep 10
+          done
+          echo "teto de 8 min: publicando assim mesmo"
       # Nome do artefato muda a cada tentativa: "Re-run failed jobs" achava 2 artefatos "github-pages"
       # no mesmo run e o deploy-pages recusava (05/12, commit 81c0d30). Assim o re-run funciona.
       - uses: actions/upload-pages-artifact@v3

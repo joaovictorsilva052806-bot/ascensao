@@ -1,0 +1,1253 @@
+{
+ "v": 1,
+ "atualizado": "2026-12-06",
+ "autor": "ATLAS",
+ "aviso": "Material de revisão. Números de norma e de lei: confira no texto oficial antes de usar em projeto.",
+ "baralhos": [
+  {
+   "id": "agua-esgoto",
+   "titulo": "Saneamento: água e esgoto",
+   "area": "Engenharia Civil",
+   "fontes": "ABNT NBR 12218:2017 (rede de distribuição) e NBR 9649 (rede coletora de esgoto); Lei 11.445/2007 alterada pela Lei 14.026/2020; TSUTIYA, M. T. Abastecimento de água.",
+   "meta": 0.6,
+   "cards": [
+    {
+     "id": "aguc01",
+     "f": "Qual é a ordem das unidades de um sistema de abastecimento de água?",
+     "b": "Manancial → captação → adução de água bruta → ETA → adução de água tratada → reservação → rede de distribuição → ligação predial."
+    },
+    {
+     "id": "aguc02",
+     "f": "Quais são as etapas de uma ETA de ciclo completo (convencional)?",
+     "b": "Coagulação → floculação → decantação → filtração → desinfecção (cloro), seguidas de fluoretação e correção de pH."
+    },
+    {
+     "id": "aguc03",
+     "f": "Para que serve a coagulação na ETA?",
+     "b": "Desestabiliza as partículas finas (coloides) com um coagulante, como o sulfato de alumínio, para que se juntem em flocos na floculação e depois decantem."
+    },
+    {
+     "id": "aguc04",
+     "f": "Qual é a fórmula da vazão média de água de uma cidade?",
+     "b": "Qméd = P × q / 86.400, em L/s. P = população (hab) e q = consumo per capita (L/hab·dia). 86.400 é o número de segundos de um dia."
+    },
+    {
+     "id": "aguc05",
+     "f": "O que são K1 e K2 e quais são os valores usuais?",
+     "b": "K1 = coeficiente do dia de maior consumo (usual 1,2). K2 = coeficiente da hora de maior consumo (usual 1,5)."
+    },
+    {
+     "id": "aguc06",
+     "f": "Qual vazão dimensiona a adução e a ETA, e qual dimensiona a rede de distribuição?",
+     "b": "Adução e ETA: Qméd × K1 (dia de maior consumo). Rede: Qméd × K1 × K2 (hora de maior consumo do dia de maior consumo)."
+    },
+    {
+     "id": "aguc07",
+     "f": "10.000 habitantes e 200 L/hab·dia: quanto dão Qméd, Qdia e Qhora?",
+     "b": "Qméd = 10.000 × 200 / 86.400 = 23,1 L/s. Qdia = 23,1 × 1,2 = 27,8 L/s. Qhora = 27,8 × 1,5 = 41,7 L/s."
+    },
+    {
+     "id": "aguc08",
+     "f": "Quais são as funções do reservatório de distribuição?",
+     "b": "Regularizar a diferença entre a vazão que chega (adução) e a consumida, manter as pressões na rede e guardar reserva para emergências e incêndio."
+    },
+    {
+     "id": "aguc09",
+     "f": "Qual é a regra prática para o volume do reservatório de distribuição?",
+     "b": "Cerca de 1/3 do volume consumido no dia de maior consumo."
+    },
+    {
+     "id": "aguc10",
+     "f": "Quais são os limites de pressão na rede de distribuição pela NBR 12218:2017?",
+     "b": "Pressão estática máxima de 400 kPa (40 mca) e pressão dinâmica mínima de 100 kPa (10 mca). Acima do máximo: válvula redutora de pressão ou divisão da rede em zonas de pressão."
+    },
+    {
+     "id": "aguc11",
+     "f": "O que é o coeficiente de retorno do esgoto e qual é o valor usual?",
+     "b": "É a fração da água consumida que volta como esgoto. Valor usual: C = 0,8 (80%)."
+    },
+    {
+     "id": "aguc12",
+     "f": "Qual sistema de esgotamento é adotado no Brasil?",
+     "b": "O separador absoluto: esgoto sanitário em uma rede e água de chuva em outra (drenagem pluvial)."
+    },
+    {
+     "id": "aguc13",
+     "f": "Qual é a ordem das tubulações de esgoto, da casa até o tratamento?",
+     "b": "Ligação predial → rede coletora → coletor-tronco → interceptor → emissário → ETE → corpo receptor."
+    },
+    {
+     "id": "aguc14",
+     "f": "Como escoa o esgoto na rede coletora e qual fórmula se usa?",
+     "b": "Por gravidade, em conduto livre (lâmina d'água, sem pressão). Cálculo usual por Manning. A NBR 9649 limita a lâmina a 75% do diâmetro e pede tensão trativa mínima de 1 Pa."
+    },
+    {
+     "id": "aguc15",
+     "f": "Onde se instala um poço de visita (PV) na rede de esgoto?",
+     "b": "Nas mudanças de direção, de declividade, de diâmetro ou de material e nas junções de coletores. Ele permite inspeção e desobstrução."
+    },
+    {
+     "id": "aguc16",
+     "f": "Quais são os níveis de tratamento de esgoto?",
+     "b": "Preliminar (grade e caixa de areia) → primário (decantação dos sólidos) → secundário (biológico, remove a matéria orgânica) → terciário (remove nutrientes e faz o polimento)."
+    },
+    {
+     "id": "aguc17",
+     "f": "Cite 4 processos de tratamento secundário de esgoto.",
+     "b": "Lodos ativados, reator anaeróbio UASB, lagoas de estabilização e filtro biológico."
+    },
+    {
+     "id": "aguc18",
+     "f": "O que mede a DBO?",
+     "b": "A demanda bioquímica de oxigênio: quanto oxigênio os microrganismos consomem para degradar a matéria orgânica. Indica a carga orgânica do esgoto."
+    },
+    {
+     "id": "aguc19",
+     "f": "Quais são as metas do novo marco legal do saneamento (Lei 14.026/2020)?",
+     "b": "Até 31/12/2033: 99% da população com água potável e 90% com coleta e tratamento de esgoto."
+    },
+    {
+     "id": "aguc20",
+     "f": "Que fórmulas se usam para perda de carga em adutoras de água?",
+     "b": "Hazen-Williams (a mais usada em adutoras e redes) ou a fórmula universal (Darcy-Weisbach). Para conduto livre, como o esgoto, usa-se Manning."
+    },
+    {
+     "id": "aguc21",
+     "f": "O que diz a equação da continuidade?",
+     "b": "Q = v × A: a vazão é a velocidade média vezes a área da seção. Se a seção diminui, a velocidade aumenta."
+    },
+    {
+     "id": "aguc22",
+     "f": "Por que se mantém cloro residual na rede de água?",
+     "b": "Para proteger a água contra recontaminação no caminho entre a ETA e a torneira."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "aguq01",
+     "p": "Em um sistema de abastecimento de água, qual unidade vem logo depois da captação?",
+     "o": [
+      "ETA",
+      "Adução de água bruta",
+      "Reservação",
+      "Rede de distribuição"
+     ],
+     "c": 1,
+     "e": "A ordem é captação → adução de água bruta → ETA → adução de água tratada → reservação → rede."
+    },
+    {
+     "id": "aguq02",
+     "p": "Qual é a sequência correta de uma ETA de ciclo completo?",
+     "o": [
+      "Filtração, coagulação, decantação e desinfecção",
+      "Decantação, coagulação, filtração e floculação",
+      "Coagulação, floculação, decantação, filtração e desinfecção",
+      "Desinfecção, filtração, decantação e coagulação"
+     ],
+     "c": 2,
+     "e": "Primeiro se formam os flocos (coagulação e floculação), eles decantam, o resto fica no filtro e por fim vem o cloro."
+    },
+    {
+     "id": "aguq03",
+     "p": "Uma cidade tem 20.000 habitantes e consumo de 150 L/hab·dia. Qual é a vazão média aproximada?",
+     "o": [
+      "17,4 L/s",
+      "34,7 L/s",
+      "41,7 L/s",
+      "3,5 L/s"
+     ],
+     "c": 1,
+     "e": "Qméd = 20.000 × 150 / 86.400 = 34,7 L/s."
+    },
+    {
+     "id": "aguq04",
+     "p": "Com K1 = 1,2 e K2 = 1,5, qual vazão dimensiona a rede de distribuição?",
+     "o": [
+      "Qméd",
+      "Qméd × K1",
+      "Qméd × K2 ÷ K1",
+      "Qméd × K1 × K2"
+     ],
+     "c": 3,
+     "e": "A rede atende a hora de maior consumo do dia de maior consumo: Qméd × K1 × K2."
+    },
+    {
+     "id": "aguq05",
+     "p": "Qual é o valor usual do coeficiente de retorno, que converte a água consumida em esgoto?",
+     "o": [
+      "0,8",
+      "0,5",
+      "1,2",
+      "1,5"
+     ],
+     "c": 0,
+     "e": "Cerca de 80% da água consumida volta como esgoto."
+    },
+    {
+     "id": "aguq06",
+     "p": "Qual sistema de esgotamento, com redes separadas para esgoto e para água de chuva, é o adotado no Brasil?",
+     "o": [
+      "Unitário",
+      "Misto",
+      "Separador parcial",
+      "Separador absoluto"
+     ],
+     "c": 3,
+     "e": "No separador absoluto, esgoto sanitário e água pluvial correm em redes diferentes."
+    },
+    {
+     "id": "aguq07",
+     "p": "Como ocorre normalmente o escoamento na rede coletora de esgoto?",
+     "o": [
+      "Por gravidade, em conduto livre",
+      "Em conduto forçado, sempre bombeado",
+      "Sob pressão constante",
+      "Por sifonamento contínuo"
+     ],
+     "c": 0,
+     "e": "A rede trabalha com lâmina livre e declividade. Bombear (estação elevatória) é exceção."
+    },
+    {
+     "id": "aguq08",
+     "p": "Qual nível de tratamento de esgoto remove a matéria orgânica dissolvida pela ação de microrganismos?",
+     "o": [
+      "Preliminar",
+      "Primário",
+      "Secundário",
+      "Gradeamento"
+     ],
+     "c": 2,
+     "e": "O secundário é biológico: lodos ativados, UASB, lagoas, filtro biológico."
+    },
+    {
+     "id": "aguq09",
+     "p": "O que a DBO mede?",
+     "o": [
+      "A turbidez da água",
+      "O oxigênio consumido na degradação biológica da matéria orgânica",
+      "O cloro residual",
+      "A dureza da água"
+     ],
+     "c": 1,
+     "e": "DBO = demanda bioquímica de oxigênio: indica a carga orgânica."
+    },
+    {
+     "id": "aguq10",
+     "p": "Quais metas o novo marco legal do saneamento (Lei 14.026/2020) fixou para 2033?",
+     "o": [
+      "90% de água e 99% de esgoto",
+      "100% de água e 100% de esgoto",
+      "99% de água e 90% de esgoto",
+      "80% de água e 60% de esgoto"
+     ],
+     "c": 2,
+     "e": "99% com água potável e 90% com coleta e tratamento de esgoto até 31/12/2033."
+    },
+    {
+     "id": "aguq11",
+     "p": "Pela NBR 12218:2017, qual é a pressão estática máxima na rede de distribuição?",
+     "o": [
+      "100 kPa (10 mca)",
+      "400 kPa (40 mca)",
+      "1.000 kPa (100 mca)",
+      "50 kPa (5 mca)"
+     ],
+     "c": 1,
+     "e": "Estática máxima de 400 kPa e dinâmica mínima de 100 kPa."
+    },
+    {
+     "id": "aguq12",
+     "p": "Qual é a regra prática para o volume do reservatório de distribuição?",
+     "o": [
+      "1/3 do consumo do dia de maior consumo",
+      "O consumo de uma semana inteira",
+      "10% do consumo médio diário",
+      "O dobro do consumo do dia de maior consumo"
+     ],
+     "c": 0,
+     "e": "Cerca de 1/3 do volume do dia de maior consumo."
+    }
+   ]
+  },
+  {
+   "id": "patologia",
+   "titulo": "Patologia das construções",
+   "area": "Engenharia Civil",
+   "fontes": "ABNT NBR 6118:2014 (tabela 7.2), NBR 15575, NBR 5674, NBR 16747 e NBR 13752; HELENE, P. Manual para reparo, reforço e proteção de estruturas de concreto; SOUZA, V.; RIPPER, T. Patologia, recuperação e reforço de estruturas de concreto; THOMAZ, E. Trincas em edifícios.",
+   "meta": 0.6,
+   "cards": [
+    {
+     "id": "patc01",
+     "f": "O que é patologia das construções?",
+     "b": "O estudo das manifestações, origens, causas e mecanismos dos defeitos das edificações. A correção do problema é a terapia (recuperação)."
+    },
+    {
+     "id": "patc02",
+     "f": "Qual é a origem mais citada das manifestações patológicas em estruturas de concreto?",
+     "b": "Projeto (concepção). No levantamento clássico de Grunau, citado por Helene (1992): projeto 44%, execução 28%, materiais 18% e uso 10%. A ordem varia entre pesquisas."
+    },
+    {
+     "id": "patc03",
+     "f": "O que diz a Lei de Sitter (regra dos 5)?",
+     "b": "O custo de corrigir cresce em progressão geométrica de razão 5: 1 no projeto, 5 na execução, 25 na manutenção preventiva e 125 na manutenção corretiva."
+    },
+    {
+     "id": "patc04",
+     "f": "O que é umidade ascensional e qual é a causa típica?",
+     "b": "Água do solo que sobe pela parede por capilaridade. Causa típica: falta ou falha da impermeabilização da fundação e do baldrame."
+    },
+    {
+     "id": "patc05",
+     "f": "Quais são os tipos de umidade nas edificações?",
+     "b": "Ascensional (do solo), de infiltração (chuva), de condensação (vapor em superfície fria), acidental (vazamento) e de obra (água da construção que ainda está secando)."
+    },
+    {
+     "id": "patc06",
+     "f": "O que é eflorescência?",
+     "b": "Manchas brancas na superfície, formadas por sais solúveis que a água leva para fora e que cristalizam quando ela evapora."
+    },
+    {
+     "id": "patc07",
+     "f": "Como é a fissura causada por recalque diferencial da fundação?",
+     "b": "Inclinada, em geral perto de 45°, inclinando-se em direção ao ponto que recalcou mais. Costuma aparecer perto de aberturas e cantos."
+    },
+    {
+     "id": "patc08",
+     "f": "Qual é a diferença entre fissura, trinca e rachadura?",
+     "b": "A abertura. Classificação usual: fissura até 0,5 mm, trinca de 0,5 a 1,5 mm e rachadura acima disso. Os limites variam por autor."
+    },
+    {
+     "id": "patc09",
+     "f": "Como a carbonatação leva à corrosão da armadura?",
+     "b": "O CO₂ do ar reage com o hidróxido de cálcio do concreto e reduz o pH (de cerca de 12,5 para menos de 9). O aço perde a película passivadora e começa a corroer."
+    },
+    {
+     "id": "patc10",
+     "f": "Como os cloretos atacam a armadura?",
+     "b": "Íons cloreto (ambiente marinho, aditivos, sais) rompem a película passivadora do aço mesmo com pH alto e causam corrosão localizada (pites)."
+    },
+    {
+     "id": "patc11",
+     "f": "Quais são os sinais de corrosão de armadura?",
+     "b": "Manchas de ferrugem, fissuras paralelas às barras, estufamento e desplacamento do cobrimento. O óxido ocupa várias vezes o volume do aço e expande."
+    },
+    {
+     "id": "patc12",
+     "f": "O que é a reação álcali-agregado (RAA)?",
+     "b": "Reação entre os álcalis do cimento e agregados reativos que forma um gel expansivo. Sinal típico: fissuras em mapa, comuns em blocos de fundação e barragens."
+    },
+    {
+     "id": "patc13",
+     "f": "O que a classe de agressividade ambiental (CAA) define na NBR 6118?",
+     "b": "Pelo ambiente (rural, urbano, marinho, industrial), a CAA vai de I a IV e fixa o cobrimento nominal, a relação água/cimento máxima e a classe mínima do concreto."
+    },
+    {
+     "id": "patc14",
+     "f": "Quais são os cobrimentos nominais de concreto armado por CAA (NBR 6118, tabela 7.2)?",
+     "b": "Laje e viga/pilar: CAA I 20 e 25 mm; CAA II 25 e 30 mm; CAA III 35 e 40 mm; CAA IV 45 e 50 mm."
+    },
+    {
+     "id": "patc15",
+     "f": "Como tratar uma fissura estabilizada e uma fissura ativa?",
+     "b": "Estabilizada (passiva): injeção de resina epóxi, que devolve o monolitismo. Ativa (ainda se movimenta): tratar a causa e vedar com selante flexível."
+    },
+    {
+     "id": "patc16",
+     "f": "Quais são os passos do reparo de armadura corroída?",
+     "b": "Escarificar o concreto ao redor da barra, limpar o aço (e repor a seção perdida), aplicar proteção e ponte de aderência e recompor com argamassa ou graute de reparo."
+    },
+    {
+     "id": "patc17",
+     "f": "Cite técnicas de reforço estrutural.",
+     "b": "Encamisamento (aumento de seção), compósito de fibra de carbono colado, chapas metálicas coladas e protensão externa."
+    },
+    {
+     "id": "patc18",
+     "f": "Qual é a vida útil de projeto (VUP) mínima da estrutura pela NBR 15575?",
+     "b": "50 anos, no mínimo, para o sistema estrutural."
+    },
+    {
+     "id": "patc19",
+     "f": "Quais normas tratam de manutenção, inspeção predial e perícia?",
+     "b": "NBR 5674 (manutenção de edificações), NBR 16747 (inspeção predial) e NBR 13752 (perícias de engenharia na construção civil)."
+    },
+    {
+     "id": "patc20",
+     "f": "Quais são as causas comuns de descolamento de revestimento cerâmico?",
+     "b": "Falta de juntas de movimentação, argamassa colante errada ou com tempo em aberto vencido, base mal preparada e variação térmica."
+    },
+    {
+     "id": "patc21",
+     "f": "O que causa bolor (mofo) e como combater?",
+     "b": "Umidade persistente com pouca ventilação e pouco sol. Combate: eliminar a fonte de umidade, ventilar e limpar com solução fungicida."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "patq01",
+     "p": "Pela Lei de Sitter, um problema que custaria 1 para corrigir no projeto custa quanto na manutenção corretiva?",
+     "o": [
+      "5",
+      "25",
+      "125",
+      "625"
+     ],
+     "c": 2,
+     "e": "A progressão é 1, 5, 25, 125: projeto, execução, preventiva, corretiva."
+    },
+    {
+     "id": "patq02",
+     "p": "Como se chamam as manchas brancas formadas por sais que cristalizam na superfície quando a água evapora?",
+     "o": [
+      "Bolor",
+      "Eflorescência",
+      "Carbonatação",
+      "Desplacamento"
+     ],
+     "c": 1,
+     "e": "Eflorescência: sais solúveis carregados pela água."
+    },
+    {
+     "id": "patq03",
+     "p": "A água do solo que sobe pela parede por capilaridade, por falha na impermeabilização do baldrame, é a umidade:",
+     "o": [
+      "de condensação",
+      "acidental",
+      "ascensional",
+      "de obra"
+     ],
+     "c": 2,
+     "e": "Ascensional: vem do solo e sobe por capilaridade."
+    },
+    {
+     "id": "patq04",
+     "p": "Por que a carbonatação provoca corrosão da armadura?",
+     "o": [
+      "Porque aumenta o pH do concreto",
+      "Porque reduz o pH e despassiva o aço",
+      "Porque dissolve o agregado graúdo",
+      "Porque aumenta o cobrimento"
+     ],
+     "c": 1,
+     "e": "O CO₂ baixa o pH e o aço perde a película que o protegia."
+    },
+    {
+     "id": "patq05",
+     "p": "Em ambiente marinho, qual é o principal agente de corrosão das armaduras?",
+     "o": [
+      "O íon cloreto",
+      "O CO₂",
+      "O sulfato de alumínio",
+      "A sílica"
+     ],
+     "c": 0,
+     "e": "Os cloretos rompem a película passivadora mesmo com pH alto."
+    },
+    {
+     "id": "patq06",
+     "p": "Fissuras em mapa, com gel esbranquiçado, em blocos de fundação e barragens, anos depois da obra, indicam:",
+     "o": [
+      "Retração plástica",
+      "Recalque diferencial",
+      "Reação álcali-agregado",
+      "Sobrecarga na laje"
+     ],
+     "c": 2,
+     "e": "A RAA forma gel expansivo e fissura em mapa."
+    },
+    {
+     "id": "patq07",
+     "p": "Na NBR 6118, o que a classe de agressividade ambiental (CAA) define?",
+     "o": [
+      "Só o fck mínimo",
+      "Cobrimento, relação a/c máxima e classe mínima do concreto",
+      "Só a armadura mínima",
+      "O tipo de cimento obrigatório"
+     ],
+     "c": 1,
+     "e": "A CAA (I a IV) amarra a durabilidade: cobrimento, a/c e classe do concreto."
+    },
+    {
+     "id": "patq08",
+     "p": "Qual é o tratamento usual de uma fissura estrutural já estabilizada, para devolver o monolitismo?",
+     "o": [
+      "Selante flexível",
+      "Pintura elastomérica",
+      "Injeção de resina epóxi",
+      "Argamassa de cal"
+     ],
+     "c": 2,
+     "e": "Epóxi para fissura passiva. Fissura ativa pede selante flexível depois de tratar a causa."
+    },
+    {
+     "id": "patq09",
+     "p": "No levantamento clássico de Grunau, citado por Helene, qual é a origem mais frequente das manifestações patológicas?",
+     "o": [
+      "Uso e manutenção",
+      "Materiais",
+      "Projeto",
+      "Planejamento"
+     ],
+     "c": 2,
+     "e": "Projeto (cerca de 44%), depois execução (28%), materiais (18%) e uso (10%)."
+    },
+    {
+     "id": "patq10",
+     "p": "Qual é a vida útil de projeto (VUP) mínima do sistema estrutural pela NBR 15575?",
+     "o": [
+      "13 anos",
+      "20 anos",
+      "50 anos",
+      "100 anos"
+     ],
+     "c": 2,
+     "e": "Estrutura: VUP mínima de 50 anos."
+    },
+    {
+     "id": "patq11",
+     "p": "Qual norma trata da inspeção predial?",
+     "o": [
+      "NBR 16747",
+      "NBR 9050",
+      "NBR 6492",
+      "NBR 12218"
+     ],
+     "c": 0,
+     "e": "NBR 16747: inspeção predial. NBR 5674 é manutenção e NBR 13752 é perícia."
+    },
+    {
+     "id": "patq12",
+     "p": "Qual é o cobrimento nominal de uma viga em CAA II pela NBR 6118?",
+     "o": [
+      "20 mm",
+      "25 mm",
+      "30 mm",
+      "40 mm"
+     ],
+     "c": 2,
+     "e": "CAA II: laje 25 mm e viga/pilar 30 mm (tabela 7.2)."
+    }
+   ]
+  },
+  {
+   "id": "estruturas-especiais",
+   "titulo": "Estruturas de concreto especiais",
+   "area": "Engenharia Civil",
+   "fontes": "ABNT NBR 6118:2014 e NBR 6120:2019; CARVALHO, R. C.; FIGUEIREDO FILHO, J. R. Cálculo e detalhamento de estruturas usuais de concreto armado.",
+   "meta": 0.6,
+   "cards": [
+    {
+     "id": "estc01",
+     "f": "Como se calcula a escada de concreto armado mais comum?",
+     "b": "Como laje armada em uma direção, apoiada nas vigas ou no patamar, com as cargas projetadas na horizontal."
+    },
+    {
+     "id": "estc02",
+     "f": "Como entra o peso próprio da laje inclinada da escada?",
+     "b": "A espessura h, medida na perpendicular, é projetada na horizontal: γc × h / cos α por m² de planta. Somam-se os degraus (γc × espelho / 2), o revestimento e a carga acidental."
+    },
+    {
+     "id": "estc03",
+     "f": "Qual é a carga acidental de uma escada pela NBR 6120?",
+     "b": "Da ordem de 2,5 kN/m² (sem acesso ao público) a 3,0 kN/m² (com acesso ao público). Confira na tabela da NBR 6120:2019."
+    },
+    {
+     "id": "estc04",
+     "f": "Em uma marquise em balanço, onde ficam o momento máximo e a armadura principal?",
+     "b": "No engaste. O momento é negativo (tração em cima), então a armadura principal vai na face SUPERIOR."
+    },
+    {
+     "id": "estc05",
+     "f": "Qual é o momento no engaste de um balanço?",
+     "b": "Carga distribuída q: M = q × L² / 2. Carga concentrada P na ponta: M = P × L."
+    },
+    {
+     "id": "estc06",
+     "f": "Por que marquises desabam?",
+     "b": "Casos típicos: corrosão da armadura superior (a água infiltra por cima), sobrecarga não prevista (entulho, letreiro, impermeabilização nova sobre a antiga) e armadura posta embaixo por erro de execução."
+    },
+    {
+     "id": "estc07",
+     "f": "Que carga a água aplica nas paredes de um reservatório?",
+     "b": "Empuxo hidrostático triangular: p = γw × h (cerca de 10 kN/m³ vezes a profundidade), nulo na superfície e máximo no fundo."
+    },
+    {
+     "id": "estc08",
+     "f": "Que cuidados extras um reservatório de concreto exige?",
+     "b": "Estanqueidade: limitar a abertura de fissuras (verificação de serviço mais rigorosa), cobrimento maior, concreto pouco permeável e impermeabilização."
+    },
+    {
+     "id": "estc09",
+     "f": "Quando a laje é armada em uma direção e quando é armada em cruz?",
+     "b": "Com λ = ly / lx (vão maior / vão menor): λ > 2, armada em uma direção. λ ≤ 2, armada em cruz (duas direções)."
+    },
+    {
+     "id": "estc10",
+     "f": "Qual é a vantagem da laje nervurada?",
+     "b": "Vence vãos maiores com menos peso e menos concreto: tira o concreto da zona tracionada e concentra a armadura nas nervuras."
+    },
+    {
+     "id": "estc11",
+     "f": "Qual é o risco principal da laje lisa ou cogumelo?",
+     "b": "Punção: ruptura por cisalhamento em volta do pilar, como se o pilar furasse a laje. Controle: capitel, laje mais espessa ou armadura de punção."
+    },
+    {
+     "id": "estc12",
+     "f": "O que é uma viga-parede pela NBR 6118?",
+     "b": "Viga alta: vão/altura menor que 2 (biapoiada) ou menor que 3 (contínua). A seção não fica plana, então se usa o modelo de bielas e tirantes."
+    },
+    {
+     "id": "estc13",
+     "f": "Como se classifica e se calcula um consolo?",
+     "b": "Consolo curto: 0,5 ≤ a/d ≤ 1,0, calculado por biela e tirante. Muito curto: a/d < 0,5, pelo modelo de atrito-cisalhamento."
+    },
+    {
+     "id": "estc14",
+     "f": "Para que serve o bloco sobre estacas e como se calcula?",
+     "b": "Transfere a carga do pilar para as estacas. Cálculo usual pelo método das bielas: biela comprimida do pilar até cada estaca e tirante de aço na base."
+    },
+    {
+     "id": "estc15",
+     "f": "O que são ELU e ELS na NBR 6118?",
+     "b": "ELU (estado-limite último): ruína, colapso, segurança. ELS (estado-limite de serviço): fissuração, flechas e vibração, ligados ao conforto e à durabilidade."
+    },
+    {
+     "id": "estc16",
+     "f": "Quais são os coeficientes de ponderação usuais no ELU (combinação normal)?",
+     "b": "Ações: γf = 1,4. Concreto: γc = 1,4. Aço: γs = 1,15."
+    },
+    {
+     "id": "estc17",
+     "f": "Quais verificações de estabilidade um muro de arrimo exige?",
+     "b": "Tombamento, deslizamento, capacidade de carga da fundação e estabilidade global (ruptura do conjunto muro e solo)."
+    },
+    {
+     "id": "estc18",
+     "f": "Qual é o peso específico do concreto armado para cálculo?",
+     "b": "25 kN/m³ (concreto simples: 24 kN/m³)."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "estq01",
+     "p": "Em uma marquise em balanço, onde fica a armadura principal de flexão?",
+     "o": [
+      "Na face inferior",
+      "Na face superior",
+      "No meio da espessura",
+      "Só nos estribos"
+     ],
+     "c": 1,
+     "e": "O balanço tem momento negativo: tração em cima, armadura em cima."
+    },
+    {
+     "id": "estq02",
+     "p": "Uma marquise com 1,5 m de balanço recebe 6 kN/m distribuídos. Qual é o momento no engaste?",
+     "o": [
+      "4,5 kN·m",
+      "9,0 kN·m",
+      "6,75 kN·m",
+      "13,5 kN·m"
+     ],
+     "c": 2,
+     "e": "M = q × L² / 2 = 6 × 1,5² / 2 = 6,75 kN·m."
+    },
+    {
+     "id": "estq03",
+     "p": "Uma laje tem vãos de 3 m e 7,5 m. Como ela é armada?",
+     "o": [
+      "Em cruz, porque λ = 2,5",
+      "Em uma direção, porque λ = 7,5 / 3 = 2,5 > 2",
+      "Em cruz, porque λ < 2",
+      "Em uma direção, porque o vão menor é menor que 4 m"
+     ],
+     "c": 1,
+     "e": "λ = ly / lx = 2,5. Acima de 2: armada em uma direção."
+    },
+    {
+     "id": "estq04",
+     "p": "Qual é o principal risco a verificar numa laje lisa, sem vigas, apoiada direto no pilar?",
+     "o": [
+      "Flambagem",
+      "Torção",
+      "Fadiga",
+      "Punção"
+     ],
+     "c": 3,
+     "e": "Punção: cisalhamento em volta do pilar."
+    },
+    {
+     "id": "estq05",
+     "p": "Como varia a pressão da água na parede de um reservatório?",
+     "o": [
+      "É constante com a altura",
+      "Cresce linearmente com a profundidade (γw × h)",
+      "É máxima no topo",
+      "É nula no fundo"
+     ],
+     "c": 1,
+     "e": "Empuxo hidrostático triangular: zero na superfície, máximo no fundo."
+    },
+    {
+     "id": "estq06",
+     "p": "Qual modelo se usa para dimensionar vigas-parede?",
+     "o": [
+      "Teoria de viga de Bernoulli",
+      "Charneiras plásticas",
+      "Bielas e tirantes",
+      "Método de Cross"
+     ],
+     "c": 2,
+     "e": "Em viga-parede a seção não permanece plana: bielas e tirantes."
+    },
+    {
+     "id": "estq07",
+     "p": "Na NBR 6118, do que tratam os estados-limite de serviço (ELS)?",
+     "o": [
+      "Ruptura e colapso",
+      "Fissuração, flechas e vibração",
+      "Só incêndio",
+      "Só fadiga"
+     ],
+     "c": 1,
+     "e": "ELS: utilização (conforto e durabilidade). ELU: segurança contra o colapso."
+    },
+    {
+     "id": "estq08",
+     "p": "No ELU, combinação normal, qual é o coeficiente de minoração do aço?",
+     "o": [
+      "1,0",
+      "1,4",
+      "1,5",
+      "1,15"
+     ],
+     "c": 3,
+     "e": "γs = 1,15. Concreto γc = 1,4 e ações γf = 1,4."
+    },
+    {
+     "id": "estq09",
+     "p": "Como se calcula, em geral, a escada de concreto armado mais comum?",
+     "o": [
+      "Como pilar inclinado",
+      "Como laje armada em uma direção apoiada nas vigas",
+      "Como laje em cruz sem apoio",
+      "Como viga-parede"
+     ],
+     "c": 1,
+     "e": "Laje em uma direção, com as cargas projetadas na horizontal."
+    },
+    {
+     "id": "estq10",
+     "p": "Qual é o peso próprio de uma laje maciça de concreto armado com 10 cm de espessura?",
+     "o": [
+      "1,0 kN/m²",
+      "2,5 kN/m²",
+      "25 kN/m²",
+      "0,25 kN/m²"
+     ],
+     "c": 1,
+     "e": "0,10 m × 25 kN/m³ = 2,5 kN/m²."
+    },
+    {
+     "id": "estq11",
+     "p": "Um consolo com a/d = 0,8 é classificado e calculado como:",
+     "o": [
+      "Viga comum, por flexão",
+      "Consolo muito curto, por atrito-cisalhamento",
+      "Consolo curto, por biela e tirante",
+      "Laje em balanço"
+     ],
+     "c": 2,
+     "e": "0,5 ≤ a/d ≤ 1,0: consolo curto, biela e tirante."
+    },
+    {
+     "id": "estq12",
+     "p": "Qual destas NÃO é verificação de estabilidade de muro de arrimo: tombamento, deslizamento, punção ou capacidade de carga da fundação?",
+     "o": [
+      "Tombamento",
+      "Deslizamento",
+      "Punção",
+      "Capacidade de carga da fundação"
+     ],
+     "c": 2,
+     "e": "Punção é de laje sobre pilar. O muro verifica tombamento, deslizamento, fundação e estabilidade global."
+    }
+   ]
+  },
+  {
+   "id": "lideranca",
+   "titulo": "Liderança e comportamento organizacional",
+   "area": "Formação geral",
+   "fontes": "ROBBINS, S. Comportamento organizacional; SCHEIN, E. Cultura organizacional e liderança; GOLEMAN, D. Inteligência emocional; FISHER, R.; URY, W. Como chegar ao sim.",
+   "meta": 0.6,
+   "cards": [
+    {
+     "id": "lidc01",
+     "f": "Quais são os estilos de liderança de Lewin?",
+     "b": "Autocrático (o líder decide sozinho), democrático ou participativo (decide com o grupo) e liberal ou laissez-faire (o grupo decide, o líder quase não interfere)."
+    },
+    {
+     "id": "lidc02",
+     "f": "O que diz a liderança situacional de Hersey e Blanchard?",
+     "b": "O estilo muda conforme a maturidade (competência e comprometimento) do liderado: determinar → persuadir → compartilhar → delegar."
+    },
+    {
+     "id": "lidc03",
+     "f": "Qual é a diferença entre liderança transacional e transformacional?",
+     "b": "Transacional: troca recompensa ou punição por resultado. Transformacional: inspira com uma visão, desenvolve as pessoas e as leva além do interesse próprio (Burns e Bass)."
+    },
+    {
+     "id": "lidc04",
+     "f": "Quais são os níveis da pirâmide de Maslow, da base ao topo?",
+     "b": "Fisiológicas → segurança → sociais (pertencimento) → estima → autorrealização."
+    },
+    {
+     "id": "lidc05",
+     "f": "O que diz a teoria dos dois fatores de Herzberg?",
+     "b": "Fatores higiênicos (salário, condições, chefia, políticas) evitam a insatisfação. Fatores motivacionais (reconhecimento, responsabilidade, crescimento, o próprio trabalho) geram satisfação."
+    },
+    {
+     "id": "lidc06",
+     "f": "O que são a Teoria X e a Teoria Y de McGregor?",
+     "b": "X: as pessoas evitam o trabalho e precisam de controle. Y: as pessoas buscam responsabilidade e se automotivam quando há condições."
+    },
+    {
+     "id": "lidc07",
+     "f": "Quais são os 3 níveis da cultura organizacional de Schein?",
+     "b": "Artefatos (o que se vê) → valores declarados (o que se diz) → pressupostos básicos (crenças inconscientes, o nível mais profundo)."
+    },
+    {
+     "id": "lidc08",
+     "f": "Qual é a diferença entre clima e cultura organizacional?",
+     "b": "Clima: percepção momentânea das pessoas sobre o ambiente, muda rápido e se mede por pesquisa de clima. Cultura: valores e pressupostos estáveis e profundos."
+    },
+    {
+     "id": "lidc09",
+     "f": "Quais são os componentes da inteligência emocional de Goleman?",
+     "b": "Autoconsciência, autocontrole (autorregulação), automotivação, empatia e habilidades sociais."
+    },
+    {
+     "id": "lidc10",
+     "f": "Quais são as bases de poder de French e Raven?",
+     "b": "Legítimo (cargo), de recompensa, coercitivo, de especialista (conhecimento) e de referência (admiração). Raven acrescentou depois o poder de informação."
+    },
+    {
+     "id": "lidc11",
+     "f": "Quais são os estágios de desenvolvimento de equipe de Tuckman?",
+     "b": "Formação → tormenta (conflito) → normatização → desempenho. Depois foi incluída a dissolução."
+    },
+    {
+     "id": "lidc12",
+     "f": "O que é a negociação ganha-ganha de Harvard?",
+     "b": "Um acordo que atende aos interesses das duas partes: separar as pessoas do problema, focar em interesses e não em posições, criar opções e usar critérios objetivos (Fisher e Ury)."
+    },
+    {
+     "id": "lidc13",
+     "f": "Como é um feedback eficaz?",
+     "b": "Específico, sobre o comportamento e não sobre a pessoa, perto do fato, com exemplo e sugestão. Modelo SCI: situação, comportamento, impacto."
+    },
+    {
+     "id": "lidc14",
+     "f": "Qual é a diferença entre líder e gestor?",
+     "b": "O gestor administra recursos e processos pela autoridade do cargo. O líder influencia pessoas a buscar um objetivo, com ou sem cargo."
+    },
+    {
+     "id": "lidc15",
+     "f": "Quais são os estilos de gestão de conflito de Thomas-Kilmann?",
+     "b": "Competir, acomodar, evitar, fazer concessões (meio-termo) e colaborar (ganha-ganha)."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "lidq01",
+     "p": "Segundo Hersey e Blanchard, qual estilo serve para um liderado com alta competência e alto comprometimento?",
+     "o": [
+      "Determinar",
+      "Persuadir",
+      "Compartilhar",
+      "Delegar"
+     ],
+     "c": 3,
+     "e": "Maturidade alta: delegar."
+    },
+    {
+     "id": "lidq02",
+     "p": "Para Herzberg, salário e condições de trabalho são fatores:",
+     "o": [
+      "motivacionais",
+      "higiênicos",
+      "de autorrealização",
+      "transformacionais"
+     ],
+     "c": 1,
+     "e": "Higiênicos evitam a insatisfação, mas não motivam sozinhos."
+    },
+    {
+     "id": "lidq03",
+     "p": "Na pirâmide de Maslow, quais necessidades ficam logo acima das de segurança?",
+     "o": [
+      "Estima",
+      "Fisiológicas",
+      "Sociais",
+      "Autorrealização"
+     ],
+     "c": 2,
+     "e": "Fisiológicas → segurança → sociais → estima → autorrealização."
+    },
+    {
+     "id": "lidq04",
+     "p": "O líder que inspira com uma visão e desenvolve as pessoas exerce liderança:",
+     "o": [
+      "transacional",
+      "liberal",
+      "transformacional",
+      "coercitiva"
+     ],
+     "c": 2,
+     "e": "Transformacional. A transacional troca recompensa por resultado."
+    },
+    {
+     "id": "lidq05",
+     "p": "No modelo de Schein, o que são os pressupostos básicos?",
+     "o": [
+      "O nível mais visível da cultura",
+      "O nível mais profundo e inconsciente",
+      "As regras escritas",
+      "O mesmo que clima"
+     ],
+     "c": 1,
+     "e": "Artefatos são o visível. Pressupostos básicos são o nível mais profundo."
+    },
+    {
+     "id": "lidq06",
+     "p": "Uma pesquisa sobre a percepção momentânea dos funcionários em relação ao ambiente de trabalho mede:",
+     "o": [
+      "a cultura",
+      "o clima organizacional",
+      "a missão",
+      "a estrutura"
+     ],
+     "c": 1,
+     "e": "Clima é momentâneo e mensurável. Cultura é estável e profunda."
+    },
+    {
+     "id": "lidq07",
+     "p": "A crença de que o trabalhador evita responsabilidade e precisa ser controlado corresponde à:",
+     "o": [
+      "Teoria Y",
+      "Teoria X",
+      "Teoria dos dois fatores",
+      "Liderança situacional"
+     ],
+     "c": 1,
+     "e": "Teoria X (McGregor)."
+    },
+    {
+     "id": "lidq08",
+     "p": "Qual é o poder que vem do conhecimento técnico reconhecido pelo grupo?",
+     "o": [
+      "Legítimo",
+      "Coercitivo",
+      "De especialista",
+      "De referência"
+     ],
+     "c": 2,
+     "e": "Poder de especialista (French e Raven)."
+    },
+    {
+     "id": "lidq09",
+     "p": "Segundo Tuckman, qual fase de uma equipe nova é marcada por conflitos sobre papéis e liderança?",
+     "o": [
+      "Formação",
+      "Tormenta",
+      "Normatização",
+      "Desempenho"
+     ],
+     "c": 1,
+     "e": "Tormenta (storming)."
+    },
+    {
+     "id": "lidq10",
+     "p": "Para Lewin, o que caracteriza o estilo liberal (laissez-faire)?",
+     "o": [
+      "O líder decide sozinho",
+      "O grupo decide com pouca interferência do líder",
+      "O líder decide depois de ouvir o grupo",
+      "O líder pune o erro"
+     ],
+     "c": 1,
+     "e": "Liberal: o grupo decide. Democrático: decide com o grupo. Autocrático: decide sozinho."
+    },
+    {
+     "id": "lidq11",
+     "p": "Qual destes NÃO é componente da inteligência emocional de Goleman: empatia, autocontrole, QI ou habilidades sociais?",
+     "o": [
+      "Empatia",
+      "Autocontrole",
+      "QI",
+      "Habilidades sociais"
+     ],
+     "c": 2,
+     "e": "Os cinco são autoconsciência, autocontrole, automotivação, empatia e habilidades sociais."
+    },
+    {
+     "id": "lidq12",
+     "p": "Na negociação de Harvard (Fisher e Ury), o foco deve estar em:",
+     "o": [
+      "posições",
+      "interesses",
+      "vencer a outra parte",
+      "ceder sempre"
+     ],
+     "c": 1,
+     "e": "Interesses, não posições, para chegar ao ganha-ganha."
+    }
+   ]
+  },
+  {
+   "id": "libras",
+   "titulo": "Libras",
+   "area": "Formação geral",
+   "fontes": "Lei 10.436/2002; Decreto 5.626/2005; Lei 12.319/2010; Lei 13.146/2015; Lei 11.796/2008; QUADROS, R. M.; KARNOPP, L. Língua de sinais brasileira: estudos linguísticos.",
+   "meta": 0.6,
+   "cards": [
+    {
+     "id": "libc01",
+     "f": "O que a Lei 10.436/2002 reconhece?",
+     "b": "A Libras como meio legal de comunicação e expressão da comunidade surda. Ela não substitui a modalidade escrita da língua portuguesa."
+    },
+    {
+     "id": "libc02",
+     "f": "O que o Decreto 5.626/2005 define sobre a disciplina de Libras?",
+     "b": "Obrigatória nos cursos de formação de professores (licenciaturas, Pedagogia) e de Fonoaudiologia. Optativa nos demais cursos superiores, como as engenharias."
+    },
+    {
+     "id": "libc03",
+     "f": "O que regulamenta a Lei 12.319/2010?",
+     "b": "A profissão de tradutor e intérprete da Libras."
+    },
+    {
+     "id": "libc04",
+     "f": "Qual é o nome da Lei 13.146/2015?",
+     "b": "Lei Brasileira de Inclusão da Pessoa com Deficiência (Estatuto da Pessoa com Deficiência)."
+    },
+    {
+     "id": "libc05",
+     "f": "Libras é língua ou linguagem?",
+     "b": "Língua natural, com gramática própria (fonologia, morfologia, sintaxe), de modalidade visual-espacial. Não é mímica nem português sinalizado."
+    },
+    {
+     "id": "libc06",
+     "f": "A língua de sinais é universal?",
+     "b": "Não. Cada país tem a sua (ASL nos EUA, LSF na França), e há variações regionais dentro do Brasil."
+    },
+    {
+     "id": "libc07",
+     "f": "Quais são os parâmetros da Libras?",
+     "b": "Configuração de mão, ponto de articulação (locação), movimento, orientação da palma e expressões não manuais (faciais e corporais)."
+    },
+    {
+     "id": "libc08",
+     "f": "Quais são os 3 parâmetros principais descritos por Stokoe?",
+     "b": "Configuração de mão, ponto de articulação e movimento. Orientação e expressões não manuais vieram de estudos posteriores."
+    },
+    {
+     "id": "libc09",
+     "f": "O que é datilologia?",
+     "b": "O alfabeto manual: soletrar letra por letra com as mãos, usado para nomes próprios e palavras que ainda não têm sinal."
+    },
+    {
+     "id": "libc10",
+     "f": "O que é o sinal de nome (batismo)?",
+     "b": "O sinal que identifica uma pessoa, dado por uma pessoa surda da comunidade, em geral ligado a uma característica física ou pessoal."
+    },
+    {
+     "id": "libc11",
+     "f": "Por que não se deve dizer surdo-mudo?",
+     "b": "Porque a pessoa surda, em geral, não é muda: o aparelho fonador funciona e ela se comunica em Libras. O termo adequado é surdo ou pessoa surda."
+    },
+    {
+     "id": "libc12",
+     "f": "Oralismo, comunicação total e bilinguismo: o que é cada um?",
+     "b": "Oralismo: só fala e leitura labial. Comunicação total: todos os recursos ao mesmo tempo. Bilinguismo: Libras como primeira língua (L1) e português escrito como segunda (L2), a abordagem defendida hoje."
+    },
+    {
+     "id": "libc13",
+     "f": "O que decidiu o Congresso de Milão (1880)?",
+     "b": "Adotou o oralismo e proibiu as línguas de sinais na educação de surdos, o que durou cerca de um século."
+    },
+    {
+     "id": "libc14",
+     "f": "Qual foi a primeira escola de surdos do Brasil?",
+     "b": "O Imperial Instituto dos Surdos-Mudos, fundado em 1857 no Rio de Janeiro, hoje INES (Instituto Nacional de Educação de Surdos)."
+    },
+    {
+     "id": "libc15",
+     "f": "Quando é o Dia Nacional do Surdo e por quê?",
+     "b": "26 de setembro, data da fundação do INES em 1857 (Lei 11.796/2008)."
+    },
+    {
+     "id": "libc16",
+     "f": "O que são classificadores em Libras?",
+     "b": "Configurações de mão que representam forma, tamanho ou movimento de pessoas e objetos, descrevendo-os no espaço."
+    },
+    {
+     "id": "libc17",
+     "f": "Como a acessibilidade para surdos aparece na engenharia?",
+     "b": "Acessibilidade comunicacional: sinalização visual (NBR 9050), alarme de emergência visual além do sonoro e a Lei Brasileira de Inclusão (Lei 13.146/2015)."
+    },
+    {
+     "id": "libc18",
+     "f": "O que significa CODA?",
+     "b": "Child of Deaf Adults: filho ouvinte de pais surdos, em geral bilíngue em Libras e português."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "libq01",
+     "p": "O que a Lei 10.436/2002 fez?",
+     "o": [
+      "Tornou a Libras língua oficial no lugar do português",
+      "Reconheceu a Libras como meio legal de comunicação e expressão",
+      "Criou a profissão de intérprete",
+      "Tornou a Libras obrigatória em todos os cursos"
+     ],
+     "c": 1,
+     "e": "Reconheceu a Libras, sem substituir o português escrito."
+    },
+    {
+     "id": "libq02",
+     "p": "Pelo Decreto 5.626/2005, em um curso de Engenharia a Libras é disciplina:",
+     "o": [
+      "obrigatória",
+      "optativa",
+      "proibida",
+      "só de pós-graduação"
+     ],
+     "c": 1,
+     "e": "Obrigatória em licenciaturas e Fonoaudiologia. Optativa nos demais cursos superiores."
+    },
+    {
+     "id": "libq03",
+     "p": "Como se classifica a Libras?",
+     "o": [
+      "Mímica universal",
+      "Português sinalizado",
+      "Língua natural de modalidade visual-espacial",
+      "Linguagem sem gramática"
+     ],
+     "c": 2,
+     "e": "É língua, com gramática própria."
+    },
+    {
+     "id": "libq04",
+     "p": "Qual destes NÃO é parâmetro da Libras: configuração de mão, ponto de articulação, movimento ou entonação da voz?",
+     "o": [
+      "Configuração de mão",
+      "Ponto de articulação",
+      "Movimento",
+      "Entonação da voz"
+     ],
+     "c": 3,
+     "e": "Os parâmetros são visuais: mão, local, movimento, orientação e expressões não manuais."
+    },
+    {
+     "id": "libq05",
+     "p": "Como se chama soletrar um nome próprio com o alfabeto manual?",
+     "o": [
+      "Datilologia",
+      "Classificador",
+      "Sinal de nome",
+      "Oralismo"
+     ],
+     "c": 0,
+     "e": "Datilologia."
+    },
+    {
+     "id": "libq06",
+     "p": "Qual abordagem usa a Libras como L1 e o português escrito como L2?",
+     "o": [
+      "Oralismo",
+      "Bilinguismo",
+      "Comunicação total",
+      "Integração"
+     ],
+     "c": 1,
+     "e": "Bilinguismo: a abordagem defendida hoje."
+    },
+    {
+     "id": "libq07",
+     "p": "Qual evento de 1880 impôs o oralismo na educação de surdos?",
+     "o": [
+      "Congresso de Milão",
+      "Declaração de Salamanca",
+      "Convenção da ONU",
+      "Congresso de Paris"
+     ],
+     "c": 0,
+     "e": "Congresso de Milão (1880)."
+    },
+    {
+     "id": "libq08",
+     "p": "Qual é a primeira escola de surdos do Brasil, fundada em 1857 no Rio de Janeiro?",
+     "o": [
+      "IBC",
+      "APAE",
+      "INES",
+      "INSS"
+     ],
+     "c": 2,
+     "e": "Hoje Instituto Nacional de Educação de Surdos (INES)."
+    },
+    {
+     "id": "libq09",
+     "p": "Qual lei regulamentou a profissão de tradutor e intérprete de Libras?",
+     "o": [
+      "Lei 10.436/2002",
+      "Lei 12.319/2010",
+      "Lei 13.146/2015",
+      "Decreto 5.626/2005"
+     ],
+     "c": 1,
+     "e": "Lei 12.319/2010."
+    },
+    {
+     "id": "libq10",
+     "p": "Qual é o termo adequado?",
+     "o": [
+      "Surdo-mudo",
+      "Mudinho",
+      "Surdo (pessoa surda)",
+      "Deficiente mudo"
+     ],
+     "c": 2,
+     "e": "A pessoa surda, em geral, não é muda."
+    },
+    {
+     "id": "libq11",
+     "p": "Quem dá o sinal de nome de uma pessoa?",
+     "o": [
+      "Ela mesma, ao entrar na comunidade",
+      "Uma pessoa surda da comunidade",
+      "O intérprete oficial",
+      "O cartório"
+     ],
+     "c": 1,
+     "e": "O batismo é feito por uma pessoa surda."
+    },
+    {
+     "id": "libq12",
+     "p": "Quais são os 3 parâmetros descritos por Stokoe?",
+     "o": [
+      "Configuração de mão, ponto de articulação e movimento",
+      "Orientação, expressão facial e datilologia",
+      "Movimento, classificador e sinal de nome",
+      "Voz, leitura labial e escrita"
+     ],
+     "c": 0,
+     "e": "Orientação e expressões não manuais vieram depois."
+    }
+   ]
+  }
+ ]
+}
