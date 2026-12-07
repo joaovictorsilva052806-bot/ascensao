@@ -60,7 +60,8 @@ function msStart(q,min,kind){prog.focus={end:Date.now()+min*60000,min,q:q.id,ms:
 {const _ff=finishFocus;finishFocus=function(){const f=prog.focus;if(!(f&&f.ms))return _ff();
   prog.focus=null;clearInterval(focusTick);focusTick=null;try{noiseOff();noiseUI();if(!document.hidden){chime();haptic([20,60,20,60,40]);}}catch(e){}
   const q=msFind(f.q);save();focusUI();
-  if(q&&!msDone(q)){toggle(q,f.ms==="min"?"min":"full");}
+  // a causa antes das consequências: enquanto a tarefa é marcada, o "chefão caiu" espera o "Tempo cumprido" entrar na fila (tbCheckWin)
+  if(q&&!msDone(q)){window.__msEnd=1;try{toggle(q,f.ms==="min"?"min":"full");}finally{window.__msEnd=0;}}
   sysPop("MISSÃO",q?"Tempo cumprido":"Bloco concluído",q?("\""+q.title+"\" foi marcada. Respira um minuto antes da próxima."):"Bom trabalho.",null,"Continuar");
   msClose();};}
 // Timer fixo no canto enquanto a missão roda (toque para voltar para ela).
