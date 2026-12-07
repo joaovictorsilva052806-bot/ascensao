@@ -164,7 +164,13 @@ $("wipe").addEventListener("click",()=>{const b=$("wipe");
   try{Object.keys(localStorage).filter(k=>k.startsWith("asc-u-")).forEach(k=>localStorage.removeItem(k));}catch(e){}
   location.replace(location.pathname);});
 setTimeout(showNews,0);
-$("o_bkGo").addEventListener("click",()=>{let withCfg=false;try{withCfg=restoreBackup($("o_bk").value);}catch(e){$("o_msg").textContent="Esse texto não é um backup válido.";return;}if(withCfg===null)return;
+// Recuperar pela planilha: o link /exec colado aqui liga o app, baixa a planilha primeiro (nada sobe antes) e fecha o cadastro quando as tarefas chegam
+async function bkLink(raw){const m=String(raw||"").match(/https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec/);if(!m||typeof setSync!=="function")return false;
+  $("o_msg").textContent="Ligando à sua planilha e trazendo seu progresso…";if(!setSync(m[0]))return true;
+  for(let i=0;i<40&&!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length);i++)await new Promise(r=>setTimeout(r,250));
+  if(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length){$("o_bk").value="";try{localStorage.setItem("asc-u-news",NEWS_V);}catch(e){}$("quick").hidden=true;closeOnb();render();goTab("hoje");toast("Tudo de volta: tarefas, pontos e histórico da planilha.");}
+  else $("o_msg").textContent="Não consegui falar com a planilha agora. Confira a internet e toque em Restaurar de novo.";return true;}
+$("o_bkGo").addEventListener("click",async()=>{if(await bkLink($("o_bk").value))return;let withCfg=false;try{withCfg=restoreBackup($("o_bk").value);}catch(e){$("o_msg").textContent="Esse texto não é um backup válido.";return;}if(withCfg===null)return;
   $("o_bk").value="";if(withCfg){try{localStorage.setItem("asc-u-news",NEWS_V);}catch(e){}closeOnb();render();goTab("hoje");toast("Tudo de volta: tarefas, pontos e histórico.");}
   else{$("o_bkBox").open=false;$("o_msg").textContent="Pontos e histórico de volta. Esse backup é antigo e não tem as tarefas: confira o perfil e toque em Criar meu jogo.";}});
 
