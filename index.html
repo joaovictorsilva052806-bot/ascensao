@@ -1507,6 +1507,12 @@ body.insm{overflow:hidden}
 .smbar .smbg{flex:none;font-weight:700;color:var(--accent);font-size:.85rem}
 /* tela estreita (≤ 359px): o selo [ SISTEMA ] vai para cima e o nome usa a largura toda */
 @media (max-width:359px){.smbar{flex-wrap:wrap;row-gap:2px}.smbar .smbt{flex-basis:100%}}
+/* tela baixa ou estreita (07/12): a folha centralizada cortava em cima e embaixo sem rolar (celular deitado: título e
+   "Ver todas as tarefas" fora da tela) e o ✕ cobria o selo [ SISTEMA ] em 320/360 px. Agora a folha rola, o cartão
+   centraliza com margin:auto (que nunca corta) e, no celular em pé, o topo guarda a faixa do ✕. */
+.smsheet{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.smsheet>.smcard{margin:auto}
+@media (max-width:540px){.smsheet{padding-top:calc(max(12px,env(safe-area-inset-top)) + 52px)}}
 @media (prefers-reduced-motion:reduce){.smsheet{backdrop-filter:none}}
 /* recompensa (atributo, nível, conquista) sempre por cima do Sistema: o jogador vê o prêmio, toca em Aceitar e volta para a missão */
 body.insm .sysmodal:not([hidden]),body.insm .levelup:not([hidden]){z-index:90}
