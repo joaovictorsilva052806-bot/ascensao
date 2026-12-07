@@ -66,6 +66,6 @@ function dyAfterLoad(){if(!(prog.rank&&prog.rank.on)||!rankRows)return;const bef
   dyEvening();}
 {const _rr=renderRankUI;renderRankUI=function(){_rr();try{dyAfterLoad();}catch(e){}};}
 // com o aviso ligado e o app em segundo plano, confere de vez em quando (o celular pode segurar quando o app está fechado)
-setInterval(()=>{try{if(document.hidden&&dySt().ntf){if(typeof loadRank==="function")loadRank();dyEvening();}}catch(e){}},15*60*1000);
+setInterval(()=>{try{if(document.hidden&&dySt().ntf&&ageNow()!=="kid"){if(typeof loadRank==="function")loadRank();dyEvening();}}catch(e){}},15*60*1000);
 document.addEventListener("visibilitychange",()=>{try{if(!document.hidden)dyEvening();}catch(e){}});
 setTimeout(()=>{try{dyEvening();}catch(e){}},4000);
