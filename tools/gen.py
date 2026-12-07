@@ -260,6 +260,9 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('indique.js')+'\nlet saveTimer=null,
 # marcos para leitor de tela: banner, main e h1 invisível com o nome da aba (tools/marcos.js): só tela
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('marcos.js')+'\nlet saveTimer=null, SYNC="";')
 # portão do dia: no máximo 1 janela antes da 1ª ação; por último na cadeia para embrulhar sysPop/openCls/avAskNow (tools/portao.js)
+# Corpo de hoje: água + passos (spec do ARES, #22): card em Hoje; litros e passos numa chave própria, nunca na planilha (tools/corpo.*)
+rep('</style></head>',R('corpo.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('corpo.js')+'\nlet saveTimer=null, SYNC="";')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('portao.js')+'\nlet saveTimer=null, SYNC="";')
 # fontes no próprio site (fonts/ + tools/fontes.css): sai o Google Fonts; as 3 que pintam a 1ª tela vêm com preload
 _GF='https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap'
