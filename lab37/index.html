@@ -395,8 +395,11 @@ function perfil(){
   '<div class="card"><h3>⏰ Lembrete diário</h3><p class="mu sm">Coloca a missão na agenda do celular, todo dia no mesmo horário. Mesmo horário todo dia vira hábito mais rápido.</p><label>Horário</label><br><input type="time" id="hr" value="'+(S.lembrete||"19:00")+'"><button class="btn sec" id="ics">Adicionar à agenda</button></div>'+
   '<div class="card"><h3>Instalar no celular</h3><p class="mu sm">iPhone: Safari → Compartilhar → Adicionar à Tela de Início.<br>Android: Chrome → ⋮ → Instalar app.</p></div>'+
   '<div class="card"><h3>📋 Relatório para o '+esc(C.professor)+'</h3><p class="mu sm">Manda seu resumo da semana para o professor saber onde você trava e preparar a correção.</p><button class="btn" id="rel">Enviar relatório da semana</button></div>'+
+  '<div class="card"><h3>💾 Levar meu progresso</h3><p class="mu sm">Trocou de celular ou de navegador? Gere seu link pessoal e abra no aparelho novo: ofensiva, XP e palavras vão junto.</p><button class="btn sec" id="bk">Gerar meu link de progresso</button></div>'+
   '<button class="btn sec" id="rs">Apagar meus dados deste celular</button>';
   $("#rel").onclick=function(){compartilhar(relatorio())};
+  $("#bk").onclick=function(){var d=JSON.stringify(S),b=btoa(unescape(encodeURIComponent(d))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+    compartilhar("Meu progresso no "+C.appNome+" (abra no celular novo): "+location.href.split(/[?#]/)[0]+"#p="+b)};
   $("#ics").onclick=function(){var h=$("#hr").value||"19:00";S.lembrete=h;save();
     var d=today().replace(/-/g,""),hm=h.replace(":","")+"00";
     var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Guilda//PT","BEGIN:VEVENT","UID:guilda-"+Date.now()+"@guilda","DTSTAMP:"+d+"T000000","DTSTART:"+d+"T"+hm,"DURATION:PT5M","RRULE:FREQ=DAILY","SUMMARY:⚔️ Missão de inglês da Guilda (5 min)","DESCRIPTION:"+location.href.split("?")[0],"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Missão da Guilda","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
@@ -407,6 +410,13 @@ function perfil(){
 // ---------- prévia (só para prints) ----------
 if(Q.get("demo")==="1"&&!S){S={nome:"JV",nivel:2,obj:"Trabalho",inicio:addDays(today(),-4),xp:340,feitos:[addDays(today(),-4),addDays(today(),-3),addDays(today(),-2),addDays(today(),-1)],acertos:4,escudos:1,deck:{"nice to meet you":{pt:"prazer em te conhecer",cx:0,due:today()},"I'm from":{pt:"eu sou de",cx:1,due:today()},"actually":{pt:"na verdade",cx:0,due:today()}}};}
 
+// importar progresso vindo de outro aparelho/endereço (#p=...)
+(function(){var m=location.hash.match(/[#&]p=([A-Za-z0-9_-]+)/);if(!m)return;
+  try{var j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));
+    if(j&&typeof j.nome==="string"&&Array.isArray(j.feitos)&&typeof j.xp==="number"){
+      var ok=!S||(S.xp<=j.xp)||confirm("Trocar o progresso deste celular ("+S.xp+" XP) pelo do link ("+j.xp+" XP)?");
+      if(ok){S=j;save();setTimeout(function(){toast("💾 Progresso de "+j.nome+" carregado!")},300)}}}catch(e){}
+  history.replaceState(null,"",location.pathname+location.search)})();
 if(S){aplicarEscudos();go(Q.get("t")||"hoje")}else onboarding();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
