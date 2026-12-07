@@ -13,7 +13,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Zilla+Slab:wght@600;700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&text=MARIPD%20&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&display=swap">
 <style>
 /* Layout: app de uma coluna (560px), cabeçalho da loja, conteúdo por aba e barra de abas fixa embaixo; sacola flutua acima dela. */
 :root{
@@ -23,7 +24,7 @@
   --wine:#A3262A; --wine-fg:#FFF4E6; --gold:#C9A253;
   --ok:#1F6B3A; --bad:#A3262A;
   --display:"Zilla Slab",Georgia,serif; --brand:"Cinzel","Times New Roman",serif;
-  --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --fs:16px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -98,7 +99,8 @@ textarea{min-height:64px;resize:vertical}
 .bag button{max-width:528px;margin:0 auto 8px;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-fg);font-weight:800;padding:0 16px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 /* abas */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
-.tabs div{max-width:560px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.tabs div{max-width:560px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.tabs button{min-width:0;padding:0 1px;white-space:nowrap}@media (max-width:374px){.tabs button{font-size:.6em;padding:0 2px}}
 .tabs button.sw2{color:var(--fg);border-left:1px solid var(--line)}
 .tabs button{background:none;border:0;min-height:64px;color:var(--muted);font-size:.76em;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabs button span{font-size:1.5em;line-height:1}
@@ -212,6 +214,21 @@ h2{color:var(--accent)}
 .irow .bt{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .irow .aj{display:flex;gap:6px;margin-top:6px}.irow .aj input{width:90px;min-width:0}
 .risco{margin-top:8px;font-size:.9em;color:var(--muted)}.risco b{color:var(--bad)}
+.ped{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.ped.st-novo{border-color:#E8701A;box-shadow:0 0 0 2px rgba(232,112,26,.15)}
+.ped .ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ped .ph b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.1em}
+.ped .ph small{margin-left:auto;color:var(--muted);font-weight:600}
+.pst{font-size:.72em;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--fg)}
+.pst.novo{background:#E8701A;color:#fff}.pst.aceito,.pst.preparo{background:#F3E3B5;color:#5B4310}.pst.saiu,.pst.pronto{background:var(--accent);color:#fff}
+.ped .pit{font-size:.92em;line-height:1.45}.ped small{color:var(--muted)}.ped pre{white-space:pre-wrap;font:inherit;font-size:.9em;margin:0;background:var(--soft);border-radius:10px;padding:8px}
+.ped .pbt{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin-top:4px}.ped .pbt .btn{min-height:44px;margin:0}
+.peds{display:flex;flex-direction:column;gap:10px}
+.bdg{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#E8701A;color:#fff;font-size:.8em;font-style:normal;padding:0 4px;margin-left:2px}
+.tabs button{position:relative}.tabs .bdg{position:absolute;top:6px;right:calc(50% - 22px)}
+/* toque mínimo de 44 px na área da equipe */
+.btn,.abig,.rm,input:not([type=checkbox]):not([type=radio]),select{min-height:44px!important}.rm{min-width:44px}
+.kpi a,.box a,.sub a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.syst{font-weight:700}.syst.ok{color:var(--ok)}.syst.bad{color:var(--bad)}
 .resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .resumo div{border-radius:12px;padding:10px;text-align:center;background:var(--card);border:1px solid var(--line)}
 .resumo b{display:block;font-family:var(--display);font-size:1.8em;line-height:1}
@@ -256,6 +273,7 @@ h2{color:var(--accent)}
       <label class="f" style="margin-top:10px">Endereço<input id="cEnd" autocomplete="street-address" placeholder="Rua, número, referência"></label>
     </div>
     <label class="f">Pagamento<select id="cPag"><option>Pix</option><option>Cartão na retirada/entrega</option><option>Dinheiro</option></select></label>
+    <label class="f" id="lTroco" hidden>Troco para quanto? (opcional)<input id="cTroco" inputmode="decimal" placeholder="Ex.: 50"></label>
     <label class="f">Observação<textarea id="cObs" placeholder="Ex.: pão bem moreninho"></textarea></label>
     <div class="sum" id="sum"></div>
     <p class="err" id="cErr" hidden></p>
@@ -434,11 +452,44 @@ h2{color:var(--accent)}
   </div>
 </section>
 
+<!-- ABA PEDIDOS -->
+<section id="tab-pedidos" data-tab hidden>
+  <h2>Pedidos do WhatsApp</h2>
+  <p class="sub">Copie a mensagem do pedido no WhatsApp e cole aqui. Cada pedido vira um cartão com código, e a resposta pro cliente já sai pronta.</p>
+  <div class="box">
+    <label class="f">Mensagem do pedido<textarea id="pdTxt" rows="3" placeholder="Segure aqui e toque em Colar"></textarea></label>
+    <button class="btn" id="pdAdd">📋 Colar e pôr na fila</button>
+    <p class="note">Funciona com o pedido que vem do cardápio (com #código) e também com mensagem escrita à mão.</p>
+  </div>
+  <h2 id="pdTit">Na fila</h2>
+  <div class="peds" id="pdList"></div>
+  <h2>Feitos hoje</h2>
+  <div class="box" id="pdFeitos" style="gap:6px"></div>
+</section>
+
 <!-- ABA DONO -->
 <section id="tab-dono" data-tab hidden>
   <h2>Painel da dona</h2>
   <p class="sub">Só aparece no celular da padaria. Números com selo são de exemplo.</p>
   <div class="kpis" id="kpis"></div>
+
+  <h2>☁️ Planilha da equipe</h2>
+  <p class="sub">Liga os celulares da padaria na mesma planilha do Google: comandas, pedidos, estoque e cardápio iguais em todos.</p>
+  <div class="box">
+    <p class="syst" id="syStatus"></p>
+    <div id="syForm">
+      <label class="f">Link da planilha (termina em /exec)<input id="syUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <label class="f">Senha da equipe<input id="syKey" autocomplete="off"></label>
+      <p class="err" id="syErr" hidden></p>
+      <button class="btn" id="syLigar">Ligar este celular</button>
+      <p class="note">Primeira vez? <a href="planilha/" target="_blank" rel="noopener">Passo a passo de 5 minutos</a>, sem custo. Antes de ligar o primeiro celular, toque em "Começar sem exemplos".</p>
+      <button class="btn ghost" id="syLimpa">Começar sem exemplos</button>
+    </div>
+    <div id="syOn" hidden style="display:flex;flex-direction:column;gap:8px">
+      <div class="row2"><button class="btn" id="syAgora">Sincronizar agora</button><button class="btn ghost" id="syConv">Ligar outro celular</button></div>
+      <button class="btn ghost" id="syDesl">Desligar este celular</button>
+    </div>
+  </div>
 
   <h2>Mais vendidos hoje</h2>
   <p class="sub">Somando as comandas fechadas. Ajuda a decidir o que produzir e o que pôr em promoção.</p>
@@ -500,7 +551,7 @@ h2{color:var(--accent)}
 <script>
 (function(){
 "use strict";
-const ST={get(k,d){try{const v=localStorage.getItem("pad_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("pad_"+k,JSON.stringify(v))}catch(e){}}};
+const ST={get(k,d){try{const v=localStorage.getItem("pad_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("pad_"+k,JSON.stringify(v))}catch(e){}if(window.__syMark)window.__syMark(k)}};
 const $=id=>document.getElementById(id);
 const brl=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -621,6 +672,7 @@ $("mRet").onclick=()=>setModo("ret");$("mEnt").onclick=()=>setModo("ent");
 function paintBairroSel(){$("cBairro").innerHTML=BAIRROS.map(b=>`<option>${esc(b[0])}${b[1]?" · "+brl(b[1]):" · a combinar"}</option>`).join("")}
 paintBairroSel();
 $("cBairro").onchange=upd;
+$("cPag").addEventListener("change",()=>{$("lTroco").hidden=$("cPag").value!=="Dinheiro"});
 (function horas(){const o=["O quanto antes"];for(let h=6;h<20;h++)o.push(String(h).padStart(2,"0")+"h00","" +String(h).padStart(2,"0")+"h30");$("cHora").innerHTML=o.map(x=>`<option>${x}</option>`).join("")})();
 $("bagBtn").onclick=()=>$("finalizar").scrollIntoView({behavior:"smooth"});
 
@@ -634,13 +686,13 @@ $("send").onclick=()=>{
   if(!nome)return fail("Coloque seu nome pra padaria saber de quem é o pedido.");
   if(modo==="ent"&&!$("cEnd").value.trim())return fail("Coloque o endereço da entrega.");
   const f=frete();
-  let m=`*Pedido · ${CFG.nome}*\n`;
+  const cod=novoCod();let m=`*Pedido #${cod} · ${CFG.nome}*\n`;
   for(const id in cart)m+=`${cart[id]}× ${ITEM[id][1]}${promoOn(id)?" (queima -"+PROMO[id].pct+"%)":""} · ${brl(cart[id]*pv(id))}\n`;
   m+=`\n${modo==="ent"?"🛵 Entregar em casa":"🏪 Retirar no balcão"} · ${$("cHora").value} · previsão ~${modo==="ent"?PREP.ent:PREP.ret} min\n`;
   if(modo==="ent")m+=`Bairro: ${BAIRROS[$("cBairro").selectedIndex][0]}\nEndereço: ${$("cEnd").value.trim()}\nEntrega: ${f?brl(f):"a combinar"}\n`;
-  m+=`Pagamento: ${$("cPag").value}\n*Total: ${brl(t+f)}*\nNome: ${nome}`;
+  const tr=num($("cTroco").value);m+=`Pagamento: ${$("cPag").value}${$("cPag").value==="Dinheiro"&&tr?" · troco para "+brl(tr):""}\n*Total: ${brl(t+f)}*\nNome: ${nome}`;
   if($("cObs").value.trim())m+=`\nObs.: ${$("cObs").value.trim()}`;
-  openWa(m);toast("Abrindo o WhatsApp com o pedido pronto");
+  openWa(m);toast(`Pedido #${cod}: abrindo o WhatsApp com tudo pronto`);
 };
 
 /* encomendas */
@@ -729,6 +781,7 @@ function paintDono(){paintTop();
   <div class="kpi"><b>${Object.keys(COM).length}</b><small>comandas abertas agora</small></div>
   <div class="kpi"><b>${sob.pct.toFixed(0)}%</b><small>dos salgados viraram sobra nesta semana <span class="pill ex">exemplo</span></small></div>
   <div class="kpi"><b style="color:var(--bad)">${LOTES.filter(l=>!l.ret&&l.q>0&&dias(l.val)<=3).length}</b><small>itens vencem em até 3 dias · <a href="#validades">abrir Estoque</a></small></div>
+  <div class="kpi"><b>${PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)).length}</b><small>pedidos do WhatsApp na fila · <a href="#pedidos">abrir</a></small></div>
   <div class="kpi"><b style="color:#B4520C">${Object.keys(ITEM).filter(promoOn).length}/${queimaCands(LOTES.filter(l=>!l.ret&&l.q>0)).length}</b><small>queimas ativas hoje / sugeridas · <a href="#validades">ativar</a></small></div>
   <div class="kpi"><b>27</b><small>pedidos pelo WhatsApp hoje <span class="pill ex">exemplo</span></small></div>
   <div class="kpi"><b>${brl(totEnc).replace(",00","")}</b><small>em encomendas de festas</small></div>
@@ -784,7 +837,7 @@ $("comPag").onchange=()=>{$("trocoBox").hidden=$("comPag").value!=="Dinheiro";ca
 function calcTroco(){const c=COM[comAtual];if(!c)return;const r=parseFloat(($("recebido").value||"").replace(",","."))||0,t=comTot(c);$("troco").textContent=r?(r>=t?"Troco: "+brl(r-t):"Falta "+brl(t-r)):""}
 $("recebido").oninput=calcTroco;
 $("balcao").onclick=()=>{let n=1;while(COM["Balcão "+n])n++;abrir("Balcão "+n)};
-$("resetDemo").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("pad_")&&k!=="pad_big").forEach(k=>localStorage.removeItem(k))}catch(e){}location.hash="comanda";location.reload()};
+$("resetDemo").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("pad_")&&k!=="pad_big"&&k!=="pad__sync").forEach(k=>localStorage.removeItem(k))}catch(e){}location.hash="comanda";location.reload()};
 $("fecharCom").onclick=()=>{const c=COM[comAtual];if(!c)return;const t=comTot(c);
   if(t&&Date.now()-armado>4000){armado=Date.now();$("fecharCom").textContent="Confirmar "+brl(t);toast("Toque de novo para fechar");setTimeout(()=>$("fecharCom").textContent="Fechar conta",4000);return}
   armado=0;$("fecharCom").textContent="Fechar conta";$("recebido").value="";$("troco").textContent="";
@@ -840,7 +893,7 @@ let pEdit=null,pFotoData="";
 const SALGSET=new Set(["cx","ea","pa","em","bq"]);
 function saveMenu(){ST.set("menu",MENU);ST.set("rem",REM);ITEM=idx();paintMenu();paintOut();paintProd();upd()}
 function paintProd(){
-  $("pList").innerHTML=MENU.map((c,ci)=>`<div class="note" style="padding:10px 0 4px;font-weight:700;color:var(--accent)">${esc(c.cat)}</div>`+c.itens.map(it=>`<div class="sw"><div class="pic" aria-hidden="true">${it[5]?`<img src="${it[5]}" alt="">`:it[4]}</div><div class="grow"><b>${esc(it[1])}</b><small>${brl(it[3])}${OUT.includes(it[0])?' · <span class="warn">indisponível hoje</span>':""}</small></div><button class="abig" data-pe="${it[0]}" style="min-height:38px">Editar</button></div>`).join("")).join("");
+  $("pList").innerHTML=MENU.map((c,ci)=>`<div class="note" style="padding:10px 0 4px;font-weight:700;color:var(--accent)">${esc(c.cat)}</div>`+c.itens.map(it=>`<div class="sw"><div class="pic" aria-hidden="true">${it[5]?`<img src="${it[5]}" alt="">`:it[4]}</div><div class="grow"><b>${esc(it[1])}</b><small>${brl(it[3])}${OUT.includes(it[0])?' · <span class="warn">indisponível hoje</span>':""}</small></div><button class="abig" data-pe="${it[0]}" style="min-height:44px">Editar</button></div>`).join("")).join("");
   $("pCat").innerHTML=MENU.map(c=>`<option>${esc(c.cat)}</option>`).join("")+'<option value="__nova">+ Nova categoria…</option>';
 }
 function findP(id){for(const c of MENU){const k=c.itens.findIndex(x=>x[0]===id);if(k>=0)return{c,k}}return null}
@@ -924,7 +977,7 @@ function paintVal(){
   if(tres.length)t+=`\nVENCE EM ATÉ 3 DIAS (usar primeiro):\n${tres.map(l=>ln(l)+" · "+brD(l.val)).join("\n")}\n`;
   if(!venc.length&&!hoje.length&&!tres.length)t+="\nNada vencendo nos próximos 3 dias. ✅";
   $("vTexto").textContent=t.trim();
-  $("vList").innerHTML=at.length?at.map(l=>{const d=dias(l.val);return `<div class="lote ${cls(d)}"><span class="st"></span><div><b>${esc(l.nome)}</b><small>${l.q} un. · ${esc(l.local)} · entrou ${brD(l.ent)}${l.ex?' · <span class="pill ex">ex.</span>':""}</small><span class="dd">${vencTxt(d)} · ${brD(l.val)}</span></div><button class="abig" data-ret="${l.id}" style="min-height:40px">Retirado</button></div>`}).join(""):'<p class="note">Nada no estoque. Use "Entrou mercadoria" abaixo.</p>';
+  $("vList").innerHTML=at.length?at.map(l=>{const d=dias(l.val);return `<div class="lote ${cls(d)}"><span class="st"></span><div><b>${esc(l.nome)}</b><small>${l.q} un. · ${esc(l.local)} · entrou ${brD(l.ent)}${l.ex?' · <span class="pill ex">ex.</span>':""}</small><span class="dd">${vencTxt(d)} · ${brD(l.val)}</span></div><button class="abig" data-ret="${l.id}" style="min-height:44px">Retirado</button></div>`}).join(""):'<p class="note">Nada no estoque. Use "Entrou mercadoria" abaixo.</p>';
   $("vProds").innerHTML=MENU.flatMap(c=>c.itens).map(i=>`<option value="${esc(i[1])}">`).join("");
   if(!$("vEnt").value)$("vEnt").value=hojeISO();
   const risco=[...venc,...hoje,...tres].filter(l=>l.custo>0).reduce((a,l)=>a+l.custo*l.q,0);
@@ -949,13 +1002,13 @@ $("qList").addEventListener("click",e=>{const b=e.target.closest("[data-qp],[dat
 $("qCopiar").onclick=()=>{const t=$("qTexto").textContent;try{navigator.clipboard.writeText(t).then(()=>toast("Copiado. Cole no Status do WhatsApp"),()=>sel())}catch(e){sel()}function sel(){const r=document.createRange();r.selectNodeContents($("qTexto"));const s2=getSelection();s2.removeAllRanges();s2.addRange(r);toast("Texto selecionado: copie")}};
 function paintItens(at){const g={};at.forEach(l=>{const k=l.nome.toLowerCase();(g[k]=g[k]||{nome:l.nome,q:0,ent:"",val:"9999",n:0,local:l.local}).q+=l.q;g[k].n++;if(l.ent>g[k].ent)g[k].ent=l.ent;if(l.val<g[k].val)g[k].val=l.val});
   const rows=Object.entries(g).sort((a,b)=>a[1].val<b[1].val?-1:1);
-  $("iList").innerHTML=rows.length?rows.map(([k,x])=>{const d=dias(x.val);return `<div class="irow ${cls(d)}"><span class="st"></span><div><b>${esc(x.nome)} · ${x.q} un.</b><small>${esc(x.local)}${x.n>1?" · "+x.n+" lotes":""} · última entrada ${brD(x.ent)}</small><small>próxima validade: ${vencTxt(d)} · ${brD(x.val)}</small><div class="bt"><button class="abig" data-ie="${esc(k)}" style="min-height:38px">+ Entrada</button><button class="abig" data-ia="${esc(k)}" style="min-height:38px">Ajustar contagem</button></div></div></div>`}).join(""):'<p class="note">Nada no estoque ainda.</p>';
+  $("iList").innerHTML=rows.length?rows.map(([k,x])=>{const d=dias(x.val);return `<div class="irow ${cls(d)}"><span class="st"></span><div><b>${esc(x.nome)} · ${x.q} un.</b><small>${esc(x.local)}${x.n>1?" · "+x.n+" lotes":""} · última entrada ${brD(x.ent)}</small><small>próxima validade: ${vencTxt(d)} · ${brD(x.val)}</small><div class="bt"><button class="abig" data-ie="${esc(k)}" style="min-height:44px">+ Entrada</button><button class="abig" data-ia="${esc(k)}" style="min-height:44px">Ajustar contagem</button></div></div></div>`}).join(""):'<p class="note">Nada no estoque ainda.</p>';
 }
 $("iList").addEventListener("click",e=>{const b=e.target.closest("[data-ie],[data-ia],[data-iok]");if(!b)return;
   const k=b.dataset.ie||b.dataset.ia||b.dataset.iok,ls=LOTES.filter(l=>!l.ret&&l.q>0&&l.nome.toLowerCase()===k).sort((a,c)=>a.val<c.val?-1:1);if(!ls.length)return;
   if(b.dataset.ie){const l=ls[ls.length-1];$("vNome").value=l.nome;$("vLocal").value=l.local;$("vQ").value="";$("vVal").value="";$("vForm").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("vQ").focus(),400);return}
   if(b.dataset.ia){const tot=ls.reduce((a,l)=>a+l.q,0),box=b.closest("div");if(box.nextElementSibling)return;
-    box.insertAdjacentHTML("afterend",`<div class="aj"><input inputmode="numeric" value="${tot}" aria-label="Quantidade contada"><button class="abig" data-iok="${esc(k)}" style="min-height:38px">Salvar contagem</button></div>`);box.nextElementSibling.querySelector("input").select();return}
+    box.insertAdjacentHTML("afterend",`<div class="aj"><input inputmode="numeric" value="${tot}" aria-label="Quantidade contada"><button class="abig" data-iok="${esc(k)}" style="min-height:44px">Salvar contagem</button></div>`);box.nextElementSibling.querySelector("input").select();return}
   const n=parseInt(b.previousElementSibling.value);if(!(n>=0)){toast("Digite quanto tem de verdade");return}
   let tot=ls.reduce((a,l)=>a+l.q,0),dif=n-tot;
   if(dif>0)ls[ls.length-1].q+=dif;else for(const l of ls){if(dif>=0)break;const t=Math.min(l.q,-dif);l.q-=t;dif+=t}
@@ -973,14 +1026,168 @@ $("vAdd").onclick=()=>{const err=$("vErr"),fail=m=>{err.textContent=m;err.hidden
   LOTES.push({id:"l"+Date.now().toString(36),nome,prod:pr?pr[0]:undefined,custo,q,local:$("vLocal").value,ent,val});saveLotes();
   $("vNome").value="";$("vQ").value="1";$("vVal").value="";$("vCusto").value="";paintVal();paintMenu();toast(`Guardado · ${vencTxt(dias(val))}`)};
 
+/* ===== pedidos do WhatsApp ===== */
+const num=v=>parseFloat(String(v==null?"":v).replace(/[^\d,.-]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."))||0;
+function novoCod(){const a="ACDEFGHJKMNPQRTUVWXY3479";let c="";for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];return PEDS.some(p=>p.id===c)?novoCod():c}
+let PEDS=ST.get("peds",null);
+if(!PEDS){const n=Date.now(),I=(id,q)=>[id,ITEM[id][1],q,Math.round(ITEM[id][3]*q*100)/100];
+  const a=[I("pq",2),I("cc",1)],b=[I("cx",4),I("rf",1)];
+  PEDS=[{id:"R8KD",n:"Ana (exemplo)",modo:"ret",hora:"O quanto antes",pag:"Pix",it:a,tot:a.reduce((s,x)=>s+x[3],0),st:"novo",t:n-4*6e4,ex:1},
+    {id:"M3TQ",n:"Carlos (exemplo)",modo:"ent",hora:"12h00",bairro:"Centro",end:"Rua das Flores, 120",pag:"Dinheiro · troco para R$ 50,00",it:b,tot:b.reduce((s,x)=>s+x[3],0)+5,st:"preparo",t:n-18*6e4,ex:1}]}
+PEDS=PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)||Date.now()-p.t<2*864e5);
+const savePeds=()=>ST.set("peds",PEDS);
+const FL={ent:["novo","aceito","preparo","saiu","entregue"],ret:["novo","aceito","preparo","pronto","entregue"],livre:["novo","aceito","preparo","pronto","entregue"]};
+const LB={novo:"Novo",aceito:"Aceito",preparo:"Preparando",saiu:"Saiu pra entrega",pronto:"Pronto no balcão",entregue:"Entregue",cancelado:"Cancelado"};
+const BT={aceito:"Aceitar",preparo:"Começar preparo",saiu:"Saiu pra entrega",pronto:"Pronto no balcão",entregue:"Entregue"};
+const prox=p=>{const f=FL[p.modo]||FL.livre;return f[f.indexOf(p.st)+1]};
+const pnome=p=>(p.n||"").replace(/\s*\(exemplo\)/,"").split(" ")[0];
+function resposta(p,st){const id="#"+p.id;
+  if(st==="aceito")return `Pedido ${id} confirmado ✅\n${p.modo==="ent"?`Chega em cerca de ${PREP.ent} min.`:`Fica pronto em cerca de ${PREP.ret} min no balcão.`}${p.tot?`\nTotal: ${brl(p.tot)}`:""}${p.pag?` · ${p.pag}`:""}`;
+  if(st==="preparo")return `Seu pedido ${id} já está sendo preparado 👩‍🍳`;
+  if(st==="saiu")return `Pedido ${id} saiu pra entrega 🛵 Chega já já!`;
+  if(st==="pronto")return `Pedido ${id} está pronto no balcão 🏪 Pode vir buscar!`;
+  if(st==="entregue")return `Obrigado${pnome(p)?", "+pnome(p):""}! Bom apetite 💚\n${CFG.nome}`;
+  if(st==="cancelado")return `Pedido ${id} foi cancelado. Qualquer coisa, é só chamar aqui.`;
+  return ""}
+function copiar(t,ok){const done=()=>toast(ok);const fb=()=>{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let k=false;try{k=document.execCommand("copy")}catch(e){}a.remove();k?done():toast("Não deu pra copiar: segure o texto e copie")};
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb);return}}catch(e){}fb()}
+function lerPedido(txt){const s=String(txt||"").replace(/\r/g,"").trim();if(!s)return null;
+  const g=re=>{const m=s.match(re);return m?m[1].trim():""};
+  const it=[];s.split("\n").forEach(l=>{const m=l.match(/^\s*(?:\[[^\]]*\][^:]*:\s*)?(\d+)\s*[×x]\s*(.+?)(?:\s*\(queima[^)]*\))?\s*·\s*R\$\s*([\d.]+,\d{2})/);
+    if(m){const nm=m[2].trim(),id=Object.keys(ITEM).find(k=>ITEM[k][1].toLowerCase()===nm.toLowerCase())||null;it.push([id,nm,+m[1],num(m[3])])}});
+  const cod=g(/#([A-Z0-9]{4})\b/),hm=s.match(/(?:Entregar em casa|Retirar no balcão)\s*·\s*([^·\n]+)/);
+  const modo=/🛵|Entregar em casa/.test(s)?"ent":/🏪|Retirar no balcão/.test(s)?"ret":"livre";
+  const nome=g(/^Nome:\s*(.+)$/m)||g(/^\[[^\]]*\]\s*([^:\n]{1,40}):/m);
+  return {id:cod||novoCod(),n:nome,modo,hora:hm?hm[1].trim():"",bairro:g(/^Bairro:\s*(.+)$/m),end:g(/^Endereço:\s*(.+)$/m),pag:g(/^Pagamento:\s*(.+)$/m),
+    tot:num(g(/Total:\s*R\$\s*([\d.]+,\d{2})/))||Math.round(it.reduce((a,x)=>a+x[3],0)*100)/100,obs:g(/^Obs\.:\s*(.+)$/m),it,raw:it.length?"":s.slice(0,600),st:"novo",t:Date.now()}}
+function addPedido(txt){const p=lerPedido(txt);if(!p){toast("Cole a mensagem do pedido primeiro");return false}
+  if(PEDS.some(x=>x.id===p.id)){toast(`Pedido #${p.id} já está na fila`);return false}
+  PEDS.push(p);savePeds();paintPeds();bar(tab);toast(p.it.length?`Pedido #${p.id} na fila · ${p.it.length} ite${p.it.length>1?"ns":"m"}`:`Mensagem na fila como #${p.id}: confira os itens`);return true}
+$("pdAdd").onclick=async()=>{let t=$("pdTxt").value;
+  if(!t.trim()){try{if(navigator.clipboard&&navigator.clipboard.readText)t=await navigator.clipboard.readText()}catch(e){}}
+  if(!t.trim()){$("pdTxt").focus();toast("Segure na caixa e toque em Colar");return}
+  if(addPedido(t))$("pdTxt").value=""};
+const comNome=p=>"Pedido #"+p.id;
+function aceitarItens(p){if(!p.it.some(x=>x[0]))return;const k=comNome(p);if(COM[k])return;const c={i:{},t:Date.now()};
+  p.it.forEach(([id,,q])=>{if(!id||!ITEM[id])return;c.i[id]=(c.i[id]||0)+q;if(SALG.includes(id))vender(id,q);baixaLote(id,q)});COM[k]=c;saveCom()}
+function desfazerItens(p){const k=comNome(p),c=COM[k];if(!c)return;Object.keys(c.i).forEach(id=>{const q=c.i[id];baixaLote(id,-q);if(SALG.includes(id)){VIT[id]=VIT[id]||{q:0,t:Date.now()};VIT[id].q+=q;HOJE.vend[id]=Math.max(0,(HOJE.vend[id]||0)-q);saveS()}});delete COM[k];saveCom()}
+function paintPeds(){const ab=PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)).sort((a,b)=>a.t-b.t),fe=PEDS.filter(p=>["entregue","cancelado"].includes(p.st)).sort((a,b)=>b.t-a.t);
+  $("pdTit").textContent=ab.length?`Na fila (${ab.length})`:"Na fila";
+  $("pdList").innerHTML=ab.length?ab.map(p=>{const nx=prox(p);return `<div class="ped st-${p.st}">
+    <div class="ph"><b>#${esc(p.id)}</b><span class="pst ${p.st}">${LB[p.st]}</span>${p.ex?'<span class="pill ex">ex.</span>':""}<small>há ${mins(p.t)} min</small></div>
+    <div><b>${p.modo==="ent"?"🛵":p.modo==="ret"?"🏪":"💬"} ${esc(p.n||"Cliente")}</b>${p.hora?` · ${esc(p.hora)}`:""}</div>
+    ${p.it.length?`<div class="pit">${p.it.map(x=>`${x[2]}× ${esc(x[1])}${x[0]?"":' <span class="warn">fora do cardápio</span>'}`).join("<br>")}</div>`:`<pre>${esc(p.raw||"")}</pre>`}
+    ${p.end?`<small>📍 ${esc(p.bairro?p.bairro+" · ":"")}${esc(p.end)}</small>`:""}
+    ${p.pag||p.tot?`<small>💳 ${esc(p.pag||"pagamento a combinar")}${p.tot?` · <b>${brl(p.tot)}</b>`:""}</small>`:""}
+    ${p.obs?`<small>📝 ${esc(p.obs)}</small>`:""}
+    <div class="pbt"><button class="btn" data-pn="${esc(p.id)}">${BT[nx]||"Concluir"}</button><button class="abig" data-pr="${esc(p.id)}" aria-label="Copiar resposta de novo">💬</button><button class="abig" data-pc="${esc(p.id)}" aria-label="Cancelar pedido">✕</button></div></div>`}).join(""):'<div class="box"><p class="note">Nenhum pedido esperando. ✅</p></div>';
+  const ent=fe.filter(p=>p.st==="entregue");
+  $("pdFeitos").innerHTML=fe.length?`<p class="note"><b>${ent.length}</b> entregue${ent.length===1?"":"s"} · ${brl(ent.reduce((a,p)=>a+(p.tot||0),0))}</p>`+fe.slice(0,12).map(p=>`<div class="note">#${esc(p.id)} · ${esc(p.n||"Cliente")} · ${LB[p.st]}${p.tot?" · "+brl(p.tot):""}</div>`).join(""):'<p class="note">Nada ainda hoje.</p>'}
+$("pdList").addEventListener("click",e=>{const b=e.target.closest("[data-pn],[data-pr],[data-pc]");if(!b)return;
+  const p=PEDS.find(x=>x.id===(b.dataset.pn||b.dataset.pr||b.dataset.pc));if(!p)return;
+  if(b.dataset.pr){copiar(resposta(p,p.st==="novo"?"aceito":p.st),"Resposta copiada: cole no WhatsApp do cliente");return}
+  if(b.dataset.pc){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Cancelar?";setTimeout(()=>{if(b.isConnected){b.dataset.arm="";b.textContent="✕"}},3500);return}
+    desfazerItens(p);p.st="cancelado";p.t2=Date.now();savePeds();paintPeds();bar(tab);copiar(resposta(p,"cancelado"),"Cancelado. Aviso pro cliente copiado");return}
+  const nx=prox(p);if(!nx)return;p.st=nx;(p.h=p.h||{})[nx]=Date.now();
+  if(nx==="aceito")aceitarItens(p);
+  savePeds();paintPeds();bar(tab);
+  copiar(resposta(p,nx),nx==="entregue"?(COM[comNome(p)]?"Entregue. Feche a conta na Comanda. Agradecimento copiado":"Entregue. Agradecimento copiado"):nx==="aceito"&&COM[comNome(p)]?"Aceito e lançado na Comanda. Resposta copiada: cole no WhatsApp":"Resposta copiada: cole no WhatsApp do cliente")});
+
+/* ===== planilha da equipe (Google Sheets) ===== */
+const SK=["bairros","cards","cfg","com","encs","hist","hoje","lotes","menu","out","perda","prep","promo","rem","vend","vit","peds"];
+const SY=(()=>{try{return JSON.parse(localStorage.getItem("pad__sync")||"null")}catch(e){return null}})()||{};
+SY.ver=SY.ver||{};SY.base=SY.base||{};
+const sySave=()=>{try{localStorage.setItem("pad__sync",JSON.stringify(SY))}catch(e){}};
+const J=JSON.stringify,isO=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+const kOf=e=>isO(e)?(e.id!=null?e.id:e.cat!=null?"c:"+e.cat:null):Array.isArray(e)&&typeof e[0]==="string"?e[0]:null;
+function merge3(b,l,r){
+  if(J(l)===J(b))return r;if(J(r)===J(b)||J(l)===J(r))return l;
+  if(typeof l==="number"&&typeof r==="number"&&typeof b==="number")return Math.round((r+l-b)*100)/100;
+  if(isO(l)&&isO(r)){const bb=isO(b)?b:{},o={};
+    new Set([...Object.keys(r),...Object.keys(l),...Object.keys(bb)]).forEach(k=>{const iB=k in bb,iL=k in l,iR=k in r;
+      if(!iL&&!iR)return;
+      if(!iL){if(iB&&J(r[k])===J(bb[k]))return;o[k]=r[k];return}
+      if(!iR){if(iB&&J(l[k])===J(bb[k]))return;o[k]=l[k];return}
+      o[k]=merge3(iB?bb[k]:undefined,l[k],r[k])});return o}
+  if(Array.isArray(l)&&Array.isArray(r)){const B=Array.isArray(b)?b:[],all=[...l,...r,...B];
+    if(all.length&&all.every(e=>kOf(e)!=null)){const m=a=>{const o={};a.forEach(e=>o[kOf(e)]=e);return o},mo=merge3(m(B),m(l),m(r));
+      return [...new Set([...r.map(kOf),...l.map(kOf)])].filter(k=>k in mo).map(k=>mo[k])}
+    if(all.every(e=>typeof e==="string")||all.every(e=>e&&typeof e==="object")){const bs=new Set(B.map(J)),ls=new Set(l.map(J));
+      const out=r.map(J).filter(x=>!(bs.has(x)&&!ls.has(x))),seen=new Set(out);l.map(J).forEach(x=>{if(!bs.has(x)&&!seen.has(x)){out.push(x);seen.add(x)}});return out.map(x=>JSON.parse(x))}}
+  return l}
+let syBusy=false,syTimer=null,syAgain=false,syApplying=false,syPend=false;
+const syDirty=new Set(SY.dirty||[]);
+window.__syMark=k=>{if(!SY.url||syApplying||!SK.includes(k))return;syDirty.add(k);SY.dirty=[...syDirty];sySave();clearTimeout(syTimer);syTimer=setTimeout(syRun,1200)};
+async function syCall(o){const r=await fetch(SY.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:J(Object.assign({key:SY.key},o))});if(!r.ok)throw new Error("planilha respondeu "+r.status);return r.json()}
+async function syRun(){if(!SY.url)return;if(syBusy){syAgain=true;return}if(navigator.onLine===false){SY.err="sem internet";paintSy();return}
+  syBusy=true;const changed=[];
+  try{const res=await syCall({a:"pull"});if(!res.ok)throw new Error(res.err||"erro na planilha");
+    for(const k of SK){const rem=res.d[k],loc=ST.get(k,undefined);
+      if(!rem){if(loc!==undefined)syDirty.add(k);continue}
+      if(rem.v===SY.ver[k])continue;
+      const merged=syDirty.has(k)&&loc!==undefined?merge3(SY.base[k],loc,rem.data):rem.data;
+      SY.base[k]=rem.data;SY.ver[k]=rem.v;
+      if(J(merged)!==J(loc)){syApplying=true;ST.set(k,merged);syApplying=false;changed.push(k)}
+      if(J(merged)!==J(rem.data))syDirty.add(k);else syDirty.delete(k)}
+    if(syDirty.size){const ch={};syDirty.forEach(k=>ch[k]={base:SY.ver[k]||0,data:ST.get(k,null)});
+      const pr=await syCall({a:"push",ch});if(!pr.ok)throw new Error(pr.err||"erro ao gravar");
+      Object.keys(pr.ver||{}).forEach(k=>{SY.ver[k]=pr.ver[k];SY.base[k]=ch[k].data;syDirty.delete(k)});
+      if(pr.conf&&Object.keys(pr.conf).length)syAgain=true}
+    SY.last=Date.now();SY.err=""}
+  catch(e){SY.err=String(e&&e.message||e)}
+  finally{SY.dirty=[...syDirty];sySave();syBusy=false;if(changed.length)syApply(changed);paintSy();if(syAgain){syAgain=false;setTimeout(syRun,400)}}}
+function syApply(ks){const g=(k,d)=>ST.get(k,d),antes=new Set(PEDS.map(p=>p.id));
+  ks.forEach(k=>{switch(k){case"bairros":BAIRROS=g(k,BAIRROS);break;case"cards":CARDS=g(k,CARDS);break;case"cfg":Object.assign(CFG,g(k,{}));break;
+    case"com":COM=g(k,COM);break;case"vend":VEND=g(k,[]);break;case"hist":HIST=g(k,HIST);break;case"hoje":HOJE=g(k,HOJE);break;case"lotes":LOTES=g(k,LOTES);break;
+    case"menu":MENU=g(k,MENU);break;case"rem":REM=g(k,[]);break;case"out":OUT=g(k,[]);break;case"perda":PERDA=g(k,{});break;case"prep":Object.assign(PREP,g(k,{}));break;
+    case"promo":PROMO=g(k,{});break;case"vit":VIT=g(k,VIT);break;case"peds":PEDS=g(k,[]);break}});
+  ITEM=idx();
+  const novos=PEDS.filter(p=>p.st==="novo"&&!antes.has(p.id));if(novos.length){toast(`📲 Pedido novo: #${novos[0].id}${novos[0].n?" · "+novos[0].n:""}`);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
+  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){syPend=true;return}repaint()}
+function repaint(){syPend=false;try{head();paintMenu();upd();paintBairroSel();eta()}catch(e){}bar(tab);
+  try{if(tab==="comanda"){paintMesas();if(comAtual)paintCom()}else if(tab==="salgados")paintSalg();else if(tab==="dono")paintDono();else if(tab==="validades")paintVal();else if(tab==="pedidos")paintPeds()}catch(e){}}
+document.addEventListener("focusout",()=>setTimeout(()=>{if(syPend&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""))repaint()},300));
+function paintSy(){if(!$("syStatus"))return;const on=!!SY.url;$("syForm").hidden=on;$("syOn").hidden=!on;$("syOn").style.display=on?"flex":"none";
+  const st=$("syStatus");if(!on){st.className="syst";st.textContent="Desligado: os dados ficam só neste celular.";return}
+  if(SY.err){st.className="syst bad";st.textContent=`⚠️ Sem falar com a planilha (${SY.err}). Tenta de novo sozinho; nada se perde.`;return}
+  const s=SY.last?Math.round((Date.now()-SY.last)/1000):null;st.className="syst ok";
+  st.textContent=`✅ Ligado à planilha${s!=null?` · conferiu há ${s<60?s+" s":Math.round(s/60)+" min"}`:""}${syDirty.size?` · ${syDirty.size} mudança(s) subindo`:""}`}
+function syLink(){return location.origin+location.pathname+"#sync="+btoa(unescape(encodeURIComponent(SY.url+"|"+SY.key)))}
+$("syLigar").onclick=async()=>{const err=$("syErr"),u=$("syUrl").value.trim(),k=$("syKey").value.trim();err.hidden=true;
+  const fail=m=>{err.textContent=m;err.hidden=false};
+  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec/.test(u))return fail("O link precisa ser o do App da Web, terminando em /exec.");
+  if(!k)return fail("Coloque a senha da equipe (a mesma do script).");
+  $("syLigar").disabled=true;$("syLigar").textContent="Testando…";
+  try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:J({a:"pull",key:k})}).then(x=>x.json());
+    if(!r.ok)throw new Error(r.err==="senha errada"?"Senha não bate com a do script.":r.err||"A planilha não respondeu.");
+    Object.assign(SY,{url:u,key:k,ver:{},base:{},err:""});syDirty.clear();sySave();toast("Celular ligado à planilha");syRun()}
+  catch(e){fail(e.message&&!/fetch/i.test(e.message)?e.message:"Não consegui falar com a planilha. Confira o link e se a implantação está para \"Qualquer pessoa\".")}
+  finally{$("syLigar").disabled=false;$("syLigar").textContent="Ligar este celular";paintSy()}};
+$("syAgora").onclick=()=>{toast("Sincronizando…");syRun()};
+$("syConv").onclick=()=>copiar(syLink(),"Link copiado. Mande só pra quem é da equipe: abre o app já ligado");
+$("syDesl").onclick=e=>{const b=e.target;if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Toque de novo para desligar";setTimeout(()=>{if(b.isConnected){b.dataset.arm="";b.textContent="Desligar este celular"}},3500);return}
+  ["url","key","ver","base","dirty","last","err"].forEach(k=>delete SY[k]);SY.ver={};SY.base={};syDirty.clear();sySave();paintSy();toast("Desligado. Os dados continuam neste celular")};
+$("syLimpa").onclick=e=>{const b=e.target;if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Apaga os exemplos. Toque de novo";setTimeout(()=>{if(b.isConnected){b.dataset.arm="";b.textContent="Começar sem exemplos"}},3500);return}
+  COM={};VEND=[];LOTES=LOTES.filter(l=>!l.ex);PEDS=PEDS.filter(p=>!p.ex);HOJE={sub:{},vend:{}};VIT={};HIST=[];PERDA={};CARDS={};PROMO={};
+  saveCom();saveS();saveLotes();savePeds();ST.set("hist",HIST);ST.set("perda",PERDA);saveCards();ST.set("promo",PROMO);ST.set("encs",[]);
+  b.dataset.arm="";b.textContent="Começar sem exemplos";repaint();toast("Pronto: app limpo, sem exemplos")};
+function syHash(){if(!location.hash.startsWith("#sync="))return false;try{const[u,k]=decodeURIComponent(escape(atob(location.hash.slice(6)))).split("|");if(/^https:\/\/script\.google/.test(u)&&k){Object.assign(SY,{url:u,key:k,ver:{},base:{}});syDirty.clear();sySave();setTimeout(()=>toast("Celular ligado à planilha da equipe"),600);setTimeout(syRun,300)}}catch(e){}history.replaceState(null,"","#dono");return true}
+syHash();
+window.addEventListener("hashchange",()=>{if(syHash())go("dono")});
+setInterval(()=>{if(SY.url&&document.visibilityState==="visible")syRun()},15000);
+setInterval(()=>{if(tab==="dono")paintSy()},5000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&SY.url)syRun()});
+window.addEventListener("online",()=>{if(SY.url)syRun()});
+if(SY.url)setTimeout(syRun,800);
+
 /* abas */
 let tab="cardapio";
-const TABS={cli:[["cardapio","🥐","Cardápio"],["encomendas","🎄","Encomendas"],["fidelidade","☕","Café Fiel"]],eq:[["comanda","🧾","Comanda"],["salgados","🥟","Salgados"],["validades","📦","Estoque"],["dono","📊","Painel"]]};
+const TABS={cli:[["cardapio","🥐","Cardápio"],["encomendas","🎄","Encomendas"],["fidelidade","☕","Café Fiel"]],eq:[["comanda","🧾","Comanda"],["pedidos","📲","Pedidos"],["salgados","🥟","Salgados"],["validades","📦","Estoque"],["dono","📊","Painel"]]};
 const ALL=[...TABS.cli,...TABS.eq].map(x=>x[0]);
 function bar(t){const m=TABS.cli.some(x=>x[0]===t)?"cli":"eq",o=m==="cli"?"eq":"cli";
-  $("tabbar").innerHTML=TABS[m].map(x=>`<button data-go="${x[0]}"${x[0]===t?' aria-current="page"':""}><span aria-hidden="true">${x[1]}</span>${x[2]}</button>`).join("")+`<button class="sw2" data-go="${TABS[o][0][0]}"><span aria-hidden="true">${m==="cli"?"👩‍🍳":"🙋"}</span>${m==="cli"?"Equipe":"Cliente"}</button>`}
+  const nv=PEDS.filter(p=>p.st==="novo").length;$("tabbar").innerHTML=TABS[m].map(x=>`<button data-go="${x[0]}"${x[0]===t?' aria-current="page"':""}><span aria-hidden="true">${x[1]}</span>${x[2]}${x[0]==="pedidos"&&nv?`<i class="bdg" aria-label="${nv} novos">${nv}</i>`:""}</button>`).join("")+`<button class="sw2" data-go="${TABS[o][0][0]}"><span aria-hidden="true">${m==="cli"?"👩‍🍳":"🙋"}</span>${m==="cli"?"Equipe":"Cliente"}</button>`}
 function go(t){tab=t;bar(t);document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.id!=="tab-"+t);
-  if(t==="comanda")paintMesas();if(t==="salgados")paintSalg();if(t==="dono")paintDono();if(t==="validades")paintVal();
+  if(t==="comanda")paintMesas();if(t==="salgados")paintSalg();if(t==="dono")paintDono();if(t==="validades")paintVal();if(t==="pedidos")paintPeds();if(t==="dono")paintSy();
   $("fornada").hidden=t!=="cardapio";window.scrollTo(0,0);upd();if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(ALL.includes(h))go(h)});
@@ -994,6 +1201,7 @@ let tt;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clear
 head();setInterval(head,60000);paintMenu();paintEnc();diasEnc();updEnc();setModo("ret");setF("cli");paintDono();paintOut();paintProd();paintBairros();
 $("fCode").value="KFP7QX";$("fCard").innerHTML=cartao("KFP7QX");
 const h0=location.hash.slice(1);go(ALL.includes(h0)?h0:"cardapio");
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
 

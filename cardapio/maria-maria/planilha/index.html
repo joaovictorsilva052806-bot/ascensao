@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1F4D2E">
+<title>Planilha da equipe · Maria Maria</title>
+<style>
+:root{--bg:#F7F0E3;--fg:#3A271B;--card:#FFFCF5;--line:#E6D8BE;--accent:#1F4D2E;--muted:#6E5A49}
+@media (prefers-color-scheme:dark){:root{--bg:#1A1410;--fg:#F3E9D8;--card:#241C16;--line:#3A2E24;--accent:#7FBF8F;--muted:#BDA98F}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.4em;color:var(--accent);margin:.2em 0}h2{font-size:1.05em;margin:1.4em 0 .4em}
+ol{padding-left:1.3em}li{margin:.45em 0}code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:.9em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:280px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+button{min-height:48px;width:100%;border:0;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;font-size:1em;margin-top:8px}
+.note{color:var(--muted);font-size:.92em}a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<p class="note"><a href="../#dono">← Voltar ao app</a></p>
+<h1>Planilha da equipe</h1>
+<p>Em 5 minutos, todos os celulares da padaria passam a ver as mesmas comandas, os mesmos pedidos e o mesmo estoque. Usa uma planilha do Google, sem custo.</p>
+<div class="box">
+<h2 style="margin-top:0">Passo a passo (no computador fica mais fácil)</h2>
+<ol>
+<li>Entre na conta Google <b>da padaria</b> e crie uma planilha nova em <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>. Dê o nome "Maria Maria · equipe".</li>
+<li>No menu, abra <b>Extensões › Apps Script</b>.</li>
+<li>Apague o que estiver lá e cole o código abaixo (botão "Copiar código").</li>
+<li>Na linha <code>const SENHA</code>, troque <code>TROQUE-ESTA-SENHA</code> por uma senha da equipe. Salve.</li>
+<li>Clique em <b>Implantar › Nova implantação</b>. Em tipo, escolha <b>App da Web</b>. Em "Executar como", deixe <b>Eu</b>. Em "Quem pode acessar", escolha <b>Qualquer pessoa</b>. Toque em Implantar e autorize com a conta da padaria.</li>
+<li>Copie o link que termina em <code>/exec</code>.</li>
+<li>No app: <b>Equipe › Painel › Planilha da equipe</b>. Toque em "Começar sem exemplos", cole o link, digite a senha e toque em "Ligar este celular".</li>
+<li>Para os outros celulares, use "Ligar outro celular" e mande o link só para quem é da equipe.</li>
+</ol>
+<p class="note">Se o Google mostrar "app não verificado", toque em Avançado › Acessar. É normal: o script é seu e só mexe nesta planilha.</p>
+</div>
+<h2>Código da planilha</h2>
+<pre id="cod">Carregando…</pre>
+<button id="copiar">Copiar código</button>
+<p class="note">Abas que aparecem na planilha: <b>dados</b> (memória do app, não editar), <b>estoque</b>, <b>pedidos</b> e <b>produtos</b> (só para ler, refeitas a cada mudança). Sem internet, o app continua funcionando e manda tudo quando a conexão volta.</p>
+</main>
+<script>
+fetch("Codigo.gs").then(r=>r.text()).then(t=>{document.getElementById("cod").textContent=t}).catch(()=>{document.getElementById("cod").textContent="Não carregou. Abra o arquivo Codigo.gs nesta pasta."});
+document.getElementById("copiar").onclick=()=>{const t=document.getElementById("cod").textContent;const b=document.getElementById("copiar");
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copiado ✓"},()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("cod"));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Texto selecionado: copie"})};
+</script>
+</body>
+</html>
