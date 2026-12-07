@@ -244,6 +244,15 @@ h2{color:var(--accent)}
 /* toque mínimo de 44 px na área da equipe */
 .btn,.abig,.rm,input:not([type=checkbox]):not([type=radio]),select{min-height:44px!important}.rm{min-width:44px}
 .kpi a,.box a,.sub a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.kpi a{color:var(--accent);font-weight:700;text-decoration:none}
+/* equipe: cabeçalho enxuto, sobra tela pro trabalho do balcão */
+body.eq .lema,body.eq .chips>span:not(.status),body.eq .fornada,body.eq .sub2{display:none}
+body.eq .mast{padding-top:8px;padding-bottom:8px}body.eq .mast svg{width:40px;height:40px}body.eq .nm{font-size:1.2em}
+details.cfg{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+details.cfg>summary{min-height:52px;display:flex;align-items:center;gap:8px;padding:0 16px;font-weight:700;cursor:pointer;list-style:none}
+details.cfg>summary::-webkit-details-marker{display:none}details.cfg>summary::after{content:"▾";margin-left:auto;transition:transform .2s}details.cfg[open]>summary::after{transform:rotate(180deg)}
+details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
+@media (prefers-reduced-motion:reduce){details.cfg>summary::after{transition:none}}
 .syst{font-weight:700}.syst.ok{color:var(--ok)}.syst.bad{color:var(--bad)}
 .resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .resumo div{border-radius:12px;padding:10px;text-align:center;background:var(--card);border:1px solid var(--line)}
@@ -488,27 +497,9 @@ h2{color:var(--accent)}
 
 <!-- ABA DONO -->
 <section id="tab-dono" data-tab hidden>
-  <h2>Painel da dona</h2>
+  <h2>Painel da padaria</h2>
   <p class="sub">Só aparece no celular da padaria. Números com selo são de exemplo.</p>
   <div class="kpis" id="kpis"></div>
-
-  <h2>☁️ Planilha da equipe</h2>
-  <p class="sub">Liga os celulares da padaria na mesma planilha do Google: comandas, pedidos, estoque e cardápio iguais em todos.</p>
-  <div class="box">
-    <p class="syst" id="syStatus"></p>
-    <div id="syForm">
-      <label class="f">Link da planilha (termina em /exec)<input id="syUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
-      <label class="f">Senha da equipe<input id="syKey" autocomplete="off"></label>
-      <p class="err" id="syErr" hidden></p>
-      <button class="btn" id="syLigar">Ligar este celular</button>
-      <p class="note">Primeira vez? <a href="planilha/" target="_blank" rel="noopener">Passo a passo de 5 minutos</a>, sem custo. Antes de ligar o primeiro celular, toque em "Começar sem exemplos".</p>
-      <button class="btn ghost" id="syLimpa">Começar sem exemplos</button>
-    </div>
-    <div id="syOn" hidden style="display:flex;flex-direction:column;gap:8px">
-      <div class="row2"><button class="btn" id="syAgora">Sincronizar agora</button><button class="btn ghost" id="syConv">Ligar outro celular</button></div>
-      <button class="btn ghost" id="syDesl">Desligar este celular</button>
-    </div>
-  </div>
 
   <h2>Mais vendidos hoje</h2>
   <p class="sub">Somando as comandas fechadas. Ajuda a decidir o que produzir e o que pôr em promoção.</p>
@@ -517,7 +508,11 @@ h2{color:var(--accent)}
   <h2>Encomendas de festas</h2>
   <div class="box tw"><table id="encTable"></table></div>
 
-  <h2>Produtos</h2>
+  <h2>Acabou hoje</h2>
+  <p class="sub">Marcou, o item some do pedido na hora.</p>
+  <div class="box" id="outList" style="gap:0"></div>
+
+  <details class="cfg" id="gProd"><summary>🥐 Produtos, preços e fotos</summary><div class="in">
   <p class="sub">Cadastre, mude preço ou foto e marque o que tem hoje. Muda na hora no cardápio do cliente.</p>
   <div class="row2"><button class="btn butter" id="pNovo">+ Novo produto</button><button class="btn ghost" id="pLote">📋 Colar lista</button></div>
   <div class="box" id="pLoteBox" hidden style="margin-top:10px">
@@ -549,6 +544,8 @@ h2{color:var(--accent)}
   <p class="note" id="pSem" style="margin:10px 0 0"></p>
   <div class="box plist" id="pList" style="gap:0;margin-top:10px"></div>
 
+  </div></details>
+  <details class="cfg" id="gEnt"><summary>🛵 Entrega e horário</summary><div class="in">
   <h2>Entrega</h2>
   <p class="sub">Bairros, taxa e tempo. O cliente vê tudo isso antes de pedir.</p>
   <div class="box">
@@ -567,9 +564,25 @@ h2{color:var(--accent)}
     <button class="btn" id="horSave">Salvar horário</button>
   </div>
 
-  <h2>Acabou hoje</h2>
-  <p class="sub">Marcou, o item some do pedido na hora.</p>
-  <div class="box" id="outList" style="gap:0"></div>
+  </div></details>
+  <details class="cfg" id="gCfg"><summary>⚙️ Planilha e configurações</summary><div class="in">
+  <h2>☁️ Planilha da equipe</h2>
+  <p class="sub">Liga os celulares da padaria na mesma planilha do Google: comandas, pedidos, estoque e cardápio iguais em todos.</p>
+  <div class="box">
+    <p class="syst" id="syStatus"></p>
+    <div id="syForm">
+      <label class="f">Link da planilha (termina em /exec)<input id="syUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <label class="f">Senha da equipe<input id="syKey" autocomplete="off"></label>
+      <p class="err" id="syErr" hidden></p>
+      <button class="btn" id="syLigar">Ligar este celular</button>
+      <p class="note">Primeira vez? <a href="planilha/" target="_blank" rel="noopener">Passo a passo de 5 minutos</a>, sem custo. Antes de ligar o primeiro celular, toque em "Começar sem exemplos".</p>
+      <button class="btn ghost" id="syLimpa">Começar sem exemplos</button>
+    </div>
+    <div id="syOn" hidden style="display:flex;flex-direction:column;gap:8px">
+      <div class="row2"><button class="btn" id="syAgora">Sincronizar agora</button><button class="btn ghost" id="syConv">Ligar outro celular</button></div>
+      <button class="btn ghost" id="syDesl">Desligar este celular</button>
+    </div>
+  </div>
 
   <h2>Recursos extras</h2>
   <div class="box">
@@ -584,6 +597,7 @@ h2{color:var(--accent)}
     <button class="btn butter" id="dSave">Salvar e testar</button>
     <p class="note">Coloque o seu número e faça um pedido na aba Cardápio: ele chega no seu WhatsApp do jeito que o cliente mandaria.</p>
   </div>
+  </div></details>
 </section>
 </div>
 
@@ -732,9 +746,12 @@ $("cats").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)retur
 
 function totals(){let q=0,t=0;for(const id in cart){q+=cart[id];t+=cart[id]*pv(id)}return{q,t}}
 function frete(){if(modo!=="ent")return 0;const b=BAIRROS[$("cBairro").selectedIndex];return b?b[1]:0}
+/* sacola some quando o formulário de pedido está na tela (não cobre o Enviar no celular pequeno) */
+let finVis=false;
+if("IntersectionObserver" in window)new IntersectionObserver(es=>{finVis=es[0].isIntersecting;try{upd()}catch(e){}},{rootMargin:"0px 0px -40px 0px"}).observe(document.getElementById("checkout"));
 function upd(){
   const{q,t}=totals(),f=frete();
-  $("bag").hidden=!q||tab!=="cardapio";
+  $("bag").hidden=!q||tab!=="cardapio"||finVis;
   $("bagQ").textContent=q+(q===1?" item":" itens");$("bagT").textContent="Ver pedido · "+brl(t+f);
   let h=Object.keys(cart).map(id=>`<div><span>${cart[id]}× ${esc(ITEM[id][1])}</span><span>${brl(cart[id]*pv(id))}</span></div>`).join("");
   if(!h)h='<div class="note">Toque no + dos itens para montar o pedido.</div>';
@@ -745,8 +762,9 @@ function upd(){
 }
 function eta(){$("eta").innerHTML=modo==="ent"?`<span aria-hidden="true">🛵</span><span>Chega em cerca de <b>${PREP.ent} min</b> depois que a padaria confirmar${PREP.min?` · pedido mínimo <b>${brl(PREP.min)}</b>`:""}</span>`:`<span aria-hidden="true">🏪</span><span>Fica pronto em cerca de <b>${PREP.ret} min</b> no balcão</span>`;$("send").textContent=modo==="ent"?"Pedir em casa pelo WhatsApp":"Enviar pedido no WhatsApp"}
 function setModo(m){modo=m;eta();$("mRet").setAttribute("aria-pressed",m==="ret");$("mEnt").setAttribute("aria-pressed",m==="ent");$("entBox").hidden=m!=="ent";$("lHora").firstChild.textContent=m==="ent"?"Entregar que horas?":"Buscar que horas?";horas();upd()}
+["cNome","cEnd","cTroco"].forEach(i=>$(i).addEventListener("input",()=>{$("cErr").hidden=true}));
 $("mRet").onclick=()=>setModo("ret");$("mEnt").onclick=()=>setModo("ent");
-function paintBairroSel(){$("cBairro").innerHTML=BAIRROS.map(b=>`<option>${esc(b[0])}${b[1]?" · "+brl(b[1]):" · a combinar"}</option>`).join("")}
+function paintBairroSel(){$("cBairro").innerHTML=BAIRROS.map(b=>`<option>${esc(b[0])}${b[1]?" · "+brl(b[1]):/a combinar/i.test(b[0])?"":" · a combinar"}</option>`).join("")}
 paintBairroSel();
 $("cBairro").onchange=upd;
 $("cPag").addEventListener("change",()=>{$("lTroco").hidden=$("cPag").value!=="Dinheiro"});
@@ -979,7 +997,7 @@ function paintProd(){
   $("pCat").innerHTML=MENU.map(c=>`<option>${esc(c.cat)}</option>`).join("")+'<option value="__nova">+ Nova categoria…</option>';
 }
 function findP(id){for(const c of MENU){const k=c.itens.findIndex(x=>x[0]===id);if(k>=0)return{c,k}}return null}
-function openP(id){pEdit=id;$("pEstRow").hidden=!ESTQ;$("pErr").hidden=true;$("pForm").hidden=false;$("pCatNovaL").hidden=true;
+function openP(id){$("gProd").open=true;pEdit=id;$("pEstRow").hidden=!ESTQ;$("pErr").hidden=true;$("pForm").hidden=false;$("pCatNovaL").hidden=true;
   const f=id&&findP(id),it=f?f.c.itens[f.k]:null;pFotoData=it&&it[5]||"";$("pSemFoto").hidden=!pFotoData;
   $("pTit").textContent=it?"Editar produto":"Novo produto";$("pNome").value=it?it[1]:"";$("pPreco").value=it?String(it[3]).replace(".",","):"";$("pDesc").value=it?it[2]:"";
   $("pEmoji").value=it?it[4]:"🥐";if(it)$("pCat").value=f.c.cat;$("pDisp").checked=!(it&&OUT.includes(id));$("pDest").checked=!!(id&&DEST.includes(id));$("pFoto").value="";$("pFotoG").value="";
@@ -1300,8 +1318,9 @@ $("syLimpa").onclick=e=>{const b=e.target;if(b.dataset.arm!=="1"){b.dataset.arm=
   saveCom();saveS();saveLotes();savePeds();ST.set("hist",HIST);ST.set("perda",PERDA);saveCards();ST.set("promo",PROMO);ST.set("encs",[]);
   b.dataset.arm="";b.textContent="Começar sem exemplos";repaint();toast("Pronto: app limpo, sem exemplos")};
 function syHash(){if(!location.hash.startsWith("#sync="))return false;try{const[u,k]=decodeURIComponent(escape(atob(location.hash.slice(6)))).split("|");if(/^https:\/\/script\.google/.test(u)&&k){Object.assign(SY,{url:u,key:k,ver:{},base:{}});syDirty.clear();sySave();setTimeout(()=>toast("Celular ligado à planilha da equipe"),600);setTimeout(syRun,300)}}catch(e){}history.replaceState(null,"","#dono");return true}
+if(location.hash.startsWith("#sync="))$("gCfg").open=true;
 syHash();
-window.addEventListener("hashchange",()=>{if(syHash())go("dono")});
+window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#sync="))$("gCfg").open=true;if(syHash())go("dono")});
 setInterval(()=>{if(SY.url&&document.visibilityState==="visible")syRun()},15000);
 setInterval(()=>{if(tab==="dono")paintSy()},5000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&SY.url)syRun()});
@@ -1315,7 +1334,7 @@ const EQALL=["pedidos","comanda","salgados","validades","dono"];
 const ALL=[...TABS.cli.map(x=>x[0]),...EQALL];
 function bar(t){const m=TABS.cli.some(x=>x[0]===t)?"cli":"eq",o=m==="cli"?"eq":"cli";
   const nv=PEDS.filter(p=>p.st==="novo").length;$("tabbar").innerHTML=TABS[m].map(x=>`<button data-go="${x[0]}"${x[0]===t?' aria-current="page"':""}><span aria-hidden="true">${x[1]}</span>${x[2]}${x[0]==="pedidos"&&nv?`<i class="bdg" aria-label="${nv} novos">${nv}</i>`:""}</button>`).join("")+`<button class="sw2" data-go="${TABS[o][0][0]}"><span aria-hidden="true">${m==="cli"?"👩‍🍳":"🙋"}</span>${m==="cli"?"Equipe":"Cliente"}</button>`}
-function go(t){if(t==="validades"&&!ESTQ)t="dono";tab=t;bar(t);document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.id!=="tab-"+t);
+function go(t){if(t==="validades"&&!ESTQ)t="dono";tab=t;document.body.classList.toggle("eq",!TABS.cli.some(x=>x[0]===t));bar(t);document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.id!=="tab-"+t);
   if(t==="comanda")paintMesas();if(t==="salgados")paintSalg();if(t==="dono")paintDono();if(t==="validades")paintVal();if(t==="pedidos")paintPeds();if(t==="dono")paintSy();
   $("fornada").hidden=t!=="cardapio";window.scrollTo(0,0);upd();if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
