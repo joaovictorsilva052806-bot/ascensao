@@ -284,6 +284,20 @@ input,select,textarea{font-size:16px!important}
 .stpanel select{min-height:44px}
 .stpanel .stcardx{flex-wrap:wrap;margin-top:8px}.stpanel .stcardx button{min-height:44px}.stpanel .stcardx .stx{padding:0 12px}
 .stpanel .stlist li.sthc{flex-wrap:wrap}.stpanel .stlist li.sthc>span:first-child{flex:1 1 100%}.stpanel .stlist li.sthc select{flex:1;max-width:none}
+/* baralhos prontos e simulado */
+.stpanel .stparea{margin:12px 0 2px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#8aa0b4)}
+.stpanel .stpk{border:1px solid rgba(120,220,255,.16);border-radius:12px;padding:8px 12px;margin:8px 0}
+.stpanel .stpk .row{flex-wrap:wrap}.stpanel .stpk .row button{min-height:44px}
+.stpanel .stqopts{display:grid;gap:8px;margin:10px 0}
+.stpanel .stqopt{display:block;width:100%;text-align:left;min-height:48px;padding:10px 12px;white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+.stpanel .stqopt[aria-disabled="true"]{cursor:default;opacity:.6}
+.stpanel .stqopt.ok[aria-disabled="true"]{opacity:1;border-color:var(--good);background:rgba(80,220,150,.14)}
+.stpanel .stqopt.no[aria-disabled="true"]{opacity:1;border-color:var(--bad,#ff6b6b);background:rgba(255,90,90,.12)}
+.stpanel .stqfb{margin:4px 0 10px}.stpanel .stqfb.ok{color:var(--good)}.stpanel .stqfb.no{color:#ff9a9a}
+.stpanel #stQzNext{min-height:44px;width:100%}
+.stpanel .stqscore{display:block;font-size:1.6rem;margin:6px 0}
+.stpanel .stqsrc{margin-top:8px;overflow-wrap:anywhere}
+.stpanel .stqend .row{flex-wrap:wrap}.stpanel .stqend .row button{min-height:44px}
 .stpanel .fmsem{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border:1px solid rgba(80,220,150,.5);border-radius:12px;padding:8px 12px;margin:8px 0}
 .stpanel .fmsem.fm-amarelo{border-color:rgba(255,190,80,.7)}.stpanel .fmsem.fm-vermelho{border-color:rgba(255,90,90,.75)}
 .stpanel .fmline{list-style:none;margin:8px 0;padding:0 0 0 14px;border-left:2px solid var(--line)}
@@ -3555,6 +3569,42 @@ function stParse(txt,deck){const out=[];for(const ln of String(txt||"").split(/\
     if(f&&b)out.push({id:stId(),deck:deck||"Geral",f:f.slice(0,300),b:b.slice(0,600),box:null,next:null});}return out;}
 // ---- horas complementares: só "validado" conta como cumprido ----
 function stHC(){const h=stS().hc;let v=0,c=0;for(const i of h.items){const n=+i.h||0;if(i.st==="validado")v+=n;else if(i.st==="concluido")c+=n;}return {v,c,goal:+h.goal||0};}
+// ---- baralhos prontos e simulado: o conteúdo (do ATLAS) fica em estudo-baralhos.json, fora do código, e só baixa quando a pessoa abre a seção ----
+// Card pronto entra no aparelho (ST_CK) com id fixo "pk:<baralho>:<card>": adicionar de novo não duplica nem mexe no que já foi revisado ou editado,
+// e a pergunta que a pessoa já tinha colado à mão (mesma frente) também não entra de novo.
+// Simulado: até ST_QN questões sorteadas, alternativas embaralhadas, resposta comentada na hora. Cada resposta conta como card revisado
+// (mesmo XP "st:c:<dia>", mesmo teto do dia: nada muda na economia). Errou: a questão vira card do baralho, para revisar hoje.
+// Grava só o placar em prog.st.qz = {<baralho>:{b: melhor %, u: último %, n: vezes, d: dia}} (pequeno, cabe na célula da planilha).
+const ST_QN=10;let stPk=null,stPkSt=0,stQz=null; // stPkSt: 0 = parado, 1 = baixando, 2 = falhou (só tenta de novo no toque)
+function stPkUrl(){return (location.pathname.indexOf("/comecar/")>=0?"../":"")+"estudo-baralhos.json";}
+// confere tudo o que vem do arquivo: campo faltando, gabarito fora das alternativas ou texto grande demais = o item fica de fora
+function stPkClean(j){const S=(x,n)=>typeof x==="string"?x.trim().slice(0,n):"",out=[];
+  for(const d of (j&&Array.isArray(j.baralhos)?j.baralhos:[])){if(!d||!S(d.id,40)||!S(d.titulo,60))continue;
+    const cards=(Array.isArray(d.cards)?d.cards:[]).filter(c=>c&&S(c.id,40)&&S(c.f,300)&&S(c.b,600)).map(c=>({id:S(c.id,40),f:S(c.f,300),b:S(c.b,600)}));
+    const quiz=(Array.isArray(d.quiz)?d.quiz:[]).filter(q=>q&&S(q.id,40)&&S(q.p,300)&&Array.isArray(q.o)&&q.o.length>=2&&q.o.length<=5&&q.o.every(o=>S(o,200))&&Number.isInteger(q.c)&&q.c>=0&&q.c<q.o.length)
+      .map(q=>({id:S(q.id,40),p:S(q.p,300),o:q.o.map(o=>S(o,200)),c:q.c,e:S(q.e,400)}));
+    if(cards.length||quiz.length)out.push({id:S(d.id,40),titulo:S(d.titulo,60),area:S(d.area,40),fontes:S(d.fontes,400),meta:+d.meta>0&&+d.meta<=1?+d.meta:.6,cards,quiz});}
+  return out;}
+function stPkLoad(force){if(stPk||stPkSt===1||(stPkSt===2&&!force))return;stPkSt=1;
+  fetch(stPkUrl(),{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{stPk=stPkClean(j);stPkSt=0;},()=>{stPkSt=2;}).then(()=>stRender());}
+const stNorm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+function stPkIn(d){const cs=stC(),ids=new Set(cs.map(c=>c.id)),fs=new Set(cs.map(c=>stNorm(c.f)));return {ids,fs,n:d.cards.filter(c=>ids.has("pk:"+d.id+":"+c.id)||fs.has(stNorm(c.f))).length};}
+function stPkAdd(d){const {ids,fs}=stPkIn(d),cs=stC();let n=0;
+  for(const c of d.cards){const id="pk:"+d.id+":"+c.id,k=stNorm(c.f);if(ids.has(id)||fs.has(k))continue;cs.push({id,deck:d.titulo,f:c.f,b:c.b,box:null,next:null});ids.add(id);fs.add(k);n++;}
+  if(n)stCSave();return n;}
+function stMix(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const ST_L="ABCDE",stN=(n,w)=>n+" "+w+(n===1?"":"s");
+function stQzFocus(sel){setTimeout(()=>{const b=document.querySelector(sel);if(b)b.focus({preventScroll:true});},30);}
+function stQzStart(d){if(!d.quiz.length)return;const q=stMix(d.quiz.slice()).slice(0,ST_QN).map(x=>{const o=stMix(x.o.map((_,i)=>i));return {id:x.id,p:x.p,o:o.map(i=>x.o[i]),c:o.indexOf(x.c),e:x.e};});
+  stQz={id:d.id,t:d.titulo,meta:d.meta,fontes:d.fontes,q,i:0,ok:0,pick:null,err:[],end:false};stRev=null;stEdC=null;stRender();stQzFocus("#stPanel .stqopt");}
+function stQzPick(k){const z=stQz;if(!z||z.end||z.pick!=null)return;const q=z.q[z.i];z.pick=k;if(k===q.c)z.ok++;else z.err.push(q);stCardXP();stRender();stQzFocus("#stQzNext");}
+function stQzNext(){const z=stQz;if(!z||z.pick==null)return;z.i++;z.pick=null;if(z.i>=z.q.length)stQzEnd();stRender();stQzFocus(z.end?"#stQzRev,#stQzClose":"#stPanel .stqopt");}
+function stQzEnd(){const z=stQz,s=stS(),cs=stC();z.end=true;const pct=Math.round(z.ok/z.q.length*100);s.qz=s.qz||{};const r=s.qz[z.id]||{};
+  s.qz[z.id]={b:Math.max(+r.b||0,pct),u:pct,n:(+r.n||0)+1,d:todayKey()};
+  // errou: a questão vira card do mesmo baralho, para revisar hoje (se já era card, volta para o começo da escada)
+  z.rev=[];for(const q of z.err){const id="qz:"+z.id+":"+q.id,a=q.o[q.c];let c=cs.find(x=>x.id===id);
+    if(!c){c={id,deck:z.t,f:q.p,b:("✓ "+a+(/[.!?]$/.test(a)?"":".")+(q.e?" "+q.e:"")).slice(0,600),box:null,next:null};cs.push(c);}else{c.box=null;c.next=null;}z.rev.push(id);}
+  if(z.rev.length)stCSave();save();}
 
 // ---------- tela ----------
 function stPanel(){let p=$("stPanel");if(p)return p;const fp=$("focusPanel");if(!fp)return null;
@@ -3658,6 +3708,45 @@ function stRender(){const p=stPanel();if(!p)return;const s=stS(),tk=todayKey();
       const ta=document.createElement("textarea");ta.id="stCsv";ta.rows=3;ta.placeholder="Colar vários: frente;verso (1 por linha)";
       f.append(stField("Importar lista",ta),stBtn("Importar","ghost",()=>{const n=stParse(ta.value,dk.value.trim());if(!n.length){toast("Nada para importar. Use frente;verso.");return;}s.cfg.deck=dk.value.trim();stC().push(...n);stCSave();save();stRender();toast(n.length+" cards importados.");}));
       d.append(f);}
+    p.append(d);}
+  // 7b) baralhos prontos e simulado (o arquivo só baixa quando a seção abre; sem internet, avisa e tenta de novo no toque)
+  {const d=stDetails("📦 Baralhos prontos e simulados",keep.pk||!!stQz);d.dataset.k="pk";d.addEventListener("toggle",()=>{if(d.open)stPkLoad();});
+    const z=stQz;
+    if(z&&!z.end){const q=z.q[z.i],box=stEl("div","stbox stqz");
+      box.append(stEl("div","sm muted",z.t+" · questão "+(z.i+1)+" de "+z.q.length+" · ✓ "+z.ok));
+      const pq=stEl("div","stfront",q.p);pq.id="stQzQ";box.append(pq);
+      const g=stEl("div","stqopts");g.setAttribute("role","group");g.setAttribute("aria-labelledby","stQzQ");
+      q.o.forEach((o,k)=>{const b=stBtn(ST_L[k]+") "+o,"ghost stqopt",()=>stQzPick(k),"Alternativa "+ST_L[k]+": "+o);
+        if(z.pick!=null){b.setAttribute("aria-disabled","true");if(k===q.c){b.classList.add("ok");b.setAttribute("aria-label","Certa, "+ST_L[k]+": "+o);}else if(k===z.pick){b.classList.add("no");b.setAttribute("aria-label","Sua resposta, errada, "+ST_L[k]+": "+o);}}
+        g.append(b);});box.append(g);
+      if(z.pick!=null){const hit=z.pick===q.c,fb=stEl("div","sm stqfb "+(hit?"ok":"no"),(hit?"✓ Certo. ":"✗ Era a "+ST_L[q.c]+". ")+(q.e||""));fb.setAttribute("role","status");box.append(fb);
+        const nx=stBtn(z.i+1<z.q.length?"Próxima questão":"Ver resultado","go",()=>stQzNext());nx.id="stQzNext";box.append(nx);}
+      const r=stEl("div","row stcardx");r.append(stBtn("Parar simulado","ghost",()=>{stQz=null;stRender();}));box.append(r);d.append(box);}
+    else if(z){const n=z.q.length,pct=Math.round(z.ok/n*100),meta=Math.round(z.meta*100),ok=pct>=meta,box=stEl("div","stbox stqz stqend");box.setAttribute("role","status");
+      box.append(stEl("div","sm muted","Simulado · "+z.t),stEl("b","stqscore",(ok?"🏆 ":"📌 ")+z.ok+" de "+n+" ("+pct+"%)"));
+      box.append(stEl("div","sm "+(ok?"stall":"muted"),ok?"Acima da meta de "+meta+"%. Revise os erros e chegue mais firme na prova.":"Abaixo da meta de "+meta+"%. Revise os erros hoje e refaça o simulado amanhã."));
+      if(z.rev.length)box.append(stEl("div","sm muted",z.rev.length===1?"1 erro virou card do baralho "+z.t+", para revisar hoje.":z.rev.length+" erros viraram cards do baralho "+z.t+", para revisar hoje."));
+      if(z.fontes)box.append(stEl("div","sm muted stqsrc","Fontes: "+z.fontes));
+      const r=stEl("div","row");
+      if(z.rev.length){const rb=stBtn("Revisar os erros agora","go",()=>{const ids=new Set(z.rev),q=stC().filter(c=>ids.has(c.id));stQz=null;if(q.length)stRev={q,n:0,tot:q.length,show:false};stRender();
+          setTimeout(()=>{const c=document.querySelector('#stPanel details[data-k="cards"]');if(c&&c.scrollIntoView)c.scrollIntoView({block:"start"});const b=document.querySelector('#stPanel button[data-fk="Mostrar resposta"]');if(b)b.focus({preventScroll:true});},50);});rb.id="stQzRev";r.append(rb);}
+      const cb=stBtn("Fechar","ghost",()=>{stQz=null;stRender();});cb.id="stQzClose";r.append(cb);box.append(r);d.append(box);}
+    else if(stPk){d.append(stEl("div","sm muted","Cards com revisão espaçada e simulado de "+ST_QN+" questões, com a resposta comentada. O que você errar vira card."));
+      if(!stPk.length)d.append(stEl("div","sm muted","Nenhum baralho disponível agora."));
+      let area="";for(const k of stPk){if(k.area&&k.area!==area){area=k.area;d.append(stEl("div","sm stparea",area));}
+        const row=stEl("div","stpk");row.dataset.id=k.id;const top=stEl("div","sttop"),r0=s.qz&&s.qz[k.id];
+        top.append(stEl("b",null,k.titulo),stEl("span","sm mono",r0?"melhor "+r0.b+"%":""));row.append(top);
+        const hv=stPkIn(k).n,all=hv>=k.cards.length;
+        const nq=Math.min(ST_QN,k.quiz.length);row.append(stEl("div","sm muted",[k.cards.length?stN(k.cards.length,"card")+(hv?" ("+(all?"todos":hv)+" no seu baralho)":""):"",nq?(nq===1?"1 questão":nq+" questões")+" por simulado":""].filter(Boolean).join(" · ")));
+        const r=stEl("div","row");
+        // data-fk próprio por baralho: depois de refazer o painel, o foco volta para o botão do MESMO baralho
+        if(k.cards.length){const add=stBtn(all?"✓ Cards no baralho":"+ "+stN(k.cards.length-hv,"card"),"ghost",()=>{if(stPkIn(k).n>=k.cards.length){toast("Esses cards já estão no seu baralho.");return;}
+            const n=stPkAdd(k);stRender();toast(stN(n,"card")+" em "+k.titulo+". Revise 10 por vez.");},all?"Cards de "+k.titulo+" já estão no seu baralho":"Adicionar os cards de "+k.titulo);add.dataset.fk="pk+"+k.id;if(all)stOff(add);r.append(add);}
+        if(k.quiz.length){const qb=stBtn("📝 Simulado","go",()=>stQzStart(k),"Fazer o simulado de "+k.titulo);qb.dataset.fk="pkq+"+k.id;r.append(qb);}
+        row.append(r);d.append(row);}
+      d.append(stEl("div","sm muted stqsrc","Material de revisão. Números de norma e de lei: confira no texto oficial."));}
+    else if(stPkSt===2){d.append(stEl("div","sm muted","Não deu para baixar os baralhos agora (sem internet?)."),stBtn("Tentar de novo","ghost",()=>{stPkLoad(true);stRender();}));}
+    else{d.append(stEl("div","sm muted","Baixando os baralhos…"));if(d.open)stPkLoad();}
     p.append(d);}
   // 8) horas complementares
   {const h=stHC();const d=stDetails("🎓 Horas complementares"+(h.goal?" · "+h.v+"/"+h.goal+" h":""),keep.hc);d.dataset.k="hc";
