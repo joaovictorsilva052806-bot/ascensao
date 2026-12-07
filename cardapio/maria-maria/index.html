@@ -616,7 +616,7 @@ const brl=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 let ESTQ=!!ST.get("estq",false); /* estoque/validade: desligado no modo enxuto (07/12), religa no Painel */
-const CFG=Object.assign({nome:"Maria Maria Padaria",wpp:"5537933314970"},ST.get("cfg",{}));
+const CFG=Object.assign({nome:"Maria Maria Padaria",wpp:"553733314970"},ST.get("cfg",{}));
 const HOR0={0:["06:30","12:00"],1:["06:00","21:00"],2:["06:00","21:00"],3:["06:00","21:00"],4:["06:00","21:00"],5:["06:00","21:00"],6:["06:30","20:00"]};
 let HOR=Object.assign({},HOR0,ST.get("hor",{})); /* horário editável no Painel (07/12); null = fechado no dia */
 let DEST=ST.get("dest",["xb","mq","cp","om"]); /* destaques da casa no topo do cardápio (07/12) */
@@ -1319,7 +1319,7 @@ $("syDesl").onclick=e=>{const b=e.target;if(b.dataset.arm!=="1"){b.dataset.arm="
   ["url","key","ver","base","dirty","last","err"].forEach(k=>delete SY[k]);SY.ver={};SY.base={};syDirty.clear();sySave();paintSy();toast("Desligado. Os dados continuam neste celular")};
 if(REAL){COM={};VEND=[];LOTES=LOTES.filter(l=>!l.ex);PEDS=PEDS.filter(p=>!p.ex);HOJE={sub:{},vend:{}};VIT={};HIST=[];PERDA={};CARDS={};PROMO={};
   saveCom();saveS();saveLotes();savePeds();ST.set("hist",HIST);ST.set("perda",PERDA);saveCards();ST.set("promo",PROMO);ST.set("encs",[]);
-  if(CFG.wpp==="5537991972904"){CFG.wpp="5537933314970";ST.set("cfg",CFG)}}
+  if(CFG.wpp==="5537991972904"){CFG.wpp="553733314970";ST.set("cfg",CFG)}}
 $("syLimpa").onclick=e=>{const b=e.target;if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Apaga os exemplos. Toque de novo";setTimeout(()=>{if(b.isConnected){b.dataset.arm="";b.textContent="Começar sem exemplos"}},3500);return}
   COM={};VEND=[];LOTES=LOTES.filter(l=>!l.ex);PEDS=PEDS.filter(p=>!p.ex);HOJE={sub:{},vend:{}};VIT={};HIST=[];PERDA={};CARDS={};PROMO={};
   saveCom();saveS();saveLotes();savePeds();ST.set("hist",HIST);ST.set("perda",PERDA);saveCards();ST.set("promo",PROMO);ST.set("encs",[]);

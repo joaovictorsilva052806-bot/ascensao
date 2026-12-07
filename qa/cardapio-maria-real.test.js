@@ -2,7 +2,7 @@
 // Antes: itens e preços de exemplo, faixa "Demonstração", pedidos/comandas/números de exemplo, aba Encomendas com itens inventados
 // e pedido indo para o WhatsApp do JV.
 // Agora: 30 itens e preços exatos do cardápio impresso, sem faixa nem números inventados, pedido vai para o WhatsApp da padaria
-// (37) 93331-4970 (ok do JV 07/12), salgados do controle de estufa só na equipe, e quem já tinha aberto o app ganha o cardápio novo
+// wa.me/553733314970, o do botão do site deles (ok do JV 07/12), salgados do controle de estufa só na equipe, e quem já tinha aberto o app ganha o cardápio novo
 // (o antigo fica guardado em pad_menu-pre-real).
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/cardapio-maria-real.test.js
 const {chromium}=require('playwright');const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
@@ -31,7 +31,7 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   ok(tag+': salgados de exemplo fora do cardápio do cliente',!its.some(([n])=>/Coxinha|Enroladinho/.test(n)));
   ok(tag+': aba Encomendas (itens inventados) escondida',!(await p.$$eval('#tabbar button',b=>b.map(x=>x.textContent))).some(t=>/Encomendas/.test(t)));
   await p.locator('#menu .item .add').first().click();await p.fill('#cNome','Teste');await p.click('#send');await p.waitForTimeout(300);
-  ok(tag+': pedido vai para o WhatsApp da padaria',!!msg&&/wa\.me\/5537933314970\?/.test(msg),msg);
+  ok(tag+': pedido vai para o WhatsApp da padaria',!!msg&&/wa\.me\/553733314970\?/.test(msg),msg);
   await p.goto(U+'#pedidos');await p.waitForTimeout(300);
   ok(tag+': fila de pedidos começa vazia (sem exemplo)',!/exemplo/.test(await p.textContent('#tab-pedidos')));
   await p.goto(U+'#salgados');await p.waitForTimeout(300);
@@ -47,7 +47,7 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   await p.goto(U);await p.waitForTimeout(500);
   ok('save antigo: ganha o cardápio real',/X-Bacon/.test(await p.textContent('#menu'))&&!/Pão francês/.test(await p.textContent('#menu')));
   ok('save antigo: cardápio antigo guardado em pad_menu-pre-real',(await p.evaluate(()=>localStorage.getItem('pad_menu-pre-real')))===velho);
-  ok('save antigo: número antigo do JV vira o da padaria',JSON.parse(await p.evaluate(()=>localStorage.getItem('pad_cfg'))).wpp==='5537933314970');
+  ok('save antigo: número antigo do JV vira o da padaria',JSON.parse(await p.evaluate(()=>localStorage.getItem('pad_cfg'))).wpp==='553733314970');
   await p.reload();await p.waitForTimeout(400);
   await p.evaluate(()=>{const m=JSON.parse(localStorage.getItem('pad_menu'));m[0].itens[0][3]=4.5;localStorage.setItem('pad_menu',JSON.stringify(m))});await p.reload();await p.waitForTimeout(400);
   ok('virada roda 1 vez só (preço editado depois fica)',/R\$ 4,50/.test(await p.textContent('#menu .item')));
