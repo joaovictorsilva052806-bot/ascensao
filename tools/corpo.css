@@ -1,0 +1,17 @@
+/* Corpo de hoje: água e passos (tools/corpo.js) */
+.cpp .qhead{display:flex;justify-content:space-between;align-items:center}
+.cpp .cpx{min-height:44px}
+.cprow{display:flex;align-items:center;gap:10px}
+.cpnum{background:none;border:0;padding:0 2px;min-height:44px;color:var(--fg);font-family:var(--f-mono);font-size:.95rem;white-space:nowrap;flex:0 0 auto;cursor:pointer}
+.cpnum:disabled{cursor:default;opacity:1}
+.cpbar{flex:1 1 auto;min-width:60px;height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.cpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--glow));transition:width .4s ease}
+.cpbar.ok>i{background:var(--gold)}
+.cpbtns,.cpchips{display:flex;flex-wrap:wrap;gap:8px}
+.cpbtns>button,.cpchips>button{min-height:44px;min-width:44px;flex:1 1 auto}
+.cpchips>button.on{border-color:var(--gold);color:var(--gold)}
+.cpp .add input{min-height:44px}
+.cpnote:empty{display:none}
+.cppulse{animation:cpPulse 1s ease 1}
+@keyframes cpPulse{50%{box-shadow:0 0 0 6px rgba(111,177,255,.45)}}
+@media (prefers-reduced-motion:reduce){.cpbar>i{transition:none}.cppulse{animation:none;outline:2px solid var(--glow)}}
