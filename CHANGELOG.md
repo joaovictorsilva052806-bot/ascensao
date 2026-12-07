@@ -3,6 +3,20 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Painel Corpo: peso, cintura, sono e refeições (07/12/2026)
+
+### Adicionado
+- Card "Painel Corpo" em Hoje, logo abaixo do Corpo de hoje. Na 1ª abertura, um aceite: "Seus dados de corpo ficam só neste aparelho", com duas caixas desmarcadas (registrar; importar do Saúde). Sem a primeira, nada abre.
+- Sono em 2 toques (🌙 Deitei, ☀️ Acordei) ou ajuste das horas; janela que você define (padrão 23h-7h) e 7 pontinhos da semana.
+- Refeições: Café, Almoço, Lanche e Noite, 1 toque cada. Com os gramas do seu plano em Ajustes, a barra soma a proteína do que foi marcado.
+- Peso com média da semana em destaque, seta contra a semana anterior e linha das 4 últimas médias; cintura 1x por semana. Selo "Dia de pesar" (seg/qua/sex) e "Dia da cintura" (domingo).
+- XP só pelo registro, nunca pelo número: medida +5, sono +10 (+5 na janela), 4 de 4 refeições +10.
+- Ajustes: Exportar meus dados (JSON) e Apagar tudo em 2 toques. Botão Recolher deixa o painel em 1 linha.
+- Atalho do Saúde aceita `|s=` (minutos de sono) e `|k=` (peso × 10), só com o aceite de importar.
+
+### Segurança
+- Tudo numa chave própria do aparelho (`…-saude`), fora do progresso: não vai para planilha, Mural nem envio anônimo. Menor de 14 não vê o painel. Rodapé: "Registro pessoal. Não substitui médico ou nutricionista."
+
 ## Corpo de hoje v2: anel de água, ritmo e meta de passos Auto (07/12/2026)
 
 ### Adicionado

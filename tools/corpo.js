@@ -10,7 +10,7 @@
 // para a planilha, não entram nas linhas A nem no Mural (o pull da planilha também não pode apagá-los). Só o XP vai no log.
 const CP_KEY="asc-u-prog-corpo",CP_COPO=250,CP_ALTO=5000;
 const CP_AGUA=[2000,2500,3000,3500],CP_PASSOS=[5000,6000,7000,8000,10000];
-const CP_RE=/^ASC1\|(\d{4}-\d{2}-\d{2})\|p=(\d{1,6})\|a=(\d{1,5})(?:\|h=(\d{2}:\d{2}))?$/;
+const CP_RE=/^ASC1\|(\d{4}-\d{2}-\d{2})\|p=(\d{1,6})\|a=(\d{1,5})(?:\|h=(\d{2}:\d{2}))?(?:\|s=(\d{1,4}))?(?:\|k=(\d{2,4}))?$/;// s= e k= (Painel Corpo, tools/saude.js) são opcionais
 const CP_GARRAFA=[300,500,600,750,1000],CP_TETO=4500,CP_EXTRA=500;
 const CP_DOC="https://github.com/joaovictorsilva052806-bot/ascensao/blob/main/docs/atalho-saude.md";
 function cpEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
@@ -79,7 +79,8 @@ function cpImport(txt){cp=cpLoad();const m=CP_RE.exec(String(txt||"").trim());
   if(p>100000||a>10000){cpMsg("Números fora do normal (passos até 100.000, água até 10 L). Nada foi gravado.");return false;}
   if(dia!==tk&&dia!==ont){cpMsg("Esses números são de "+dia.split("-").reverse().join("/")+". Rode o Atalho de novo.");return false;}
   const d=cpDia(dia);d.aguaSaude=a;if(p>cpPas(d)){d.passos=p;d.passosFonte="saude";}d.em=Date.now();if(h)d.hSaude=h;else delete d.hSaude;cp.atalho=1;cpSave();cpUI.cola=false;
-  cpMsg((dia===ont?"Ontem · ":"")+"Saúde: "+cpN(cpPas(d))+" passos · "+cpL(cpMl(d))+" L.");cpRender();if(dia===tk)cpCheck();return true;}
+  let sx="";try{if(typeof sdImport==="function")sx=sdImport(dia,m[5],m[6]);}catch(e){}
+  cpMsg((dia===ont?"Ontem · ":"")+"Saúde: "+cpN(cpPas(d))+" passos · "+cpL(cpMl(d))+" L"+(sx?" · "+sx:"")+".");cpRender();if(dia===tk)cpCheck();return true;}
 async function cpPull(){let t="";try{t=navigator.clipboard&&navigator.clipboard.readText?await navigator.clipboard.readText():"";}catch(e){t="";}
   if(!t||!CP_RE.test(t.trim())){cpUI.cola=true;cpMsg(t?"A área de transferência não tem os números do Atalho.":"Não consegui ler a área de transferência. Cole aqui:");cpRender();const i=$("cpCola");if(i)i.focus();return;}
   cpImport(t);}

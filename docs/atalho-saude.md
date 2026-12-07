@@ -24,6 +24,16 @@ O Atalho antigo, sem `|h=`, continua valendo. Com a hora, o card mostra "Última
 
 Na primeira vez o iPhone pede para o Atalho ler Passos e Água no Saúde. Toque em **Permitir**.
 
+## Sono e peso (opcional, Painel Corpo)
+Só valem se você ligou **"Importar do app Saúde pelo Atalho"** no aceite do Painel Corpo (ou em Ajustes do painel). Sem isso, o app ignora esses dois campos.
+
+8. **Buscar amostras de saúde** · tipo **Análise do sono** · data **é hoje** → **Calcular estatísticas**: **Soma** da duração em **minutos** (só "Dormindo").
+9. **Buscar amostras de saúde** · tipo **Peso** · data **é hoje** · **Limite 1** (o mais recente) → **Calcular**: valor em **kg × 10**, sem casas (ex.: 81,2 kg vira `812`).
+10. No **Texto** do passo 5, acrescente no fim: `|s=[minutos de sono]|k=[peso×10]`. Se um dos dois não tiver valor hoje, apague o pedaço dele.
+
+Exemplo: `ASC1|2026-12-07|p=6230|a=1800|h=07:40|s=450|k=812` (7h30 de sono, 81,2 kg).
+O Saúde só preenche sono e peso do dia que **ainda não têm** registro feito no app. Peso e sono nunca saem do aparelho.
+
 ## Rodar (escolha 1)
 - **Toque nas costas** (recomendado): Ajustes → Acessibilidade → Toque → Toque nas costas → Toque duplo → `Ascension · Saúde`.
 - **Widget** do Atalhos na tela de início.
