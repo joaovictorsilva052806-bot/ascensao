@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Menor de 14: o app não busca o ranking sozinho ao abrir (07/12/2026)
+
+### Corrigido
+- Para quem tem até 13 anos, abrir o app (e o lembrete de fundo a cada 15 min) não baixa mais a lista do ranking da planilha do Google: o celular da criança não fala com nenhum servidor sem ela tocar em nada. A lista só carrega se ela mesma abrir Progresso. Adulto e 14-17 seguem iguais. Caches `ascensao-v828` / `ascensao-u-v840`. Teste: `node qa/menor14-sem-rede.test.js`.
+
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
 ### Adicionado

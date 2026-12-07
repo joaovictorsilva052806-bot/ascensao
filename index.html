@@ -4391,7 +4391,8 @@ $("rkLeave").addEventListener("click",leaveRank);
 $("rkNickSave").addEventListener("click",()=>{const n=cleanNick($("rkNick").value);prog.rank=Object.assign(prog.rank||{asked:true,on:false},{nick:n});save();if(prog.rank.on)sendRank("apelido",true);renderRankUI();toast(n?"Apelido salvo: "+n:"Apelido apagado.");});
 for(const b of document.querySelectorAll('#tabbar [data-go="prog"]'))b.addEventListener("click",loadRank);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)sendRank("uso");});
-setTimeout(()=>{sendRank("abriu");loadRank();},0);
+// menor de 14: nada sai do aparelho e nada é buscado sozinho ao abrir (a lista só carrega se ele tocar em Progresso)
+setTimeout(()=>{sendRank("abriu");if(ageNow()!=="kid")loadRank();},0);
 
 // ---------- Linguagem: simples x completo (só neste aparelho) ----------
 const LANG_SIMPLE_OCC=["casa","motorista","aposentado"];
@@ -6631,7 +6632,7 @@ function dyAfterLoad(){if(!(prog.rank&&prog.rank.on)||!rankRows)return;const bef
   dyEvening();}
 {const _rr=renderRankUI;renderRankUI=function(){_rr();try{dyAfterLoad();}catch(e){}};}
 // com o aviso ligado e o app em segundo plano, confere de vez em quando (o celular pode segurar quando o app está fechado)
-setInterval(()=>{try{if(document.hidden&&dySt().ntf){if(typeof loadRank==="function")loadRank();dyEvening();}}catch(e){}},15*60*1000);
+setInterval(()=>{try{if(document.hidden&&dySt().ntf&&ageNow()!=="kid"){if(typeof loadRank==="function")loadRank();dyEvening();}}catch(e){}},15*60*1000);
 document.addEventListener("visibilitychange",()=>{try{if(!document.hidden)dyEvening();}catch(e){}});
 setTimeout(()=>{try{dyEvening();}catch(e){}},4000);
 // ---------- Aba Amigos: todo mundo joga junto (liga da semana, turma, novidades, parabéns e cutucar) ----------
