@@ -3,6 +3,34 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Painel Corpo: peso, cintura, sono e refeições (07/12/2026)
+
+### Adicionado
+- Card "Painel Corpo" em Hoje, logo abaixo do Corpo de hoje. Na 1ª abertura, um aceite: "Seus dados de corpo ficam só neste aparelho", com duas caixas desmarcadas (registrar; importar do Saúde). Sem a primeira, nada abre.
+- Sono em 2 toques (🌙 Deitei, ☀️ Acordei) ou ajuste das horas; janela que você define (padrão 23h-7h) e 7 pontinhos da semana.
+- Refeições: Café, Almoço, Lanche e Noite, 1 toque cada. Com os gramas do seu plano em Ajustes, a barra soma a proteína do que foi marcado.
+- Peso com média da semana em destaque, seta contra a semana anterior e linha das 4 últimas médias; cintura 1x por semana. Selo "Dia de pesar" (seg/qua/sex) e "Dia da cintura" (domingo).
+- XP só pelo registro, nunca pelo número: medida +5, sono +10 (+5 na janela), 4 de 4 refeições +10.
+- Ajustes: Exportar meus dados (JSON) e Apagar tudo em 2 toques. Botão Recolher deixa o painel em 1 linha.
+- Atalho do Saúde aceita `|s=` (minutos de sono) e `|k=` (peso × 10), só com o aceite de importar.
+
+### Segurança
+- Tudo numa chave própria do aparelho (`…-saude`), fora do progresso: não vai para planilha, Mural nem envio anônimo. Menor de 14 não vê o painel. Rodapé: "Registro pessoal. Não substitui médico ou nutricionista."
+
+## Corpo de hoje v2: anel de água, ritmo e meta de passos Auto (07/12/2026)
+
+### Adicionado
+- Água vira um anel azul (dourado na meta) com os litros no centro; passos numa barra dourada. Borda dourada quando as duas metas saem. Ícones em SVG, sem emoji no card.
+- Ritmo do dia ao lado do anel: "No ritmo", "Atrasado N ml" (com "1 garrafa agora e você volta ao ritmo") ou "Meta batida", pelo horário de acordar e dormir do perfil (sem perfil: 7h a 21h).
+- Meta de água que se ajusta sozinha: treino da Forja feito hoje +500 ml, chip "Dia quente +500 ml" (só hoje), teto 4,5 L. A meta do dia é calculada, não gravada.
+- "Faltam 770 passos ≈ 8 min de caminhada"; faltando 1.500 ou mais, vira atalho para a caminhada de 20 min da Forja.
+- Faixa da semana (S T Q Q S S D) com um pontinho de água e um de passos por dia e "N de 7 com os dois · 5 de 7 = +20 XP".
+- Garrafa própria (300, 500, 600, 750 ou 1000 ml): segure o botão da garrafa ou toque no anel.
+- Nota "+250 ml · 1,5 L hoje" com Desfazer por 4 s; linha "Última leitura: Saúde, às 14h02".
+- Atalho v2 com a hora (`|h=HH:mm`); o v1 continua valendo.
+- Meta de passos "Auto": percentil 60 dos últimos 9 dias com dado (múltiplo de 250, entre 5 e 10 mil; com menos de 5 dias, 7.000), recalculada 1 vez por dia.
+- Dados: só adiciona `garrafa`, `passosAuto`, `autoMeta`, `dias[d].quente`, `dias[d].hSaude` e `dias[d].bateu` na chave do Corpo (fora da planilha). Spec do ARES (#22, v2 e adesão nº 2). Caches `ascensao-v808` / `ascensao-u-v820`. Teste: `node qa/corpo.test.js`.
+
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
 ### Adicionado

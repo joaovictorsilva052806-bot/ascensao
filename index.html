@@ -2311,23 +2311,94 @@ a.aflink{justify-self:start;min-height:44px;display:inline-flex;align-items:cent
 a.inlink{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;text-decoration:none;font-weight:600;color:var(--glow);border:1px solid var(--glow);background:rgba(0,212,255,.08)}
 .incopy{min-height:44px}
 .inhint,.inlaw{margin:0}
-/* Corpo de hoje: água e passos (tools/corpo.js) */
+/* Corpo de hoje: água e passos (tools/corpo.js) · v2: anel azul de água, barra dourada de passos, faixa da semana */
 .cpp .qhead{display:flex;justify-content:space-between;align-items:center}
+.cpp .qhead h2{font-family:"Chakra Petch",var(--f-mono),sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 .cpp .cpx{min-height:44px}
+.cpp.cpall{border-color:var(--gold)}
 .cprow{display:flex;align-items:center;gap:10px}
-.cpnum{background:none;border:0;padding:0 2px;min-height:44px;color:var(--fg);font-family:var(--f-mono);font-size:.95rem;white-space:nowrap;flex:0 0 auto;cursor:pointer}
+.cpnum{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0 2px;min-height:44px;color:var(--fg);font-family:var(--f-mono);font-size:.95rem;white-space:nowrap;flex:0 0 auto;cursor:pointer}
 .cpnum:disabled{cursor:default;opacity:1}
+.cpic{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cpagua{align-items:flex-start;gap:14px}
+.cpring{padding:0;position:relative}
+.cpanel{position:relative;width:116px;height:116px}
+.cpanel svg{width:116px;height:116px;transform:rotate(-90deg)}
+.cpabg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10}
+.cpafg{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.cpanel.ok .cpafg{stroke:var(--gold)}
+.cpacen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cpacen b{font-family:var(--f-mono);font-size:1.45rem}
+.cpacen small{font-size:.72rem;color:var(--muted)}
+.cplado{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto}
+.cppill{align-self:flex-start;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;border:1px solid var(--accent);color:var(--accent)}
+.cppill.late{border-color:var(--gold);color:var(--gold)}
+.cpchip{min-height:44px;border-radius:999px;font-size:.78rem;padding:6px 12px;text-align:left}
+.cpchip.fixo{display:flex;align-items:center;border:1px solid var(--gold);color:var(--gold);min-height:auto}
+.cpchip.on{border-color:var(--gold);color:var(--gold)}
 .cpbar{flex:1 1 auto;min-width:60px;height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
-.cpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--glow));transition:width .4s ease}
-.cpbar.ok>i{background:var(--gold)}
+.cpbar>i{display:block;height:100%;background:var(--gold);transition:width .4s ease}
+.cpnum .cpic{color:var(--gold)}
 .cpbtns,.cpchips{display:flex;flex-wrap:wrap;gap:8px}
-.cpbtns>button,.cpchips>button{min-height:44px;min-width:44px;flex:1 1 auto}
+.cpbtns>button,.cpchips>button{min-height:44px;min-width:44px;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.cpbtns>.cpadd,.cpbtns>.cpundo{min-height:52px}
+.cpbtns>.cpundo{flex:0 0 52px;width:52px}
+.cpbtns>.cpsaude{min-height:48px}
+.cpadd .cpic{color:var(--accent)}
+.cpgarrafa{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .cpchips>button.on{border-color:var(--gold);color:var(--gold)}
+.cpmin{color:var(--fg)}
+button.cpmin{text-align:left;min-height:44px}
 .cpp .add input{min-height:44px}
+.cpsem{display:flex;flex-direction:column;gap:4px}
+.cpdias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;list-style:none;margin:0;padding:0}
+.cpdias li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;border-radius:6px;font-size:.7rem;color:var(--muted)}
+.cpdias li.hj{background:rgba(255,255,255,.06);color:var(--fg);font-weight:700}
+.cpdias i{width:8px;height:8px;border-radius:50%;border:1px solid var(--line);display:block}
+.cpdias i.cpda.on{background:var(--accent);border-color:var(--accent)}
+.cpdias i.cpdp.on{background:var(--gold);border-color:var(--gold)}
 .cpnote:empty{display:none}
+.cpdes{min-height:44px;padding:0 6px}
 .cppulse{animation:cpPulse 1s ease 1}
 @keyframes cpPulse{50%{box-shadow:0 0 0 6px rgba(111,177,255,.45)}}
-@media (prefers-reduced-motion:reduce){.cpbar>i{transition:none}.cppulse{animation:none;outline:2px solid var(--glow)}}
+@media (hover:hover){.cpadd:active{transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.cpbar>i,.cpafg{transition:none}.cppulse{animation:none;outline:2px solid var(--glow)}.cpadd:active{transform:none}}
+.cpbtns.cpag{flex-wrap:nowrap}
+.cpbtns.cpag>.cpadd{flex:1 1 0;min-width:0;padding:6px;white-space:normal;line-height:1.15}
+/* Painel Corpo fase 1 (tools/saude.js): peso, cintura, sono, refeições. Sem cor de "bom/ruim" nos números. */
+.sdp .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sdp .qhead h2{font-family:"Chakra Petch",var(--f-mono),sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.sdselo{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.sdb{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.sdb h3,.sdaj h3{margin:0;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sdok{display:flex;flex-direction:column;gap:8px}
+.sdok p{margin:0}
+.sdchk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.sdchk input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--accent)}
+.sdok .go{min-height:48px}
+.sdok .go:disabled{opacity:.5}
+.sdref>button.on,.sddeitei.on{border-color:var(--gold);color:var(--gold)}
+.sdref>button{flex:1 1 calc(50% - 8px)}
+.sdval{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.sdval b{font-family:var(--f-mono);font-size:1.35rem}
+.sdseta{color:var(--fg);font-family:var(--f-mono)}
+.sdlin{width:96px;height:28px}
+.sdlin polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sdlin circle{fill:var(--accent)}
+.sdf{display:flex;align-items:center;gap:6px}
+.sdf input{min-height:44px;min-width:0;flex:1 1 auto}
+.sdf .go{min-height:44px}
+.sdun{color:var(--muted);font-size:.85rem}
+.sdsono input{flex:1 1 0}
+.sddias i.cpdp.meio{background:transparent;border-color:var(--accent)}
+.sdajt{min-height:44px;align-self:flex-start;text-align:left}
+.sdaj{display:flex;flex-direction:column;gap:8px}
+.sdlin2{display:flex;flex-wrap:wrap;gap:8px}
+.sdlab{display:flex;flex-direction:column;gap:2px;font-size:.78rem;color:var(--muted);flex:1 1 calc(33% - 8px);min-width:84px}
+.sdlab input{min-height:44px}
+.sdapaga.on{border-color:var(--danger,#ff6b6b);color:var(--danger,#ff8a8a)}
+.sdrod{margin:6px 0 0}
+.sdrec{min-height:44px;margin-left:auto}
 /* ---- Acabamento visual (tools/visual.css): só aparência, entra por último no CSS dos dois geradores ---- */
 /* 1. Painéis dourados (Forja, Comece por aqui, Lendárias, chamada "???"): cantos da moldura na mesma cor da borda */
 .panel:is(.gd,.fjhome,.gthero,.tpline,.tppanel)::before,.panel:is(.gd,.fjhome,.gthero,.tpline,.tppanel)::after{border-color:var(--gold)}
@@ -11195,11 +11266,15 @@ try{mkTab(document.body.dataset.tab||"hoje");}catch(e){}
 // ("Ascension · Saúde" copia ASC1|data|p=passos|a=ml) ou à mão. Água do dia = máx(app, Saúde), nunca soma.
 // XP: agua:<dia> e passos:<dia> +10 uma vez ao bater a meta (desfazer não tira); corpo:sem:<segunda> +20 com as 2 metas em 5 de 7 dias.
 // Com a tarefa s_agua na rotina, o contador marca a tarefa (metade = mínimo, meta = completa) e agua:<dia> não é dado.
+// v2 (spec do ARES, #22 comentário 7485401997): anel de água, ritmo do dia, meta que se ajusta (treino da Forja +500, dia quente +500,
+// teto 4,5 L), passos em minutos, faixa da semana, garrafa própria, linha de origem e Atalho com |h=HH:mm.
+// Adesão nº 2 (#22 comentário 7485717153): meta de passos "Auto" = P60 dos últimos 9 dias com dado (múltiplo de 250, 5-10 mil; <5 dias = 7.000), 1x por dia.
 // DADOS: litros e passos NUNCA saem do aparelho. Ficam numa chave própria (…-prog-corpo), fora do prog, então não sobem
 // para a planilha, não entram nas linhas A nem no Mural (o pull da planilha também não pode apagá-los). Só o XP vai no log.
 const CP_KEY="ascensao-prog-corpo",CP_COPO=250,CP_ALTO=5000;
 const CP_AGUA=[2000,2500,3000,3500],CP_PASSOS=[5000,6000,7000,8000,10000];
-const CP_RE=/^ASC1\|(\d{4}-\d{2}-\d{2})\|p=(\d{1,6})\|a=(\d{1,5})$/;
+const CP_RE=/^ASC1\|(\d{4}-\d{2}-\d{2})\|p=(\d{1,6})\|a=(\d{1,5})(?:\|h=(\d{2}:\d{2}))?(?:\|s=(\d{1,4}))?(?:\|k=(\d{2,4}))?$/;// s= e k= (Painel Corpo, tools/saude.js) são opcionais
+const CP_GARRAFA=[300,500,600,750,1000],CP_TETO=4500,CP_EXTRA=500;
 const CP_DOC="https://github.com/joaovictorsilva052806-bot/ascensao/blob/main/docs/atalho-saude.md";
 function cpEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function cpBtn(c,x,lab,fn){const b=cpEl("button",c,x);b.type="button";if(lab)b.setAttribute("aria-label",lab);b.addEventListener("click",fn);return b;}
@@ -11209,13 +11284,21 @@ function cpIOS(){const u=navigator.userAgent||"";return /iPhone|iPad|iPod/.test(
 function cpLoad(){let c=null;try{c=JSON.parse(localStorage.getItem(CP_KEY)||"null");}catch(e){}
   if(!c||typeof c!=="object"||Array.isArray(c))c={v:1};if(!c.dias||typeof c.dias!=="object"||Array.isArray(c.dias))c.dias={};
   if(!CP_AGUA.includes(+c.metaAgua))c.metaAgua=(cfg&&cfg.profile&&cfg.profile.sexo==="f")?2000:2500;
-  if(!CP_PASSOS.includes(+c.metaPassos))c.metaPassos=7000;c.v=c.v||1;return c;}
+  if(!CP_PASSOS.includes(+c.metaPassos))c.metaPassos=7000;if(!CP_GARRAFA.includes(+c.garrafa))c.garrafa=500;c.v=c.v||1;return c;}
 let cp=null;
 function cpSave(){try{localStorage.setItem(CP_KEY,JSON.stringify(cp));return true;}catch(e){toast("Sem espaço no aparelho para salvar a água.");return false;}}
 function cpDia(k){const d=cp.dias[k];if(d&&typeof d==="object"&&!Array.isArray(d)){if(!Array.isArray(d.agua))d.agua=[];return d;}return cp.dias[k]={agua:[]};}
 function cpMl(d){if(!d)return 0;const app=Array.isArray(d.agua)?d.agua.reduce((s,x)=>s+(Array.isArray(x)?+x[1]||0:0),0):(+d.ml||0);return Math.max(app,+d.aguaSaude||0);}
 function cpPas(d){return d?+d.passos||0:0;}
-function cpMetaA(){return cpKid()?6*CP_COPO:cp.metaAgua;}
+// meta de água do dia k = base + dia quente + treino da Forja (teto 4,5 L). Calculada, nunca gravada.
+function cpTreino(k){try{return typeof fjDia==="function"&&!!fjDia(k);}catch(e){return false;}}
+function cpMetaA(k){if(cpKid())return 6*CP_COPO;k=k||todayKey();const d=cp.dias[k];
+  return Math.min(CP_TETO,cp.metaAgua+(d&&d.quente===true?CP_EXTRA:0)+(cpTreino(k)?CP_EXTRA:0));}
+// meta de passos: fixa ou Auto (P60 dos últimos 9 dias com dado, antes de hoje; recalcula 1x por dia)
+function cpAutoCalc(tk){const t=Date.parse(tk+"T12:00:00"),v=[];for(let i=1;i<=60&&v.length<9;i++){const d=cp.dias[dkey(new Date(t-i*864e5))];if(d&&cpPas(d)>0)v.push(cpPas(d));}
+  if(v.length<5)return 7000;v.sort((a,b)=>a-b);const p=v[Math.ceil(.6*v.length)-1];return Math.max(5000,Math.min(10000,Math.ceil(p/250)*250));}
+function cpMetaP(){if(cp.passosAuto!==true)return cp.metaPassos;const tk=todayKey();
+  if(!cp.autoMeta||cp.autoMeta.d!==tk||!(+cp.autoMeta.v>0)){cp.autoMeta={d:tk,v:cpAutoCalc(tk)};cpSave();}return +cp.autoMeta.v;}
 // dias com mais de 60 dias viram {ml, passos}: o número do dia fica, a lista de toques sai
 function cpCompact(){const t=Date.parse(todayKey()+"T12:00:00");for(const k in cp.dias){const d=cp.dias[k];if(!d||d.ml!=null)continue;
   if(t-Date.parse(k+"T12:00:00")>60*864e5)cp.dias[k]={ml:cpMl(d),passos:cpPas(d)};}}
@@ -11231,33 +11314,41 @@ function cpQuest(ml){const q=typeof questById==="function"&&questById("s_agua");
   prog.log[tk]=list.filter(x=>x!==ex).concat([e]);save();render();try{fx(e.xp-(ex?ex.xp:0),false);}catch(x){}
   toast(want==="full"?"Hidratação completa. Tarefa marcada.":"Metade da água. Tarefa marcada no mínimo.");return true;}
 function cpWeek(){const ws=weekStart(todayKey());const t0=Date.parse(ws+"T12:00:00");let n=0;
-  for(let i=0;i<7;i++){const k=dkey(new Date(t0+i*864e5)),d=cp.dias[k];if(d&&cpMl(d)>=cpMetaA()&&cpPas(d)>=cp.metaPassos)n++;}
+  for(let i=0;i<7;i++){const k=dkey(new Date(t0+i*864e5)),d=cp.dias[k];if(d&&cpMl(d)>=cpMetaA(k)&&cpPas(d)>=cpMetaP())n++;}
   if(n>=5)cpGive("corpo:sem:"+ws,20,"Corpo da semana: 5 dias com as duas metas. +20 XP");}
 // confere metas de HOJE (XP só para hoje: importação de ontem não dá XP retroativo)
 function cpCheck(){const tk=todayKey(),d=cp.dias[tk];if(!d)return;const ml=cpMl(d),ps=cpPas(d);
   if(!cpQuest(ml)&&ml>=cpMetaA())cpGive("agua:"+tk,10,"Hidratação completa. +10 XP.");
-  if(ps>=cp.metaPassos)cpGive("passos:"+tk,10,"Meta de passos batida. +10 XP.");
+  if(ml>=cpMetaA()&&!d.bateu){d.bateu=1;cpSave();cpVib([30,40,60]);}
+  if(ps>=cpMetaP())cpGive("passos:"+tk,10,"Meta de passos batida. +10 XP.");
   if(ml>CP_ALTO&&!d.alto){d.alto=1;cpSave();cpMsg("Acima de 5 L hoje. Mais não é melhor; em dúvida, fale com um profissional de saúde.");}
   cpWeek();}
-let cpNote="";function cpMsg(t){cpNote=t;const n=document.querySelector("#cpPanel .cpnote");if(n)n.textContent=t;}
+let cpNote="",cpUndoAte=0;function cpMsg(t,undo){cpNote=t;cpUndoAte=undo?Date.now()+4000:0;const n=document.querySelector("#cpPanel .cpnote");if(n){n.textContent=t;cpNoteUndo(n);}try{if(t)toastSr(t);}catch(e){}}
+function cpVib(x){try{navigator.vibrate&&navigator.vibrate(x);}catch(e){}}
+// "+250 ml · 1,5 L hoje [Desfazer]": o Desfazer some em 4 s e faz o mesmo que o ↶
+function cpNoteUndo(n){if(!cpUndoAte||Date.now()>cpUndoAte)return;const b=cpBtn("link cpdes","Desfazer","Desfazer o último registro de água",cpUndo);n.append(" ",b);
+  clearTimeout(cpNoteUndo._t);cpNoteUndo._t=setTimeout(()=>{const x=document.querySelector("#cpPanel .cpdes");if(x)x.remove();cpUndoAte=0;},Math.max(0,cpUndoAte-Date.now()));}
 // ---------- ações ----------
-function cpAdd(ml){cp=cpLoad();const d=cpDia(todayKey());d.agua.push([Date.now(),ml]);if(!cpSave())return;try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
-  cpMsg("+"+ml+" ml");cpRender();cpCheck();}
-function cpUndo(){cp=cpLoad();const d=cp.dias[todayKey()];if(!d||!Array.isArray(d.agua)||!d.agua.length)return;const x=d.agua.pop();cpSave();cpMsg("Desfeito: −"+(+x[1]||0)+" ml");cpRender();}
+function cpAdd(ml){cp=cpLoad();const d=cpDia(todayKey());d.agua.push([Date.now(),ml]);if(!cpSave())return;cpVib(10);
+  cpMsg("+"+ml+" ml · "+cpL(cpMl(d))+" L hoje",1);cpRender();cpCheck();}
+function cpUndo(){cp=cpLoad();const d=cp.dias[todayKey()];if(!d||!Array.isArray(d.agua)||!d.agua.length)return;const x=d.agua.pop();cpSave();cpUndoAte=0;cpMsg("Desfeito: −"+(+x[1]||0)+" ml");cpRender();}
 function cpPassosMan(v){cp=cpLoad();const n=Math.round(+String(v).replace(/\D/g,""));if(!(n>=0&&n<=100000)){cpMsg("Passos entre 0 e 100.000.");return;}
   const d=cpDia(todayKey());d.passos=n;d.passosFonte="manual";cpSave();cpUI.ed=false;cpMsg("Passos de hoje: "+cpN(n)+".");cpRender();cpCheck();}
 // texto do Atalho → grava (ou recusa sem gravar nada)
 function cpImport(txt){cp=cpLoad();const m=CP_RE.exec(String(txt||"").trim());
   if(!m){cpMsg("Não reconheci. Rode o Atalho \"Ascension · Saúde\" e toque de novo.");return false;}
-  const dia=m[1],p=+m[2],a=+m[3],tk=todayKey(),ont=dkey(new Date(Date.parse(tk+"T12:00:00")-864e5));
+  const dia=m[1],p=+m[2],a=+m[3],h=m[4]&&/^([01]\d|2[0-3]):[0-5]\d$/.test(m[4])?m[4]:"",tk=todayKey(),ont=dkey(new Date(Date.parse(tk+"T12:00:00")-864e5));
+  if(m[4]&&!h){cpMsg("Hora do Atalho inválida. Nada foi gravado.");return false;}
   if(p>100000||a>10000){cpMsg("Números fora do normal (passos até 100.000, água até 10 L). Nada foi gravado.");return false;}
   if(dia!==tk&&dia!==ont){cpMsg("Esses números são de "+dia.split("-").reverse().join("/")+". Rode o Atalho de novo.");return false;}
-  const d=cpDia(dia);d.aguaSaude=a;if(p>cpPas(d)){d.passos=p;d.passosFonte="saude";}d.em=Date.now();cp.atalho=1;cpSave();cpUI.cola=false;
-  cpMsg((dia===ont?"Ontem · ":"")+"Saúde: "+cpN(cpPas(d))+" passos · "+cpL(cpMl(d))+" L.");cpRender();if(dia===tk)cpCheck();return true;}
+  const d=cpDia(dia);d.aguaSaude=a;if(p>cpPas(d)){d.passos=p;d.passosFonte="saude";}d.em=Date.now();if(h)d.hSaude=h;else delete d.hSaude;cp.atalho=1;cpSave();cpUI.cola=false;
+  let sx="";try{if(typeof sdImport==="function")sx=sdImport(dia,m[5],m[6]);}catch(e){}
+  cpMsg((dia===ont?"Ontem · ":"")+"Saúde: "+cpN(cpPas(d))+" passos · "+cpL(cpMl(d))+" L"+(sx?" · "+sx:"")+".");cpRender();if(dia===tk)cpCheck();return true;}
 async function cpPull(){let t="";try{t=navigator.clipboard&&navigator.clipboard.readText?await navigator.clipboard.readText():"";}catch(e){t="";}
   if(!t||!CP_RE.test(t.trim())){cpUI.cola=true;cpMsg(t?"A área de transferência não tem os números do Atalho.":"Não consegui ler a área de transferência. Cole aqui:");cpRender();const i=$("cpCola");if(i)i.focus();return;}
   cpImport(t);}
-function cpMeta(tipo,v){cp=cpLoad();if(tipo==="a")cp.metaAgua=v;else cp.metaPassos=v;cpSave();cpUI.meta="";cpRender();cpCheck();}
+function cpMeta(tipo,v){cp=cpLoad();if(tipo==="a")cp.metaAgua=v;else if(tipo==="g")cp.garrafa=v;else if(v==="auto"){cp.passosAuto=true;cp.autoMeta=null;}else{cp.passosAuto=false;cp.metaPassos=v;}cpSave();cpUI.meta="";cpRender();cpCheck();}
+function cpQuente(){cp=cpLoad();const d=cpDia(todayKey());d.quente=d.quente!==true;cpSave();cpMsg(d.quente?"Dia quente: meta +500 ml só hoje.":"Dia quente desligado.");cpRender();cpCheck();}
 function cpHide(h){cp=cpLoad();cp.oculto=!!h;cpSave();cpRender();if(h)toast("Card escondido. Volta em Mais → Corpo de hoje.");}
 // ---------- tela ----------
 const cpUI={ed:false,cola:false,meta:""};
@@ -11270,38 +11361,222 @@ function cpPanel(){let p=$("cpPanel");if(p)return p;const q=$("quests"),ref=q&&q
 function cpMais(){let b=$("cpVolta");const r=$("redo"),sec=r&&r.closest("section");if(!sec)return;
   if(!b){b=cpBtn("link","Mostrar o card Corpo de hoje (água e passos)","",()=>{cpHide(false);try{goTab("hoje");}catch(e){}});b.id="cpVolta";const w=cpEl("div","row");w.append(b);sec.append(w);}
   b.parentNode.hidden=!(cp&&cp.oculto);}
+// ícones SVG de traço (sem emoji dentro do card)
+const CP_IC={gota:"M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z",pes:"M8 4c1.7 0 2.5 2 2.5 4.5S9.5 13 8 13s-2.5-2-2.5-4.5S6.3 4 8 4zM6 15.5h4V18a2 2 0 0 1-4 0zM16 7c1.7 0 2.5 2 2.5 4.5S17.5 16 16 16s-2.5-2-2.5-4.5S14.3 7 16 7zM14 18h4v.5a2 2 0 0 1-4 0z",
+  volta:"M9 7H5V3M5.5 7A8 8 0 1 1 4 12",cor:"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10zM6 12h3l1.5-2.5 2 5 1.5-2.5h4",lapis:"M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"};
+function cpIc(n){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("class","cpic");
+  const q=document.createElementNS(s.namespaceURI,"path");q.setAttribute("d",CP_IC[n]);s.append(q);return s;}
+function cpBtnI(c,ic,x,lab,fn){const b=cpBtn(c,"",lab,fn);b.append(cpIc(ic));if(x)b.append(cpEl("span","",x));return b;}
+// anel de água (116 px, traço 10): fica dourado na meta
+function cpAnel(pct,ok,big,small){const S="http://www.w3.org/2000/svg",R=53,C=2*Math.PI*R,w=cpEl("div","cpanel"+(ok?" ok":""));
+  const s=document.createElementNS(S,"svg");s.setAttribute("viewBox","0 0 116 116");s.setAttribute("aria-hidden","true");
+  for(const k of ["bg","fg"]){const c=document.createElementNS(S,"circle");c.setAttribute("cx","58");c.setAttribute("cy","58");c.setAttribute("r",String(R));c.setAttribute("class","cpa"+k);
+    if(k==="fg"){c.setAttribute("stroke-dasharray",C.toFixed(1));c.style.strokeDashoffset=(C*(1-Math.min(1,pct/100))).toFixed(1);}s.append(c);}
+  const t=cpEl("div","cpacen");t.append(cpEl("b","",big),cpEl("small","",small));w.append(s,t);return w;}
+// ritmo: esperado = meta × (agora − acordar) / (dormir − 2 h − acordar), arredondado a 50 ml (sem perfil: 7h a 21h)
+function cpHm(h,def){return /^([01]\d|2[0-3]):[0-5]\d$/.test(h||"")?+h.slice(0,2)*60+ +h.slice(3):def;}
+function cpEsperado(meta){const pf=(cfg&&cfg.profile)||{},ac=cpHm(pf.wake,420);let dm=cpHm(pf.sleep,1260);if(dm<=ac)dm+=1440;
+  const fim=dm-120,n=new Date();let ag=n.getHours()*60+n.getMinutes();if(ag<ac&&dm>1440)ag+=1440;
+  if(fim<=ac)return meta;const f=Math.max(0,Math.min(1,(ag-ac)/(fim-ac)));return Math.round(meta*f/50)*50;}
+function cpRitmo(ml,meta){if(ml>=meta)return {c:"ok",t:"Meta batida"};const esp=cpEsperado(meta),f=esp-ml;
+  if(f<=150)return {c:"ok",t:"No ritmo"};const n=Math.round(f/50)*50,g=cp.garrafa,q=Math.ceil(n/g);
+  return {c:"late",t:"Atrasado "+cpN(n)+" ml",dica:(q<=1?"1 garrafa":q+" garrafas")+" agora e você volta ao ritmo"};}
+// faixa da semana: 2 pontinhos por dia (água em cima, passos embaixo)
+function cpSemana(tk){const ws=weekStart(tk),t0=Date.parse(ws+"T12:00:00"),L=["S","T","Q","Q","S","S","D"],w=cpEl("div","cpsem");let n=0;
+  const ul=cpEl("ol","cpdias");for(let i=0;i<7;i++){const k=dkey(new Date(t0+i*864e5)),d=cp.dias[k],a=!!d&&cpMl(d)>=cpMetaA(k),ps=!!d&&cpPas(d)>=cpMetaP();if(a&&ps)n++;
+    const li=cpEl("li",k===tk?"hj":"");li.append(cpEl("span","cpdl",L[i]),cpEl("i","cpda"+(a?" on":"")),cpEl("i","cpdp"+(ps?" on":"")));
+    li.setAttribute("aria-label",L[i]+(k===tk?" (hoje)":"")+": água "+(a?"feita":"não")+", passos "+(ps?"feitos":"não"));ul.append(li);}
+  w.append(ul,cpEl("div","sm muted",n+" de 7 com os dois · 5 de 7 = +20 XP"));return w;}
 function cpRender(){cp=cp||cpLoad();const p=cpPanel();cpMais();if(!p)return;
   if(!cfg||cfg.blank||cp.oculto){p.hidden=true;p.textContent="";return;}p.hidden=false;p.textContent="";
-  const tk=todayKey(),d=cp.dias[tk]||{agua:[]},ml=cpMl(d),ps=cpPas(d),kid=cpKid(),meta=cpMetaA();
+  const tk=todayKey(),d=cp.dias[tk]||{agua:[]},ml=cpMl(d),ps=cpPas(d),kid=cpKid(),meta=cpMetaA(),mp=cpMetaP();
+  const aok=ml>=meta,pok=ps>=mp;p.classList.toggle("cpall",aok&&pok);
   const hd=cpEl("div","qhead");hd.append(cpEl("h2","","Corpo de hoje"),cpBtn("link cpx","Ocultar","Ocultar o card Corpo de hoje",()=>cpHide(true)));p.append(hd);
-  // água
-  const aok=ml>=meta,av=kid?Math.floor(ml/CP_COPO)+" / 6 copos":cpL(ml)+" / "+cpL(meta)+" L";
-  const ra=cpEl("div","cprow");const na=cpBtn("cpnum","💧 "+av,kid?"Água: "+av:"Água: "+av+". Tocar muda a meta",()=>{if(kid)return;cpUI.meta=cpUI.meta==="a"?"":"a";cpRender();});
-  if(kid)na.disabled=true;ra.append(na,cpBar(ml/meta*100,aok,"Água de hoje",av));p.append(ra);
+  // água: anel + ritmo + chips
+  const av=kid?Math.floor(ml/CP_COPO)+" / 6 copos":cpL(ml)+" / "+cpL(meta)+" L";
+  const ra=cpEl("div","cprow cpagua");const na=cpBtn("cpnum cpring","",kid?"Água: "+av:"Água: "+av+". Tocar muda a meta e a garrafa",()=>{if(kid)return;cpUI.meta=cpUI.meta==="a"?"":"a";cpRender();});
+  na.append(cpAnel(ml/meta*100,aok,kid?String(Math.floor(ml/CP_COPO)):cpL(ml),kid?"de 6 copos":"de "+cpL(meta)+" L"));
+  const tx=cpEl("span","srlive",av);na.append(tx);if(kid)na.disabled=true;
+  const lado=cpEl("div","cplado");
+  if(!kid){const r=cpRitmo(ml,meta),pl=cpEl("div","cppill "+r.c,r.t);lado.append(pl);if(r.dica)lado.append(cpEl("div","sm muted",r.dica));
+    if(cpTreino(tk))lado.append(cpEl("div","cpchip fixo","Treino da Forja +500 ml"));
+    const q=cpBtn("cpchip"+(d.quente===true?" on":""),"Dia quente +500 ml","",cpQuente);q.setAttribute("aria-pressed",String(d.quente===true));lado.append(q);}
+  ra.append(na,lado);p.append(ra);
   if(cpUI.meta==="a"){const c=cpEl("div","cpchips");c.setAttribute("role","group");c.setAttribute("aria-label","Meta de água");
-    for(const v of CP_AGUA){const b=cpBtn("ghost"+(v===cp.metaAgua?" on":""),cpL(v)+" L","",()=>cpMeta("a",v));b.setAttribute("aria-pressed",String(v===cp.metaAgua));c.append(b);}p.append(c);}
-  const ba=cpEl("div","cpbtns");ba.append(cpBtn("ghost","+ copo 250","Mais um copo, 250 ml",()=>cpAdd(250)));
-  if(!kid)ba.append(cpBtn("ghost","+ garrafa 500","Mais uma garrafa, 500 ml",()=>cpAdd(500)));
-  if(Array.isArray(d.agua)&&d.agua.length)ba.append(cpBtn("ghost cpundo","↶","Desfazer o último registro de água",cpUndo));p.append(ba);
-  // passos
-  const pok=ps>=cp.metaPassos,pv=cpN(ps)+" / "+cpN(cp.metaPassos);
-  const rp=cpEl("div","cprow");rp.append(cpBtn("cpnum","👟 "+pv,"Passos: "+pv+". Tocar muda a meta",()=>{cpUI.meta=cpUI.meta==="p"?"":"p";cpRender();}),cpBar(ps/cp.metaPassos*100,pok,"Passos de hoje",pv+" passos"));p.append(rp);
-  if(cpUI.meta==="p"){const c=cpEl("div","cpchips");c.setAttribute("role","group");c.setAttribute("aria-label","Meta de passos");
-    for(const v of CP_PASSOS){const b=cpBtn("ghost"+(v===cp.metaPassos?" on":""),(v/1000)+" mil","",()=>cpMeta("p",v));b.setAttribute("aria-pressed",String(v===cp.metaPassos));c.append(b);}p.append(c);}
+    for(const v of CP_AGUA){const b=cpBtn("ghost"+(v===cp.metaAgua?" on":""),cpL(v)+" L","",()=>cpMeta("a",v));b.setAttribute("aria-pressed",String(v===cp.metaAgua));c.append(b);}p.append(c);
+    const g=cpEl("div","cpchips cpgar");g.setAttribute("role","group");g.setAttribute("aria-label","Tamanho da sua garrafa");
+    for(const v of CP_GARRAFA){const b=cpBtn("ghost"+(v===cp.garrafa?" on":""),v+" ml","Garrafa de "+v+" ml",()=>cpMeta("g",v));b.setAttribute("aria-pressed",String(v===cp.garrafa));g.append(b);}p.append(g);}
+  const ba=cpEl("div","cpbtns cpag");ba.append(cpBtnI("ghost cpadd","gota","+250 copo","Mais um copo, 250 ml",()=>cpAdd(250)));
+  if(!kid){const g=cp.garrafa,bg=cpBtnI("ghost cpadd cpgarrafa","gota","+"+g+" garrafa","Mais uma garrafa, "+g+" ml. Segure para trocar o tamanho",()=>{if(bg._lp){bg._lp=0;return;}cpAdd(g);});
+    let t=0;const fim=()=>clearTimeout(t);bg.addEventListener("pointerdown",()=>{bg._lp=0;t=setTimeout(()=>{bg._lp=1;cpVib(10);cpUI.meta="a";cpRender();const x=document.querySelector("#cpPanel .cpgar button.on");if(x)x.focus();},550);});
+    for(const e of ["pointerup","pointerleave","pointercancel"])bg.addEventListener(e,fim);bg.addEventListener("contextmenu",e=>e.preventDefault());ba.append(bg);}
+  if(Array.isArray(d.agua)&&d.agua.length)ba.append(cpBtnI("ghost cpundo","volta","","Desfazer o último registro de água",cpUndo));p.append(ba);
+  // passos: barra dourada + minutos de caminhada + origem
+  const pv=cpN(ps)+" / "+cpN(mp);
+  const rp=cpEl("div","cprow");const np=cpBtn("cpnum","","Passos: "+pv+". Tocar muda a meta",()=>{cpUI.meta=cpUI.meta==="p"?"":"p";cpRender();});np.append(cpIc("pes"),cpEl("span","",pv));
+  rp.append(np,cpBar(ps/mp*100,pok,"Passos de hoje",pv+" passos"));p.append(rp);
+  if(!pok){const f=mp-ps,mi=Math.ceil(f/100),t="Faltam "+cpN(f)+" passos ≈ "+mi+" min de caminhada";
+    if(f>=1500&&typeof fjWalk==="function"&&!kid){const a=cpBtn("link cpmin",t+" · caminhar 20 min","",()=>{try{goTab("hoje");}catch(e){}fjWalk();});p.append(a);}else p.append(cpEl("div","sm cpmin",t));}
+  if(d.em){const h=d.hSaude||new Date(+d.em).toTimeString().slice(0,5);p.append(cpEl("div","sm muted cporig","Última leitura: Saúde, às "+h.replace(":","h")+". Água conta o maior entre app e Saúde, nunca soma."));}
+  if(cpUI.meta==="p"){const c=cpEl("div","cpchips");c.setAttribute("role","group");c.setAttribute("aria-label","Meta de passos");const au=cp.passosAuto===true;
+    for(const v of CP_PASSOS){const on=!au&&v===cp.metaPassos,b=cpBtn("ghost"+(on?" on":""),(v/1000)+" mil","",()=>cpMeta("p",v));b.setAttribute("aria-pressed",String(on));c.append(b);}
+    const b=cpBtn("ghost"+(au?" on":""),"Auto","Meta automática: acompanha seus últimos 9 dias",()=>cpMeta("p","auto"));b.setAttribute("aria-pressed",String(au));c.append(b);p.append(c);
+    if(au)p.append(cpEl("div","sm muted","Auto: "+cpN(mp)+" hoje, pelo seu ritmo dos últimos 9 dias. Muda 1 vez por dia."));}
   const bp=cpEl("div","cpbtns");
-  if(cpIOS()){const s=cpBtn("ghost cpsaude","📲 Trazer do Saúde","",cpPull);s.id="cpSaude";if(cpUI.pulse)s.classList.add("cppulse");bp.append(s);}
-  bp.append(cpBtn("ghost",cpIOS()?"✎":"✎ Passos de hoje",cpIOS()?"Digitar os passos de hoje":"",()=>{cpUI.ed=!cpUI.ed;cpRender();const i=$("cpPas");if(i)i.focus();}));p.append(bp);
+  if(cpIOS()){const s=cpBtnI("ghost cpsaude","cor","Trazer do Saúde","",cpPull);s.id="cpSaude";if(cpUI.pulse)s.classList.add("cppulse");bp.append(s);}
+  bp.append(cpBtnI("ghost","lapis",cpIOS()?"":"Passos de hoje",cpIOS()?"Digitar os passos de hoje":"",()=>{cpUI.ed=!cpUI.ed;cpRender();const i=$("cpPas");if(i)i.focus();}));p.append(bp);
   if(cpUI.ed){const f=cpEl("form","add");const i=cpEl("input");i.id="cpPas";i.setAttribute("aria-label","Passos de hoje");i.type="number";i.inputMode="numeric";i.min="0";i.max="100000";i.placeholder="Ex.: 6230";if(ps)i.value=String(ps);
     f.append(i,cpEl("button","go","Salvar"));f.lastChild.type="submit";f.addEventListener("submit",ev=>{ev.preventDefault();cpPassosMan(i.value);});p.append(f);}
   if(cpUI.cola){const f=cpEl("form","add");const i=cpEl("input");i.id="cpCola";i.setAttribute("aria-label","Texto copiado pelo Atalho");i.placeholder="ASC1|…";i.autocomplete="off";
     f.append(i,cpEl("button","go","Usar"));f.lastChild.type="submit";f.addEventListener("submit",ev=>{ev.preventDefault();cpImport(i.value);});p.append(f);
     const a=cpEl("a","sm","Como instalar o Atalho");a.href=CP_DOC;a.target="_blank";a.rel="noopener";p.append(a);}
-  const n=cpEl("div","sm muted cpnote",cpNote);n.setAttribute("aria-live","polite");p.append(n);}
+  p.append(cpSemana(tk));
+  const n=cpEl("div","sm muted cpnote",cpNote);n.setAttribute("aria-live","polite");cpNoteUndo(n);p.append(n);}
 // botão 📲 pisca 1x ao voltar para o app se o Atalho já foi usado e a última importação é de outro dia (sem ler a área sozinho)
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;try{cp=cpLoad();if(!cp.atalho||!cpIOS())return;
   const d=cp.dias[todayKey()];if(d&&d.em)return;cpUI.pulse=true;cpRender();setTimeout(()=>{cpUI.pulse=false;const b=$("cpSaude");if(b)b.classList.remove("cppulse");},2000);}catch(e){}});
 {const _r=render;let sig="";render=function(){_r.apply(this,arguments);try{cp=cpLoad();cpCompact();
-  const s=todayKey()+"|"+JSON.stringify(cp)+"|"+(cfg&&!cfg.blank?1:0)+"|"+(typeof ageNow==="function"?ageNow():"");if(s!==sig||!$("cpPanel")){sig=s;cpRender();}}catch(e){}};}
+  const s=todayKey()+"|"+JSON.stringify(cp)+"|"+(cfg&&!cfg.blank?1:0)+"|"+(typeof ageNow==="function"?ageNow():"")+"|"+cpTreino(todayKey());if(s!==sig||!$("cpPanel")){sig=s;cpRender();}}catch(e){}};}
+
+// ---------- Painel Corpo, fase 1 (spec do ARES, #22 comentário 7485457891; "pode publicar" do JV em 7486447677) ----------
+// Peso, cintura, sono e refeições num card logo abaixo do "Corpo de hoje". Dado de saúde = sensível (LGPD art. 11):
+// fica numa chave própria (…-saude), fora do prog, então não sobe para a planilha, não entra no Mural nem no envio anônimo.
+// O app não diagnostica: sem faixa "normal", sem IMC, sem meta calculada. XP só pelo REGISTRO, nunca pelo número:
+// medida:<dia> +5 (peso ou cintura, 1x/dia) · sono:<dia> +10 (+5 em sono+:<dia> dentro da janela) · refeicoes:<dia> +10 com 4 de 4.
+// Consentimento versionado (SD_VER): mudou o texto, sobe a versão e pede de novo. Menor de 14 não vê o painel.
+// Atalho do Saúde: s=<min de sono> e k=<peso×10> entram só com o aceite (b) e só se o dia não tiver registro do app.
+const SD_KEY="ascensao-saude",SD_VER=1,SD_REF=["Café","Almoço","Lanche","Noite"];
+const SD_RODAPE="Registro pessoal. Não substitui médico ou nutricionista.";
+function sdLoad(){let s=null;try{s=JSON.parse(localStorage.getItem(SD_KEY)||"null");}catch(e){}
+  if(!s||typeof s!=="object"||Array.isArray(s))s={v:1};for(const k of ["peso","cint","sono","ref"])if(!s[k]||typeof s[k]!=="object"||Array.isArray(s[k]))s[k]={};
+  if(!Array.isArray(s.prot)||s.prot.length!==4)s.prot=["","","",""];if(!s.jan||typeof s.jan!=="object")s.jan={d:"23:00",a:"07:00"};return s;}
+let sd=null;const sdUI={aj:false,apaga:0,sono:false};
+function sdSave(){try{localStorage.setItem(SD_KEY,JSON.stringify(sd));return true;}catch(e){toast("Sem espaço no aparelho para salvar.");return false;}}
+function sdOk(){return !!(sd&&sd.ok&&sd.ok.versao===SD_VER&&sd.ok.a===true);}
+function sdB(){return sdOk()&&sd.ok.b===true;}
+function sdNum(v){const n=parseFloat(String(v==null?"":v).replace(",","."));return isFinite(n)?n:NaN;}
+function sdF1(n){return Number(n).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});}
+function sdHm(h){return /^([01]\d|2[0-3]):[0-5]\d$/.test(h||"")?+h.slice(0,2)*60+ +h.slice(3):null;}
+function sdRel(m){return (m-720+1440)%1440;}// minutos desde o meio-dia: 23h=660, 0h30=750
+function sdHoras(min){const h=Math.floor(min/60),m=min%60;return h+"h"+(m?String(m).padStart(2,"0"):"");}
+function sdAgora(){const n=new Date();return String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");}
+// média de uma semana (seg-dom) num mapa {dia:valor}
+function sdMedia(mapa,ws){const t0=Date.parse(ws+"T12:00:00");let s=0,n=0;for(let i=0;i<7;i++){const v=+mapa[dkey(new Date(t0+i*864e5))];if(v>0){s+=v;n++;}}return n?s/n:null;}
+function sdWsBack(ws,k){return dkey(new Date(Date.parse(ws+"T12:00:00")-k*7*864e5));}
+function sdXP(q,xp,msg){try{if(typeof cpHas==="function"&&cpHas(q))return;addXP({q,kind:"full",xp,stat:"corpo",bonus:0,t:new Date().toISOString()},msg);}catch(e){}}
+// ---------- ações ----------
+function sdAceite(a,b){sd=sdLoad();sd.ok={versao:SD_VER,data:todayKey(),a:!!a,b:!!b};sdSave();sdRender();const h=document.querySelector("#sdPanel h2");if(h){h.tabIndex=-1;h.focus();}}
+function sdMedir(tipo,v){sd=sdLoad();if(!sdOk())return;const n=Math.round(sdNum(v)*10)/10,lim=tipo==="peso"?[20,350]:[40,250];
+  if(!(n>=lim[0]&&n<=lim[1])){sdMsg((tipo==="peso"?"Peso":"Cintura")+" entre "+lim[0]+" e "+lim[1]+(tipo==="peso"?" kg.":" cm."));return;}
+  const tk=todayKey();sd[tipo][tk]=n;sdSave();sdXP("medida:"+tk,5,"Medida registrada. +5 XP");sdMsg((tipo==="peso"?"Peso de hoje: "+sdF1(n)+" kg.":"Cintura da semana: "+sdF1(n)+" cm."));sdRender();}
+function sdDeitei(){sd=sdLoad();sd.deitou=Date.now();sdSave();sdMsg("Boa noite. Amanhã toque em ☀️ Acordei.");sdRender();}
+function sdGravaSono(dia,ini,fim,fonte){const min=Math.round((fim-ini)/6e4);if(!(min>=60&&min<=16*60)){sdMsg("Sono entre 1 h e 16 h. Ajuste as horas.");return false;}
+  const di=new Date(ini),df=new Date(fim),hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  sd.sono[dia]={min,d:hm(di),a:hm(df),fonte};delete sd.deitou;sdSave();
+  if(dia===todayKey()){sdXP("sono:"+dia,10,"Sono registrado. +10 XP");if(sdJanela(sd.sono[dia]))sdXP("sono+:"+dia,5,"Dentro da sua janela de sono. +5 XP");}
+  sdMsg("Sono: "+sdHoras(min)+" ("+hm(di).replace(":","h")+" → "+hm(df).replace(":","h")+").");return true;}
+function sdAcordei(){sd=sdLoad();const ag=Date.now();if(!(sd.deitou>0)||ag-sd.deitou>16*36e5){sdUI.sono=true;sdMsg("Não achei o 🌙 Deitei. Ajuste as horas:");sdRender();return;}
+  sdGravaSono(todayKey(),sd.deitou,ag,"app");sdRender();}
+// ajuste manual: "deitei HH:mm" (ontem se depois do meio-dia) e "acordei HH:mm" (hoje)
+function sdSonoMan(d,a){sd=sdLoad();const md=sdHm(d),ma=sdHm(a);if(md==null||ma==null){sdMsg("Use horas no formato 23:30.");return;}
+  const tk=todayKey(),t0=Date.parse(tk+"T00:00:00"),fim=t0+ma*6e4,ini=(md>=720?t0-864e5:t0)+md*6e4;if(sdGravaSono(tk,ini,fim,"manual"))sdUI.sono=false;sdRender();}
+// dentro da janela: deitou até 30 min depois do horário de deitar e acordou no máximo 1 h antes do de acordar
+function sdJanela(r){const d=sdHm(sd.jan.d),a=sdHm(sd.jan.a),rd=sdHm(r.d),ra=sdHm(r.a);if([d,a,rd,ra].includes(null))return false;
+  const fimD=sdRel(a)<=sdRel(d)?sdRel(a)+1440:sdRel(a);let rA=sdRel(ra);if(rA<=sdRel(rd))rA+=1440;return sdRel(rd)<=sdRel(d)+30&&rA>=fimD-60;}
+function sdRefTog(i){sd=sdLoad();const tk=todayKey();const r=Array.isArray(sd.ref[tk])?sd.ref[tk]:[0,0,0,0];r[i]=r[i]?0:1;sd.ref[tk]=r;sdSave();
+  const n=r.reduce((s,x)=>s+x,0);if(n===4)sdXP("refeicoes:"+tk,10,"4 de 4 refeições. +10 XP");sdMsg(SD_REF[i]+(r[i]?" feito.":" desmarcado.")+" "+n+" de 4.");sdRender();}
+function sdAjuste(campo,v){sd=sdLoad();if(campo==="jd"||campo==="ja"){if(sdHm(v)==null)return;sd.jan[campo==="jd"?"d":"a"]=v;}
+  else if(campo==="meta"){const n=Math.round(sdNum(v));sd.protMeta=n>0&&n<=400?n:"";}
+  else if(campo==="b"){if(sd.ok)sd.ok.b=!!v;}
+  else{const i=+campo,n=Math.round(sdNum(v));sd.prot[i]=n>0&&n<=200?n:"";}sdSave();}
+function sdExport(){sd=sdLoad();const txt=JSON.stringify({app:"Ascension",tipo:"painel-corpo",exportado:new Date().toISOString(),dados:sd},null,2);
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="ascension-corpo-"+todayKey()+".json";document.body.append(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);sdMsg("Arquivo salvo: ascension-corpo-"+todayKey()+".json");}catch(e){sdMsg("Não consegui gerar o arquivo neste aparelho.");}}
+function sdApagar(){if(!sdUI.apaga||Date.now()>sdUI.apaga){sdUI.apaga=Date.now()+5000;sdRender();const b=$("sdApaga");if(b)b.focus();
+    setTimeout(()=>{if(sdUI.apaga&&Date.now()>=sdUI.apaga){sdUI.apaga=0;sdRender();}},5100);return;}
+  sdUI.apaga=0;sdUI.aj=false;try{localStorage.removeItem(SD_KEY);}catch(e){}sd=sdLoad();sdMsg("");sdRender();toast("Dados do Painel Corpo apagados deste aparelho.");}
+// Atalho: chamado pelo cpImport com s=<min> e k=<kg×10> (sem aceite (b), ignora)
+function sdImport(dia,s,k){try{sd=sdLoad();if(!sdB())return "";const out=[],xp=[];
+  if(s!=null&&s!==""&&!sd.sono[dia]){const min=+s;if(min>=60&&min<=960){sd.sono[dia]={min,fonte:"saude"};out.push("sono "+sdHoras(min));xp.push(["sono:"+dia,10,"Sono registrado. +10 XP"]);}}
+  if(k!=null&&k!==""&&!(+sd.peso[dia]>0)){const kg=+k/10;if(kg>=20&&kg<=350){sd.peso[dia]=kg;out.push("peso "+sdF1(kg)+" kg");xp.push(["medida:"+dia,5,"Medida registrada. +5 XP"]);}}
+  // grava ANTES do XP: addXP chama render(), que recarrega o painel do aparelho
+  if(out.length){sdSave();if(dia===todayKey())xp.forEach(x=>sdXP(x[0],x[1],x[2]));sdRender();}return out.join(" · ");}catch(e){return "";}}
+let sdNote="";function sdMsg(t){sdNote=t;const n=document.querySelector("#sdPanel .sdnote");if(n)n.textContent=t;}
+// ---------- tela ----------
+function sdKid(){try{return typeof ageNow==="function"&&ageNow()==="kid";}catch(e){return false;}}
+function sdPanel(){let p=$("sdPanel");if(p)return p;const ref=$("cpPanel")||($("quests")&&$("quests").closest("section"));if(!ref)return null;
+  p=cpEl("section","panel sdp");p.id="sdPanel";p.dataset.tab="hoje";p.dataset.sf="1";p.setAttribute("aria-labelledby","sdTit");ref.after(p);return p;}
+// selo do dia: peso seg/qua/sex, cintura no domingo (só um aviso no card, sem notificação)
+function sdSelo(tk){const wd=(new Date(Date.parse(tk+"T12:00:00")).getDay());const ws=weekStart(tk),t0=Date.parse(ws+"T12:00:00");
+  if(wd===0){let tem=false;for(let i=0;i<7;i++)if(+sd.cint[dkey(new Date(t0+i*864e5))]>0)tem=true;if(!tem)return "Dia da cintura";}
+  if([1,3,5].includes(wd)&&!(+sd.peso[tk]>0))return "Dia de pesar";return "";}
+function sdSeta(a,b){if(a==null||b==null)return "";const d=Math.round((a-b)*10)/10;return d>0?"↑ "+sdF1(d):d<0?"↓ "+sdF1(-d):"→ igual";}
+// mini linha das últimas 4 médias semanais (SVG, sem cor de "bom/ruim")
+function sdLinha(vals,lab){const S="http://www.w3.org/2000/svg",s=document.createElementNS(S,"svg");s.setAttribute("viewBox","0 0 96 28");s.setAttribute("class","sdlin");s.setAttribute("role","img");
+  const v=vals.filter(x=>x!=null);s.setAttribute("aria-label",lab+": "+(v.length?vals.map(x=>x==null?"sem dado":sdF1(x)).join(", "):"sem dado"));if(v.length<2)return s;
+  const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,pts=[];vals.forEach((x,i)=>{if(x!=null)pts.push((8+i*26.7).toFixed(1)+","+(22-(x-mn)/r*16).toFixed(1));});
+  const l=document.createElementNS(S,"polyline");l.setAttribute("points",pts.join(" "));s.append(l);
+  for(const q of pts){const c=document.createElementNS(S,"circle");const [x,y]=q.split(",");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r","2.5");s.append(c);}return s;}
+function sdForm(id,lab,ph,val,fn,un){const f=cpEl("form","add sdf");const i=cpEl("input");i.id=id;i.type="text";i.inputMode="decimal";i.autocomplete="off";i.setAttribute("aria-label",lab);i.placeholder=ph;if(val)i.value=val;
+  const b=cpEl("button","go","Salvar");b.type="submit";f.append(i);if(un)f.append(cpEl("span","sdun",un));f.append(b);f.addEventListener("submit",ev=>{ev.preventDefault();fn(i.value);});return f;}
+function sdBloco(tit){const b=cpEl("div","sdb");b.append(cpEl("h3","",tit));return b;}
+function sdConsent(p){const w=cpEl("div","sdok");w.append(cpEl("p","","Seus dados de corpo ficam só neste aparelho."));
+  const mk=(id,t)=>{const l=cpEl("label","sdchk");const c=cpEl("input");c.type="checkbox";c.id=id;l.append(c,cpEl("span","",t));return l;};
+  const la=mk("sdA","Registrar medidas, sono e refeições"),lb=mk("sdBx","Importar do app Saúde pelo Atalho (opcional)");
+  const go=cpBtn("go","Continuar","",()=>{if(!$("sdA").checked)return;sdAceite(true,$("sdBx").checked);});go.disabled=true;go.id="sdGo";
+  la.querySelector("input").addEventListener("change",e=>{go.disabled=!e.target.checked;});w.append(la,lb,go,cpEl("p","sm muted","Pode apagar tudo quando quiser, em Ajustes do painel."));p.append(w);}
+function sdRender(){const p=sdPanel();if(!p)return;sd=sd||sdLoad();
+  if(!cfg||cfg.blank||sdKid()){p.hidden=true;p.textContent="";return;}p.hidden=false;p.textContent="";
+  const tk=todayKey(),ws=weekStart(tk),hd=cpEl("div","qhead"),h=cpEl("h2","","Painel Corpo");h.id="sdTit";hd.append(h);
+  const selo=sdOk()?sdSelo(tk):"";if(selo)hd.append(cpEl("span","sdselo",selo));p.append(hd);
+  if(!sdOk()){sdConsent(p);p.append(cpEl("p","sm muted sdrod",SD_RODAPE));return;}
+  // recolher: 1 linha de resumo no lugar do painel (Hoje fica curto); a escolha fica gravada
+  const rc=cpBtn("link sdrec",sd.fechado?"Abrir":"Recolher",sd.fechado?"Abrir o Painel Corpo":"Recolher o Painel Corpo",()=>{sd=sdLoad();sd.fechado=!sd.fechado;sdSave();sdRender();const x=document.querySelector("#sdPanel .sdrec");if(x)x.focus();});
+  rc.setAttribute("aria-expanded",String(!sd.fechado));hd.append(rc);
+  if(sd.fechado){const r0=sd.sono[tk],f0=Array.isArray(sd.ref[tk])?sd.ref[tk].reduce((x,y)=>x+(y?1:0),0):0,m0=sdMedia(sd.peso,ws);
+    p.append(cpEl("div","sm sdres","Sono "+(r0?sdHoras(r0.min):"—")+" · "+f0+" de 4 refeições · peso "+(m0!=null?sdF1(m0)+" kg":"—")));return;}
+  // sono
+  const bs=sdBloco("Sono"),r=sd.sono[tk],bt=cpEl("div","cpbtns");
+  bt.append(cpBtn("ghost sddeitei"+(sd.deitou>0?" on":""),"🌙 Deitei","",sdDeitei),cpBtn("ghost sdacordei","☀️ Acordei","",sdAcordei),cpBtn("ghost sdaj","Ajustar","Ajustar as horas de sono",()=>{sdUI.sono=!sdUI.sono;sdRender();const i=$("sdSd");if(i)i.focus();}));
+  if(sd.deitou>0)bt.firstChild.setAttribute("aria-pressed","true");bs.append(bt);
+  bs.append(cpEl("div","sm sdres",r?"Hoje: "+sdHoras(r.min)+(r.d?" ("+r.d.replace(":","h")+" → "+r.a.replace(":","h")+")":" (Saúde)")+(r.d&&sdJanela(r)?" · na janela":""):sd.deitou>0?"Deitou às "+new Date(sd.deitou).toTimeString().slice(0,5).replace(":","h")+".":"Sem registro hoje."));
+  if(sdUI.sono){const f=cpEl("form","add sdf sdsono");const a=cpEl("input"),b=cpEl("input");a.id="sdSd";b.id="sdSa";a.type=b.type="time";a.value=(r&&r.d)||sd.jan.d;b.value=(r&&r.a)||sdAgora();
+    a.setAttribute("aria-label","Deitei às");b.setAttribute("aria-label","Acordei às");const g=cpEl("button","go","Salvar");g.type="submit";f.append(cpEl("span","sdun","🌙"),a,cpEl("span","sdun","☀️"),b,g);
+    f.addEventListener("submit",ev=>{ev.preventDefault();sdSonoMan(a.value,b.value);});bs.append(f);}
+  const t0=Date.parse(ws+"T12:00:00"),L=["S","T","Q","Q","S","S","D"],ol=cpEl("ol","cpdias sddias");
+  for(let i=0;i<7;i++){const k=dkey(new Date(t0+i*864e5)),x=sd.sono[k],on=!!x,j=on&&x.d&&sdJanela(x);const li=cpEl("li",k===tk?"hj":"");li.append(cpEl("span","cpdl",L[i]),cpEl("i","cpdp"+(j?" on":on?" meio":"")));
+    li.setAttribute("aria-label",L[i]+(k===tk?" (hoje)":"")+": "+(on?sdHoras(x.min)+(j?", na janela":""):"sem registro"));ol.append(li);}
+  bs.append(ol,cpEl("div","sm muted","Janela: "+sd.jan.d.replace(":","h")+" a "+sd.jan.a.replace(":","h")+" (muda em Ajustes)"));p.append(bs);
+  // refeições
+  const br=sdBloco("Refeições"),rf=Array.isArray(sd.ref[tk])?sd.ref[tk]:[0,0,0,0],g=cpEl("div","cpbtns sdref");g.setAttribute("role","group");g.setAttribute("aria-label","Refeições de hoje");
+  SD_REF.forEach((n,i)=>{const b=cpBtn("ghost"+(rf[i]?" on":""),(rf[i]?"✓ ":"")+n,"",()=>sdRefTog(i));b.setAttribute("aria-pressed",String(!!rf[i]));g.append(b);});br.append(g);
+  const nf=rf.reduce((s,x)=>s+(x?1:0),0),gr=sd.prot.map(x=>+x||0),meta=+sd.protMeta||0;
+  if(gr.some(x=>x>0)&&meta>0){const soma=gr.reduce((s,x,i)=>s+(rf[i]?x:0),0);br.append(cpBar(soma/meta*100,soma>=meta,"Proteína de hoje",soma+" de "+meta+" g"),cpEl("div","sm",nf+" de 4 refeições · proteína "+soma+" de "+meta+" g"));}
+  else br.append(cpEl("div","sm",nf+" de 4 refeições"));p.append(br);
+  // peso
+  const bp=sdBloco("Peso"),mw=sdMedia(sd.peso,ws),ma=sdMedia(sd.peso,sdWsBack(ws,1)),hj=+sd.peso[tk]||null,vv=cpEl("div","sdval");
+  vv.append(cpEl("b","",mw!=null?sdF1(mw)+" kg":"—"),cpEl("span","sm muted"," média da semana"),cpEl("span","sm sdseta",sdSeta(mw,ma)));bp.append(vv);
+  if(hj)bp.append(cpEl("div","sm muted","Hoje: "+sdF1(hj)+" kg"));
+  bp.append(sdLinha([3,2,1,0].map(i=>sdMedia(sd.peso,sdWsBack(ws,i))),"Médias de peso das últimas 4 semanas"),sdForm("sdPeso","Peso de hoje em kg","Ex.: 78,4",hj?sdF1(hj):"",v=>sdMedir("peso",v),"kg"));p.append(bp);
+  // cintura (1x por semana)
+  const bc=sdBloco("Cintura"),cw=sdMedia(sd.cint,ws),ca=sdMedia(sd.cint,sdWsBack(ws,1)),vc=cpEl("div","sdval");
+  vc.append(cpEl("b","",cw!=null?sdF1(cw)+" cm":"—"),cpEl("span","sm muted"," nesta semana"),cpEl("span","sm sdseta",sdSeta(cw,ca)));bc.append(vc);
+  bc.append(sdLinha([3,2,1,0].map(i=>sdMedia(sd.cint,sdWsBack(ws,i))),"Cintura nas últimas 4 semanas"),sdForm("sdCint","Cintura em cm","Ex.: 84,5","",v=>sdMedir("cint",v),"cm"));p.append(bc);
+  // ajustes
+  const ta=cpBtn("link sdajt",sdUI.aj?"Fechar ajustes":"Ajustes do painel","",()=>{sdUI.aj=!sdUI.aj;sdUI.apaga=0;sdRender();});ta.setAttribute("aria-expanded",String(sdUI.aj));p.append(ta);
+  if(sdUI.aj){const a=cpEl("div","sdaj");
+    const jl=cpEl("div","sdlin2");const mkT=(id,lab,v,c)=>{const l=cpEl("label","sdlab");const i=cpEl("input");i.type="time";i.id=id;i.value=v;i.addEventListener("change",()=>{sdAjuste(c,i.value);sdRender();});l.append(cpEl("span","",lab),i);return l;};
+    jl.append(mkT("sdJd","Deitar",sd.jan.d,"jd"),mkT("sdJa","Acordar",sd.jan.a,"ja"));a.append(cpEl("h3","","Janela de sono"),jl);
+    a.append(cpEl("h3","","Proteína do seu plano (g)"),cpEl("p","sm muted","Use o plano do seu nutricionista ou o seu cardápio."));const pg=cpEl("div","sdlin2");
+    SD_REF.forEach((n,i)=>{const l=cpEl("label","sdlab");const x=cpEl("input");x.type="number";x.inputMode="numeric";x.min="0";x.max="200";x.id="sdP"+i;x.value=sd.prot[i]===""?"":String(sd.prot[i]);x.addEventListener("change",()=>sdAjuste(String(i),x.value));l.append(cpEl("span","",n),x);pg.append(l);});
+    const lm=cpEl("label","sdlab");const xm=cpEl("input");xm.type="number";xm.inputMode="numeric";xm.min="0";xm.max="400";xm.id="sdPm";xm.value=sd.protMeta?String(sd.protMeta):"";xm.addEventListener("change",()=>sdAjuste("meta",xm.value));lm.append(cpEl("span","","Meta do dia"),xm);pg.append(lm);a.append(pg);
+    const lb=cpEl("label","sdchk");const cb=cpEl("input");cb.type="checkbox";cb.id="sdBaj";cb.checked=sdB();cb.addEventListener("change",()=>{sdAjuste("b",cb.checked);sdMsg(cb.checked?"Importar do Saúde: ligado.":"Importar do Saúde: desligado. Sono e peso do Atalho não entram mais.");});
+    lb.append(cb,cpEl("span","","Importar sono e peso do app Saúde pelo Atalho"));a.append(lb);
+    const bb=cpEl("div","cpbtns");const ex=cpBtn("ghost","Exportar meus dados","Exportar meus dados do Painel Corpo (arquivo JSON)",sdExport);
+    const ap=cpBtn("ghost sdapaga"+(sdUI.apaga?" on":""),sdUI.apaga?"Toque de novo para apagar":"Apagar tudo","",sdApagar);ap.id="sdApaga";bb.append(ex,ap);a.append(bb);p.append(a);}
+  const n=cpEl("div","sm muted sdnote cpnote",sdNote);n.setAttribute("aria-live","polite");p.append(n);p.append(cpEl("p","sm muted sdrod",SD_RODAPE));}
+{const _r=render;let sig="";render=function(){_r.apply(this,arguments);try{sd=sdLoad();
+  const s=todayKey()+"|"+JSON.stringify(sd)+"|"+(cfg&&!cfg.blank?1:0)+"|"+(typeof ageNow==="function"?ageNow():"");if(s!==sig||!$("sdPanel")){sig=s;sdRender();}}catch(e){}};}
 
 // ---------- Portão do dia (tools/portao.js): no máximo 1 janela antes da 1ª ação ----------
 // Testadores simulados (06/12): do dia 2 em diante abriam 4 a 9 janelas antes de a pessoa conseguir marcar 1 tarefa

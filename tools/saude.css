@@ -1,0 +1,34 @@
+/* Painel Corpo fase 1 (tools/saude.js): peso, cintura, sono, refeições. Sem cor de "bom/ruim" nos números. */
+.sdp .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sdp .qhead h2{font-family:"Chakra Petch",var(--f-mono),sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.sdselo{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.sdb{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.sdb h3,.sdaj h3{margin:0;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sdok{display:flex;flex-direction:column;gap:8px}
+.sdok p{margin:0}
+.sdchk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.sdchk input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--accent)}
+.sdok .go{min-height:48px}
+.sdok .go:disabled{opacity:.5}
+.sdref>button.on,.sddeitei.on{border-color:var(--gold);color:var(--gold)}
+.sdref>button{flex:1 1 calc(50% - 8px)}
+.sdval{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.sdval b{font-family:var(--f-mono);font-size:1.35rem}
+.sdseta{color:var(--fg);font-family:var(--f-mono)}
+.sdlin{width:96px;height:28px}
+.sdlin polyline{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sdlin circle{fill:var(--accent)}
+.sdf{display:flex;align-items:center;gap:6px}
+.sdf input{min-height:44px;min-width:0;flex:1 1 auto}
+.sdf .go{min-height:44px}
+.sdun{color:var(--muted);font-size:.85rem}
+.sdsono input{flex:1 1 0}
+.sddias i.cpdp.meio{background:transparent;border-color:var(--accent)}
+.sdajt{min-height:44px;align-self:flex-start;text-align:left}
+.sdaj{display:flex;flex-direction:column;gap:8px}
+.sdlin2{display:flex;flex-wrap:wrap;gap:8px}
+.sdlab{display:flex;flex-direction:column;gap:2px;font-size:.78rem;color:var(--muted);flex:1 1 calc(33% - 8px);min-width:84px}
+.sdlab input{min-height:44px}
+.sdapaga.on{border-color:var(--danger,#ff6b6b);color:var(--danger,#ff8a8a)}
+.sdrod{margin:6px 0 0}
+.sdrec{min-height:44px;margin-left:auto}

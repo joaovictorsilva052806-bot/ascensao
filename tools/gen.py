@@ -263,6 +263,9 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('marcos.js')+'\nlet saveTimer=null, 
 # Corpo de hoje: água + passos (spec do ARES, #22): card em Hoje; litros e passos numa chave própria, nunca na planilha (tools/corpo.*)
 rep('</style></head>',R('corpo.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('corpo.js')+'\nlet saveTimer=null, SYNC="";')
+# Painel Corpo fase 1 (spec do ARES, #22 7485457891): peso, cintura, sono e refeições em chave própria (…-saude), com aceite e Apagar tudo (tools/saude.*)
+rep('</style></head>',R('saude.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('saude.js')+'\nlet saveTimer=null, SYNC="";')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('portao.js')+'\nlet saveTimer=null, SYNC="";')
 # fontes no próprio site (fonts/ + tools/fontes.css): sai o Google Fonts; as 3 que pintam a 1ª tela vêm com preload
 _GF='https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap'
