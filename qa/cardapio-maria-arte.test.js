@@ -2,6 +2,7 @@
 // Antes: topo verde liso e produtos com emoji num quadrado verde (cara de app genérico).
 // Agora: capa em gravura dourada (trigo, pão, croissant, café) à direita do topo e ícones na mesma gravura no lugar dos emojis.
 // É ilustração, não foto de IA fingindo ser o pão da casa; foto real enviada pela padaria continua mandando (📷 no Painel).
+// Rodada 2: fonte sem travar a tela, A+ na capa, abas com ícone de traço, Café Fiel e Encomendas com arte, "Acabou hoje" sem estourar.
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/cardapio-maria-arte.test.js
 const {chromium}=require('playwright');const fs=require('fs');const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const U='http://localhost:'+(process.env.QA_PORT||8000)+'/cardapio/maria-maria/';const D='cardapio/maria-maria/';
@@ -22,6 +23,23 @@ ok(tag+': folha de ícones carregou',got.has('icones.webp'));
 const pos=await p.$$eval('#menu .pic.ic',a=>new Set(a.map(x=>x.style.cssText)).size);ok(tag+': ícones variados (10 ou mais diferentes)',pos>=10,pos);
 const tx=await p.$eval('.mast .nm',e=>{const r=e.getBoundingClientRect();return r.right<=innerWidth});ok(tag+': nome no topo inteiro na tela',tx);
 const ov=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(tag+': sem rolagem lateral',ov<=1,ov);
+await ctx.close()}
+// RODADA 2 (08/12, JV: "o mais bonito possível... desempenho máximo"): antes, fonte do Google travava a 1ª pintura,
+// o A+ ocupava uma faixa vazia acima da capa, as abas eram emojis e a lista "Acabou hoje" estourava no celular.
+{const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+await ctx.route(/fonts\.(googleapis|gstatic)\.com/,async r=>{await new Promise(z=>setTimeout(z,2500));r.fulfill({status:200,body:''})});
+const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));const t0=Date.now();await p.goto(U,{waitUntil:'commit'});
+const fcp=await p.evaluate(()=>new Promise(r=>{const o=new PerformanceObserver(l=>{for(const e of l.getEntries())if(e.name==='first-contentful-paint')r(e.startTime)});o.observe({type:'paint',buffered:true});setTimeout(()=>r(99999),6000)}));
+ok('fonte lenta (2,5 s) não segura a 1ª pintura (abaixo de 1,5 s)',fcp<1500,Math.round(fcp)+' ms');
+await p.waitForTimeout(800);
+const ab=await p.evaluate(()=>{const a=document.getElementById('bigBtn').getBoundingClientRect(),m=document.querySelector('.mast').getBoundingClientRect();return a.top>=m.top&&a.bottom<=m.bottom});ok('botão A+ fica dentro da capa (sem faixa vazia)',ab);
+const ti=await p.$$eval('.tabs button',a=>a.map(x=>!!x.querySelector('svg')&&!/\p{Extended_Pictographic}/u.test(x.textContent)));ok('abas com ícone de traço, sem emoji',ti.length>=3&&ti.every(Boolean),ti.join(','));
+ok('Café Fiel com a xícara em gravura',await p.locator('#tab-fidelidade .fhero .pic.ic').count()===1);
+ok('Encomendas com o bolo em gravura',await p.locator('.natal .natic').count()===1);
+await p.goto(U+'#dono');await p.waitForTimeout(500);
+ok('equipe: A+ dentro da capa compacta',await p.evaluate(()=>{const a=document.getElementById('bigBtn').getBoundingClientRect(),m=document.querySelector('.mast').getBoundingClientRect();return a.bottom<=m.bottom+1}));
+const ov=await p.$$eval('#outList input',a=>a.filter(x=>{const r=x.getBoundingClientRect(),c=x.closest('.sw').getBoundingClientRect();return r.right>c.right+1}).length);ok('"Acabou hoje": nenhuma caixinha sai do cartão',ov===0,ov);
+ok('"Acabou hoje" com ícones em gravura',await p.locator('#outList .mini.ic').count()>20);
 await ctx.close()}
 ok('console sem erro',!errs.length,errs.join(' | '));
 await b.close();R.forEach(x=>console.log(x));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`${R.length-f}/${R.length} PASS`);process.exit(f?1:0)})();
