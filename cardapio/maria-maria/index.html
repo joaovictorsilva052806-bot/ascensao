@@ -617,6 +617,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 let ESTQ=!!ST.get("estq",false); /* estoque/validade: desligado no modo enxuto (07/12), religa no Painel */
 const CFG=Object.assign({nome:"Maria Maria Padaria",wpp:"553733314970"},ST.get("cfg",{}));
+/* origem do pedido (08/12): QR impresso abre com ?o=mesa etc.; vale 7 dias no aparelho e vai na mensagem como "Origem:" */
+const ORIG={cartaz:"Cartaz",balcao:"Display do balcão",mesa:"Cartão de mesa",sacola:"Adesivo da sacola",status:"Status do WhatsApp",insta:"Instagram",google:"Google",dono:"Página do dono"};
+(()=>{try{const q=new URLSearchParams(location.search),o=(q.get("o")||"").toLowerCase();if(ORIG[o])ST.set("orig",{o,t:Date.now()});
+  if(q.has("o")){q.delete("o");const r=q.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}}catch(e){}})();
+const origem=()=>{const x=ST.get("orig",null);return x&&ORIG[x.o]&&Date.now()-x.t<7*864e5?x.o:""};
 const HOR0={0:["06:30","12:00"],1:["06:00","21:00"],2:["06:00","21:00"],3:["06:00","21:00"],4:["06:00","21:00"],5:["06:00","21:00"],6:["06:30","20:00"]};
 let HOR=Object.assign({},HOR0,ST.get("hor",{})); /* horário editável no Painel (07/12); null = fechado no dia */
 let DEST=ST.get("dest",["xb","mq","cp","om"]); /* destaques da casa no topo do cardápio (07/12) */
@@ -797,6 +802,7 @@ $("send").onclick=()=>{
   if(modo==="ent")m+=`Bairro: ${BAIRROS[$("cBairro").selectedIndex][0]}\nEndereço: ${$("cEnd").value.trim()}\nEntrega: ${f?brl(f):"a combinar"}\n`;
   const tr=num($("cTroco").value);m+=`Pagamento: ${$("cPag").value}${$("cPag").value==="Dinheiro"&&tr?" · troco para "+brl(tr):""}\n*Total: ${brl(t+f)}*\nNome: ${nome}`;
   if($("cObs").value.trim())m+=`\nObs.: ${$("cObs").value.trim()}`;
+  if(origem())m+=`\nOrigem: ${ORIG[origem()]}`;
   openWa(m);toast(`Pedido #${cod}: abrindo o WhatsApp com tudo pronto`);
 };
 
@@ -875,6 +881,9 @@ function paintTop(){const tot={};
   VEND.forEach(v=>{if(v.i)for(const id in v.i)tot[id]=(tot[id]||0)+v.i[id]});
   const arr=Object.keys(tot).filter(id=>ITEM[id]).map(id=>[id,tot[id]]).sort((a,b)=>b[1]-a[1]).slice(0,6);if(!arr.length){$("top").innerHTML='<p class="note" style="margin:0">Aparece aqui assim que fechar a primeira conta do dia.</p>';return}const mx=arr[0][1];
   $("top").innerHTML=arr.map(([id,q])=>`<div><div style="display:flex;justify-content:space-between;gap:8px;font-size:.9em"><span>${ITEM[id][4]} ${esc(ITEM[id][1])}</span><b style="font-variant-numeric:tabular-nums">${q}</b></div><div class="bar" style="height:8px;margin-top:4px"><i style="width:${q/mx*100}%"></i></div></div>`).join("")+'<p class="note" style="margin:0">Inclui vendas de exemplo do início do dia.</p>'}
+function origKpi(){const c={},d=Date.now()-7*864e5;PEDS.forEach(p=>{if(p.t>=d){const k=p.o||"";c[k]=(c[k]||0)+1}});
+  const ks=Object.keys(c).filter(k=>k).sort((a,b)=>c[b]-c[a]);
+  return `<div class="kpi" id="origKpi" style="grid-column:1/-1"><small>De onde vieram os pedidos (7 dias)</small><div style="margin-top:6px">${ks.length?ks.map(k=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${ORIG[k]}</span><b style="font-variant-numeric:tabular-nums">${c[k]}</b></div>`).join("")+(c[""]?`<div class="note" style="display:flex;justify-content:space-between;margin:0"><span>Sem QR (link direto)</span><span>${c[""]}</span></div>`:""):'<p class="note" style="margin:0">Aparece quando chegar o primeiro pedido vindo de um QR (mesa, balcão, sacola, cartaz, Status).</p>'}</div></div>`}
 function paintDono(){paintTop();
   const ativos=Object.keys(CARDS).length,sem=Object.values(CARDS).reduce((a,c)=>a+(c.semana||0),0),pr=Object.values(CARDS).reduce((a,c)=>a+(c.premios||0),0);
   const encs=ST.get("encs",[]);
@@ -889,6 +898,7 @@ function paintDono(){paintTop();
   <div class="kpi"><b>${PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)).length}</b><small>pedidos do WhatsApp na fila · <a href="#pedidos">abrir</a></small></div>
   ${ESTQ?`<div class="kpi"><b style="color:#B4520C">${Object.keys(ITEM).filter(promoOn).length}/${queimaCands(LOTES.filter(l=>!l.ret&&l.q>0)).length}</b><small>queimas ativas hoje / sugeridas · <a href="#validades">ativar</a></small></div>`:""}
   <div class="kpi"><b>${PEDS.filter(p=>new Date(p.t).toDateString()===new Date().toDateString()).length}</b><small>pedidos pelo WhatsApp hoje</small></div>
+  ${origKpi()}
   <div class="kpi"><b>${brl(totEnc).replace(",00","")}</b><small>em encomendas de festas</small></div>
   <div class="kpi"><b>${ativos}</b><small>cartões Café Fiel ativos</small></div>
   <div class="kpi"><b>${sem}</b><small>cafés com selo nesta semana · ${pr} grátis entregues no mês</small></div>`;
@@ -1207,7 +1217,7 @@ function lerPedido(txt){const s=String(txt||"").replace(/\r/g,"").trim();if(!s)r
   const modo=/🛵|Entregar em casa/.test(s)?"ent":/🏪|Retirar no balcão/.test(s)?"ret":"livre";
   const nome=g(/^Nome:\s*(.+)$/m)||g(/^\[[^\]]*\]\s*([^:\n]{1,40}):/m);
   return {id:cod||novoCod(),n:nome,modo,hora:hm?hm[1].trim():"",bairro:g(/^Bairro:\s*(.+)$/m),end:g(/^Endereço:\s*(.+)$/m),pag:g(/^Pagamento:\s*(.+)$/m),
-    tot:num(g(/Total:\s*R\$\s*([\d.]+,\d{2})/))||Math.round(it.reduce((a,x)=>a+x[3],0)*100)/100,obs:g(/^Obs\.:\s*(.+)$/m),it,raw:it.length?"":s.slice(0,600),st:"novo",t:Date.now()}}
+    tot:num(g(/Total:\s*R\$\s*([\d.]+,\d{2})/))||Math.round(it.reduce((a,x)=>a+x[3],0)*100)/100,obs:g(/^Obs\.:\s*(.+)$/m),o:Object.keys(ORIG).find(k=>ORIG[k]===g(/^Origem:\s*(.+)$/m))||"",it,raw:it.length?"":s.slice(0,600),st:"novo",t:Date.now()}}
 function addPedido(txt){const p=lerPedido(txt);if(!p){toast("Cole a mensagem do pedido primeiro");return false}
   if(PEDS.some(x=>x.id===p.id)){toast(`Pedido #${p.id} já está na fila`);return false}
   PEDS.push(p);savePeds();paintPeds();bar(tab);toast(p.it.length?`Pedido #${p.id} na fila · ${p.it.length} ite${p.it.length>1?"ns":"m"}`:`Mensagem na fila como #${p.id}: confira os itens`);return true}
@@ -1356,7 +1366,7 @@ let tt;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clear
 head();setInterval(head,60000);paintMenu();paintEnc();diasEnc();updEnc();setModo("ret");setF("cli");paintDono();paintOut();paintProd();paintBairros();
 $("fCode").value="KFP7QX";$("fCard").innerHTML=cartao("KFP7QX");
 const h0=location.hash.slice(1);go(ALL.includes(h0)?h0:"cardapio");
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
 
