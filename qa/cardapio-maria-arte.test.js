@@ -3,6 +3,7 @@
 // Agora: capa em gravura dourada (trigo, pão, croissant, café) à direita do topo e ícones na mesma gravura no lugar dos emojis.
 // É ilustração, não foto de IA fingindo ser o pão da casa; foto real enviada pela padaria continua mandando (📷 no Painel).
 // Rodada 2: fonte sem travar a tela, A+ na capa, abas com ícone de traço, Café Fiel e Encomendas com arte, "Acabou hoje" sem estourar.
+// Rodada 3: Café Fiel sem código de exemplo e com selos em gravura, carrinho com ícones, "0 na fila" com espaço.
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/cardapio-maria-arte.test.js
 const {chromium}=require('playwright');const fs=require('fs');const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const U='http://localhost:'+(process.env.QA_PORT||8000)+'/cardapio/maria-maria/';const D='cardapio/maria-maria/';
@@ -40,6 +41,21 @@ await p.goto(U+'#dono');await p.waitForTimeout(500);
 ok('equipe: A+ dentro da capa compacta',await p.evaluate(()=>{const a=document.getElementById('bigBtn').getBoundingClientRect(),m=document.querySelector('.mast').getBoundingClientRect();return a.bottom<=m.bottom+1}));
 const ov=await p.$$eval('#outList input',a=>a.filter(x=>{const r=x.getBoundingClientRect(),c=x.closest('.sw').getBoundingClientRect();return r.right>c.right+1}).length);ok('"Acabou hoje": nenhuma caixinha sai do cartão',ov===0,ov);
 ok('"Acabou hoje" com ícones em gravura',await p.locator('#outList .mini.ic').count()>20);
+await ctx.close()}
+// RODADA 3 (08/12): antes, o Café Fiel abria com código de exemplo "KFP7QX" que dava "não encontrado", os selos eram emoji,
+// o carrinho era só texto e o Painel mostrava "0na fila".
+{const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
+const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
+await p.goto(U+'#fidelidade');await p.waitForTimeout(500);
+ok('Café Fiel não vem com código inventado',(await p.inputValue('#fCode'))==='',await p.inputValue('#fCode'));
+ok('Café Fiel mostra o cartão vazio de 10 selos como convite',await p.locator('#fCard .cardf.vazio .cup').count()===10);
+await p.evaluate(()=>localStorage.setItem('pad_cards',JSON.stringify({AB12CD:{s:7,last:Date.now()-864e5}})));await p.reload();await p.waitForTimeout(400);
+await p.fill('#fCode','AB12CD');await p.click('#fVer');await p.waitForTimeout(300);
+ok('selos ganhos viram xícara em gravura (7 de 10)',await p.locator('#fCard .cup.on.ic').count()===7);
+await p.goto(U);await p.waitForTimeout(400);await p.locator('#menu .add').first().click();await p.waitForTimeout(200);
+ok('carrinho com o ícone do item',await p.locator('#sum .li .mini.ic').count()===1&&/1× Pão com manteiga/.test(await p.textContent('#sum')));
+await p.goto(U+'#dono');await p.waitForTimeout(400);
+ok('Painel: "0 na fila" com espaço',/\d\s+na fila/.test(await p.$eval('.kmini a',e=>e.innerText)),await p.$eval('.kmini a',e=>e.innerText));
 await ctx.close()}
 ok('console sem erro',!errs.length,errs.join(' | '));
 await b.close();R.forEach(x=>console.log(x));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`${R.length-f}/${R.length} PASS`);process.exit(f?1:0)})();
