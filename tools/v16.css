@@ -1,0 +1,7 @@
+/* ---------- 💠 1.6: ícones próprios em todo o app ---------- */
+/* o emoji fica dentro, empurrado para fora da caixa (text-indent): o tamanho segue a letra (em) e o texto da página não muda */
+.v16ic,.v14ic.v16b{display:inline-block;width:1.22em;height:1.22em;vertical-align:-.26em;margin:0 .14em;background-repeat:no-repeat;
+  font-size:inherit;line-height:1;color:transparent;overflow:hidden;white-space:nowrap;text-indent:2.5em;flex:none;filter:drop-shadow(0 0 4px rgba(120,235,255,.28))}
+.v16ic{background-image:var(--v16sheet);background-size:800% 800%}
+.v14ic.v16b{background-image:var(--v14sheet);background-size:800% 500%}
+button .v16ic,button .v16b,.chip .v16ic{margin:0 .2em 0 0}
