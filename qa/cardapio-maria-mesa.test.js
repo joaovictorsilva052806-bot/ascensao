@@ -42,7 +42,7 @@ ok(tag+': depois de 3 h, pagamento normal',(await p.$eval('#cPag',s=>s.value))==
 await p.goto(U+'?o=mesa&m=3');await W(300);
 await p.goto(U+'#comanda');await W(300);
 const mesas=await p.$$eval('#mesas [data-m]',a=>a.map(x=>x.dataset.m));
-ok(tag+': grade com Mesa 1 a Mesa 12',mesas.includes('Mesa 12')&&mesas.includes('Mesa 7'),mesas.join(','));
+ok(tag+': grade com Mesa 1 a Mesa 5 (a padaria tem 5 mesas, Sandro 08/12)',mesas.includes('Mesa 5')&&!mesas.includes('Mesa 6'),mesas.join(','));
 await p.click('[data-m="Mesa 3"]');await W();
 await p.goto(U+'#pedidos');await W(300);
 await p.fill('#pdTxt','*Pedido #ZZ11 · Maria Maria Padaria*\n1× Café expresso · R$ 7,00\n\n🏪 Retirar no balcão · agora\nPagamento: Pix\n*Total: R$ 7,00*\nNome: Ana');await p.click('#pdAdd');await W();

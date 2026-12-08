@@ -111,6 +111,7 @@ const PERS = {
     await addItens(1); await page.click('#mEnt'); await page.waitForTimeout(300);
     const opts2 = await page.$$eval('#cBairro option', o => o.map(x => x.textContent)); passo('bairros: ' + opts2.join(' / '));
     if (opts2.length > 1) await page.selectOption('#cBairro', { index: opts2.length - 1 });
+    if (await page.isVisible('#cBairroTx').catch(() => false)) { passo('taxa única: ' + await page.textContent('#taxaUnica')); await page.fill('#cBairroTx', 'Bairro novo'); }
     await page.fill('#cNome', 'Kelly'); let e = await enviar(); if (!/endere/i.test(e)) ach('média', 'entrega sem endereço', 'Não pediu endereço: ' + e);
     await page.fill('#cEnd', 'Rua Teste, 10'); e = await enviar(); passo('envio entrega: ' + (e || 'ok'));
     if (/mínimo/i.test(e)) { passo('bloqueou pelo mínimo (esperado)'); await addItens(6); e = await enviar(); }
