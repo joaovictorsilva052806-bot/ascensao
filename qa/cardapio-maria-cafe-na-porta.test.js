@@ -10,6 +10,8 @@ const U='http://localhost:'+(process.env.QA_PORT||8000)+'/cardapio/maria-maria/'
 const clock=iso=>`(()=>{const T=new Date('${iso}').getTime();const off=T-Date.now();const D=Date;class F extends D{constructor(...a){a.length?super(...a):super(D.now()+off)}static now(){return D.now()+off}}globalThis.Date=F})()`;
 const errs=[];
 async function nova(b,iso,w=390,seed=null){const ctx=await b.newContext({viewport:{width:w,height:844},isMobile:true,hasTouch:true,timezoneId:'America/Sao_Paulo'});
+await ctx.addInitScript(()=>{if(!localStorage.getItem('pad_perfil'))localStorage.setItem('pad_perfil','"dono"')}); /* 08/12: celular novo entra como Balcão; este teste usa a equipe inteira (perfil Dono) */
+
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));await ctx.addInitScript(clock(iso));
   if(seed)await ctx.addInitScript(s=>{if(!sessionStorage.getItem('__s')){for(const k in s)localStorage.setItem('pad_'+k,JSON.stringify(s[k]));sessionStorage.setItem('__s','1')}},seed);
   await ctx.addInitScript(()=>{window.__cp=[];try{Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.__cp.push(t);return Promise.resolve()}},configurable:true})}catch(e){}});
