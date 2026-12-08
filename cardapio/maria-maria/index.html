@@ -100,6 +100,7 @@ textarea{min-height:64px;resize:vertical}
 .err{color:var(--bad);font-weight:700;font-size:.9em}
 .sum{font-variant-numeric:tabular-nums}
 .sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.sum .li{align-items:center}.sum .li .mini.ic{width:34px;height:34px}
 .sum .grand{font-weight:800;font-size:1.12em;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
 /* sacola flutuante */
 .bag{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:9;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -210,6 +211,9 @@ h2{color:var(--accent)}
 section>h2::after,#destBox>h2::after,#menu h2::after{content:"";display:block;width:40px;height:2px;margin-top:7px;border-radius:2px;background:linear-gradient(90deg,#C9A253,rgba(201,162,83,0))}
 .cardf{border-color:var(--gold)!important}
 .cup.on{border-color:var(--accent)}
+.cup.on.ic{border:2px solid #C9A253;background:#F6EFE2 url(arte/icones.webp) 60% 0%/600% 500% no-repeat;box-shadow:0 2px 6px rgba(120,80,20,.18)}.cup{border-color:color-mix(in srgb,#C9A253 55%,var(--line))}
+.cardf{background:linear-gradient(160deg,var(--card),color-mix(in srgb,#C9A253 10%,var(--card)))}.cardf .hd h3{font-family:var(--display)}
+.cardf.vazio .code{color:var(--muted)}
 .pic img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 /* busca + destaques (07/12) */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -882,7 +886,7 @@ function upd(){
   const{q,t}=totals(),f=frete();
   $("bag").hidden=!q||tab!=="cardapio"||finVis;
   $("bagQ").textContent=q+(q===1?" item":" itens");$("bagT").textContent="Ver pedido · "+brl(t+f);
-  let h=Object.keys(cart).map(id=>`<div><span>${cart[id]}× ${esc(ITEM[id][1])}</span><span>${brl(cart[id]*pv(id))}</span></div>`).join("");
+  let h=Object.keys(cart).map(id=>`<div class="li"><span class="swn">${picS(ITEM[id][4],ITEM[id][1])}<span>${cart[id]}× ${esc(ITEM[id][1])}</span></span><span>${brl(cart[id]*pv(id))}</span></div>`).join("");
   if(!h)h='<div class="note">Toque no + dos itens para montar o pedido.</div>';
   if(modo==="ent")h+=`<div><span>Entrega</span><span>${f?brl(f):"a combinar"}</span></div>`;
   h+=`<div class="grand"><span>Total</span><span>${brl(t+f)}</span></div>`;
@@ -1008,7 +1012,7 @@ const saveCards=()=>ST.set("cards",CARDS);
 function novoCod(){let c;do{const a=new Uint32Array(6);crypto.getRandomValues(a);c=[...a].map(x=>AB[x%AB.length]).join("")}while(CARDS[c]);return c}
 function cartao(cod){
   const c=CARDS[cod];if(!c)return"";
-  const cups=[...Array(META)].map((_,i)=>`<div class="cup${i<c.s?" on":""}" aria-hidden="true">${i<c.s?"☕":i+1}</div>`).join("");
+  const cups=[...Array(META)].map((_,i)=>i<c.s?`<div class="cup on ic" aria-hidden="true"></div>`:`<div class="cup" aria-hidden="true">${i+1}</div>`).join("");
   const pronto=c.s>=META;
   return `<div class="cardf"><div class="hd"><h3>${esc(CFG.nome)} · Café Fiel</h3><span class="code">${cod}</span></div>
   <div class="cups">${cups}</div>
@@ -1054,7 +1058,7 @@ function paintDono(){paintTop();paintConta();
   const cx=caixaHoje(),sob=semana();
   const hj=new Date().toDateString(),apH=PEDS.filter(p=>new Date(p.t).toDateString()===hj&&p.st!=="cancelado").length,nCom=Object.keys(COM).length;const fila=PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)).length;
   /* Painel: 1 número grande (o caixa do dia) e só os cartões que têm o que dizer */
-  $("kpis").innerHTML=`<div class="kpi khero" style="grid-column:1/-1"><small>Hoje no caixa · ${new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</small><b>${brl(cx.tot)}</b><div class="kmini"><span><em>${cx.n}</em> conta${cx.n===1?"":"s"} fechada${cx.n===1?"":"s"}</span><span><em>${nCom}</em> comanda${nCom===1?"":"s"} aberta${nCom===1?"":"s"}</span><span><em>${apH}</em> pedido${apH===1?"":"s"} pelo app</span><a href="#pedidos"><em>${fila}</em> na fila · abrir</a></div></div>
+  $("kpis").innerHTML=`<div class="kpi khero" style="grid-column:1/-1"><small>Hoje no caixa · ${new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</small><b>${brl(cx.tot)}</b><div class="kmini"><span><em>${cx.n}</em> conta${cx.n===1?"":"s"} fechada${cx.n===1?"":"s"}</span><span><em>${nCom}</em> comanda${nCom===1?"":"s"} aberta${nCom===1?"":"s"}</span><span><em>${apH}</em> pedido${apH===1?"":"s"} pelo app</span><a href="#pedidos"><em>${fila}</em>&nbsp;na fila · abrir</a></div></div>
   ${sob.s?`<div class="kpi"><b>${sob.pct.toFixed(0)}%</b><small>dos salgados viraram sobra nesta semana</small></div>`:""}
   ${ESTQ?`<div class="kpi"><b style="color:var(--bad)">${LOTES.filter(l=>!l.ret&&l.q>0&&dias(l.val)<=3).length}</b><small>itens vencem em até 3 dias · <a href="#validades">abrir Estoque</a></small></div>`:""}
   ${ESTQ?`<div class="kpi"><b style="color:#B4520C">${Object.keys(ITEM).filter(promoOn).length}/${queimaCands(LOTES.filter(l=>!l.ret&&l.q>0)).length}</b><small>queimas ativas hoje / sugeridas · <a href="#validades">ativar</a></small></div>`:""}
@@ -1644,7 +1648,8 @@ $("bigBtn").onclick=()=>{const on=document.documentElement.classList.toggle("big
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
 
 head();setInterval(head,60000);paintMenu();paintDenovo();paintCn();paintCnCfg();paintCnEq();paintEnc();updEnc();paintEncm();setModo("ret");setF("cli");paintDono();paintOut();paintProd();paintBairros();
-$("fCode").value="KFP7QX";$("fCard").innerHTML=cartao("KFP7QX");
+/* com cartão de exemplo do modo vitrine mostra o KFP7QX; na padaria de verdade mostra um cartão vazio, sem código inventado */
+if(CARDS.KFP7QX&&!CARDS.KFP7QX.ex){$("fCode").value="KFP7QX";$("fCard").innerHTML=cartao("KFP7QX")}else $("fCard").innerHTML=`<div class="cardf vazio"><div class="hd"><h3>${esc(CFG.nome)} · Café Fiel</h3><span class="code">······</span></div><div class="cups">${[...Array(META)].map((_,i)=>`<div class="cup" aria-hidden="true">${i+1}</div>`).join("")}</div><div class="bar" role="progressbar" aria-label="Selos do Café Fiel" aria-valuemin="0" aria-valuemax="${META}" aria-valuenow="0"><i style="width:0%"></i></div><div><b>Peça o seu código no balcão no 1º café. A cada café, um selo.</b></div></div>`;
 const h0=location.hash.slice(1);go(ALL.includes(h0)?h0:"cardapio");
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
