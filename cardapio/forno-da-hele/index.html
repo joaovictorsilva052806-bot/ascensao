@@ -12,7 +12,7 @@
 <meta property="og:title" content="Forno da Helê · Bolo caseiro por encomenda">
 <meta property="og:description" content="O bolo da sua ceia de Natal, feito em casa, um a um. Encomendas até 20/12.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#FBF4EA;--card:#fff;--txt:#3B2219;--sub:#6E5146;--cacau:#5A2E22;--rosa:#B5452F;--rosa2:#F6DCD3;--verde:#3F6A3B;--linha:#EADBC9;--ouro:#9A6A12}
 *{box-sizing:border-box}
@@ -75,6 +75,31 @@ footer a{color:var(--sub)}
 .barra.on{display:block}
 .barra .cta{margin:0;max-width:524px;margin:0 auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Painel da Helê */
+body.modo-painel main>*:not(#painel){display:none}
+body.modo-painel .barra,body.modo-painel .previa{display:none!important}
+#painel h2{font-size:26px}
+.pinbox{text-align:center;padding:30px 0}
+.pinbox input{max-width:200px;text-align:center;font-size:26px;letter-spacing:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.kpi{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:12px;text-align:center}
+.kpi b{display:block;font:700 22px Fraunces,Georgia,serif;color:var(--cacau)}
+.kpi span{font-size:13px;color:var(--sub)}
+.prod{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px;margin-top:10px}
+.prod h3{font-size:19px;margin-bottom:6px}
+.prod li{margin:2px 0}
+.enc{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px;margin-top:10px}
+.enc.pago{border-left:6px solid var(--verde)}
+.enc.npago{border-left:6px solid var(--rosa)}
+.enc .top{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.enc .it{color:var(--sub);font-size:15px;margin:4px 0 8px;white-space:pre-line}
+.enc .acoes{display:flex;gap:8px;flex-wrap:wrap}
+.enc .acoes button{flex:1 1 120px}
+.btn2{min-height:48px;border-radius:14px;border:2px solid var(--linha);background:#fff;color:var(--txt);font:700 15px Nunito,sans-serif;cursor:pointer;padding:8px 12px}
+.btn2[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn2.apaga{color:#8A2A1A}
+.vazio{color:var(--sub);text-align:center;padding:20px 0}
+.ok-msg{color:var(--verde);font-weight:700;min-height:22px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ilus{animation:none}.cta:active{transform:none}}
 </style>
 </head>
@@ -122,6 +147,30 @@ footer a{color:var(--sub)}
  </div>
 </section>
 
+<section id="painel" hidden aria-labelledby="tPainel">
+  <h2 id="tPainel">Encomendas da Helê</h2>
+  <div class="pinbox" id="pinbox">
+    <p id="pinTxt">Crie um PIN de 4 números para proteger suas encomendas neste celular.</p>
+    <input type="password" inputmode="numeric" maxlength="4" id="pin" aria-label="PIN de 4 números" autocomplete="off">
+    <button class="cta" type="button" id="pinOk">Entrar</button>
+    <p class="dica" id="pinDica" aria-live="polite"></p>
+  </div>
+  <div id="painelIn" hidden>
+    <div class="kpis"><div class="kpi"><b id="kBolos">0</b><span>bolos</span></div><div class="kpi"><b id="kTotal">R$ 0</b><span>vendido</span></div><div class="kpi"><b id="kPago">R$ 0</b><span>no Pix</span></div></div>
+    <div class="card">
+      <label class="campo" for="cola">Chegou pedido no WhatsApp? Copie a mensagem e cole aqui:</label>
+      <textarea id="cola" placeholder="Toque e segure › Colar"></textarea>
+      <button class="cta" type="button" id="colaOk">Guardar encomenda</button>
+      <p class="ok-msg" id="colaMsg" aria-live="polite"></p>
+    </div>
+    <h3 class="passo">O que fazer em cada dia</h3>
+    <div id="producao"></div>
+    <h3 class="passo">Encomendas</h3>
+    <div id="lista"></div>
+    <button class="btn2" type="button" id="sair" style="width:100%;margin-top:20px">Sair do painel</button>
+  </div>
+</section>
+
 <section aria-labelledby="tComo">
   <h2 id="tComo" style="font-size:24px">Como funciona</h2>
   <ol class="como">
@@ -143,7 +192,7 @@ footer a{color:var(--sub)}
 <footer>
   <p id="alergia">Contém leite, ovos e glúten.</p>
   <p>Retirada em Oliveira-MG · o endereço vem na confirmação</p>
-  <p>app <a href="https://joaovictorsilva052806-bot.github.io/ascensao/" rel="noopener">by Bellardi</a></p>
+  <p><a href="#painel" id="linkPainel">Área da Helê</a> · app <a href="https://joaovictorsilva052806-bot.github.io/ascensao/" rel="noopener">by Bellardi</a></p>
 </footer>
 </main>
 <div class="barra" id="barra"><button class="cta" type="button" id="enviar2" disabled>Escolha um sabor</button></div>
@@ -246,6 +295,67 @@ function enviar(){
 }
 $("#enviar").onclick=enviar;$("#enviar2").onclick=()=>{const f=falta();if(f){$("#pedido").scrollIntoView();dica(f);return}enviar()};
 upd();
+
+/* ===== Painel da Helê: encomendas ficam só neste celular ===== */
+const ENC=K+"enc",PIN=K+"pin";
+const ler=()=>{try{return JSON.parse(localStorage.getItem(ENC)||"[]")}catch(e){return[]}};
+const gravar=a=>localStorage.setItem(ENC,JSON.stringify(a));
+async function hash(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("fh|"+t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+let dentro=false;
+function rota(){const p=location.hash==="#painel";document.body.classList.toggle("modo-painel",p);$("#painel").hidden=!p;
+  if(p){window.scrollTo(0,0);if(dentro)abrirPainel();else{const tem=!!localStorage.getItem(PIN);$("#pinTxt").textContent=tem?"Digite seu PIN para ver as encomendas.":"Crie um PIN de 4 números para proteger suas encomendas neste celular.";$("#pinOk").textContent=tem?"Entrar":"Criar PIN e entrar";$("#pinbox").hidden=false;$("#painelIn").hidden=true;setTimeout(()=>$("#pin").focus(),50)}}}
+$("#pinOk").onclick=async()=>{const v=$("#pin").value.trim();if(!/^\d{4}$/.test(v)){$("#pinDica").textContent="O PIN tem 4 números.";return}
+  const h=await hash(v),salvo=localStorage.getItem(PIN);
+  if(!salvo)localStorage.setItem(PIN,h);else if(salvo!==h){$("#pinDica").textContent="PIN não confere. Tente de novo.";$("#pin").value="";return}
+  dentro=true;$("#pin").value="";$("#pinDica").textContent="";abrirPainel()};
+$("#pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("#pinOk").click()});
+$("#sair").onclick=()=>{dentro=false;location.hash="";};
+window.addEventListener("hashchange",rota);
+
+function ler_msg(t){ // entende a mensagem que o site monta
+  const cod=(t.match(/#H-[A-Z0-9]{4}/)||[])[0];if(!cod)return null;
+  const itens=[];t.replace(/•\s*(\d+)x\s*([^\n·]+?)\s*·\s*R\$\s*([\d.,]+)/g,(m,q,sab)=>{itens.push({q:+q,sabor:sab.replace(CONFIG.produto.nome,"").trim()||sab.trim()});return m});
+  const num=v=>+(v||"0").replace(/\./g,"").replace(",",".");
+  const tot=num((t.match(/Total:\s*R\$\s*([\d.,]+)/)||[])[1]);
+  const bus=(t.match(/Buscar:\s*([^\n]+)/)||[])[1]||"";
+  const nome=((t.match(/Nome:\s*([^\n]+)/)||[])[1]||"").trim();
+  const obs=((t.match(/Pedido especial:\s*([^\n]+)/)||[])[1]||"").trim();
+  const dia=CONFIG.dias.find(d=>bus.indexOf(d.rot)===0);
+  return {cod,itens,total:tot,dia:dia?dia.id:"",diaRot:dia?dia.rot:bus.split("·")[0].trim(),hora:bus.split("·").slice(1).join("·").trim(),nome,obs,pago:false,entregue:false,em:Date.now()}}
+$("#colaOk").onclick=()=>{const e=ler_msg($("#cola").value);const msg=$("#colaMsg");
+  if(!e||!e.itens.length){msg.style.color="#8A2A1A";msg.textContent="Não achei um pedido do site nessa mensagem. Copie a mensagem inteira do cliente.";return}
+  const a=ler();if(a.some(x=>x.cod===e.cod)){msg.style.color="#8A2A1A";msg.textContent="Essa encomenda ("+e.cod+") já está guardada.";return}
+  a.push(e);gravar(a);$("#cola").value="";msg.style.color="";msg.textContent="Guardada: "+e.nome+" · "+e.itens.reduce((s,i)=>s+i.q,0)+" bolo(s) · "+real(e.total);abrirPainel()};
+
+function abrirPainel(){$("#pinbox").hidden=true;$("#painelIn").hidden=false;
+  const a=ler().filter(x=>!x.apagado);
+  const bolos=a.reduce((s,e)=>s+e.itens.reduce((t,i)=>t+i.q,0),0);
+  $("#kBolos").textContent=bolos;$("#kTotal").textContent=real(a.reduce((s,e)=>s+e.total,0));$("#kPago").textContent=real(a.filter(e=>e.pago).reduce((s,e)=>s+e.total,0));
+  // produção por dia
+  const pr=$("#producao");pr.textContent="";
+  const dias=[...new Set(a.map(e=>e.diaRot))];
+  if(!dias.length){const v=document.createElement("p");v.className="vazio";v.textContent="Quando chegar a primeira encomenda, aqui aparece quantos bolos de cada sabor fazer em cada dia.";pr.append(v)}
+  dias.forEach(d=>{const box=document.createElement("div");box.className="prod";const h=document.createElement("h3");const doDia=a.filter(e=>e.diaRot===d);
+    const soma={};doDia.forEach(e=>e.itens.forEach(i=>{soma[i.sabor]=(soma[i.sabor]||0)+i.q}));
+    h.textContent=d+" · "+Object.values(soma).reduce((x,y)=>x+y,0)+" bolo(s)";const ul=document.createElement("ul");
+    Object.keys(soma).forEach(k=>{const li=document.createElement("li");li.textContent=soma[k]+"× "+k;ul.append(li)});
+    const np=doDia.filter(e=>!e.pago).length;box.append(h,ul);
+    if(np){const w=document.createElement("p");w.className="meta";w.textContent="⚠ "+np+" ainda sem Pix: só compre os ingredientes desses quando pagarem.";box.append(w)}
+    pr.append(box)});
+  // lista
+  const l=$("#lista");l.textContent="";
+  if(!a.length){const v=document.createElement("p");v.className="vazio";v.textContent="Nenhuma encomenda guardada ainda.";l.append(v)}
+  a.sort((x,y)=>(x.dia+x.hora).localeCompare(y.dia+y.hora)).forEach(e=>{
+    const c=document.createElement("div");c.className="enc "+(e.pago?"pago":"npago");
+    const top=document.createElement("div");top.className="top";const n=document.createElement("span");n.textContent=e.nome+" · "+e.cod;const v=document.createElement("span");v.textContent=real(e.total);top.append(n,v);
+    const it=document.createElement("div");it.className="it";it.textContent=e.itens.map(i=>i.q+"× "+i.sabor).join("\n")+"\nBuscar: "+e.diaRot+(e.hora?" · "+e.hora:"")+(e.obs?"\nPedido especial: "+e.obs:"");
+    const ac=document.createElement("div");ac.className="acoes";
+    const bt=(rot,campo)=>{const b=document.createElement("button");b.type="button";b.className="btn2";b.textContent=rot;b.setAttribute("aria-pressed",String(!!e[campo]));
+      b.onclick=()=>{const all=ler();const x=all.find(z=>z.cod===e.cod);x[campo]=!x[campo];gravar(all);abrirPainel()};return b};
+    const del=document.createElement("button");del.type="button";del.className="btn2 apaga";del.textContent="Cancelar";
+    del.onclick=()=>{if(del.dataset.conf){const all=ler();const x=all.find(z=>z.cod===e.cod);x.apagado=true;gravar(all);abrirPainel()}else{del.dataset.conf="1";del.textContent="Toque de novo para cancelar"}};
+    ac.append(bt("✓ Pix pago","pago"),bt("✓ Entregue","entregue"),del);c.append(top,it,ac);l.append(c)})}
+rota();
 if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>

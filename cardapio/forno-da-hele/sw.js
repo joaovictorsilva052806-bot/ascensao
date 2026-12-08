@@ -1,5 +1,5 @@
 // Forno da Helê · funciona sem internet. Página: rede primeiro (sempre a versão nova), cópia guardada se cair.
-const C="fh-v1",BASE=["./","./manifest.webmanifest","./icon-192.png","./bolo.svg"];
+const C="fh-v2",BASE=["./","./manifest.webmanifest","./icon-192.png","./bolo.svg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("fh-")&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
