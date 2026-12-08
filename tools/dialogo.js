@@ -5,7 +5,8 @@
 (function(){
   // 06/12 (testador "Caio", teclado): folhas do Sistema (.smsheet "Missões") e do relâmpago/missão (.mssheet) já se diziam
   // aria-modal, mas o Tab escapava para a página escura atrás (22 de 25 Tabs). Entram na mesma regra das janelas.
-  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet";let n=0;const back=new WeakMap();
+  // 08/12: a galeria de Retratos do herói (.v15gal, 1.5) também: o Tab escapava para a ficha de trás.
+  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet,.v15gal";let n=0;const back=new WeakMap();
   const vis=m=>m.isConnected&&!m.hidden&&m.getClientRects().length>0;
   const open=()=>[...document.querySelectorAll(SEL)].filter(vis);
   const focaveis=m=>[...m.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);

@@ -8342,7 +8342,8 @@ setInterval(fdTick,5000);setTimeout(()=>{fdTick();fdBadge();},1500);
 (function(){
   // 06/12 (testador "Caio", teclado): folhas do Sistema (.smsheet "Missões") e do relâmpago/missão (.mssheet) já se diziam
   // aria-modal, mas o Tab escapava para a página escura atrás (22 de 25 Tabs). Entram na mesma regra das janelas.
-  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet";let n=0;const back=new WeakMap();
+  // 08/12: a galeria de Retratos do herói (.v15gal, 1.5) também: o Tab escapava para a ficha de trás.
+  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet,.v15gal";let n=0;const back=new WeakMap();
   const vis=m=>m.isConnected&&!m.hidden&&m.getClientRects().length>0;
   const open=()=>[...document.querySelectorAll(SEL)].filter(vis);
   const focaveis=m=>[...m.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);
@@ -11845,20 +11846,24 @@ function v15Img(id,sz,cls){return '<img class="av v15pt'+(cls?" "+cls:"")+'" src
 {const _m=avMine;avMine=function(size){try{const a=prog&&prog.avatar;if(a&&a.pt&&v15Has(a.pt))return v15Img(a.pt,size||48);}catch(e){}return _m.apply(this,arguments);};}
 function v15Pick(id){const a=v15Av();a.pt=id||"";try{save();}catch(e){}try{render();}catch(e){}try{avUI();}catch(e){}v15Grid();}
 let v15Box=null;
-function v15Grid(){if(!v15Box)return;const g=v15Box.querySelector(".v15grid");if(!g)return;g.textContent="";const cur=v15Av().pt||"";
+// teclado (08/12): refazer a grade não pode jogar o foco no <body> (o Esc parava de fechar); o foco volta ao mesmo retrato
+function v15Grid(){if(!v15Box)return;const g=v15Box.querySelector(".v15grid");if(!g)return;const ae=document.activeElement;const fid=ae&&g.contains(ae)?ae.dataset.pt:null;g.textContent="";const cur=v15Av().pt||"";
   const mk=avEl("button","v15opt v15mk"+(cur?"":" on"));mk.type="button";mk.innerHTML='<span class="v15ph">'+_v15Svg()+'</span><b>Montável</b><small>o seu de sempre</small>';
-  mk.addEventListener("click",()=>v15Pick(""));g.append(mk);
+  mk.dataset.pt="";mk.addEventListener("click",()=>v15Pick(""));g.append(mk);
   for(const p of V15_PT){const ok=v15Has(p[0]);const b=avEl("button","v15opt"+(ok?"":" lock")+(cur===p[0]?" on":""));b.type="button";
     b.innerHTML=v15Img(p[0],96)+'<b>'+(ok?p[1]:"???")+'</b><small>'+(ok?"Linhagem "+V15_LIN[p[2]]:"🔒 "+v15Req(p[3]))+'</small>';
     b.setAttribute("aria-label",ok?p[1]+", linhagem "+V15_LIN[p[2]]:"Bloqueado: "+v15Req(p[3]));
-    if(ok)b.addEventListener("click",()=>v15Pick(p[0]));else b.disabled=true;g.append(b);}
+    b.dataset.pt=p[0];if(ok)b.addEventListener("click",()=>v15Pick(p[0]));else b.disabled=true;g.append(b);}
+  if(fid!=null){const f=[...g.querySelectorAll(".v15opt")].find(x=>x.dataset.pt===fid);if(f)try{f.focus({preventScroll:true});}catch(e){}}
   const n=V15_PT.filter(p=>v15Has(p[0])).length;const c=v15Box.querySelector(".v15cnt");if(c)c.textContent=n+"/"+V15_PT.length+" liberados";}
 function _v15Svg(){try{const a=prog.avatar,pt=a&&a.pt;if(pt)a.pt="";const s=avMine(72);if(pt)a.pt=pt;return s;}catch(e){return "";}}
 function v15Open(){v15Sync();try{save();}catch(e){}if(v15Box)v15Box.remove();const o=avEl("div","v15gal");o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Retratos pintados");
   const c=avEl("div","v15card");const hd=avEl("div","v15hd");const h=avEl("h2",null,"🎭 Retratos do herói");const x=avEl("button","v15x","✕");x.type="button";x.setAttribute("aria-label","Fechar");
   hd.append(h,x);const sm=avEl("p","sm muted","Escolha um retrato pintado ou fique com o seu avatar montável. Os bloqueados se ganham jogando e ficam seus para sempre.");
   const cnt=avEl("div","v15cnt");const g=avEl("div","v15grid");c.append(hd,sm,cnt,g);o.append(c);document.body.append(o);v15Box=o;v15Grid();
-  const fecha=()=>{o.classList.add("v15out");setTimeout(()=>{o.remove();if(v15Box===o)v15Box=null;},180);};
+  // ao fechar, o foco volta ao botão "Retratos" (a ficha pode ter sido refeita ao escolher: procura o botão de novo)
+  const fecha=()=>{if(o.classList.contains("v15out"))return;o.classList.add("v15out");setTimeout(()=>{o.remove();if(v15Box===o)v15Box=null;
+    const b=document.querySelector("#avPanel .v15btn");const ae=document.activeElement;if(b&&b.getClientRects().length&&(!ae||ae===document.body||!ae.isConnected))try{b.focus({preventScroll:true});}catch(e){}},180);};
   x.addEventListener("click",fecha);o.addEventListener("click",e=>{if(e.target===o)fecha();});o.addEventListener("keydown",e=>{if(e.key==="Escape")fecha();});setTimeout(()=>x.focus(),0);}
 // botão na ficha do avatar (Progresso) e aviso quando um retrato novo é ganho
 {const _u=avUI;avUI=function(){_u.apply(this,arguments);try{const p=$("avPanel");const row=p&&p.querySelector(".avtop .row");if(!row||row.querySelector(".v15btn"))return;
