@@ -1,10 +1,10 @@
 // ---------- Versão do app e tela "Novidades" (1x por versão, só para quem já jogava) ----------
 // Quem é novo não vê: o onboarding já apresenta o jogo, e a versão fica marcada como vista ao terminar.
 // Não abre para navegador automatizado (navigator.webdriver), para não travar os testes da qa/. Nunca abre em cima de outro modal, do onboarding ou de missão ativa. Grava só a chave *-ver, fora do progresso.
-const APP_VERSION="1.6.0";
+const APP_VERSION="1.7.0";
 const VS_KEY=location.pathname.includes("/comecar/")?"asc-u-ver":"ascensao-ver";
 const VS_BASE=location.pathname.includes("/comecar/")?"../":"./";
-const VS_NEWS=[["💠","Ícones próprios","as figurinhas deram lugar a 104 ícones pintados para o Ascension, em todo o app"],["✨","Mais fino em tudo","botões, chips, avisos e listas falam a mesma língua visual"]];
+const VS_NEWS=[["⚔","Luta em 3D no Véu","o Guardião em pé no chão de runas, você em cena e a câmera que segue o seu dedo"],["💥","Golpes com corpo","avançar, lançar orbe, erguer escudo, dano voando e crítico que treme a tela"],["🐉","Vitória que estilhaça","o Guardião derrotado se parte em pedaços"]];
 function vsGet(){try{return localStorage.getItem(VS_KEY)||"";}catch(e){return "";}}
 function vsSet(){try{localStorage.setItem(VS_KEY,APP_VERSION);}catch(e){}}
 function vsPlaying(){return !!(typeof cfg!=="undefined"&&cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length);}

@@ -1,0 +1,77 @@
+/* ---------- ⚔ 1.7: a luta no Véu em 3D (só transform/opacity) ---------- */
+.v17scene{position:relative;height:clamp(250px,66vw,330px);margin:4px -4px 6px;perspective:900px;perspective-origin:50% 35%;overflow:hidden;border-radius:16px;
+  background:radial-gradient(ellipse 80% 70% at 50% 30%,rgba(124,92,255,.22),transparent 70%),linear-gradient(#070b18,#03050c);isolation:isolate;touch-action:pan-y}
+.v17cam{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.v17floor{position:absolute;left:-25%;right:-25%;bottom:-14%;height:70%;transform:rotateX(76deg);transform-origin:50% 100%;
+  background:radial-gradient(circle at 50% 50%,rgba(140,242,255,.32),rgba(124,92,255,.16) 38%,transparent 62%)}
+.v17rune{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;margin:-31% 0 0 -31%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(140,242,255,.55) 0 2deg,transparent 2deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 59% 63%,transparent 64% 74%,#000 75% 77%,transparent 78%);mask:radial-gradient(circle,transparent 58%,#000 59% 63%,transparent 64% 74%,#000 75% 77%,transparent 78%);
+  animation:v17Spin 24s linear infinite;opacity:1;filter:drop-shadow(0 0 6px #8cf2ff)}
+.v17rune.v17r2{width:40%;margin:-20% 0 0 -20%;animation-direction:reverse;animation-duration:16s;opacity:.55}
+@keyframes v17Spin{to{transform:rotate(360deg)}}
+.v17foe{position:absolute;left:50%;bottom:19%;width:min(60%,224px);aspect-ratio:1;transform:translateX(-50%) translateZ(-30px) rotateX(4deg);transform-style:preserve-3d}
+.v17foe>#arStage{position:absolute;inset:0;width:100%;height:100%;margin:0;animation:v17Idle 3.6s ease-in-out infinite;border:0;box-shadow:none;background:none;
+  -webkit-mask:radial-gradient(ellipse 60% 64% at 50% 46%,#000 46%,transparent 72%);mask:radial-gradient(ellipse 60% 64% at 50% 46%,#000 46%,transparent 72%)}
+.v17foe>#arStage *{border-color:transparent!important}
+@keyframes v17Idle{50%{transform:translateY(-5px) rotateY(3deg)}}
+.v17shadow{position:absolute;left:12%;right:12%;bottom:-9%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);transform:rotateX(70deg)}
+.v17hero{position:absolute;left:5%;bottom:9%;width:min(24%,96px);aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translateZ(90px) rotateY(16deg);
+  box-shadow:0 0 0 2px rgba(140,242,255,.65),0 0 22px rgba(140,242,255,.35);background:#0a1224}
+.v17hero>*{width:100%!important;height:100%!important;display:block;object-fit:cover}
+.v17embers{position:absolute;inset:0;pointer-events:none}
+.v17embers>i{position:absolute;bottom:-6px;width:3px;height:3px;border-radius:50%;background:#ffcf6b;box-shadow:0 0 6px #ffb347;opacity:0;animation:v17Ember 4s linear infinite}
+@keyframes v17Ember{10%{opacity:.9}100%{transform:translate3d(12px,-240px,40px);opacity:0}}
+.v17fx{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.v17scene.v17in .v17foe{animation:v17Enter .9s cubic-bezier(.2,.9,.2,1) both}
+@keyframes v17Enter{from{transform:translateX(-50%) translateZ(-260px) translateY(-30px);opacity:0}}
+/* golpes */
+.v17hero.v17lunge{animation:v17Lunge .7s cubic-bezier(.3,.7,.2,1)}
+@keyframes v17Lunge{40%{transform:translateZ(150px) translate(90%,-55%) rotateY(0deg) scale(1.08)}}
+.v17hero.v17cast{animation:v17Cast .7s ease-out}
+@keyframes v17Cast{30%{transform:translateZ(110px) rotateY(10deg) scale(1.1)}}
+.v17hero.v17brace{animation:v17Brace .8s ease-out}
+@keyframes v17Brace{30%{transform:translateZ(70px) rotateY(16deg) scale(.94)}}
+.v17hero.v17hurt{animation:v17Hurt .6s ease-out}
+@keyframes v17Hurt{20%{transform:translateZ(90px) translateX(-10px) rotateY(30deg)}40%{transform:translateZ(90px) translateX(8px) rotateY(8deg)}60%{transform:translateZ(90px) translateX(-5px) rotateY(20deg)}}
+.v17foe.v17recoil{animation:v17Recoil .6s ease-out}
+@keyframes v17Recoil{25%{transform:translateX(-50%) translateZ(-110px) rotateY(-14deg)}}
+.v17foe.v17charge{animation:v17Charge .8s cubic-bezier(.5,0,.2,1)}
+@keyframes v17Charge{20%{transform:translateX(-50%) translateZ(-70px)}45%{transform:translateX(-62%) translateZ(170px) translateY(12%) rotateY(10deg)}}
+.v17foe.v17feint{animation:v17Feint .7s ease-out}
+@keyframes v17Feint{40%{transform:translateX(-50%) translateZ(60px) rotateY(-8deg)}}
+.v17cam.v17punch{animation:v17Punch .65s cubic-bezier(.2,.9,.2,1)}
+@keyframes v17Punch{15%{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.09) rotateZ(-1.5deg)}}
+.v17scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,transparent 40%,rgba(255,40,80,.55));opacity:0}
+.v17scene.v17red::after{animation:v17Red .7s ease-out}
+@keyframes v17Red{20%{opacity:1}}
+/* efeitos */
+.v17slash{position:absolute;left:50%;top:34%;width:46%;aspect-ratio:1;margin-left:-23%;border-radius:50%;border-top:5px solid #e9feff;filter:drop-shadow(0 0 8px #8cf2ff);
+  transform:translateZ(40px) rotate(-35deg) scale(.6);opacity:0;animation:v17Slash .45s ease-out forwards}
+@keyframes v17Slash{30%{opacity:1}100%{opacity:0;transform:translateZ(40px) rotate(95deg) scale(1.05)}}
+.v17orb{position:absolute;left:14%;bottom:14%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff,#b9a6ff 40%,rgba(124,92,255,0) 70%);
+  filter:drop-shadow(0 0 12px #9b7bff);animation:v17Orb .55s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes v17Orb{from{transform:translate3d(0,0,90px) scale(.6)}to{transform:translate3d(min(38vw,150px),-120px,-20px) scale(1.5);opacity:.9}}
+.v17burst{position:absolute;left:50%;top:44%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid #ffcf6b;box-shadow:0 0 30px #ffb347,inset 0 0 20px #ffcf6b;
+  opacity:0;animation:v17Burst .6s ease-out forwards}
+@keyframes v17Burst{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
+.v17shield{position:absolute;left:4%;bottom:6%;width:min(32%,124px);aspect-ratio:1;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
+  background:radial-gradient(circle,rgba(140,242,255,.05),rgba(140,242,255,.45));transform:translateZ(130px) rotateY(16deg) scale(.5);opacity:0;animation:v17Shield 1s ease-out forwards}
+@keyframes v17Shield{30%{opacity:1;transform:translateZ(130px) rotateY(16deg) scale(1.08)}100%{opacity:0;transform:translateZ(130px) rotateY(16deg) scale(1.15)}}
+.v17heal{position:absolute;left:6%;bottom:8%;width:min(28%,108px);aspect-ratio:1;background:radial-gradient(circle at 30% 80%,#8dffb5 0 3px,transparent 4px),radial-gradient(circle at 60% 90%,#8dffb5 0 2px,transparent 3px),radial-gradient(circle at 75% 70%,#c8ffd9 0 3px,transparent 4px),radial-gradient(circle at 45% 60%,#8dffb5 0 2px,transparent 3px);
+  transform:translateZ(110px);opacity:0;animation:v17Heal 1s ease-out forwards}
+@keyframes v17Heal{20%{opacity:1}100%{opacity:0;transform:translateZ(110px) translateY(-70px)}}
+/* números de dano */
+.v17num{position:absolute;font:800 22px/1 Orbitron,"Chakra Petch",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 14px currentColor;
+  transform:translateZ(120px);opacity:0;animation:v17Num 1.2s cubic-bezier(.2,.8,.2,1) forwards;white-space:nowrap}
+.v17num.onfoe{left:50%;top:26%;margin-left:-2.5em}.v17num.onhero{left:16%;bottom:38%}
+.v17num.hit{color:#ffe9a8}.v17num.crit{color:#ffcf3b;font-size:28px}.v17num.miss{color:#9fb3c8;font-size:16px}.v17num.ouch{color:#ff7a90}.v17num.heal{color:#8dffb5}
+@keyframes v17Num{15%{opacity:1;transform:translateZ(150px) translateY(-6px) scale(1.25)}100%{opacity:0;transform:translateZ(150px) translateY(-46px) scale(1)}}
+/* dado 3D */
+.ard20.v17roll{animation:v17Roll .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes v17Roll{from{transform:perspective(300px) rotateX(540deg) rotateY(300deg) scale(.6)}}
+/* vitória: o Guardião se estilhaça */
+.v17foe.v17broken>#arStage{opacity:0;transition:opacity .15s}
+.v17shard{position:absolute;width:33.4%;height:33.4%;background-size:300% 300%;animation:v17Shard 1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes v17Shard{to{transform:translate3d(var(--dx),var(--dy),140px) rotate(var(--rz)) rotateX(80deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.v17rune,.v17embers>i,.v17foe>#arStage,.v17scene.v17in .v17foe{animation:none}.v17cam{transition:none}}
