@@ -2,7 +2,7 @@
 // no card da corrente, mesmo depois de janelas encadeadas (recaída → registrada, fissura → por que vale). Antes caía no <body>
 // porque chClose() redesenha o painel e o botão guardado some. Raiz e /comecar/, 390x844.
 // Rode com: python3 -m http.server 8000 & node qa/correntes-foco.test.js
-const {chromium}=require('playwright');const U=process.env.QA_URL||'http://localhost:8000/';
+const {chromium}=require('playwright');require('./hoje-aberto');const U=process.env.QA_URL||'http://localhost:8000/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const CFG={version:3,name:'Teste',startDate:'2026-11-01',profile:{age:'adult'},quests:[{id:'q1',title:'Ler 10 min',xp:10,stat:'mente',main:true}]};
 const CH=[{id:'c1',h:'cigarro',n:'Cigarro ou vape',ic:'🚭',since:'2026-11-20',run:6,best:6,bank:30,restarts:0,last:'2026-11-26',plans:[],trig:{}}];

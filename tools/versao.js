@@ -1,10 +1,10 @@
 // ---------- Versão do app e tela "Novidades" (1x por versão, só para quem já jogava) ----------
 // Quem é novo não vê: o onboarding já apresenta o jogo, e a versão fica marcada como vista ao terminar.
 // Não abre para navegador automatizado (navigator.webdriver), para não travar os testes da qa/. Nunca abre em cima de outro modal, do onboarding ou de missão ativa. Grava só a chave *-ver, fora do progresso.
-const APP_VERSION="1.2.0";
+const APP_VERSION="1.3.0";
 const VS_KEY=location.pathname.includes("/comecar/")?"asc-u-ver":"ascensao-ver";
 const VS_BASE=location.pathname.includes("/comecar/")?"../":"./";
-const VS_NEWS=[["⚔️","Provas Lendárias","15 provas de desenho, estudo e corpo, na aba Lendárias (14+)"],["🪙","Ouro por prova","cada prova vale Ouro uma vez, pelo nível de 1 a 5"],["📷","A prova é sua","fica no seu aparelho: o app só marca o check"],["🔥","Corpo sem pressão","sem ranking, e \"Senti dor, parei\" conta o dia"]];
+const VS_NEWS=[["🏰","Abertura nova","a Torre do Véu recebe você quando o app abre"],["🎨","Arte pintada","Guardiões, chefões, classes e a história ganharam pintura"],["🌌","Céu vivo","o fundo muda com a hora: aurora, dia, entardecer e noite"],["✨","Tela mais limpa","o essencial fica à vista; o resto abre com um toque"]];
 function vsGet(){try{return localStorage.getItem(VS_KEY)||"";}catch(e){return "";}}
 function vsSet(){try{localStorage.setItem(VS_KEY,APP_VERSION);}catch(e){}}
 function vsPlaying(){return !!(typeof cfg!=="undefined"&&cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length);}
@@ -16,7 +16,7 @@ function vsOpen(){if(document.getElementById("vsModal"))return;const prev=docume
   const m=document.createElement("div");m.className="sysmodal vsnews";m.id="vsModal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","vsTitle");
   const c=document.createElement("div");c.className="card";const t=document.createElement("div");t.className="tag";t.textContent="[ SISTEMA ] ATUALIZAÇÃO "+APP_VERSION.replace(/\.0$/,"");
   const h=document.createElement("h3");h.id="vsTitle";h.textContent="Ascension "+APP_VERSION.replace(/\.0$/,"");
-  const p=document.createElement("p");p.className="sm";p.textContent="O Sistema abriu as Provas Lendárias: desenho, estudo e corpo.";
+  const p=document.createElement("p");p.className="sm";p.textContent="O Sistema ganhou um visual novo: mais fino, mais vivo e com menos texto na tela.";
   const ul=document.createElement("ul");ul.className="vsl";for(const [i,b,r] of VS_NEWS){const li=document.createElement("li");const e=document.createElement("span");e.className="vsi";e.setAttribute("aria-hidden","true");e.textContent=i;const s=document.createElement("span");const bb=document.createElement("b");bb.textContent=b;s.append(bb," "+r);li.append(e,s);ul.append(li);}
   const k=document.createElement("p");k.className="sm muted";k.textContent="Seu XP, sua sequência e seu histórico continuam iguais.";
   const go=document.createElement("button");go.type="button";go.className="go";go.textContent="Continuar";

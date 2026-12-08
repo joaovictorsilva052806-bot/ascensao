@@ -13,7 +13,7 @@ async function abre(b,prog,route,pre,vp,rm){const ctx=await b.newContext({viewpo
   await ctx.route(/fonts|docs\.google|script\.google/,r=>r.fulfill({status:200,body:''}));
   await p.clock.install({time:new Date('2026-11-30T09:00:00-03:00')});await p.goto(U+'privacidade/');
   await p.evaluate(([c,o,k])=>{localStorage.setItem(k+'-cfg',JSON.stringify(c));localStorage.setItem(k+'-prog',JSON.stringify(o));localStorage.setItem(k+'-season','2');localStorage.setItem(k+'-tele','{"asked":1}');
-    localStorage.setItem(k+'-news','5');localStorage.setItem(k+'-ver','1.2.0');for(const x of ['-intro','-perm','-tip','-guide'])localStorage.setItem(k+x,'9');},[CFG,prog,pre]);
+    localStorage.setItem(k+'-news','5');localStorage.setItem(k+'-ver','1.3.0');for(const x of ['-intro','-perm','-tip','-guide'])localStorage.setItem(k+x,'9');},[CFG,prog,pre]);
   await p.goto(U+route);await p.clock.runFor(3500);
   for(let i=0;i<8;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal:not([hidden]):not(#clsModal) button.go, #levelup:not([hidden]) #luClose')].find(x=>x.getClientRects().length);if(m){m.click();return 1;}return 0;});if(!n)break;await p.clock.runFor(300);}
   await p.clock.runFor(500);return {ctx,p,errs};}

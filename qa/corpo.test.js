@@ -3,7 +3,7 @@
 // passos importados só sobem, manual corrige; ontem sem XP; texto inválido não grava; litros/passos nunca saem do aparelho;
 // 375/320 px sem rolagem lateral; reduce-motion sem animação; save antigo intacto.
 // Rode com: python3 -m http.server 8000 & node qa/corpo.test.js
-const {chromium,devices}=require('playwright');const U=process.env.QA_URL||'http://localhost:8000/';const SP=process.env.SHOTS||'/tmp/';
+const {chromium,devices}=require('playwright');require('./hoje-aberto');const U=process.env.QA_URL||'http://localhost:8000/';const SP=process.env.SHOTS||'/tmp/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const SYNC='https://script.google.com/macros/s/TESTE_sem_chave_real_0000000/exec';
 const CFGa={version:3,name:'Teste',startDate:'2026-11-01',profile:{age:'adult'},quests:[{id:'q1',title:'Ler',xp:10,stat:'mente',main:true}]};

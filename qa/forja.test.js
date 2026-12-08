@@ -1,7 +1,7 @@
 // Forja: treino em casa que evolui sozinho (tools/forja.*): aviso de segurança, teste de nível, séries com − / +,
 // subida de nível (+30 uma vez), dia ruim (+20, conta sequência), semana forjada, pilares, dias editáveis.
 // Rode com: python3 -m http.server 8000 & node qa/forja.test.js
-const {chromium}=require('playwright');const U='http://localhost:8000/';const SP=require('os').tmpdir()+'/';
+const {chromium}=require('playwright');require('./hoje-aberto');const U='http://localhost:8000/';const SP=require('os').tmpdir()+'/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const CFG={version:3,name:'Teste',startDate:'2026-11-01',quests:[{id:'q1',title:'Ler 10 min',xp:10,stat:'mente',main:true},{id:'s_treino',title:'Mexer o corpo 20 min',xp:25,stat:'corpo',minTitle:'5 min'}]};
 const E=(q,d,xp)=>({q,kind:'full',xp:xp||10,stat:'mente',bonus:0,t:d+'T10:00:00'});
