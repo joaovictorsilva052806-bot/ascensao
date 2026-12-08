@@ -400,6 +400,8 @@ input,select,textarea{font-size:16px!important}
 .edform input:not([type=checkbox]),.edform select{font:inherit;background:rgba(0,212,255,.04);border:1px solid var(--line);color:var(--fg);border-radius:3px;padding:8px 10px;min-width:0}
 .edform .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.edform .row{flex-wrap:wrap}.edform .row>*{flex:1 1 auto;min-width:min-content}.link.danger{color:#ff7a7a}
 .panel.tip:not([hidden])~.panel.tip{display:none!important}
+/* 08/12: com reduce-motion, o ponto ativo dos passos troca de largura sem deslizar */
+@media (prefers-reduced-motion:reduce){.dots i{transition:none}}
 /* ---- IA de 1 toque (tools/ai1.js) ---- */
 .aimode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .aimode .chip{min-height:40px;justify-content:center;text-align:center}
@@ -2498,8 +2500,10 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 :root:root #avPanel .avtop .row{display:flex;flex-wrap:wrap;gap:8px}
 :root:root #avPanel .avtop .row>button{flex:1 1 auto;white-space:nowrap;padding-inline:12px}
 /* 33. Torre do Véu na aba Foco (aberta e alta): a entrada "holo" inclina o painel em 3D e, num painel desse tamanho, ele passava da largura da tela durante a animação (rolagem lateral). Na Torre a entrada é só subir e aparecer. */
-@keyframes arIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){:root:root #arPanel{animation-name:arIn}} /* reduce: sem animação, como todo painel (antes o arIn valia por cima do animation:none) */
+/*    08/12: nome próprio (arPnIn). Com o mesmo nome "arIn", este @keyframes substituía o da janela de batalha (.armodal, tools/arena.css, só opacidade)
+      e a janela subia 10 px mesmo com reduce-motion ligado. */
+@keyframes arPnIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){:root:root #arPanel{animation-name:arPnIn}} /* reduce: sem animação, como todo painel (antes o arIn valia por cima do animation:none) */
 
 /* 34 · Torre (05/12): o botão Lutar do rank E saía cinza-claro e parecia desligado.
    No rank E ele usa o ciano do Sistema; em todos os ranks ganha brilho na cor do rank e ícone de espadas.
