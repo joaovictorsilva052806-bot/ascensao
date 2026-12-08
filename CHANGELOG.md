@@ -37,6 +37,10 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Corrigido
 - Com "reduzir movimento" ligado, o ícone do aviso "golpe pesado" na luta da Torre não pulsa mais (a regra parada perdia para a do pulso). Caches `ascensao-v860` / `ascensao-u-v872`. Teste: `node qa/reduce-torre-golpe.test.js`.
+## Céu vivo: estrelas só à noite (08/12/2026)
+
+### Corrigido
+- De dia e no entardecer as estrelas do céu vivo acendiam até 25% (a cintilação rodava em toda hora). Agora só aparecem na aurora e à noite, e de dia não sobra animação rodando à toa. Caches `ascensao-v888` / `ascensao-u-v900`. Teste: `node qa/ceu-dia-sem-estrelas.test.js`.
 
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
