@@ -1,0 +1,12 @@
+/* 🎨 artes pintadas (tools/arte.js) */
+.tbsvg.tbart .tbpaint image{filter:drop-shadow(0 0 10px rgba(140,242,255,.25))}
+.tbsvg.tbart.hurt .tbpaint image{filter:saturate(1.15) drop-shadow(0 0 12px rgba(255,95,210,.45))}
+.tbsvg.tbart.crit .tbpaint image{filter:saturate(1.3) hue-rotate(-12deg) drop-shadow(0 0 14px rgba(255,61,110,.6))}
+.tbsvg.tbart .tbbody:not(.tbpaint),.tbsvg.tbart .tbeyes,.tbsvg.tbart .tblines{opacity:0}
+.arico .tbsvg.tbart,.tbsico .tbsvg.tbart{overflow:hidden}
+#arPanel.twart,#arModal.twart .arstage{background-image:linear-gradient(180deg,rgba(7,9,15,.72),rgba(7,9,15,.93)),var(--twbg);background-size:cover;background-position:center}
+.crart{margin:0 0 12px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:#0b0b10;box-shadow:0 0 0 1px rgba(140,242,255,.18),0 8px 28px rgba(0,0,0,.45)}
+.crart img{display:block;width:100%;height:100%;object-fit:cover}
+.crart.crtall{aspect-ratio:3/2}
+.crart.crtall img{object-position:50% 30%}
+@media (prefers-reduced-motion:reduce){.tbsvg.tbart .tbpaint{animation:none}}
