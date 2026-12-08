@@ -66,6 +66,7 @@ nav.cats a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 1
 .item.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .item.out .pic{opacity:.45;filter:grayscale(1)} /* esgotado: apaga só a figura; o texto segue legível (contraste AA) */
 .pic{flex:none;width:60px;height:60px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:30px}
+.pic.ic{background:#F6EFE2 url(arte/icones.webp) var(--ix) var(--iy)/600% 500% no-repeat;box-shadow:inset 0 0 0 1px rgba(184,137,47,.35)}
 .t{flex:1;min-width:0}
 .t b{display:block;font-weight:700}
 .t small{display:block;color:var(--muted);font-size:.85em;line-height:1.3;margin-top:2px}
@@ -183,7 +184,7 @@ th{color:var(--muted);font-weight:700;font-size:.85em}
 .hero2{background:var(--soft);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
 .hero2 b{font-family:var(--display);font-size:1.6em;color:var(--accent);line-height:1.1}
 pre.xepa{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px;margin:0;font-family:var(--body);font-size:.92em}
-.mast{margin:4px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:18px max(16px,env(safe-area-inset-left,0px)) 16px;background:#1F4D2E;color:#FFF8EA;position:relative;overflow:hidden;display:flex;gap:14px;align-items:center}
+.mast{margin:4px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:18px max(16px,env(safe-area-inset-left,0px)) 16px;background:linear-gradient(90deg,#18351F 0 46%,rgba(24,53,31,.78) 64%,rgba(24,53,31,.15) 90%),url(arte/capa.webp) right bottom/auto 112% no-repeat,#18351F;text-shadow:0 1px 3px rgba(0,0,0,.55);color:#FFF8EA;position:relative;overflow:hidden;display:flex;gap:14px;align-items:center}
 .mast::before{content:"";position:absolute;left:0;right:0;top:6px;height:8px;background:radial-gradient(circle,#F3D58A 0 2.2px,transparent 3px) 0 0/22px 8px repeat-x;opacity:.85}
 .mast svg{flex:none;width:68px;height:68px}
 .mast .nm{font-family:var(--brand);font-weight:700;font-size:1.55em;letter-spacing:.14em;line-height:1;margin:0}
@@ -827,9 +828,13 @@ function paintMenu(){
   $("destBox").innerHTML=d.length?`<h2>⭐ Destaques da casa</h2><div class="dest" role="list">${d.map(it=>card(it,cart)).join("")}</div>`:"";
 }
 $("busca").addEventListener("input",()=>{paintMenu();window.scrollTo(0,$("tab-cardapio").offsetTop)});
+/* ícones em gravura dourada (arte do Adapta ONE, 08/12): folha 6x5 em arte/icones.webp; emoji fica de reserva p/ item novo */
+const ICO={"🍞":0,"🥖":0,"🎂":7,"🍰":7,"🥪":1,"🍔":2,"☕":3,"🧃":4,"🍳":5,"🍗":6,"🧀":12,"🥓":9,"🧅":10,"🥗":13,"🥟":14,"🥩":15,"🍫":24,"🥤":18,"🫓":19,"🥧":20,"🍬":21,"🍢":22,"🌭":23};
+const ICON={"Pão na chapa":25,"Frango":17,"Cento de bombons":16,"Refrigerante":11,"Refri":11};
+function picH(e,n){const i=n in ICON?ICON[n]:ICO[e];return i==null?`<div class="pic" aria-hidden="true">${e}</div>`:`<div class="pic ic" aria-hidden="true" style="--ix:${i%6*20}%;--iy:${Math.floor(i/6)*25}%"></div>`}
 function card(it,store){
   const[id,n,d,p,e]=it,q=store[id]||0,out=OUT.includes(id);
-  return `<div class="item${q?" sel":""}${out?" out":""}" data-id="${id}">${it[5]?`<button class="pic ft" data-zoom="${id}" aria-label="Ver foto de ${esc(n)}"><img src="${it[5]}" alt="" loading="lazy"></button>`:`<div class="pic" aria-hidden="true">${e}</div>`}<div class="t"><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:""}${out?'<span class="tagout">Acabou hoje</span>':promoOn(id)?`<span class="promo">🔥 Só hoje</span><span class="price"><s>${brl(p)}</s><span class="pp">${brl(pv(id))}</span></span>`:`<span class="price">${brl(p)}</span>`}</div>
+  return `<div class="item${q?" sel":""}${out?" out":""}" data-id="${id}">${it[5]?`<button class="pic ft" data-zoom="${id}" aria-label="Ver foto de ${esc(n)}"><img src="${it[5]}" alt="" loading="lazy"></button>`:picH(e,n)}<div class="t"><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:""}${out?'<span class="tagout">Acabou hoje</span>':promoOn(id)?`<span class="promo">🔥 Só hoje</span><span class="price"><s>${brl(p)}</s><span class="pp">${brl(pv(id))}</span></span>`:`<span class="price">${brl(p)}</span>`}</div>
   <div class="qty"><button class="m" data-a="-" aria-label="Tirar ${esc(n)}" ${q?"":"hidden"}>−</button><span class="n" ${q?"":"hidden"}>${q}</span><button class="add" data-a="+" aria-label="Pôr ${esc(n)}" ${out?"disabled":""}>+</button></div></div>`;
 }
 document.addEventListener("click",ev=>{
@@ -936,7 +941,7 @@ document.addEventListener("click",e=>{const am=e.target.closest("#dnAm");if(!e.t
 /* encomendas */
 function paintEnc(){const cs=[...ECATS,...new Set(ENC.map(i=>i[7]).filter(c=>!ECATS.includes(c)))];
   $("encList").innerHTML=cs.map(c=>{const its=ENC.filter(i=>i[7]===c);if(!its.length)return"";
-    return `<h3 class="ecat">${EEMO[c]||"🎉"} ${esc(c)}</h3>`+its.map(it=>encFechada(it)?`<div class="item out"><div class="pic" aria-hidden="true">${it[4]}</div><div class="t"><b>${esc(it[1])}</b><span class="tagout">Encomendas encerradas</span></div></div>`:(it[6]>0?card(it,enc).replace("</small>",`</small><small class="ant">Pedir com ${it[6]} dia${it[6]>1?"s":""} de antecedência</small>`).replace(/(<b>[^<]*<\/b>)(<div|<span)/,`$1<small class="ant">Pedir com ${it[6]} dia${it[6]>1?"s":""} de antecedência</small>$2`):card(it,enc))).join("")}).join("");
+    return `<h3 class="ecat">${EEMO[c]||"🎉"} ${esc(c)}</h3>`+its.map(it=>encFechada(it)?`<div class="item out">${picH(it[4],it[1])}<div class="t"><b>${esc(it[1])}</b><span class="tagout">Encomendas encerradas</span></div></div>`:(it[6]>0?card(it,enc).replace("</small>",`</small><small class="ant">Pedir com ${it[6]} dia${it[6]>1?"s":""} de antecedência</small>`).replace(/(<b>[^<]*<\/b>)(<div|<span)/,`$1<small class="ant">Pedir com ${it[6]} dia${it[6]>1?"s":""} de antecedência</small>$2`):card(it,enc))).join("")}).join("");
   const pz=Object.keys(EPRAZO).filter(c=>ENC.some(i=>i[7]===c&&!encFechada(i))).map(c=>`${c} até ${String(EPRAZO[c][1]).padStart(2,"0")}/${String(EPRAZO[c][0]+1).padStart(2,"0")}`);
   $("prazoNatal").textContent=pz.length?"Encomendas de "+pz.join(" · "):"Doces: 2 dias de antecedência";$("prazoNatal").hidden=false}
 function diasEnc(){
