@@ -1,0 +1,83 @@
+# QA por personas do app Maria Maria: de hora em hora, das 7h às 23h (Brasília), 1 cliente/equipe por vez em celular real,
+# testando a PÁGINA PUBLICADA (github.io). 12 personas em rodízio: qa/maria-personas/runner.js.
+# Nunca envia pedido: o roteiro bloqueia todo link wa.me/WhatsApp antes de sair (o número no app é o real da padaria).
+# Só abre issue quando há falha real (achado alto/médio ou roteiro quebrado), e não repete o mesmo achado.
+# Repositório público: minutos do Actions gratuitos. Não usa segredo nenhum além do GITHUB_TOKEN padrão.
+name: "QA: personas Maria Maria"
+on:
+  schedule:
+    - cron: "4 10-23 * * *"   # 7h04-20h04 em Brasília (UTC-3)
+    - cron: "4 0-2 * * *"     # 21h04-23h04 em Brasília
+  workflow_dispatch:
+    inputs:
+      persona:
+        description: "Persona 1-12 (vazio = rodízio pela hora)"
+        required: false
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: qa-maria-personas
+  cancel-in-progress: false
+jobs:
+  persona:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/maria-personas
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright (fora do repo)
+        run: |
+          npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Escolher a persona
+        id: p
+        run: |
+          P="${{ github.event.inputs.persona }}"
+          if [ -z "$P" ]; then
+            H=$(TZ=America/Sao_Paulo date +%-H); D=$(TZ=America/Sao_Paulo date +%-j)
+            # 17 rodadas por dia; o rodízio continua de um dia pro outro
+            P=$(( ( D * 17 + H - 7 ) % 12 + 1 ))
+          fi
+          echo "persona=$P" >> "$GITHUB_OUTPUT"
+      - name: Rodar a persona ${{ steps.p.outputs.persona }}
+        id: run
+        continue-on-error: true
+        run: node qa/maria-personas/runner.js ${{ steps.p.outputs.persona }} "$RUNNER_TEMP/qa" "https://${{ github.repository_owner }}.github.io/ascensao/cardapio/maria-maria/"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-maria-p${{ steps.p.outputs.persona }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/qa
+          retention-days: 7
+      - name: Abrir/atualizar issue só se houver falha real
+        if: steps.run.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          R="$RUNNER_TEMP/qa/resultado.json"
+          node -e '
+            const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const a = (r.achados || []).filter(x => x.grav !== "baixa");
+            const linhas = a.map(x => `- **${x.grav}** · ${x.passo}: ${x.txt}`);
+            if (r.falhaRoteiro) linhas.push("- **roteiro quebrou** (seletor mudou? ajustar qa/maria-personas/runner.js): " + r.falhaRoteiro.split("\n")[0]);
+            const assin = require("crypto").createHash("sha1").update(r.persona + "|" + linhas.join("|").replace(/[#\w]{4}\b(?= ·)/g, "").replace(/\d+ ?ms/g, "")).digest("hex").slice(0, 10);
+            require("fs").writeFileSync("corpo.md", `Persona ${r.persona} · ${r.nome || ""} (${r.aparelho || ""})\n\n${linhas.join("\n")}\n\nPrints e resultado.json: ${process.env.RUN_URL}\n\n<!-- assinatura:${assin} -->\n`);
+            require("fs").writeFileSync("assin.txt", assin);
+          ' "$R"
+          A=$(cat assin.txt)
+          T="QA Maria Maria: achados das personas"
+          N=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq ".[] | select(.title==\"$T\") | .number" | head -1)
+          if [ -z "$N" ]; then
+            gh api "repos/${{ github.repository }}/issues" -f title="$T" -F body=@corpo.md --jq .html_url
+          elif gh api "repos/${{ github.repository }}/issues/$N/comments?per_page=100" --jq '.[].body' | grep -q "assinatura:$A" || gh api "repos/${{ github.repository }}/issues/$N" --jq .body | grep -q "assinatura:$A"; then
+            echo "Achado já registrado na issue #$N: não repito."
+          else
+            gh api "repos/${{ github.repository }}/issues/$N/comments" -F body=@corpo.md --jq .html_url
+          fi
