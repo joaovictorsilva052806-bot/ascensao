@@ -267,7 +267,7 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
 <div class="wrap">
 <header>
   <div class="top">
-    <div class="demo">Demonstração · itens, preços e números são de exemplo</div>
+    <div style="flex:1"></div>
     <button class="abig" id="bigBtn" aria-pressed="false" title="Letra maior">A+</button>
   </div>
   <div class="mast"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#FFF8EA"/><circle cx="50" cy="50" r="44" fill="none" stroke="#A3262A" stroke-width="5"/><text x="50" y="66" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="46" fill="#1F4D2E">M</text><g fill="#C9A253"><path d="M74 30c4-6 10-8 14-8-1 5-5 10-12 12z"/><path d="M70 40c5-4 11-5 15-4-2 5-7 8-14 8z"/><path d="M78 22c-2 10-6 22-14 34" stroke="#C9A253" stroke-width="2" fill="none"/></g></svg><div><h1 class="vh" id="nomeLoja">Maria Maria Padaria</h1><p class="nm" aria-hidden="true">MARIA MARIA</p><div class="sub2" aria-hidden="true">PADARIA</div><div class="lema" id="slogan">Todo dia produto novo e saboroso · Oliveira-MG</div></div></div>
@@ -275,12 +275,12 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
     <span class="status" id="status">…</span>
     <span>R. Petrônio Fernal, 25 · Aparecida</span>
   </div>
-  <div class="fornada" id="fornada"><span aria-hidden="true">🥖</span><span>Próxima fornada de pão francês: <b id="fornadaHora">…</b></span></div>
+  <div class="fornada" id="fornada" style="display:none"><span aria-hidden="true">🥖</span><span>Próxima fornada de pão francês: <b id="fornadaHora">…</b></span></div>
 </header>
 
 <!-- ABA CARDÁPIO -->
 <section id="tab-cardapio" data-tab>
-  <div class="busca"><label for="busca" class="sr">Buscar no cardápio</label><input id="busca" type="search" placeholder="🔎 Buscar: coxinha, bolo, café…" autocomplete="off" enterkeyhint="search"></div>
+  <div class="busca"><label for="busca" class="sr">Buscar no cardápio</label><input id="busca" type="search" placeholder="🔎 Buscar: x-bacon, café, omelete…" autocomplete="off" enterkeyhint="search"></div>
   <nav class="cats" id="cats" aria-label="Categorias"></nav>
   <div id="destBox"></div>
   <div id="menu"></div>
@@ -390,7 +390,7 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
 
 <!-- ABA COMANDA -->
 <section id="tab-comanda" data-tab hidden>
-  <div class="fornada" style="background:var(--soft);color:var(--fg)"><span aria-hidden="true">🧪</span><span>Demonstração: pode mexer à vontade, nada é enviado e os números são de exemplo. <button class="abig" id="resetDemo" style="min-height:44px;margin-left:4px">Recomeçar</button></span></div>
+  <button class="abig" id="resetDemo" hidden>Recomeçar</button>
   <h2>Comandas abertas</h2>
   <p class="sub">Adeus comanda de papel. Toque numa mesa ou abra uma comanda pelo nome ou número.</p>
   <div class="mesas" id="mesas"></div>
@@ -616,52 +616,54 @@ const brl=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 let ESTQ=!!ST.get("estq",false); /* estoque/validade: desligado no modo enxuto (07/12), religa no Painel */
-const CFG=Object.assign({nome:"Maria Maria Padaria",wpp:"5537991972904"},ST.get("cfg",{}));
+const CFG=Object.assign({nome:"Maria Maria Padaria",wpp:"553733314970"},ST.get("cfg",{}));
 const HOR0={0:["06:30","12:00"],1:["06:00","21:00"],2:["06:00","21:00"],3:["06:00","21:00"],4:["06:00","21:00"],5:["06:00","21:00"],6:["06:30","20:00"]};
 let HOR=Object.assign({},HOR0,ST.get("hor",{})); /* horário editável no Painel (07/12); null = fechado no dia */
-let DEST=ST.get("dest",["pf","pq","cx","cb"]); /* destaques da casa no topo do cardápio (07/12) */
+let DEST=ST.get("dest",["xb","mq","cp","om"]); /* destaques da casa no topo do cardápio (07/12) */
 const FORNADAS=["06:00","09:00","15:30","17:30"];
 let BAIRROS=ST.get("bairros",null)||[["Aparecida",4],["Centro",5],["Rosário",5],["Bela Vista",6],["São Sebastião",6],["Outro bairro (a combinar)",0]];
 
+/* cardápio REAL da Maria Maria (foto do cardápio impresso, 07/12/2026). Fotos dos produtos: a padaria põe pelo 📷 no Painel. */
 const MENU0=[
- {cat:"Pães",itens:[
-  ["pf","Pão francês (10 un.)","Saindo de hora em hora de manhã",8.5,"🥖"],
-  ["pq","Pão de queijo (6 un.)","Queijo canastra da região",9,"🧀"],
-  ["ps","Pão de sal doce","Fofinho, com açúcar cristal",1.8,"🍞"],
-  ["pfm","Pão de forma caseiro","500 g, fatiado na hora",11,"🍞"],
-  ["rc","Rosca de coco","Inteira, ~600 g",16,"🥯"]]},
- {cat:"Café da manhã",itens:[
-  ["cc","Café coado","Copo 200 ml · conta no cartão fidelidade",3.5,"☕"],
-  ["pg","Pingado","Café com leite, 250 ml · conta no cartão",4.5,"☕"],
-  ["pc","Pão na chapa","Com manteiga",4,"🍳"],
-  ["mq","Misto quente","Pão francês, presunto e queijo",7.5,"🥪"],
-  ["cb","Combo da manhã","Pingado + pão na chapa + fatia de bolo",12,"🧺"]]},
- {cat:"Salgados",itens:[
-  ["cx","Coxinha de frango","Massa de batata",6.5,"🍗"],
-  ["ea","Enroladinho de salsicha","Assado",5.5,"🌭"],
-  ["pa","Pastel assado de carne","Massa folhada",6.5,"🥟"],
-  ["em","Empadinha de frango","Com catupiry",5,"🥧"],
-  ["bq","Bolinha de queijo","Frita na hora",5,"🧀"]]},
- {cat:"Lanches e omeletes",itens:[
-  ["om","Omelete","Queijo, presunto e tomate",12,"🍳"],
-  ["cr","Crepioca","Frango com requeijão",11,"🫓"],
-  ["hb","Burguer da casa","Pão brioche, carne 150 g, queijo",18,"🍔"]]},
- {cat:"Bolos",itens:[
-  ["bf","Bolo de fubá (inteiro)","Com erva-doce, ~800 g",18,"🍰"],
-  ["fb","Fatia de bolo do dia","Pergunte o sabor",6,"🍰"],
-  ["fr","Filão recheado","Frango com catupiry, inteiro",28,"🥖"]]},
- {cat:"Sobremesas e doces",itens:[
-  ["sn","Sonho","Creme ou doce de leite",5.5,"🍩"],
-  ["pv1","Pavê no pote","Chocolate, 200 g",12,"🍮"],
-  ["bg","Brigadeiro (cento)","Para festa, encomende com 24 h",95,"🍫"]]},
- {cat:"Cestas",itens:[
-  ["cm","Cesta café da manhã","Pães, bolo, frios, suco e café · presente",120,"🧺"],
-  ["ce","Cesta dias especiais","Dia das Mães, aniversário · sob consulta",150,"🎁"]]},
- {cat:"Bebidas",itens:[
-  ["lt","Leite integral (1 L)","",6.5,"🥛"],
-  ["sl","Suco natural 500 ml","Laranja",8,"🧃"],
-  ["rf","Refrigerante 2 L","",12,"🥤"]]}
+ {cat:"Lanches",itens:[
+  ["pm","Pão com manteiga","",4,"🍞"],
+  ["pc","Pão na chapa","Pão com manteiga na chapa",5,"🍳"],
+  ["mf","Misto frio","Pão, presunto e queijo",7,"🥪"],
+  ["mq","Misto quente","Pão, presunto e queijo na chapa",8,"🥪"],
+  ["qq","Queijo quente","Pão e queijo minas na chapa",8,"🧀"],
+  ["ba","Bauru","Pão, tomate, presunto e queijo na chapa",9,"🥪"],
+  ["po","Pão com ovo","Pão com ovo na chapa",7,"🍳"]]},
+ {cat:"Burgers",itens:[
+  ["xb","X-Bacon","Hambúrguer artesanal de carne bovina (90 g), bacon, cream cheese e molho barbecue",22.5,"🍔"],
+  ["xg","X-Burger","Hambúrguer artesanal de carne bovina (90 g), cebola caramelizada e muçarela",22.5,"🍔"],
+  ["xs","X-Salada","Hambúrguer artesanal de carne bovina (90 g), alface, tomate e cebola",20.5,"🍔"],
+  ["am","A sua moda","Hambúrguer artesanal de carne bovina (90 g) + os adicionais que você escolher",18.5,"🍔"]]},
+ {cat:"Adicionais",itens:[
+  ["ah","Hambúrguer","Adicional",10,"🍔"],
+  ["ab","Bacon","Adicional",4,"🥓"],
+  ["ac","Cebola caramelizada","Adicional",3,"🧅"],
+  ["ack","Cream cheese","Adicional",5,"🧀"],
+  ["af","Frango","Adicional",4,"🍗"],
+  ["ao","Ovo","Adicional",4,"🍳"],
+  ["ar","Requeijão","Adicional",3,"🧀"],
+  ["ap","Presunto","Adicional",2.5,"🥓"],
+  ["asl","Salada","Adicional",2.5,"🥗"],
+  ["amu","Muçarela","Adicional",4,"🧀"]]},
+ {cat:"Bebidas quentes",itens:[
+  ["ce","Café expresso","50 ml de café expresso",7,"☕"],
+  ["cl","Café com leite","Café coado com leite",6,"☕"],
+  ["cp","Cappuccino","Cappuccino tradicional adoçado",12,"☕"],
+  ["chq","Chocolate quente","Chocolate cremoso com chantilly",12,"🍫"]]},
+ {cat:"Sucos",itens:[
+  ["sl","Suco de laranja","",12,"🧃"],
+  ["vt","Vitaminas","Consulte os sabores de vitamina disponíveis no balcão",12,"🥤"]]},
+ {cat:"Omeletes e crepiocas",itens:[
+  ["om","Omelete","Recheio: presunto e muçarela, frango com milho, queijo minas ou banana e canela (escreva na observação)",12,"🍳"],
+  ["cr","Crepioca","Recheio: presunto e muçarela, frango com milho, queijo minas ou banana e canela (escreva na observação)",14,"🫓"],
+  ["rcs","Recheio especial: carne seca (50 g)","Para omelete ou crepioca",8,"🥩"]]}
 ];
+/* salgados do controle de estufa: saem do cardápio do cliente (não estão no cardápio impresso) e ficam só para a equipe; preço A CONFERIR com a padaria */
+const SALG0=[["cx","Coxinha de frango","",6.5,"🍗"],["ea","Enroladinho de salsicha","",5.5,"🌭"],["pa","Pastel assado de carne","",6.5,"🥟"],["em","Empadinha de frango","",5,"🥧"],["bq","Bolinha de queijo","",5,"🧀"]];
 const ENC=[
  ["pt","Panetone caseiro 750 g","Frutas cristalizadas ou gotas de chocolate",42,"🎄"],
  ["rn","Rosca de Natal recheada","Doce de leite e coco, ~1 kg",38,"🍞"],
@@ -670,11 +672,16 @@ const ENC=[
  ["cd","Cesta de café da manhã","Pães, bolo, queijo, frios, suco e café · presente",120,"🧺"],
  ["pv","Pavê de chocolate","Travessa, serve 10",65,"🍫"]
 ];
-let OUT=ST.get("out",["bg"]);
+let OUT=ST.get("out",[]);
 const cart={}, enc={}; let bolos=[]; let modo="ret";
 
 let MENU=ST.get("menu",null)||JSON.parse(JSON.stringify(MENU0));
 let REM=ST.get("rem",[]);
+/* virada para o cardápio real (07/12): guarda o antigo (pad_menu-pre-real) e troca uma vez por aparelho */
+const REAL=ST.get("menuv",0)<2;
+if(REAL){try{const o=localStorage.getItem("pad_menu");if(o&&!localStorage.getItem("pad_menu-pre-real"))localStorage.setItem("pad_menu-pre-real",o)}catch(e){}
+  MENU=JSON.parse(JSON.stringify(MENU0));REM=[...REM.filter(i=>!SALG0.some(x=>x[0]===i[0])),...SALG0];ST.set("menu",MENU);ST.set("rem",REM);ST.set("out",OUT=[]);ST.set("menuv",2)}
+SALG0.forEach(x=>{if(!REM.some(i=>i[0]===x[0])&&!MENU.some(c=>c.itens.some(i=>i[0]===x[0])))REM.push(x)});
 function idx(){const m={};REM.forEach(i=>m[i[0]]=i);MENU.forEach(c=>c.itens.forEach(i=>m[i[0]]=i));ENC.forEach(i=>m[i[0]]=i);return m}
 let ITEM=idx();
 /* queima: promoção perto da validade (vale só no dia em que foi ativada) */
@@ -864,12 +871,12 @@ $("bStamp").onclick=()=>{
 $("bNew").onclick=()=>{const cod=novoCod();CARDS[cod]={s:1,last:Date.now(),semana:1};saveCards();$("bCode").value=cod;$("bCard").innerHTML=cartao(cod)+'<p class="note" style="margin-top:8px">Anote o código no comprovante ou peça pro cliente tirar print. Já ganhou o 1º selo.</p>';bState();paintRecent();paintDono();toast("Cartão "+cod+" criado")};
 
 /* dono */
-function paintTop(){const base={pg:38,pq:22,cx:41,pc:19,cc:27,pa:24,ea:21,mq:12,em:12,bq:20};const tot=Object.assign({},base);
+function paintTop(){const tot={};
   VEND.forEach(v=>{if(v.i)for(const id in v.i)tot[id]=(tot[id]||0)+v.i[id]});
-  const arr=Object.keys(tot).map(id=>[id,tot[id]]).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=arr[0][1];
+  const arr=Object.keys(tot).filter(id=>ITEM[id]).map(id=>[id,tot[id]]).sort((a,b)=>b[1]-a[1]).slice(0,6);if(!arr.length){$("top").innerHTML='<p class="note" style="margin:0">Aparece aqui assim que fechar a primeira conta do dia.</p>';return}const mx=arr[0][1];
   $("top").innerHTML=arr.map(([id,q])=>`<div><div style="display:flex;justify-content:space-between;gap:8px;font-size:.9em"><span>${ITEM[id][4]} ${esc(ITEM[id][1])}</span><b style="font-variant-numeric:tabular-nums">${q}</b></div><div class="bar" style="height:8px;margin-top:4px"><i style="width:${q/mx*100}%"></i></div></div>`).join("")+'<p class="note" style="margin:0">Inclui vendas de exemplo do início do dia.</p>'}
 function paintDono(){paintTop();
-  const ativos=Object.keys(CARDS).length,sem=Object.values(CARDS).reduce((a,c)=>a+(c.semana||0),0)+38,pr=Object.values(CARDS).reduce((a,c)=>a+(c.premios||0),0)+4;
+  const ativos=Object.keys(CARDS).length,sem=Object.values(CARDS).reduce((a,c)=>a+(c.semana||0),0),pr=Object.values(CARDS).reduce((a,c)=>a+(c.premios||0),0);
   const encs=ST.get("encs",[]);
   const encEx=[{n:"Dona Rosa",d:"24/12",t:230,i:2,ex:1},{n:"Carlos (igreja)",d:"23/12",t:140,i:1,ex:1},{n:"Ana P.",d:"31/12",t:162,i:3,ex:1}];
   const all=[...encs,...encEx];
@@ -877,13 +884,13 @@ function paintDono(){paintTop();
   const cx=caixaHoje(),sob=semana();
   $("kpis").innerHTML=`<div class="kpi"><b>${brl(cx.tot).replace(",00","")}</b><small>fechado nas comandas hoje · ${cx.n} contas</small></div>
   <div class="kpi"><b>${Object.keys(COM).length}</b><small>comandas abertas agora</small></div>
-  <div class="kpi"><b>${sob.pct.toFixed(0)}%</b><small>dos salgados viraram sobra nesta semana <span class="pill ex">exemplo</span></small></div>
+  <div class="kpi"><b>${sob.s?sob.pct.toFixed(0)+"%":"—"}</b><small>dos salgados viraram sobra nesta semana</small></div>
   ${ESTQ?`<div class="kpi"><b style="color:var(--bad)">${LOTES.filter(l=>!l.ret&&l.q>0&&dias(l.val)<=3).length}</b><small>itens vencem em até 3 dias · <a href="#validades">abrir Estoque</a></small></div>`:""}
   <div class="kpi"><b>${PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)).length}</b><small>pedidos do WhatsApp na fila · <a href="#pedidos">abrir</a></small></div>
   ${ESTQ?`<div class="kpi"><b style="color:#B4520C">${Object.keys(ITEM).filter(promoOn).length}/${queimaCands(LOTES.filter(l=>!l.ret&&l.q>0)).length}</b><small>queimas ativas hoje / sugeridas · <a href="#validades">ativar</a></small></div>`:""}
-  <div class="kpi"><b>27</b><small>pedidos pelo WhatsApp hoje <span class="pill ex">exemplo</span></small></div>
+  <div class="kpi"><b>${PEDS.filter(p=>new Date(p.t).toDateString()===new Date().toDateString()).length}</b><small>pedidos pelo WhatsApp hoje</small></div>
   <div class="kpi"><b>${brl(totEnc).replace(",00","")}</b><small>em encomendas de festas</small></div>
-  <div class="kpi"><b>${ativos+56}</b><small>cartões Café Fiel ativos</small></div>
+  <div class="kpi"><b>${ativos}</b><small>cartões Café Fiel ativos</small></div>
   <div class="kpi"><b>${sem}</b><small>cafés com selo nesta semana · ${pr} grátis entregues no mês</small></div>`;
   $("encTable").innerHTML=`<tr><th>Cliente</th><th>Buscar</th><th>Itens</th><th>Total</th></tr>`+all.map(e=>`<tr><td>${esc(e.n)} ${e.ex?'<span class="pill ex">ex.</span>':'<span class="pill">novo</span>'}</td><td>${esc(e.d)}</td><td>${e.i}</td><td style="font-variant-numeric:tabular-nums">${brl(e.t)}</td></tr>`).join("");
 }
@@ -903,7 +910,7 @@ $("dSave").onclick=()=>{
 
 /* ===== comanda virtual ===== */
 const MESAS=["Mesa 1","Mesa 2","Mesa 3","Mesa 4","Mesa 5","Mesa 6"];
-const QUICK=["pg","cc","pq","cx","pa","ea","em","bq","mq","pc","fb","sl","rf","om","cr","hb","sn","ps"];
+const QUICK=["cl","ce","cp","pc","pm","mq","mf","qq","po","ba","sl","vt","om","cr","xb","xg","xs","cx","ea","pa","em","bq"];
 const SALG=["cx","ea","pa","em","bq"];
 const now=Date.now();
 let COM=ST.get("com",null);
@@ -1174,10 +1181,7 @@ $("vAdd").onclick=()=>{const err=$("vErr"),fail=m=>{err.textContent=m;err.hidden
 const num=v=>parseFloat(String(v==null?"":v).replace(/[^\d,.-]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."))||0;
 function novoCod(){const a="ACDEFGHJKMNPQRTUVWXY3479";let c="";for(let i=0;i<4;i++)c+=a[Math.floor(Math.random()*a.length)];return PEDS.some(p=>p.id===c)?novoCod():c}
 let PEDS=ST.get("peds",null);
-if(!PEDS){const n=Date.now(),I=(id,q)=>[id,ITEM[id][1],q,Math.round(ITEM[id][3]*q*100)/100];
-  const a=[I("pq",2),I("cc",1)],b=[I("cx",4),I("rf",1)];
-  PEDS=[{id:"R8KD",n:"Ana (exemplo)",modo:"ret",hora:"O quanto antes",pag:"Pix",it:a,tot:a.reduce((s,x)=>s+x[3],0),st:"novo",t:n-4*6e4,ex:1},
-    {id:"M3TQ",n:"Carlos (exemplo)",modo:"ent",hora:"12h00",bairro:"Centro",end:"Rua das Flores, 120",pag:"Dinheiro · troco para R$ 50,00",it:b,tot:b.reduce((s,x)=>s+x[3],0)+5,st:"preparo",t:n-18*6e4,ex:1}]}
+if(!PEDS)PEDS=[];
 PEDS=PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)||Date.now()-p.t<2*864e5);
 const savePeds=()=>ST.set("peds",PEDS);
 const FL={ent:["novo","aceito","preparo","saiu","entregue"],ret:["novo","aceito","preparo","pronto","entregue"],livre:["novo","aceito","preparo","pronto","entregue"]};
@@ -1313,6 +1317,9 @@ $("syAgora").onclick=()=>{toast("Sincronizando…");syRun()};
 $("syConv").onclick=()=>copiar(syLink(),"Link copiado. Mande só pra quem é da equipe: abre o app já ligado");
 $("syDesl").onclick=e=>{const b=e.target;if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Toque de novo para desligar";setTimeout(()=>{if(b.isConnected){b.dataset.arm="";b.textContent="Desligar este celular"}},3500);return}
   ["url","key","ver","base","dirty","last","err"].forEach(k=>delete SY[k]);SY.ver={};SY.base={};syDirty.clear();sySave();paintSy();toast("Desligado. Os dados continuam neste celular")};
+if(REAL){COM={};VEND=[];LOTES=LOTES.filter(l=>!l.ex);PEDS=PEDS.filter(p=>!p.ex);HOJE={sub:{},vend:{}};VIT={};HIST=[];PERDA={};CARDS={};PROMO={};
+  saveCom();saveS();saveLotes();savePeds();ST.set("hist",HIST);ST.set("perda",PERDA);saveCards();ST.set("promo",PROMO);ST.set("encs",[]);
+  if(CFG.wpp==="5537991972904"){CFG.wpp="553733314970";ST.set("cfg",CFG)}}
 $("syLimpa").onclick=e=>{const b=e.target;if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Apaga os exemplos. Toque de novo";setTimeout(()=>{if(b.isConnected){b.dataset.arm="";b.textContent="Começar sem exemplos"}},3500);return}
   COM={};VEND=[];LOTES=LOTES.filter(l=>!l.ex);PEDS=PEDS.filter(p=>!p.ex);HOJE={sub:{},vend:{}};VIT={};HIST=[];PERDA={};CARDS={};PROMO={};
   saveCom();saveS();saveLotes();savePeds();ST.set("hist",HIST);ST.set("perda",PERDA);saveCards();ST.set("promo",PROMO);ST.set("encs",[]);
@@ -1329,7 +1336,7 @@ if(SY.url)setTimeout(syRun,800);
 
 /* abas */
 let tab="cardapio";
-const TABS={cli:[["cardapio","🥐","Cardápio"],["encomendas","🎄","Encomendas"],["fidelidade","☕","Café Fiel"]],get eq(){return [["pedidos","📲","Pedidos"],["comanda","🧾","Comanda"],["salgados","🥟","Salgados"],["validades","📦","Estoque"],["dono","📊","Painel"]].filter(x=>x[0]!=="validades"||ESTQ)}};
+const TABS={cli:[["cardapio","🥐","Cardápio"],["fidelidade","☕","Café Fiel"]],get eq(){return [["pedidos","📲","Pedidos"],["comanda","🧾","Comanda"],["salgados","🥟","Salgados"],["validades","📦","Estoque"],["dono","📊","Painel"]].filter(x=>x[0]!=="validades"||ESTQ)}};
 const EQALL=["pedidos","comanda","salgados","validades","dono"];
 const ALL=[...TABS.cli.map(x=>x[0]),...EQALL];
 function bar(t){const m=TABS.cli.some(x=>x[0]===t)?"cli":"eq",o=m==="cli"?"eq":"cli";
