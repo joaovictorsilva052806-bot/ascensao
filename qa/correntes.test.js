@@ -1,7 +1,7 @@
 // Quebrar correntes v2 (tools/chain.*): fontes numeradas, linha do tempo da OMS só p/ cigarro, fissura 5 min (+2 XP até 3/dia),
 // recaída como dado (recorde, total e cofre ficam), plano se-então, contador R$/tempo, substâncias só para adulto; raiz e /comecar/.
 // Rode com: python3 -m http.server 8000 & node qa/correntes.test.js
-const {chromium,devices}=require('playwright');const U='http://localhost:8000/';
+const {chromium,devices}=require('playwright');require('./hoje-aberto');const U='http://localhost:8000/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const CFG=age=>({version:3,name:'Teste',startDate:'2026-11-01',profile:age==null?{}:{age},quests:[{id:'q1',title:'Ler 10 min',xp:10,stat:'mente',main:true}]});
 const CH=[{id:'c1',h:'cigarro',n:'Cigarro ou vape',ic:'🚭',since:'2026-11-20',run:6,best:6,bank:30,restarts:0,last:'2026-11-26'}];
