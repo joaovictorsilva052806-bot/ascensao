@@ -1,10 +1,10 @@
 // ---------- Versão do app e tela "Novidades" (1x por versão, só para quem já jogava) ----------
 // Quem é novo não vê: o onboarding já apresenta o jogo, e a versão fica marcada como vista ao terminar.
 // Não abre para navegador automatizado (navigator.webdriver), para não travar os testes da qa/. Nunca abre em cima de outro modal, do onboarding ou de missão ativa. Grava só a chave *-ver, fora do progresso.
-const APP_VERSION="1.4.0";
+const APP_VERSION="1.5.0";
 const VS_KEY=location.pathname.includes("/comecar/")?"asc-u-ver":"ascensao-ver";
 const VS_BASE=location.pathname.includes("/comecar/")?"../":"./";
-const VS_NEWS=[["💠","Ícones do jogo","cada painel ganhou um ícone próprio, pintado para o Ascension"],["💎","Moldura lendária","seu retrato agora tem moldura de cristais e runas"],["✅","Tarefa feita com brilho","marcar Feito tem resposta na hora"],["🌀","Tudo mais macio","botões, abas e painéis respondem ao toque"]];
+const VS_NEWS=[["🎭","Retratos pintados","24 heróis em 6 linhagens: humana, élfica, anã, de presas, celestial e sombria"],["🔓","Ganhe novos rostos","nível, dias seguidos e andares da Torre liberam retratos raros"],["✨","Seu avatar, seu jeito","toque em Retratos no seu avatar; o montável continua lá"]];
 function vsGet(){try{return localStorage.getItem(VS_KEY)||"";}catch(e){return "";}}
 function vsSet(){try{localStorage.setItem(VS_KEY,APP_VERSION);}catch(e){}}
 function vsPlaying(){return !!(typeof cfg!=="undefined"&&cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length);}
