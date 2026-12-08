@@ -11467,7 +11467,12 @@ function imIntro(){try{const B=arB_,m=$("arModal");if(!B||!m||!B.foe||!B.foe.b)r
   const o=document.createElement("div");o.className="imintro";o.setAttribute("aria-hidden","true");o.style.setProperty("--gc",B.foe.b[4]||"#ff5fd2");
   o.innerHTML='<i class="imiflash"></i><img alt="" src="'+artSrc(k)+'"><div class="imitxt"><small>GUARDIÃO · ANDAR '+B.foe.n+'</small><b></b><em></em></div>';
   o.querySelector("b").textContent=B.foe.b[0];o.querySelector("em").textContent=B.foe.b[5]||"";
-  const fim=()=>{if(!o.isConnected)return;o.classList.add("imout");setTimeout(()=>o.remove(),320);};
+  // Teclado: Enter/Espaço/Esc durante a cena só pulam a cena (antes atacavam por baixo, sem ver o dado)
+  const tec=e=>{if(!o.isConnected){off();return;}if(e.key!=="Enter"&&e.key!==" "&&e.key!=="Spacebar"&&e.key!=="Escape")return;
+    e.preventDefault();e.stopImmediatePropagation();if(e.type==="keydown")fim();};
+  const off=()=>{window.removeEventListener("keydown",tec,true);window.removeEventListener("keyup",tec,true);};
+  const fim=()=>{if(!o.isConnected||o.classList.contains("imout"))return;o.classList.add("imout");setTimeout(()=>{o.remove();setTimeout(off,60);},320);};
+  window.addEventListener("keydown",tec,true);window.addEventListener("keyup",tec,true);
   o.addEventListener("click",fim);m.append(o);setTimeout(fim,1900);
   try{if(navigator.vibrate)navigator.vibrate([25,60,45]);}catch(e){}}catch(e){}}
 {const _o=arOpen;arOpen=function(){const r=_o.apply(this,arguments);imIntro();return r;};}
