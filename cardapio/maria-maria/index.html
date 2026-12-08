@@ -315,26 +315,22 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
 <!-- ABA ENCOMENDAS -->
 <section id="tab-encomendas" data-tab hidden>
   <div class="natal" style="margin-top:18px">
-    <h2>Especiais de final de ano</h2>
-    <p>Reserve agora e busque no dia, sem fila. A padaria confirma pelo WhatsApp.</p>
+    <h2>Encomendas para festas</h2>
+    <p>Bolos, salgados e doces por cento. Reserve aqui e busque no dia, sem fila. A padaria confirma pelo WhatsApp.</p>
     <span class="prazo" id="prazoNatal"></span>
   </div>
   <h2>O que você quer encomendar?</h2>
   <div class="list" id="encList"></div>
 
-  <h2 hidden>Bolo sob encomenda</h2>
-  <div class="box" id="bBox" hidden>
-    <div class="row2">
-      <label class="f">Tamanho<select id="bTam">
-        <option value="1kg|85">1 kg · serve 10 · R$ 85</option>
-        <option value="2kg|160" selected>2 kg · serve 20 · R$ 160</option>
-        <option value="3kg|230">3 kg · serve 30 · R$ 230</option></select></label>
-      <label class="f">Massa<select id="bMassa"><option>Baunilha</option><option>Chocolate</option><option>Cenoura</option></select></label>
-    </div>
-    <label class="f">Recheio<select id="bRech"><option>Brigadeiro</option><option>Doce de leite com coco</option><option>Prestígio</option><option>Ninho com morango</option><option>Abacaxi com coco</option></select></label>
-    <label class="f">Escrita no bolo (opcional)<input id="bEsc" maxlength="40" placeholder="Ex.: Feliz aniversário, Dona Rosa"></label>
+  <h2>🎂 Bolo sob encomenda</h2>
+  <div class="box" id="bBox">
+    <label class="f">Tamanho<select id="bTam"><option value="Redondo 20 cm · 24 fatias · ~2,5 kg|145">R$ 145 · Redondo 20 cm · 24 fatias · ~2,5 kg</option><option value="Redondo 25 cm · 35 fatias · ~3,8 kg|220" selected>R$ 220 · Redondo 25 cm · 35 fatias · ~3,8 kg</option><option value="Redondo 30 cm · 48 fatias · ~4,8 kg|280">R$ 280 · Redondo 30 cm · 48 fatias · ~4,8 kg</option><option value="Redondo 35 cm · 70 fatias · ~7 kg|380">R$ 380 · Redondo 35 cm · 70 fatias · ~7 kg</option><option value="Retangular 30x20 · 35 fatias · ~3,8 kg|220">R$ 220 · Retangular 30x20 · 35 fatias · ~3,8 kg</option><option value="Retangular 35x25 · 48 fatias · ~4,8 kg|280">R$ 280 · Retangular 35x25 · 48 fatias · ~4,8 kg</option><option value="Retangular 40x28 · 70 fatias · ~7 kg|380">R$ 380 · Retangular 40x28 · 70 fatias · ~7 kg</option><option value="Retangular 45x33 · 90 fatias · ~9 kg|480">R$ 480 · Retangular 45x33 · 90 fatias · ~9 kg</option></select></label>
+    <label class="f">Massa<select id="bMassa"><option>Neutra</option><option>Chocolate</option></select></label>
+      <label class="f">Cobertura<select id="bCob"><option>Chantilly com raspas</option><option>Chantilly com ganache</option><option>Chantilly com frutas</option><option>Ganache com raspas</option><option>Ganache com chantilly</option><option>Ganache com tela de chocolate</option></select></label>
+    <label class="f">Recheio<select id="bRech"><option>Brigadeiro gourmet</option><option>Leite ninho</option><option>Ouro branco</option><option>Sonho de valsa</option><option>Prestígio</option><option>Doce de leite com ameixa</option><option>Doce de leite com pêssego</option><option>Creme com abacaxi</option><option>Creme com morango</option><option>Ganache de chocolate</option><option>Mousse de chocolate</option><option>Mousse de laka</option><option>Mousse de maracujá</option><option>Nozes</option><option>Nutella (+10% no bolo)</option></select></label>
+    <label class="f">Escrita no bolo (opcional)<input id="bEsc" maxlength="40" placeholder="Ex.: Feliz aniversário"></label>
     <button class="btn ghost" id="bAdd">Adicionar bolo à encomenda</button>
-    <p class="note">Bolo precisa de 48 h de antecedência.</p>
+    <p class="note">Todo bolo leva uma camada de chantilly no acabamento. Extras combinados no WhatsApp: chantilly colorido +R$ 10,00 por cor, morangos +R$ 12,00 a caixa, docinhos +R$ 2,00 cada, chocolates (Kit Kat, Ferrero Rocher, Kinder) por unidade. Bolo menor que 20 cm: R$ 65,00/kg. Para o fim de semana: bolos até sexta 12h, doces até quinta. Para o mesmo dia, confirme no WhatsApp.</p>
   </div>
 
   <h2>Sua encomenda</h2>
@@ -684,7 +680,15 @@ const SALG0=[["cx","Coxinha de frango","",6.5,"🍗"],["ea","Enroladinho de sals
    Vazio = aba Encomendas escondida do cliente (os exemplos antigos eram inventados). */
 const ECATS=["Natal","Réveillon","Festa","Cestas","Doces"],EEMO={Natal:"🎄","Réveillon":"🥂",Festa:"🎉",Cestas:"🧺",Doces:"🍬"};
 const EPRAZO={Natal:[11,20],"Réveillon":[11,27]}; /* último dia para encomendar (mês 0-11, dia) */
-let ENC=ST.get("encm",[]);
+/* cardápio de encomendas REAL (4 fotos do Sandro, 07/12 21h36). Antecedência só onde a foto diz (doces e bombons: 2 dias); 0 = a foto não diz (não mostra a linha; data mínima amanhã). */
+const ENC0=[
+ ["k_sf","Cento de salgados fritos","Coxinha, rissole de milho com queijo, lua de mel, pastel de carne, pastel de queijo. Menos de 100: R$ 65,00/kg. Mínimo 25 de cada",120,"🍗","",0,"Festa"],
+ ["k_sa","Cento de salgados assados","Empada de frango, empada de queijo. Menos de 100: R$ 65,00/kg. Mínimo 25 de cada",120,"🥧","",0,"Festa"],
+ ["k_se","Cento de salgados assados especiais","Empada de frango com abacaxi, esfiha de carne, enroladinho de presunto e muçarela, enroladinho de peito de peru, pastel de frango, barquete de salpicão ou legumes. Menos de 100: R$ 65,00/kg. Mínimo 25 de cada",140,"🥟","",0,"Festa"],
+ ["k_sq","Cento de quibe ou espetinho","Quibe, espetinho de frango com bacon (fritos). Menos de 100: R$ 85,00/kg. Mínimo 25 de cada",140,"🍢","",0,"Festa"],
+ ["k_dc","Cento de docinhos","Cajuzinho, moranguinho, beijinho, leite ninho, brigadeiro, brigadeiro branco. Menos de 100: R$ 2,00 cada. Mínimo 25 de cada",150,"🍬","",2,"Doces"],
+ ["k_bb","Cento de bombons","Coco, amendoim, nozes ou damasco, glaceados com chocolate. Menos de 100: R$ 2,50 cada. Mínimo 25 de cada",200,"🍫","",2,"Doces"]];
+let ENC=ST.get("encm",null)||JSON.parse(JSON.stringify(ENC0));
 const encFechada=it=>{const pz=EPRAZO[it[7]];if(!pz)return false;const h=new Date(),lim=new Date(h.getFullYear(),pz[0],pz[1],23,59,59);return h>lim&&h.getMonth()===11};
 let OUT=ST.get("out",[]);
 const cart={}, enc={}; let bolos=[]; let modo="ret";
@@ -818,13 +822,13 @@ $("send").onclick=()=>{
 /* encomendas */
 function paintEnc(){const cs=[...ECATS,...new Set(ENC.map(i=>i[7]).filter(c=>!ECATS.includes(c)))];
   $("encList").innerHTML=cs.map(c=>{const its=ENC.filter(i=>i[7]===c);if(!its.length)return"";
-    return `<h3 class="ecat">${EEMO[c]||"🎉"} ${esc(c)}</h3>`+its.map(it=>encFechada(it)?`<div class="item out"><div class="pic" aria-hidden="true">${it[4]}</div><div class="t"><b>${esc(it[1])}</b><span class="tagout">Encomendas encerradas</span></div></div>`:card(it,enc).replace("</small>",`</small><small class="ant">Pedir com ${it[6]||2} dia${(it[6]||2)>1?"s":""} de antecedência</small>`).replace(/(<b>[^<]*<\/b>)(<div|<span)/,`$1<small class="ant">Pedir com ${it[6]||2} dia${(it[6]||2)>1?"s":""} de antecedência</small>$2`)).join("")}).join("");
+    return `<h3 class="ecat">${EEMO[c]||"🎉"} ${esc(c)}</h3>`+its.map(it=>encFechada(it)?`<div class="item out"><div class="pic" aria-hidden="true">${it[4]}</div><div class="t"><b>${esc(it[1])}</b><span class="tagout">Encomendas encerradas</span></div></div>`:(it[6]>0?card(it,enc).replace("</small>",`</small><small class="ant">Pedir com ${it[6]} dia${it[6]>1?"s":""} de antecedência</small>`).replace(/(<b>[^<]*<\/b>)(<div|<span)/,`$1<small class="ant">Pedir com ${it[6]} dia${it[6]>1?"s":""} de antecedência</small>$2`):card(it,enc))).join("")}).join("");
   const pz=Object.keys(EPRAZO).filter(c=>ENC.some(i=>i[7]===c&&!encFechada(i))).map(c=>`${c} até ${String(EPRAZO[c][1]).padStart(2,"0")}/${String(EPRAZO[c][0]+1).padStart(2,"0")}`);
-  $("prazoNatal").textContent=pz.length?"Encomendas de "+pz.join(" · "):"";$("prazoNatal").hidden=!pz.length}
+  $("prazoNatal").textContent=pz.length?"Encomendas de "+pz.join(" · "):"Doces: 2 dias de antecedência";$("prazoNatal").hidden=false}
 function diasEnc(){
   const y=new Date().getFullYear(),o=[];
   const base=new Date();base.setHours(0,0,0,0);
-  const ant=Math.max(1,...Object.keys(enc).map(id=>+(ITEM[id]&&ITEM[id][6])||2));const prev=$("eDia").value;
+  const ant=Math.max(1,...Object.keys(enc).map(id=>ITEM[id]&&ITEM[id][6]>0?+ITEM[id][6]:1));const prev=$("eDia").value;
   for(let i=ant;i<=40&&o.length<14;i++){const d=new Date(base);d.setDate(d.getDate()+i);if(d.getDay()===0)continue;o.push(d)}
   const mn=new Date(base);mn.setDate(mn.getDate()+ant);const esp=[new Date(y,11,24),new Date(y,11,31)].filter(d=>d>=mn);
   const all=[...esp,...o.filter(d=>!esp.some(e=>+e===+d))].sort((a,b)=>a-b);
@@ -836,23 +840,23 @@ function diasEnc(){
 function encTot(){let t=0;for(const id in enc)t+=enc[id]*ITEM[id][3];bolos.forEach(b=>t+=b.p);return t}
 function updEnc(){diasEnc();
   let h=Object.keys(enc).map(id=>`<div><span>${enc[id]}× ${esc(ITEM[id][1])}</span><span>${brl(enc[id]*ITEM[id][3])}</span></div>`).join("");
-  h+=bolos.map((b,i)=>`<div><span>Bolo ${esc(b.t)} · ${esc(b.m)} c/ ${esc(b.r)}${b.e?` · “${esc(b.e)}”`:""} <button class="abig" style="min-height:30px;padding:0 8px" data-rb="${i}" aria-label="Tirar bolo">×</button></span><span>${brl(b.p)}</span></div>`).join("");
-  if(!h)h='<div class="note">Escolha os itens acima.</div>';
+  h+=bolos.map((b,i)=>`<div><span>Bolo ${esc(b.t.split(" · ")[0])} · ${esc(b.m)} · ${esc(b.r)}${b.c?" · "+esc(b.c):""}${b.e?` · “${esc(b.e)}”`:""} <button class="abig" style="min-height:30px;padding:0 8px" data-rb="${i}" aria-label="Tirar bolo">×</button></span><span>${brl(b.p)}</span></div>`).join("");
+  if(!h)h='<div class="note">Escolha os itens acima ou monte um bolo.</div>';
   const t=encTot();
   h+=`<div class="grand"><span>Total</span><span>${brl(t)}</span></div>`;
   if(t)h+=`<div><span>Sinal (50%) no Pix</span><span>${brl(t/2)}</span></div>`;
   $("encSum").innerHTML=h;
 }
 $("encSum").addEventListener("click",e=>{const b=e.target.closest("[data-rb]");if(!b)return;bolos.splice(+b.dataset.rb,1);updEnc()});
-$("bAdd").onclick=()=>{const[t,p]=$("bTam").value.split("|");bolos.push({t,p:+p,m:$("bMassa").value,r:$("bRech").value,e:$("bEsc").value.trim()});$("bEsc").value="";updEnc();toast("Bolo adicionado")};
+$("bAdd").onclick=()=>{const[t,p]=$("bTam").value.split("|"),r=$("bRech").value,nu=/Nutella/.test(r);bolos.push({t,p:Math.round(+p*(nu?1.1:1)*100)/100,m:$("bMassa").value,r:r.replace(/\s*\(\+10% no bolo\)/,""),c:$("bCob").value,e:$("bEsc").value.trim()});$("bEsc").value="";updEnc();toast("Bolo adicionado")};
 $("eSend").onclick=()=>{
   const err=$("eErr"),nome=$("eNome").value.trim(),t=encTot();err.hidden=true;
   const fail=m=>{err.textContent=m;err.hidden=false};
-  if(!t)return fail("Escolha pelo menos 1 item.");
+  if(!t)return fail("Escolha pelo menos 1 item ou bolo.");
   if(!nome)return fail("Coloque seu nome.");
   let m=`*Encomenda · ${CFG.nome}*\n`;
   for(const id in enc)m+=`${enc[id]}× ${ITEM[id][1]} · ${brl(enc[id]*ITEM[id][3])}\n`;
-  bolos.forEach(b=>m+=`1× Bolo ${b.t} · massa ${b.m} · recheio ${b.r}${b.e?` · escrita: "${b.e}"`:""} · ${brl(b.p)}\n`);
+  bolos.forEach(b=>m+=`1× Bolo ${b.t} · massa ${b.m} · recheio ${b.r}${b.c?" · cobertura "+b.c:""}${b.e?` · escrita: "${b.e}"`:""} · ${brl(b.p)}\n`);
   m+=`\nBuscar: ${$("eDia").selectedOptions[0].textContent} · ${$("eHora").value}\n*Total: ${brl(t)}* · sinal 50%: ${brl(t/2)}\nNome: ${nome}`;
   const lst=ST.get("encs",[]);lst.unshift({n:nome,d:$("eDia").value,t,i:Object.keys(enc).length+bolos.length});ST.set("encs",lst.slice(0,20));
   openWa(m);toast("Abrindo o WhatsApp com a encomenda");paintDono();
@@ -1046,7 +1050,7 @@ function parseEnc(t){const ok=[],bad=[];String(t||"").split(/\r?\n/).forEach(l=>
   const ant=Math.min(60,Math.max(1,parseInt(f[3])||2)),cat=ECATS.find(c=>enorm(c)===enorm(f[4]))||(f[4]?f[4].slice(0,20):"Festa");
   ok.push([f[0].slice(0,50),(f[1]||"").slice(0,80),Math.round(preco*100)/100,ant,cat])});return{ok,bad}}
 function saveEncm(){ST.set("encm",ENC);ITEM=idx();paintEnc();updEnc();paintEncm();bar(tab)}
-function paintEncm(){$("ecList").innerHTML=ENC.length?ENC.map(i=>`<div class="sw"><span>${i[4]} ${esc(i[1])}<br><small class="note">${esc(i[7])} · ${brl(i[3])} · ${i[6]} dia${i[6]>1?"s":""} de antecedência</small></span><button class="abig" data-ecdel="${i[0]}" aria-label="Tirar ${esc(i[1])}">×</button></div>`).join(""):'<p class="note" style="margin:0">Nenhum item ainda. A aba Encomendas fica escondida do cliente.</p>'}
+function paintEncm(){$("ecList").innerHTML=ENC.length?ENC.map(i=>`<div class="sw"><span>${i[4]} ${esc(i[1])}<br><small class="note">${esc(i[7])} · ${brl(i[3])}${i[6]>0?` · ${i[6]} dia${i[6]>1?"s":""} de antecedência`:""}</small></span><button class="abig" data-ecdel="${i[0]}" aria-label="Tirar ${esc(i[1])}">×</button></div>`).join(""):'<p class="note" style="margin:0">Nenhum item ainda. A aba Encomendas fica escondida do cliente.</p>'}
 $("ecAdd").onclick=()=>{const err=$("ecErr"),fail=m=>{err.textContent=m;err.hidden=false};err.hidden=true;
   const {ok,bad}=parseEnc($("ecTxt").value);if(!ok.length)return fail(bad.length?`Sem preço válido em: ${bad.slice(0,3).join(" · ")}. Formato: nome | descrição | preço | dias | categoria`:"Cole a lista: 1 item por linha.");
   let novos=0,atu=0;ok.forEach(([n,d,p,a,c],k)=>{const hit=ENC.find(i=>enorm(i[1])===enorm(n));
@@ -1379,7 +1383,7 @@ if(SY.url)setTimeout(syRun,800);
 
 /* abas */
 let tab="cardapio";
-const TABS={get cli(){return [["cardapio","🥐","Cardápio"],...(ENC.length?[["encomendas","🎄","Encomendas"]]:[]),["fidelidade","☕","Café Fiel"]]},get eq(){return [["pedidos","📲","Pedidos"],["comanda","🧾","Comanda"],["salgados","🥟","Salgados"],["validades","📦","Estoque"],["dono","📊","Painel"]].filter(x=>x[0]!=="validades"||ESTQ)}};
+const TABS={get cli(){return [["cardapio","🥐","Cardápio"],...(ENC.length?[["encomendas","🎂","Encomendas"]]:[]),["fidelidade","☕","Café Fiel"]]},get eq(){return [["pedidos","📲","Pedidos"],["comanda","🧾","Comanda"],["salgados","🥟","Salgados"],["validades","📦","Estoque"],["dono","📊","Painel"]].filter(x=>x[0]!=="validades"||ESTQ)}};
 const EQALL=["pedidos","comanda","salgados","validades","dono"];
 const ALL=["cardapio","encomendas","fidelidade",...EQALL];
 function bar(t){const m=TABS.cli.some(x=>x[0]===t)?"cli":"eq",o=m==="cli"?"eq":"cli";
