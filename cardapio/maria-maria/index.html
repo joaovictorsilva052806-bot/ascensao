@@ -107,6 +107,11 @@ textarea{min-height:64px;resize:vertical}
 .tabs button[aria-current="page"]{color:var(--accent)}
 .tabs button[aria-current="page"]::after{content:"";width:22px;height:3px;border-radius:2px;background:var(--accent)}
 /* encomendas */
+.mesabar{position:relative;margin:14px 0 4px;border-radius:16px;padding:14px;background:var(--soft);border:2px solid var(--accent);display:flex;flex-direction:column;gap:10px}
+.mesabar b{display:block;font-size:1.25em;color:var(--accent)}.mesabar span{font-size:.92em;color:var(--muted)}
+.mesabar .mbt{display:flex;flex-wrap:wrap;gap:8px}.mesabar .mbt .btn{flex:1 1 9em;min-height:44px}.mesabar .msair{position:absolute;top:8px;right:8px;min-height:44px;min-width:44px}.mesabar>div:first-child{padding-right:48px}
+body.nmesa #checkout .seg,body.nmesa #eta,body.nmesa #lHora,body.nmesa #entBox,body.nmesa #lTroco{display:none!important}
+.ped.pmesa{border:2px solid var(--accent)}.ped .mtag{display:inline-block;background:var(--accent);color:var(--accent-fg,#fff);font-weight:800;border-radius:10px;padding:4px 10px;font-size:1.1em;margin-bottom:4px}
 .natal{border-radius:16px;padding:16px;background:var(--accent);color:var(--accent-fg)}
 .natal h2{margin:0 0 4px;color:inherit}
 .natal p{margin:0;opacity:.9;font-size:.92em}
@@ -282,6 +287,8 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
 
 <!-- ABA CARDÁPIO -->
 <section id="tab-cardapio" data-tab>
+  <div class="mesabar" id="mesaBar" hidden role="region" aria-label="Pedido na mesa"><div><b id="mesaTit">🪑 Mesa</b><span>A gente leva até você. Prefere pedir com a gente? É só chamar.</span></div>
+    <div class="mbt"><button class="btn ghost" id="mesaChama">🙋 Chamar</button><button class="btn ghost" id="mesaConta">🧾 Pedir a conta</button></div><button class="abig msair" id="mesaSair" aria-label="Não estou na mesa">✕</button></div>
   <div class="busca"><label for="busca" class="sr">Buscar no cardápio</label><input id="busca" type="search" placeholder="🔎 Buscar: x-bacon, café, omelete…" autocomplete="off" enterkeyhint="search"></div>
   <nav class="cats" id="cats" aria-label="Categorias"></nav>
   <div id="destBox"></div>
@@ -627,7 +634,10 @@ const CFG=Object.assign({nome:"Maria Maria Padaria",wpp:"553733314970"},ST.get("
 /* origem do pedido (08/12): QR impresso abre com ?o=mesa etc.; vale 7 dias no aparelho e vai na mensagem como "Origem:" */
 const ORIG={cartaz:"Cartaz",balcao:"Display do balcão",mesa:"Cartão de mesa",sacola:"Adesivo da sacola",status:"Status do WhatsApp",insta:"Instagram",google:"Google",dono:"Página do dono"};
 (()=>{try{const q=new URLSearchParams(location.search),o=(q.get("o")||"").toLowerCase();if(ORIG[o])ST.set("orig",{o,t:Date.now()});
+  const mn=parseInt(q.get("m"));if(o==="mesa"&&mn>=1&&mn<=60)ST.set("mesa",{n:mn,t:Date.now()});if(q.has("m")){q.delete("m")}
   if(q.has("o")){q.delete("o");const r=q.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}}catch(e){}})();
+/* pedido na mesa numerada (08/12): QR ?o=mesa&m=3 abre o "modo mesa" por 3 h neste aparelho */
+const mesaN=()=>{const x=ST.get("mesa",null);return x&&x.n&&Date.now()-x.t<3*36e5?x.n:0};
 const origem=()=>{const x=ST.get("orig",null);return x&&ORIG[x.o]&&Date.now()-x.t<7*864e5?x.o:""};
 const HOR0={0:["06:30","12:00"],1:["06:00","21:00"],2:["06:00","21:00"],3:["06:00","21:00"],4:["06:00","21:00"],5:["06:00","21:00"],6:["06:30","20:00"]};
 let HOR=Object.assign({},HOR0,ST.get("hor",{})); /* horário editável no Painel (07/12); null = fechado no dia */
@@ -789,6 +799,14 @@ function eta(){$("eta").innerHTML=modo==="ent"?`<span aria-hidden="true">🛵</s
 function setModo(m){modo=m;eta();$("mRet").setAttribute("aria-pressed",m==="ret");$("mEnt").setAttribute("aria-pressed",m==="ent");$("entBox").hidden=m!=="ent";$("lHora").firstChild.textContent=m==="ent"?"Entregar que horas?":"Buscar que horas?";horas();upd()}
 ["cNome","cEnd","cTroco"].forEach(i=>$(i).addEventListener("input",()=>{$("cErr").hidden=true}));
 $("mRet").onclick=()=>setModo("ret");$("mEnt").onclick=()=>setModo("ent");
+const PAG0=$("cPag").innerHTML;
+function paintMesa(){const n=mesaN();document.body.classList.toggle("nmesa",!!n);$("mesaBar").hidden=!n;
+  if(n){$("mesaTit").textContent="🪑 Mesa "+n;if(modo!=="ret")setModo("ret");if(!/caixa ao sair/.test($("cPag").innerHTML))$("cPag").innerHTML='<option>No caixa ao sair</option><option>Pix</option>';$("send").textContent="Enviar pedido da Mesa "+n;$("cNome").placeholder="Opcional"}
+  else{if(/caixa ao sair/.test($("cPag").innerHTML))$("cPag").innerHTML=PAG0;$("send").textContent="Enviar pedido no WhatsApp";$("cNome").placeholder="Ex.: Ana"}}
+$("mesaChama").onclick=()=>{const n=mesaN();if(n)openWa(`🙋 *Mesa ${n}* chamou o atendente · ${CFG.nome}`)};
+$("mesaConta").onclick=()=>{const n=mesaN();if(n)openWa(`🧾 *Mesa ${n}* pediu a conta · ${CFG.nome}`)};
+$("mesaSair").onclick=()=>{ST.set("mesa",null);paintMesa();toast("Modo mesa desligado")};
+paintMesa();
 function paintBairroSel(){$("cBairro").innerHTML=BAIRROS.map(b=>`<option>${esc(b[0])}${b[1]?" · "+brl(b[1]):/a combinar/i.test(b[0])?"":" · a combinar"}</option>`).join("")}
 paintBairroSel();
 $("cBairro").onchange=upd;
@@ -803,6 +821,13 @@ $("send").onclick=()=>{
   const fail=m=>{err.textContent=m;err.hidden=false};
   err.hidden=true;
   if(!q)return fail("Escolha pelo menos 1 item.");
+  const mn=mesaN();
+  if(mn){const cod=novoCod();let m=`🪑 *MESA ${mn}* · Pedido #${cod} · ${CFG.nome}\n`;
+    for(const id in cart)m+=`${cart[id]}× ${ITEM[id][1]}${promoOn(id)?" (queima -"+PROMO[id].pct+"%)":""} · ${brl(cart[id]*pv(id))}\n`;
+    m+=`\nPagamento: ${$("cPag").value}\n*Total: ${brl(t)}*${nome?`\nNome: ${nome}`:""}`;
+    if($("cObs").value.trim())m+=`\nObs.: ${$("cObs").value.trim()}`;
+    m+=`\nOrigem: ${ORIG.mesa} (Mesa ${mn})`;
+    openWa(m);toast(`Pedido #${cod} da Mesa ${mn}: abrindo o WhatsApp`);return}
   if(!nome)return fail("Coloque seu nome pra padaria saber de quem é o pedido.");
   if(modo==="ent"&&!$("cEnd").value.trim())return fail("Coloque o endereço da entrega.");
   if(modo==="ent"&&PREP.min&&t<PREP.min)return fail(`Entrega a partir de ${brl(PREP.min)}. Faltam ${brl(PREP.min-t)}, ou escolha Retirar.`);
@@ -904,6 +929,10 @@ function paintTop(){const tot={};
 function origKpi(){const c={},d=Date.now()-7*864e5;PEDS.forEach(p=>{if(p.t>=d){const k=p.o||"";c[k]=(c[k]||0)+1}});
   const ks=Object.keys(c).filter(k=>k).sort((a,b)=>c[b]-c[a]);
   return `<div class="kpi" id="origKpi" style="grid-column:1/-1"><small>De onde vieram os pedidos (7 dias)</small><div style="margin-top:6px">${ks.length?ks.map(k=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${ORIG[k]}</span><b style="font-variant-numeric:tabular-nums">${c[k]}</b></div>`).join("")+(c[""]?`<div class="note" style="display:flex;justify-content:space-between;margin:0"><span>Sem QR (link direto)</span><span>${c[""]}</span></div>`:""):'<p class="note" style="margin:0">Aparece quando chegar o primeiro pedido vindo de um QR (mesa, balcão, sacola, cartaz, Status).</p>'}</div></div>`}
+function mesaKpi(){const d=Date.now()-7*864e5,g={mesa:[],ret:[],ent:[]};PEDS.forEach(p=>{if(p.t>=d&&p.st!=="cancelado"&&g[p.modo]&&p.tot)g[p.modo].push(p.tot)});
+  if(!g.mesa.length&&!g.ret.length&&!g.ent.length)return"";const tm=a=>a.length?brl(a.reduce((x,y)=>x+y,0)/a.length):"—";
+  const pm={};PEDS.forEach(p=>{if(p.t>=d&&p.modo==="mesa"&&p.st!=="cancelado")pm[p.mesa]=(pm[p.mesa]||0)+1});
+  return `<div class="kpi" id="mesaKpi" style="grid-column:1/-1"><small>Ticket médio dos pedidos pelo app (7 dias)</small><div style="margin-top:6px">${[["🪑 Mesa",g.mesa],["🏪 Retirada",g.ret],["🛵 Entrega",g.ent]].map(([l,a])=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${l} · ${a.length} pedido${a.length===1?"":"s"}</span><b style="font-variant-numeric:tabular-nums">${tm(a)}</b></div>`).join("")}${Object.keys(pm).length?`<p class="note" style="margin:6px 0 0">Por mesa: ${Object.keys(pm).sort((a,b)=>a-b).map(k=>`Mesa ${k}: ${pm[k]}`).join(" · ")}</p>`:""}</div></div>`}
 function paintDono(){paintTop();
   const ativos=Object.keys(CARDS).length,sem=Object.values(CARDS).reduce((a,c)=>a+(c.semana||0),0),pr=Object.values(CARDS).reduce((a,c)=>a+(c.premios||0),0);
   const encs=ST.get("encs",[]);
@@ -917,7 +946,7 @@ function paintDono(){paintTop();
   <div class="kpi"><b>${PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)).length}</b><small>pedidos do WhatsApp na fila · <a href="#pedidos">abrir</a></small></div>
   ${ESTQ?`<div class="kpi"><b style="color:#B4520C">${Object.keys(ITEM).filter(promoOn).length}/${queimaCands(LOTES.filter(l=>!l.ret&&l.q>0)).length}</b><small>queimas ativas hoje / sugeridas · <a href="#validades">ativar</a></small></div>`:""}
   <div class="kpi"><b>${PEDS.filter(p=>new Date(p.t).toDateString()===new Date().toDateString()).length}</b><small>pedidos pelo WhatsApp hoje</small></div>
-  ${origKpi()}
+  ${origKpi()}${mesaKpi()}
   <div class="kpi"><b>${brl(totEnc).replace(",00","")}</b><small>em encomendas de festas</small></div>
   <div class="kpi"><b>${ativos}</b><small>cartões Café Fiel ativos</small></div>
   <div class="kpi"><b>${sem}</b><small>cafés com selo nesta semana · ${pr} grátis entregues no mês</small></div>`;
@@ -938,7 +967,7 @@ $("dSave").onclick=()=>{
 };
 
 /* ===== comanda virtual ===== */
-const MESAS=["Mesa 1","Mesa 2","Mesa 3","Mesa 4","Mesa 5","Mesa 6"];
+const MESAS=Array.from({length:12},(_,i)=>"Mesa "+(i+1)); /* cartões impressos: mesas 1 a 12 */
 const QUICK=["cl","ce","cp","pc","pm","mq","mf","qq","po","ba","sl","vt","om","cr","xb","xg","xs","cx","ea","pa","em","bq"];
 const SALG=["cx","ea","pa","em","bq"];
 const now=Date.now();
@@ -1231,12 +1260,14 @@ let PEDS=ST.get("peds",null);
 if(!PEDS)PEDS=[];
 PEDS=PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)||Date.now()-p.t<2*864e5);
 const savePeds=()=>ST.set("peds",PEDS);
-const FL={ent:["novo","aceito","preparo","saiu","entregue"],ret:["novo","aceito","preparo","pronto","entregue"],livre:["novo","aceito","preparo","pronto","entregue"]};
+const FL={mesa:["novo","aceito","preparo","entregue"],ent:["novo","aceito","preparo","saiu","entregue"],ret:["novo","aceito","preparo","pronto","entregue"],livre:["novo","aceito","preparo","pronto","entregue"]};
 const LB={novo:"Novo",aceito:"Aceito",preparo:"Preparando",saiu:"Saiu pra entrega",pronto:"Pronto no balcão",entregue:"Entregue",cancelado:"Cancelado"};
 const BT={aceito:"Aceitar",preparo:"Começar preparo",saiu:"Saiu pra entrega",pronto:"Pronto no balcão",entregue:"Entregue"};
 const prox=p=>{const f=FL[p.modo]||FL.livre;return f[f.indexOf(p.st)+1]};
 const pnome=p=>(p.n||"").replace(/\s*\(exemplo\)/,"").split(" ")[0];
 function resposta(p,st){const id="#"+p.id;
+  if(st==="aceito"&&p.modo==="mesa")return `Pedido ${id} da Mesa ${p.mesa} confirmado ✅ A gente leva aí em instantes.`;
+  if(st==="entregue"&&p.modo==="mesa")return `Bom apetite! 💚 Quando quiser, a conta é no caixa ao sair.\n${CFG.nome}`;
   if(st==="aceito")return `Pedido ${id} confirmado ✅\n${p.modo==="ent"?`Chega em cerca de ${PREP.ent} min.`:`Fica pronto em cerca de ${PREP.ret} min no balcão.`}${p.tot?`\nTotal: ${brl(p.tot)}`:""}${p.pag?` · ${p.pag}`:""}`;
   if(st==="preparo")return `Seu pedido ${id} já está sendo preparado 👩‍🍳`;
   if(st==="saiu")return `Pedido ${id} saiu pra entrega 🛵 Chega já já!`;
@@ -1251,10 +1282,11 @@ function lerPedido(txt){const s=String(txt||"").replace(/\r/g,"").trim();if(!s)r
   const it=[];s.split("\n").forEach(l=>{const m=l.match(/^\s*(?:\[[^\]]*\][^:]*:\s*)?(\d+)\s*[×x]\s*(.+?)(?:\s*\(queima[^)]*\))?\s*·\s*R\$\s*([\d.]+,\d{2})/);
     if(m){const nm=m[2].trim(),id=Object.keys(ITEM).find(k=>ITEM[k][1].toLowerCase()===nm.toLowerCase())||null;it.push([id,nm,+m[1],num(m[3])])}});
   const cod=g(/#([A-Z0-9]{4})\b/),hm=s.match(/(?:Entregar em casa|Retirar no balcão)\s*·\s*([^·\n]+)/);
-  const modo=/🛵|Entregar em casa/.test(s)?"ent":/🏪|Retirar no balcão/.test(s)?"ret":"livre";
+  const mm=s.match(/MESA\s*(\d{1,2})\*?\s*(?:·\s*Pedido|pediu a conta|chamou)/i);
+  const modo=mm?"mesa":/🛵|Entregar em casa/.test(s)?"ent":/🏪|Retirar no balcão/.test(s)?"ret":"livre";
   const nome=g(/^Nome:\s*(.+)$/m)||g(/^\[[^\]]*\]\s*([^:\n]{1,40}):/m);
   return {id:cod||novoCod(),n:nome,modo,hora:hm?hm[1].trim():"",bairro:g(/^Bairro:\s*(.+)$/m),end:g(/^Endereço:\s*(.+)$/m),pag:g(/^Pagamento:\s*(.+)$/m),
-    tot:num(g(/Total:\s*R\$\s*([\d.]+,\d{2})/))||Math.round(it.reduce((a,x)=>a+x[3],0)*100)/100,obs:g(/^Obs\.:\s*(.+)$/m),o:Object.keys(ORIG).find(k=>ORIG[k]===g(/^Origem:\s*(.+)$/m))||"",it,raw:it.length?"":s.slice(0,600),st:"novo",t:Date.now()}}
+    tot:num(g(/Total:\s*R\$\s*([\d.]+,\d{2})/))||Math.round(it.reduce((a,x)=>a+x[3],0)*100)/100,obs:g(/^Obs\.:\s*(.+)$/m),o:Object.keys(ORIG).find(k=>g(/^Origem:\s*(.+)$/m).startsWith(ORIG[k]))||"",mesa:mm?+mm[1]:0,it,raw:it.length?"":s.slice(0,600),st:"novo",t:Date.now()}}
 function addPedido(txt){const p=lerPedido(txt);if(!p){toast("Cole a mensagem do pedido primeiro");return false}
   if(PEDS.some(x=>x.id===p.id)){toast(`Pedido #${p.id} já está na fila`);return false}
   PEDS.push(p);savePeds();paintPeds();bar(tab);toast(p.it.length?`Pedido #${p.id} na fila · ${p.it.length} ite${p.it.length>1?"ns":"m"}`:`Mensagem na fila como #${p.id}: confira os itens`);return true}
@@ -1262,15 +1294,15 @@ $("pdAdd").onclick=async()=>{let t=$("pdTxt").value;
   if(!t.trim()){try{if(navigator.clipboard&&navigator.clipboard.readText)t=await navigator.clipboard.readText()}catch(e){}}
   if(!t.trim()){$("pdTxt").focus();toast("Segure na caixa e toque em Colar");return}
   if(addPedido(t))$("pdTxt").value=""};
-const comNome=p=>"Pedido #"+p.id;
-function aceitarItens(p){if(!p.it.some(x=>x[0]))return;const k=comNome(p);if(COM[k])return;const c={i:{},t:Date.now()};
-  p.it.forEach(([id,,q])=>{if(!id||!ITEM[id])return;c.i[id]=(c.i[id]||0)+q;if(SALG.includes(id))vender(id,q);baixaLote(id,q)});COM[k]=c;saveCom()}
-function desfazerItens(p){const k=comNome(p),c=COM[k];if(!c)return;Object.keys(c.i).forEach(id=>{const q=c.i[id];baixaLote(id,-q);if(SALG.includes(id)){VIT[id]=VIT[id]||{q:0,t:Date.now()};VIT[id].q+=q;HOJE.vend[id]=Math.max(0,(HOJE.vend[id]||0)-q);saveS()}});delete COM[k];saveCom()}
-function paintPeds(){const ab=PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)).sort((a,b)=>a.t-b.t),fe=PEDS.filter(p=>["entregue","cancelado"].includes(p.st)).sort((a,b)=>b.t-a.t);
+const comNome=p=>p.modo==="mesa"&&p.mesa?"Mesa "+p.mesa:"Pedido #"+p.id;
+function aceitarItens(p){if(!p.it.some(x=>x[0]))return;const k=comNome(p);if(COM[k]&&p.modo!=="mesa")return;const c=COM[k]||{i:{},t:Date.now()};p.lanc={};
+  p.it.forEach(([id,,q])=>{if(!id||!ITEM[id])return;c.i[id]=(c.i[id]||0)+q;p.lanc[id]=(p.lanc[id]||0)+q;if(SALG.includes(id))vender(id,q);baixaLote(id,q)});COM[k]=c;saveCom()}
+function desfazerItens(p){const k=comNome(p),c=COM[k];if(!c)return;const L=p.modo==="mesa"?(p.lanc||{}):c.i;Object.keys(L).forEach(id=>{const q=L[id];if(p.modo==="mesa"){c.i[id]=Math.max(0,(c.i[id]||0)-q);if(!c.i[id])delete c.i[id]}baixaLote(id,-q);if(SALG.includes(id)){VIT[id]=VIT[id]||{q:0,t:Date.now()};VIT[id].q+=q;HOJE.vend[id]=Math.max(0,(HOJE.vend[id]||0)-q);saveS()}});if(p.modo!=="mesa"||!Object.keys(c.i).length)delete COM[k];saveCom()}
+function paintPeds(){const ab=PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)).sort((a,b)=>(b.modo==="mesa")-(a.modo==="mesa")||a.t-b.t),fe=PEDS.filter(p=>["entregue","cancelado"].includes(p.st)).sort((a,b)=>b.t-a.t);
   $("pdTit").textContent=ab.length?`Na fila (${ab.length})`:"Na fila";
-  $("pdList").innerHTML=ab.length?ab.map(p=>{const nx=prox(p);return `<div class="ped st-${p.st}">
+  $("pdList").innerHTML=ab.length?ab.map(p=>{const nx=prox(p);return `<div class="ped st-${p.st}${p.modo==="mesa"?" pmesa":""}">${p.modo==="mesa"?`<span class="mtag">🪑 MESA ${p.mesa}</span>`:""}
     <div class="ph"><b>#${esc(p.id)}</b><span class="pst ${p.st}">${LB[p.st]}</span>${p.ex?'<span class="pill ex">ex.</span>':""}<small>há ${mins(p.t)} min</small></div>
-    <div><b>${p.modo==="ent"?"🛵":p.modo==="ret"?"🏪":"💬"} ${esc(p.n||"Cliente")}</b>${p.hora?` · ${esc(p.hora)}`:""}</div>
+    <div><b>${p.modo==="ent"?"🛵":p.modo==="ret"?"🏪":p.modo==="mesa"?"🪑":"💬"} ${esc(p.n||(p.modo==="mesa"?"Mesa "+p.mesa:"Cliente"))}</b>${p.hora?` · ${esc(p.hora)}`:""}</div>
     ${p.it.length?`<div class="pit">${p.it.map(x=>`${x[2]}× ${esc(x[1])}${x[0]?"":' <span class="warn">fora do cardápio</span>'}`).join("<br>")}</div>`:`<pre>${esc(p.raw||"")}</pre>`}
     ${p.end?`<small>📍 ${esc(p.bairro?p.bairro+" · ":"")}${esc(p.end)}</small>`:""}
     ${p.pag||p.tot?`<small>💳 ${esc(p.pag||"pagamento a combinar")}${p.tot?` · <b>${brl(p.tot)}</b>`:""}</small>`:""}
