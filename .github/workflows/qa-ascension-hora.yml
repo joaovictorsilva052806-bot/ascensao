@@ -1,5 +1,6 @@
-# Teste do Ascension de hora em hora, das 7h às 23h (Brasília), contra a PÁGINA PUBLICADA (github.io).
-# Cada rodada: confere se o deploy está no ar e em dia + 6 testes da qa/hora/lista.txt (rodízio, ~1 volta por dia).
+# Teste do Ascension de hora em hora, das 7h às 23h (Brasília).
+# Cada rodada: confere que o site no ar é byte a byte o main minificado (receita do pages-min.yml)
+# + 6 testes da qa/hora/lista.txt (rodízio, ~1 volta por dia) contra essa mesma cópia em localhost.
 # Nunca toca em dado real: qa/hora/bloqueio.js impede o navegador de alcançar a planilha, o Form do ranking e o Apps Script.
 # Só abre issue em falha real (falhou 2 vezes seguidas), e não repete o mesmo achado.
 # Repositório público: minutos do Actions gratuitos. Sem segredo além do GITHUB_TOKEN padrão.
@@ -35,6 +36,10 @@ jobs:
           npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
           echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Montar o site igual ao Pages (minificado)
+        run: |
+          npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/min" terser@5.31.0 csso@5.0.5 && cp tools/minify.mjs "$RUNNER_TEMP/min/"
+          node "$RUNNER_TEMP/min/minify.mjs" "$RUNNER_TEMP/site"
       - name: Rodar
         id: run
         continue-on-error: true
@@ -43,7 +48,7 @@ jobs:
         run: |
           R="${{ github.event.inputs.rodada }}"
           if [ -z "$R" ]; then H=$(TZ=America/Sao_Paulo date +%-H); D=$(TZ=America/Sao_Paulo date +%-j); R=$(( D * 17 + H - 7 )); fi
-          bash qa/hora/rodar.sh "https://${{ github.repository_owner }}.github.io/ascensao/" "$R"
+          bash qa/hora/rodar.sh "https://${{ github.repository_owner }}.github.io/ascensao/" "$RUNNER_TEMP/site" "$R"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

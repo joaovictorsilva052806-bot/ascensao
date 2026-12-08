@@ -58,7 +58,6 @@ onb-barra
 onb-foco
 onboarding-tela-pequena
 ouro-painel
-pagina-404
 pilulas-teclado
 plataformas-valores
 primeira-vitoria
