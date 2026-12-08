@@ -283,6 +283,9 @@ rep('</style></head>',R('v14.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('v14.js')+'\nlet saveTimer=null, SYNC="";')
 # Ascension 1.4: microinterações e estados vazios (tools/v14fx.*): tarefa feita, toque, runas, painéis dobráveis
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('v14fx.js')+'\nlet saveTimer=null, SYNC="";')
+# Ascension 1.5: retratos pintados do herói (tools/v15.*)
+rep('</style></head>',R('v15.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('v15.js')+'\nlet saveTimer=null, SYNC="";')
 # acabamento visual (tools/visual.css): só CSS, por último para valer sobre os módulos
 rep('</style></head>',R('visual.css')+'</style></head>')
 rep('</style></head>',R('acabamento.css')+'</style></head>')  # 1.3: acabamento fino (por último, vence no empate)
