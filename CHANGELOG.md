@@ -25,6 +25,10 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Corrigido
 - Para quem tem até 13 anos, abrir o app (e o lembrete de fundo a cada 15 min) não baixa mais a lista do ranking da planilha do Google: o celular da criança não fala com nenhum servidor sem ela tocar em nada. A lista só carrega se ela mesma abrir Progresso. Adulto e 14-17 seguem iguais. Caches `ascensao-v828` / `ascensao-u-v840`. Teste: `node qa/menor14-sem-rede.test.js`.
+## Sem bronca depois do Feito (08/12/2026)
+
+### Corrigido
+- O cartão "🔧 Ajuste sugerido" ("ficou para trás N vezes") não aparece mais para a principal que você acabou de fazer hoje. Antes ele ficava no topo da aba Hoje logo depois do Feito, ao lado de "Missão diária completa". Se faltar de novo amanhã, ele volta. Nada salvo muda. Caches `ascensao-v840` / `ascensao-u-v852`. Teste: `node qa/ajuste-feito-hoje.test.js`.
 
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
