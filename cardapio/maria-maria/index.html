@@ -682,10 +682,10 @@ const ECATS=["Natal","Réveillon","Festa","Cestas","Doces"],EEMO={Natal:"🎄","
 const EPRAZO={Natal:[11,20],"Réveillon":[11,27]}; /* último dia para encomendar (mês 0-11, dia) */
 /* cardápio de encomendas REAL (4 fotos do Sandro, 07/12 21h36). Antecedência só onde a foto diz (doces e bombons: 2 dias); 0 = a foto não diz (não mostra a linha; data mínima amanhã). */
 const ENC0=[
- ["k_sf","Cento de salgados fritos","Coxinha, rissole de milho com queijo, lua de mel, pastel de carne, pastel de queijo. Menos de 100: R$ 65,00/kg. Mínimo 25 de cada",120,"🍗","",0,"Festa"],
- ["k_sa","Cento de salgados assados","Empada de frango, empada de queijo. Menos de 100: R$ 65,00/kg. Mínimo 25 de cada",120,"🥧","",0,"Festa"],
- ["k_se","Cento de salgados assados especiais","Empada de frango com abacaxi, esfiha de carne, enroladinho de presunto e muçarela, enroladinho de peito de peru, pastel de frango, barquete de salpicão ou legumes. Menos de 100: R$ 65,00/kg. Mínimo 25 de cada",140,"🥟","",0,"Festa"],
- ["k_sq","Cento de quibe ou espetinho","Quibe, espetinho de frango com bacon (fritos). Menos de 100: R$ 85,00/kg. Mínimo 25 de cada",140,"🍢","",0,"Festa"],
+ ["k_sf","Cento de salgados fritos","Coxinha, rissole de milho com queijo, lua de mel, pastel de carne, pastel de queijo. Menos de 100: R$ 65,00/kg. Mínimo 25 de cada. Feitos no dia da retirada",120,"🍗","",0,"Festa"],
+ ["k_sa","Cento de salgados assados","Empada de frango, empada de queijo. Menos de 100: R$ 65,00/kg. Mínimo 25 de cada. Feitos no dia da retirada",120,"🥧","",0,"Festa"],
+ ["k_se","Cento de salgados assados especiais","Empada de frango com abacaxi, esfiha de carne, enroladinho de presunto e muçarela, enroladinho de peito de peru, pastel de frango, barquete de salpicão ou legumes. Menos de 100: R$ 65,00/kg. Mínimo 25 de cada. Feitos no dia da retirada",140,"🥟","",0,"Festa"],
+ ["k_sq","Cento de quibe ou espetinho","Quibe, espetinho de frango com bacon (fritos). Menos de 100: R$ 85,00/kg. Mínimo 25 de cada. Feitos no dia da retirada",140,"🍢","",0,"Festa"],
  ["k_dc","Cento de docinhos","Cajuzinho, moranguinho, beijinho, leite ninho, brigadeiro, brigadeiro branco. Menos de 100: R$ 2,00 cada. Mínimo 25 de cada",150,"🍬","",2,"Doces"],
  ["k_bb","Cento de bombons","Coco, amendoim, nozes ou damasco, glaceados com chocolate. Menos de 100: R$ 2,50 cada. Mínimo 25 de cada",200,"🍫","",2,"Doces"]];
 let ENC=ST.get("encm",null)||JSON.parse(JSON.stringify(ENC0));
