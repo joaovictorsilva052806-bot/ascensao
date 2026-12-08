@@ -289,6 +289,9 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('v15.js')+'\nlet saveTimer=null, SYN
 # Ascension 1.6: ícones próprios em todo o app (folha 2 do Adapta ONE, tools/v16.*)
 rep('</style></head>',R('v16.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('v16.js')+'\nlet saveTimer=null, SYNC="";')
+# Ascension 1.7: a luta no Véu em 3D (tools/v17.*)
+rep('</style></head>',R('v17.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('v17.js')+'\nlet saveTimer=null, SYNC="";')
 # acabamento visual (tools/visual.css): só CSS, por último para valer sobre os módulos
 rep('</style></head>',R('visual.css')+'</style></head>')
 rep('</style></head>',R('acabamento.css')+'</style></head>')  # 1.3: acabamento fino (por último, vence no empate)

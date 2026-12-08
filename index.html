@@ -2478,6 +2478,83 @@ img.v15pt{border-radius:50%;object-fit:cover;display:block;background:#140c24;bo
 .v16ic{background-image:var(--v16sheet);background-size:800% 800%}
 .v14ic.v16b{background-image:var(--v14sheet);background-size:800% 500%}
 button .v16ic,button .v16b,.chip .v16ic{margin:0 .2em 0 0}
+/* ---------- ⚔ 1.7: a luta no Véu em 3D (só transform/opacity) ---------- */
+.v17scene{position:relative;height:clamp(250px,66vw,330px);margin:4px -4px 6px;perspective:900px;perspective-origin:50% 35%;overflow:hidden;border-radius:16px;
+  background:radial-gradient(ellipse 80% 70% at 50% 30%,rgba(124,92,255,.22),transparent 70%),linear-gradient(#070b18,#03050c);isolation:isolate;touch-action:pan-y}
+.v17cam{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.v17floor{position:absolute;left:-25%;right:-25%;bottom:-14%;height:70%;transform:rotateX(76deg);transform-origin:50% 100%;
+  background:radial-gradient(circle at 50% 50%,rgba(140,242,255,.32),rgba(124,92,255,.16) 38%,transparent 62%)}
+.v17rune{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;margin:-31% 0 0 -31%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(140,242,255,.55) 0 2deg,transparent 2deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 59% 63%,transparent 64% 74%,#000 75% 77%,transparent 78%);mask:radial-gradient(circle,transparent 58%,#000 59% 63%,transparent 64% 74%,#000 75% 77%,transparent 78%);
+  animation:v17Spin 24s linear infinite;opacity:1;filter:drop-shadow(0 0 6px #8cf2ff)}
+.v17rune.v17r2{width:40%;margin:-20% 0 0 -20%;animation-direction:reverse;animation-duration:16s;opacity:.55}
+@keyframes v17Spin{to{transform:rotate(360deg)}}
+.v17foe{position:absolute;left:50%;bottom:19%;width:min(60%,224px);aspect-ratio:1;transform:translateX(-50%) translateZ(-30px) rotateX(4deg);transform-style:preserve-3d}
+.v17foe>#arStage{position:absolute;inset:0;width:100%;height:100%;margin:0;animation:v17Idle 3.6s ease-in-out infinite;border:0;box-shadow:none;background:none;
+  -webkit-mask:radial-gradient(ellipse 60% 64% at 50% 46%,#000 46%,transparent 72%);mask:radial-gradient(ellipse 60% 64% at 50% 46%,#000 46%,transparent 72%)}
+.v17foe>#arStage *{border-color:transparent!important}
+@keyframes v17Idle{50%{transform:translateY(-5px) rotateY(3deg)}}
+.v17shadow{position:absolute;left:12%;right:12%;bottom:-9%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);transform:rotateX(70deg)}
+.v17hero{position:absolute;left:5%;bottom:9%;width:min(24%,96px);aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translateZ(90px) rotateY(16deg);
+  box-shadow:0 0 0 2px rgba(140,242,255,.65),0 0 22px rgba(140,242,255,.35);background:#0a1224}
+.v17hero>*{width:100%!important;height:100%!important;display:block;object-fit:cover}
+.v17embers{position:absolute;inset:0;pointer-events:none}
+.v17embers>i{position:absolute;bottom:-6px;width:3px;height:3px;border-radius:50%;background:#ffcf6b;box-shadow:0 0 6px #ffb347;opacity:0;animation:v17Ember 4s linear infinite}
+@keyframes v17Ember{10%{opacity:.9}100%{transform:translate3d(12px,-240px,40px);opacity:0}}
+.v17fx{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.v17scene.v17in .v17foe{animation:v17Enter .9s cubic-bezier(.2,.9,.2,1) both}
+@keyframes v17Enter{from{transform:translateX(-50%) translateZ(-260px) translateY(-30px);opacity:0}}
+/* golpes */
+.v17hero.v17lunge{animation:v17Lunge .7s cubic-bezier(.3,.7,.2,1)}
+@keyframes v17Lunge{40%{transform:translateZ(150px) translate(90%,-55%) rotateY(0deg) scale(1.08)}}
+.v17hero.v17cast{animation:v17Cast .7s ease-out}
+@keyframes v17Cast{30%{transform:translateZ(110px) rotateY(10deg) scale(1.1)}}
+.v17hero.v17brace{animation:v17Brace .8s ease-out}
+@keyframes v17Brace{30%{transform:translateZ(70px) rotateY(16deg) scale(.94)}}
+.v17hero.v17hurt{animation:v17Hurt .6s ease-out}
+@keyframes v17Hurt{20%{transform:translateZ(90px) translateX(-10px) rotateY(30deg)}40%{transform:translateZ(90px) translateX(8px) rotateY(8deg)}60%{transform:translateZ(90px) translateX(-5px) rotateY(20deg)}}
+.v17foe.v17recoil{animation:v17Recoil .6s ease-out}
+@keyframes v17Recoil{25%{transform:translateX(-50%) translateZ(-110px) rotateY(-14deg)}}
+.v17foe.v17charge{animation:v17Charge .8s cubic-bezier(.5,0,.2,1)}
+@keyframes v17Charge{20%{transform:translateX(-50%) translateZ(-70px)}45%{transform:translateX(-62%) translateZ(170px) translateY(12%) rotateY(10deg)}}
+.v17foe.v17feint{animation:v17Feint .7s ease-out}
+@keyframes v17Feint{40%{transform:translateX(-50%) translateZ(60px) rotateY(-8deg)}}
+.v17cam.v17punch{animation:v17Punch .65s cubic-bezier(.2,.9,.2,1)}
+@keyframes v17Punch{15%{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.09) rotateZ(-1.5deg)}}
+.v17scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,transparent 40%,rgba(255,40,80,.55));opacity:0}
+.v17scene.v17red::after{animation:v17Red .7s ease-out}
+@keyframes v17Red{20%{opacity:1}}
+/* efeitos */
+.v17slash{position:absolute;left:50%;top:34%;width:46%;aspect-ratio:1;margin-left:-23%;border-radius:50%;border-top:5px solid #e9feff;filter:drop-shadow(0 0 8px #8cf2ff);
+  transform:translateZ(40px) rotate(-35deg) scale(.6);opacity:0;animation:v17Slash .45s ease-out forwards}
+@keyframes v17Slash{30%{opacity:1}100%{opacity:0;transform:translateZ(40px) rotate(95deg) scale(1.05)}}
+.v17orb{position:absolute;left:14%;bottom:14%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff,#b9a6ff 40%,rgba(124,92,255,0) 70%);
+  filter:drop-shadow(0 0 12px #9b7bff);animation:v17Orb .55s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes v17Orb{from{transform:translate3d(0,0,90px) scale(.6)}to{transform:translate3d(min(38vw,150px),-120px,-20px) scale(1.5);opacity:.9}}
+.v17burst{position:absolute;left:50%;top:44%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid #ffcf6b;box-shadow:0 0 30px #ffb347,inset 0 0 20px #ffcf6b;
+  opacity:0;animation:v17Burst .6s ease-out forwards}
+@keyframes v17Burst{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
+.v17shield{position:absolute;left:4%;bottom:6%;width:min(32%,124px);aspect-ratio:1;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
+  background:radial-gradient(circle,rgba(140,242,255,.05),rgba(140,242,255,.45));transform:translateZ(130px) rotateY(16deg) scale(.5);opacity:0;animation:v17Shield 1s ease-out forwards}
+@keyframes v17Shield{30%{opacity:1;transform:translateZ(130px) rotateY(16deg) scale(1.08)}100%{opacity:0;transform:translateZ(130px) rotateY(16deg) scale(1.15)}}
+.v17heal{position:absolute;left:6%;bottom:8%;width:min(28%,108px);aspect-ratio:1;background:radial-gradient(circle at 30% 80%,#8dffb5 0 3px,transparent 4px),radial-gradient(circle at 60% 90%,#8dffb5 0 2px,transparent 3px),radial-gradient(circle at 75% 70%,#c8ffd9 0 3px,transparent 4px),radial-gradient(circle at 45% 60%,#8dffb5 0 2px,transparent 3px);
+  transform:translateZ(110px);opacity:0;animation:v17Heal 1s ease-out forwards}
+@keyframes v17Heal{20%{opacity:1}100%{opacity:0;transform:translateZ(110px) translateY(-70px)}}
+/* números de dano */
+.v17num{position:absolute;font:800 22px/1 Orbitron,"Chakra Petch",system-ui,sans-serif;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 14px currentColor;
+  transform:translateZ(120px);opacity:0;animation:v17Num 1.2s cubic-bezier(.2,.8,.2,1) forwards;white-space:nowrap}
+.v17num.onfoe{left:50%;top:26%;margin-left:-2.5em}.v17num.onhero{left:16%;bottom:38%}
+.v17num.hit{color:#ffe9a8}.v17num.crit{color:#ffcf3b;font-size:28px}.v17num.miss{color:#9fb3c8;font-size:16px}.v17num.ouch{color:#ff7a90}.v17num.heal{color:#8dffb5}
+@keyframes v17Num{15%{opacity:1;transform:translateZ(150px) translateY(-6px) scale(1.25)}100%{opacity:0;transform:translateZ(150px) translateY(-46px) scale(1)}}
+/* dado 3D */
+.ard20.v17roll{animation:v17Roll .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes v17Roll{from{transform:perspective(300px) rotateX(540deg) rotateY(300deg) scale(.6)}}
+/* vitória: o Guardião se estilhaça */
+.v17foe.v17broken>#arStage{opacity:0;transition:opacity .15s}
+.v17shard{position:absolute;width:33.4%;height:33.4%;background-size:300% 300%;animation:v17Shard 1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes v17Shard{to{transform:translate3d(var(--dx),var(--dy),140px) rotate(var(--rz)) rotateX(80deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.v17rune,.v17embers>i,.v17foe>#arStage,.v17scene.v17in .v17foe{animation:none}.v17cam{transition:none}}
 /* ---- Acabamento visual (tools/visual.css): só aparência, entra por último no CSS dos dois geradores ---- */
 /* 1. Painéis dourados (Forja, Comece por aqui, Lendárias, chamada "???"): cantos da moldura na mesma cor da borda */
 .panel:is(.gd,.fjhome,.gthero,.tpline,.tppanel)::before,.panel:is(.gd,.fjhome,.gthero,.tpline,.tppanel)::after{border-color:var(--gold)}
@@ -8915,10 +8992,10 @@ setTimeout(fjUI,0);
 // ---------- Versão do app e tela "Novidades" (1x por versão, só para quem já jogava) ----------
 // Quem é novo não vê: o onboarding já apresenta o jogo, e a versão fica marcada como vista ao terminar.
 // Não abre para navegador automatizado (navigator.webdriver), para não travar os testes da qa/. Nunca abre em cima de outro modal, do onboarding ou de missão ativa. Grava só a chave *-ver, fora do progresso.
-const APP_VERSION="1.6.0";
+const APP_VERSION="1.7.0";
 const VS_KEY=location.pathname.includes("/comecar/")?"ascensao-ver":"ascensao-ver";
 const VS_BASE=location.pathname.includes("/comecar/")?"../":"./";
-const VS_NEWS=[["💠","Ícones próprios","as figurinhas deram lugar a 104 ícones pintados para o Ascension, em todo o app"],["✨","Mais fino em tudo","botões, chips, avisos e listas falam a mesma língua visual"]];
+const VS_NEWS=[["⚔","Luta em 3D no Véu","o Guardião em pé no chão de runas, você em cena e a câmera que segue o seu dedo"],["💥","Golpes com corpo","avançar, lançar orbe, erguer escudo, dano voando e crítico que treme a tela"],["🐉","Vitória que estilhaça","o Guardião derrotado se parte em pedaços"]];
 function vsGet(){try{return localStorage.getItem(VS_KEY)||"";}catch(e){return "";}}
 function vsSet(){try{localStorage.setItem(VS_KEY,APP_VERSION);}catch(e){}}
 function vsPlaying(){return !!(typeof cfg!=="undefined"&&cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length);}
@@ -11969,6 +12046,56 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 // passe logo depois de cada render (sem piscar o emoji antes do ícone)
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(v16MO)v16Obs(v16MO.takeRecords());if(v16T){cancelAnimationFrame(v16T);}v16Flush();}catch(e){}return x;};}
 window.v16QA={map:V16_IC,keys:V16_KEYS,scan:v16Scan,find:v16Find};
+
+// ---------- ⚔ Ascension 1.7: a luta no Véu em 3D ----------
+// O palco da luta vira um diorama com profundidade: chão de runas inclinado, o Guardião de pé sobre ele, o seu herói em primeiro
+// plano, brasas subindo e câmera que balança com o dedo. Cada golpe tem corpo: Golpe avança e corta, Arcano lança um orbe,
+// Postura ergue um escudo, Cura sobe faíscas; o inimigo salta na sua direção quando ataca; números de dano flutuam;
+// crítico dá tranco de câmera; vitória estilhaça o Guardião. Só transform/opacity; nada disso com "reduzir movimento".
+// Não mexe na regra da luta: lê o antes/depois de arTurn/arFoeTurn (vida, acerto, crítico) e só desenha.
+const V17_RM=()=>{try{return arRM();}catch(e){return false;}};
+function v17El(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function v17Scene(){return document.querySelector("#arModal .v17scene");}
+function v17Build(){const st=$("arStage");if(!st||st.closest(".v17scene"))return;
+  const sc=v17El("div","v17scene");const cam=v17El("div","v17cam");sc.append(cam);
+  const fl=v17El("i","v17floor");fl.append(v17El("i","v17rune"),v17El("i","v17rune v17r2"));
+  const foe=v17El("div","v17foe");st.replaceWith(sc);foe.append(v17El("i","v17shadow"),st);
+  const hero=v17El("div","v17hero");try{hero.innerHTML=avMine(96);}catch(e){hero.textContent="🛡";}
+  const em=v17El("i","v17embers");for(let i=0;i<14;i++){const p=v17El("i");p.style.left=(4+Math.random()*92)+"%";p.style.animationDelay=(-Math.random()*4).toFixed(2)+"s";p.style.animationDuration=(3+Math.random()*2.5).toFixed(2)+"s";em.append(p);}
+  const fx=v17El("div","v17fx");cam.append(fl,foe,em,hero,fx);
+  // câmera: arrastar o dedo inclina a cena (devagar, volta sozinha)
+  if(!V17_RM()){let raf=0,tx=0,ty=0;const set=()=>{raf=0;cam.style.setProperty("--rx",(-ty*7).toFixed(2)+"deg");cam.style.setProperty("--ry",(tx*10).toFixed(2)+"deg");};
+    const mv=e=>{const r=sc.getBoundingClientRect();tx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));ty=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));if(!raf)raf=requestAnimationFrame(set);};
+    sc.addEventListener("pointermove",mv,{passive:true});sc.addEventListener("pointerleave",()=>{tx=ty=0;if(!raf)raf=requestAnimationFrame(set);});}
+  sc.classList.add("v17in");}
+function v17Play(el,cl,ms){if(!el||V17_RM())return;el.classList.remove(cl);void el.offsetWidth;el.classList.add(cl);clearTimeout(el["_"+cl]);el["_"+cl]=setTimeout(()=>el.classList.remove(cl),ms||900);}
+function v17Num(txt,cl,where){const sc=v17Scene();if(!sc||V17_RM())return;const fx=sc.querySelector(".v17fx");const n=v17El("b","v17num "+cl+" "+where,txt);fx.append(n);setTimeout(()=>n.remove(),1300);}
+function v17Spark(kind){const sc=v17Scene();if(!sc||V17_RM())return;const fx=sc.querySelector(".v17fx");const s=v17El("i","v17"+kind);fx.append(s);setTimeout(()=>s.remove(),1100);}
+function v17Rolled(){const r=$("arRoll");return {crit:!!(r&&r.classList.contains("crit")),fail:!!(r&&r.querySelector(".ard20.fail"))};}
+function v17Hero(k,dFoe,dHero){const sc=v17Scene();if(!sc)return;const cam=sc.querySelector(".v17cam"),hero=sc.querySelector(".v17hero"),foe=sc.querySelector(".v17foe");const R=v17Rolled();
+  if(k==="g"){v17Play(hero,"v17lunge",700);setTimeout(()=>{v17Spark("slash");if(dFoe>0)v17Play(foe,"v17recoil",600);},230);}
+  else if(k==="a"){v17Play(hero,"v17cast",700);v17Spark("orb");if(dFoe>0)setTimeout(()=>{v17Spark("burst");v17Play(foe,"v17recoil",600);},520);}
+  else if(k==="d"){v17Spark("shield");v17Play(hero,"v17brace",800);}
+  else if(k==="c"){v17Spark("heal");if(dHero>0)v17Num("+"+dHero,"heal","onhero");}
+  if(k==="g"||k==="a"){const t=k==="a"?560:300;setTimeout(()=>{if(dFoe>0){v17Num((R.crit?"CRÍTICO −":"−")+dFoe,R.crit?"crit":"hit","onfoe");if(R.crit)v17Play(cam,"v17punch",650);}else v17Num(R.fail?"FALHA":"ERROU","miss","onfoe");},t);}
+  // ícone 3D do dado: gira antes de mostrar o número
+  const d=document.querySelector("#arRoll .ard20");if(d)v17Play(d,"v17roll",700);}
+function v17Foe(dHero,dFoe){const sc=v17Scene();if(!sc)return;const foe=sc.querySelector(".v17foe"),hero=sc.querySelector(".v17hero"),cam=sc.querySelector(".v17cam");
+  if(dHero>0){v17Play(foe,"v17charge",800);setTimeout(()=>{v17Play(hero,"v17hurt",600);v17Play(sc,"v17red",700);v17Num("−"+dHero,"ouch","onhero");},330);}
+  else{v17Play(foe,"v17feint",700);if(dFoe>0)setTimeout(()=>{v17Spark("slash");v17Num("−"+dFoe,"hit","onfoe");v17Play(foe,"v17recoil",600);},380);}}
+function v17Win(){const sc=v17Scene();if(!sc||V17_RM())return;const foe=sc.querySelector(".v17foe");if(!foe||foe.querySelector(".v17shard"))return;
+  const st=foe.querySelector("#arStage");const art=st&&st.querySelector("image,img");const src=art&&(art.getAttribute("href")||art.getAttribute("src"));
+  if(src){for(let i=0;i<9;i++){const s=v17El("i","v17shard");s.style.backgroundImage='url("'+src+'")';s.style.backgroundPosition=(i%3)*50+"% "+Math.floor(i/3)*50+"%";
+      s.style.left=(i%3)*33.34+"%";s.style.top=Math.floor(i/3)*33.34+"%";s.style.setProperty("--dx",((i%3)-1)*(60+Math.random()*60)+"px");s.style.setProperty("--dy",(Math.floor(i/3)-1)*(50+Math.random()*50)-40+"px");
+      s.style.setProperty("--rz",(Math.random()*240-120).toFixed(0)+"deg");s.style.animationDelay=(Math.random()*.12).toFixed(2)+"s";foe.append(s);}
+    foe.classList.add("v17broken");}
+  v17Spark("burst");}
+{const _o=arOpen;arOpen=function(){const r=_o.apply(this,arguments);try{v17Build();}catch(e){}return r;};}
+{const _t=arTurn;arTurn=function(k){const B=arB_;const fh=B?B.fh:0,hp=B?B.hp:0,ok=B&&!B.busy&&!B.over;const r=_t.apply(this,arguments);
+  try{if(ok&&arB_===B){v17Hero(k,Math.max(0,fh-Math.max(0,B.fh)),Math.max(0,B.hp-hp));if(B.fh<=0)setTimeout(v17Win,420);}}catch(e){}return r;};}
+{const _f=arFoeTurn;arFoeTurn=function(){const B=arB_;const fh=B?B.fh:0,hp=B?B.hp:0,ok=B&&!B.over;const r=_f.apply(this,arguments);
+  try{if(ok&&arB_===B){v17Foe(Math.max(0,hp-B.hp),Math.max(0,fh-Math.max(0,B.fh)));if(B.fh<=0)setTimeout(v17Win,520);}}catch(e){}return r;};}
+window.v17QA={build:v17Build,hero:v17Hero,foe:v17Foe,win:v17Win};
 
 // ---------- Modo Criador (só no app do JV): jogadores, XP manual, esconder módulos, atalhos ----------
 const CR_HIDE="ascensao-hide",CR_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTyr0ZbAqlFWbOWEZXpjcRPXPE04u9EfktPhrq5Mf_vnQ2YjeVEARfhqGrrpqVXxkIVsvnE_x8DMdpr/pub?gid=1002&single=true&output=csv";
