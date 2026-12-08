@@ -1395,6 +1395,7 @@ h1#titleName{text-shadow:-1px 0 rgba(255,70,140,.32),1px 0 rgba(0,240,255,.55),0
 .arhow>summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer}
 .arhow>summary::before{content:"▸";color:var(--accent);transition:transform .2s}.arhow[open]>summary::before{transform:rotate(90deg)}
 .arhow>summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){.arhow>summary::before{transition:none}}
 /* nomes em Orbitron sempre em caixa alta (padrão das etiquetas) */
 .tbname{text-transform:uppercase}
 /* ---------- Runa: RPG de mesa dentro do HUD (tools/rune.js) ---------- */
@@ -12020,7 +12021,7 @@ function syncResolve(p,n){const loc=prog;
     const L=loc.log||{};for(const k of Object.keys(L))if(Array.isArray(L[k])&&L[k].length&&!(Array.isArray(prog.log[k])&&prog.log[k].length))prog.log[k]=L[k];
     if(!prog.rpg&&loc.rpg)prog.rpg=loc.rpg;save();}
   else{try{localStorage.setItem("ascensao-prog"+"-planilha",JSON.stringify(p));}catch(e){}save();}}
-// 1ª ligação da planilha num aparelho: a planilha vence e o local vira backup, SALVO se o local for mais novo (ex.: restaurou backup e jogou dias sem link) — aí o local sobe.
+// 1ª ligação da planilha num aparelho: a planilha vence e o local vira backup, SALVO se o local for mais novo E já tiver todos os dias da planilha (ex.: restaurou backup e jogou dias sem link) — aí o local sobe. Aparelho reinstalado que só fez check-in tem data mais nova mas não tem os dias: a planilha vence.
 const SYNC_FIRST="ascensao-sync"+"-first";
 function syncFirst(){try{return localStorage.getItem(SYNC_FIRST)==="1";}catch(e){return false;}}
 function markSyncFirst(){try{localStorage.setItem(SYNC_FIRST,"1");}catch(e){}}
@@ -12037,7 +12038,7 @@ async function pull(force){
     if(d.config&&d.config.painel){try{localStorage.setItem("ascensao-painel",JSON.stringify(d.config.painel));}catch(e){}}
     if(sanCfg(d.config)&&d.config.quests.length&&(d.config.version||1)>=DEFAULT_CFG.version){cfg=d.config;try{localStorage.setItem("ascensao-cfg",JSON.stringify(cfg));}catch(e){}}
     const p=d.progress;const first=!syncPulled;syncPulled=true;
-    if(syncFirst()){const locNew=prog&&prog.log&&Object.keys(prog.log).length&&prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt);if(locNew){try{if(p&&p.log)localStorage.setItem("ascensao-prog"+"-planilha",JSON.stringify(p));}catch(e){}try{localStorage.removeItem(SYNC_FIRST);}catch(e){}save();}else{if(p&&p.log&&Object.keys(p.log).length)adoptSheet(p);try{localStorage.removeItem(SYNC_FIRST);}catch(e){}if(!(p&&p.log&&Object.keys(p.log).length))save();}}
+    if(syncFirst()){const locNew=prog&&prog.log&&Object.keys(prog.log).length&&prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt)&&(!p||!p.log||Object.keys(p.log).every(d=>prog.log[d]));if(locNew){try{if(p&&p.log)localStorage.setItem("ascensao-prog"+"-planilha",JSON.stringify(p));}catch(e){}try{localStorage.removeItem(SYNC_FIRST);}catch(e){}save();}else{if(p&&p.log&&Object.keys(p.log).length)adoptSheet(p);try{localStorage.removeItem(SYNC_FIRST);}catch(e){}if(!(p&&p.log&&Object.keys(p.log).length))save();}}
     else if(first&&syncStale(p))syncResolve(p,syncStale(p));
     else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt))){prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},sanProg(p)||{});delete prog.totalXP;delete prog.level;try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));}catch(e){}}
     else if(prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt))save();

@@ -121,5 +121,6 @@ h1#titleName{text-shadow:-1px 0 rgba(255,70,140,.32),1px 0 rgba(0,240,255,.55),0
 .arhow>summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer}
 .arhow>summary::before{content:"▸";color:var(--accent);transition:transform .2s}.arhow[open]>summary::before{transform:rotate(90deg)}
 .arhow>summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){.arhow>summary::before{transition:none}}
 /* nomes em Orbitron sempre em caixa alta (padrão das etiquetas) */
 .tbname{text-transform:uppercase}
