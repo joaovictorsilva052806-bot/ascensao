@@ -42,6 +42,7 @@ const PERS = {
     return r.abort(); // teste local: externos (fontes) fora, o app tem de aguentar sem eles
   });
   if (P === 12) await ctx.addInitScript(() => { const T = new Date(); T.setHours(23, 40, 0, 0); const off = T - Date.now(); const D = Date; class F extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + off) } static now() { return D.now() + off } } globalThis.Date = F; });
+  if (P === 8) await ctx.addInitScript(() => { if (!localStorage.getItem('pad_perfil')) localStorage.setItem('pad_perfil', '"dono"'); }); // 08/12: persona do dono entra com o perfil Dono (celular novo começa como Balcão)
   const page = await ctx.newPage();
   page.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|net::|fonts\.g/.test(m.text())) R.consoleErr.push(m.text()) });
   page.on('pageerror', e => R.consoleErr.push('pageerror: ' + e.message));

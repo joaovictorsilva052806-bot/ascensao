@@ -223,6 +223,12 @@ section>h2::after,#destBox>h2::after,#menu h2::after{content:"";display:block;wi
 .cn .in{padding:0 14px 14px;display:flex;flex-direction:column;gap:12px}.cnf{border:0;padding:0;margin:0}.cnf legend{font-weight:700;margin-bottom:6px;padding:0}
 .cnop{display:flex;flex-direction:column;gap:8px}.cnop label{display:flex;gap:10px;align-items:flex-start;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}.cnop label:has(input:checked){border-color:var(--accent);background:var(--soft)}.cnop input{accent-color:var(--accent);width:22px;height:22px;min-height:0;margin-top:2px;flex:none}.cnop small{display:block;color:var(--muted)}.cnop b.pr{margin-left:auto;white-space:nowrap}
 .cnd{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.cnd button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-weight:700}.cnd button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.pchip{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(243,213,138,.75);background:rgba(255,248,234,.14);color:#FFF8EA;font-weight:800;font-size:.88em;white-space:nowrap}
+body.eq .mast .nm{font-size:1.05em}@media (max-width:420px){body.eq .mast .nm{display:none}}
+body[data-perfil="balcao"] .so-ger,body[data-perfil="balcao"] .so-dono,body[data-perfil="ger"] .so-dono{display:none!important}
+.perfd{border:0;border-radius:20px;padding:20px;width:min(92vw,420px);background:var(--card);color:var(--fg)}.perfd::backdrop{background:rgba(0,0,0,.5)}.perfd h2{margin-top:0}
+.perfop{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.perfop button{display:flex;gap:12px;align-items:center;text-align:left;min-height:60px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}.perfop button[aria-pressed="true"]{border-color:#C9A253;background:color-mix(in srgb,#C9A253 14%,var(--card))}.perfop b{display:block}.perfop small{color:var(--muted)}.perfop .e{font-size:1.6em}
+.dhero{margin:18px 0 4px;padding:18px;border-radius:18px;background:linear-gradient(140deg,#18351F,#2A5A37 60%,#3A2A12);color:#FFF8EA;box-shadow:inset 0 0 0 1px rgba(243,213,138,.45)}.dhero small{color:#E8CF8E;letter-spacing:.12em;text-transform:uppercase;font-size:.76em;font-weight:800}.dhero .big{font-family:var(--display);font-size:2.2em;font-weight:800;line-height:1.1;margin:6px 0 2px;color:#F3D58A}.dhero .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.dhero .g div{background:rgba(255,248,234,.08);border-radius:12px;padding:10px}.dhero .g b{display:block;font-size:1.15em;font-variant-numeric:tabular-nums}.dhero .g span{font-size:.82em;color:#F4EAD6}
 .cnv{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cnrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.cnrow .nm{flex:1 1 100%;font-weight:700}.cnrow .nm small{font-weight:400;color:var(--muted)}.cnrow button{min-height:44px;padding:0 12px;width:auto}.cnrow.pausa .nm{opacity:.6}
 .denovo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 10px 10px 14px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--butter) 55%,var(--line));border-radius:14px}.denovo[hidden]{display:none}.denovo>div:first-child{display:flex;flex-direction:column;min-width:0;flex:1}.denovo small{color:var(--muted);font-size:.86em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.denovo>div:first-child{flex:1 1 100%}.denovo .dnb{display:flex;gap:8px;flex:1 1 100%}.denovo .dnb .btn{flex:1;width:auto;padding:0 12px}
@@ -310,6 +316,7 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
 <header>
   <div class="top">
     <div style="flex:1"></div>
+    <button class="pchip" id="perfBtn" type="button" hidden aria-haspopup="dialog"></button>
     <button class="abig" id="bigBtn" aria-pressed="false" title="Letra maior">A+</button>
   </div>
   <div class="mast"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#FFF8EA"/><circle cx="50" cy="50" r="44" fill="none" stroke="#A3262A" stroke-width="5"/><text x="50" y="66" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="46" fill="#1F4D2E">M</text><g fill="#C9A253"><path d="M74 30c4-6 10-8 14-8-1 5-5 10-12 12z"/><path d="M70 40c5-4 11-5 15-4-2 5-7 8-14 8z"/><path d="M78 22c-2 10-6 22-14 34" stroke="#C9A253" stroke-width="2" fill="none"/></g></svg><div><h1 class="vh" id="nomeLoja">Maria Maria Padaria</h1><p class="nm" aria-hidden="true">MARIA MARIA</p><div class="sub2" aria-hidden="true">PADARIA</div><div class="lema" id="slogan">Todo dia produto novo e saboroso · Oliveira-MG</div></div></div>
@@ -466,8 +473,8 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
       <p class="note">Salgado lançado já sai da estufa na hora. Assim a tela de Salgados sabe o que ainda tem e o que precisa subir.</p>
     </div>
   </div>
-  <h2>Caixa de hoje</h2>
-  <div class="box"><div class="sum" id="caixa"></div></div>
+  <div class="so-ger"><h2>Caixa de hoje</h2>
+  <div class="box"><div class="sum" id="caixa"></div></div></div>
 </section>
 
 <!-- ABA SALGADOS -->
@@ -557,13 +564,16 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
 
 <!-- ABA DONO -->
 <section id="tab-dono" data-tab hidden>
+  <div class="so-dono dhero" id="donoHero"></div>
   <h2>Painel da padaria</h2>
   <p class="sub">Só aparece no celular da padaria.</p>
   <div class="kpis" id="kpis"></div>
 
+  <div class="so-dono">
   <h2>Pedidos pelo app no mês</h2>
   <p class="sub">Só os pedidos com código #XXXX que foram entregues. Balcão não entra.</p>
   <div class="box" id="contaApp" style="gap:8px"></div>
+  </div>
 
   <h2>Mais vendidos hoje</h2>
   <p class="sub">Somando as comandas fechadas. Ajuda a decidir o que produzir e o que pôr em promoção.</p>
@@ -616,6 +626,11 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
     <button class="btn" id="ecAdd">Pôr no cardápio de encomendas</button>
     <div class="box" id="ecList" style="gap:0;margin-top:10px"></div>
     <p class="note">Natal fecha em 20/12 e Réveillon em 27/12: depois disso o item aparece como "Encomendas encerradas". A aba Encomendas só aparece para o cliente quando houver pelo menos 1 item.</p>
+  </div></details>
+  <details class="cfg" id="gPerf"><summary>🔐 Perfis da equipe e PIN</summary><div class="in">
+    <p class="sub"><b>Balcão</b>: pedidos, comanda e salgados, sem valores do caixa. <b>Gerente</b>: tudo do dia e as configurações. <b>Dono</b>: tudo, mais a visão da semana e do mês.</p>
+    <p class="note" style="margin:0">O PIN fica só neste celular. Ele serve para o balcão não abrir o dinheiro por engano. Não é um cofre: não guarde senha de banco aqui.</p>
+    <div id="perfCfg" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
   </div></details>
   <details class="cfg" id="gCn"><summary>☕ Café na Porta (assinatura)</summary><div class="in">
     <p class="sub">Cole 1 cesta por linha: <b>nome | itens | preço</b>. Itens separados por "+", com a quantidade na frente (ex.: 6 pães franceses + 4 pães de queijo). Preço "A CONFERIR" ou vazio deixa a cesta escondida do cliente.</p>
@@ -686,6 +701,13 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
 
 <div class="bag" id="bag" hidden><button id="bagBtn"><span id="bagQ">0 itens</span><span id="bagT">Ver pedido · R$ 0,00</span></button></div>
 
+  <dialog class="perfd" id="perfDlg" aria-labelledby="perfTit">
+    <h2 id="perfTit">Quem está usando este celular?</h2>
+    <div class="perfop" id="perfOps"></div>
+    <div id="perfPinBox" hidden><label class="f"><span id="perfPinL">PIN de 4 números</span><input id="perfPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" type="password"></label><p class="err" id="perfErr" hidden></p><button class="btn" id="perfOk">Entrar</button></div>
+    <p class="note" id="perfNota"></p>
+    <button class="btn ghost" id="perfFechar" data-esc>Fechar</button>
+  </dialog>
 <nav class="tabs" aria-label="Seções"><div id="tabbar"></div></nav>
 
 <div class="toast" id="toast" hidden role="status"></div>
@@ -1044,7 +1066,7 @@ function mesaKpi(){const d=Date.now()-7*864e5,g={mesa:[],ret:[],ent:[]};PEDS.for
   if(!g.mesa.length&&!g.ret.length&&!g.ent.length)return"";const tm=a=>a.length?brl(a.reduce((x,y)=>x+y,0)/a.length):"—";
   const pm={};PEDS.forEach(p=>{if(p.t>=d&&p.modo==="mesa"&&p.st!=="cancelado")pm[p.mesa]=(pm[p.mesa]||0)+1});
   return `<div class="kpi" id="mesaKpi" style="grid-column:1/-1"><small>Ticket médio dos pedidos pelo app (7 dias)</small><div style="margin-top:6px">${[["🪑 Mesa",g.mesa],["🏪 Retirada",g.ret],["🛵 Entrega",g.ent]].map(([l,a])=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${l} · ${a.length} pedido${a.length===1?"":"s"}</span><b style="font-variant-numeric:tabular-nums">${tm(a)}</b></div>`).join("")}${Object.keys(pm).length?`<p class="note" style="margin:6px 0 0">Por mesa: ${Object.keys(pm).sort((a,b)=>a-b).map(k=>`Mesa ${k}: ${pm[k]}`).join(" · ")}</p>`:""}</div></div>`}
-function paintDono(){paintTop();paintConta();
+function paintDono(){paintTop();paintConta();paintDonoHero();
   const ativos=Object.keys(CARDS).length,sem=Object.values(CARDS).reduce((a,c)=>a+(c.semana||0),0),pr=Object.values(CARDS).reduce((a,c)=>a+(c.premios||0),0);
   const encs=ST.get("encs",[]);
   const all=encs.filter(e=>!e.ex);
@@ -1056,7 +1078,7 @@ function paintDono(){paintTop();paintConta();
   ${sob.s?`<div class="kpi"><b>${sob.pct.toFixed(0)}%</b><small>dos salgados viraram sobra nesta semana</small></div>`:""}
   ${ESTQ?`<div class="kpi"><b style="color:var(--bad)">${LOTES.filter(l=>!l.ret&&l.q>0&&dias(l.val)<=3).length}</b><small>itens vencem em até 3 dias · <a href="#validades">abrir Estoque</a></small></div>`:""}
   ${ESTQ?`<div class="kpi"><b style="color:#B4520C">${Object.keys(ITEM).filter(promoOn).length}/${queimaCands(LOTES.filter(l=>!l.ret&&l.q>0)).length}</b><small>queimas ativas hoje / sugeridas · <a href="#validades">ativar</a></small></div>`:""}
-  ${cnKpi()}${origKpi()}${mesaKpi()}
+  <div class="so-dono" style="display:contents">${cnKpi()}${origKpi()}${mesaKpi()}</div>
   ${totEnc?`<div class="kpi"><b>${brl(totEnc).replace(",00","")}</b><small>em encomendas de festas · ${all.length}</small></div>`:""}
   ${ativos?`<div class="kpi"><b>${ativos}</b><small>cartões Café Fiel ativos · ${sem} selo${sem===1?"":"s"} na semana · ${pr} grátis no mês</small></div>`:""}`;
   $("encTable").innerHTML=(all.length?`<tr><th>Cliente</th><th>Buscar</th><th>Itens</th><th>Total</th></tr>`:`<tr><td class="note">Nenhuma encomenda ainda. Elas aparecem aqui quando o cliente envia pelo app.</td></tr>`)+all.map(e=>`<tr><td>${esc(e.n)}</td><td>${esc(e.d)}</td><td>${e.i}</td><td style="font-variant-numeric:tabular-nums">${brl(e.t)}</td></tr>`).join("");
@@ -1526,6 +1548,36 @@ function cnKpi(){const at=ASS.filter(a=>a.st==="ativo");if(!at.length)return"";c
   const jb={};listaAm().forEach(a=>{const k=a.j+(a.mo==="ent"?" · "+(a.b||"?"):" · balcão");jb[k]=(jb[k]||0)+1});
   return `<div class="kpi" id="cnKpi" style="grid-column:1/-1"><small>☕ Café na Porta</small><div style="margin-top:6px"><div class="crow" style="display:flex;justify-content:space-between"><span>${at.length} assinante${at.length===1?"":"s"} ativo${at.length===1?"":"s"}</span><span class="cnv">${brl(v)}/semana</span></div><div class="crow" style="display:flex;justify-content:space-between"><span>Pix da semana pago</span><span class="cnv">${pg} de ${at.length}</span></div>${Object.keys(jb).length?`<p class="note" style="margin:6px 0 0">Amanhã por janela: ${Object.keys(jb).sort().map(k=>`${k}: ${jb[k]}${jb[k]>8?" ⚠️ ligar rota":""}`).join(" · ")}</p>`:""}</div></div>`}
 
+/* ===== perfis da equipe (08/12, JV: "versão dos empregados, do Germano (gerente) e do Bernardo (dono)") =====
+   balcao: Pedidos, Comanda, Salgados, sem valores do caixa · ger: + Painel do dia e configurações · dono: + visão da semana/mês e origem.
+   PIN de 4 números só neste celular (SHA-256), para o balcão não abrir o dinheiro por engano. Celular que já usava a equipe começa como Gerente. */
+const PERF={balcao:["🧑‍🍳","Balcão","Pedidos, comanda e salgados"],ger:["🧭","Gerente","Tudo do dia e as configurações"],dono:["👑","Dono","Tudo, mais semana, mês e de onde vêm os pedidos"]};
+let PERFIL=ST.get("perfil",null);if(!PERF[PERFIL]){PERFIL=ST.get("eqdev",0)?"ger":"balcao";ST.set("perfil",PERFIL)}
+let PINS=ST.get("pins",{}),perfAlvo="";
+async function pinH(p){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("mm|"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of "mm|"+p)h=(h*31+c.charCodeAt(0))|0;return"x"+h}}
+function setPerfil(k){PERFIL=k;ST.set("perfil",k);document.body.dataset.perfil=k;paintPerf();if(tab==="dono"&&k==="balcao")go("pedidos");else{bar(tab);if(tab==="dono")paintDono()}toast(`${PERF[k][0]} Modo ${PERF[k][1]}`)}
+function paintPerf(){document.body.dataset.perfil=PERFIL;const b=$("perfBtn");b.textContent=`${PERF[PERFIL][0]} ${PERF[PERFIL][1]} ▾`;b.setAttribute("aria-label",`Perfil: ${PERF[PERFIL][1]}. Trocar perfil`);
+  const c=$("perfCfg");if(c)c.innerHTML=["ger","dono"].map(k=>(PERFIL==="dono"||PERFIL===k)?`<button class="btn ghost" data-pinset="${k}">${PINS[k]?"Trocar":"Criar"} PIN do ${PERF[k][1]}</button>`:"").join("")+(PERFIL==="balcao"?"":`<p class="note" style="margin:0">${["ger","dono"].map(k=>`${PERF[k][1]}: ${PINS[k]?"com PIN":"sem PIN (qualquer um entra)"}`).join(" · ")}</p>`)}
+function abrePerf(){$("perfOps").innerHTML=Object.keys(PERF).map(k=>`<button type="button" data-perf="${k}" aria-pressed="${k===PERFIL}"><span class="e" aria-hidden="true">${PERF[k][0]}</span><span><b>${PERF[k][1]}</b><small>${PERF[k][2]}</small></span></button>`).join("");
+  $("perfPinBox").hidden=true;$("perfErr").hidden=true;$("perfNota").textContent="";perfAlvo="";$("perfDlg").showModal()}
+$("perfBtn").onclick=abrePerf;$("perfFechar").onclick=()=>$("perfDlg").close();
+$("perfOps").addEventListener("click",e=>{const b=e.target.closest("[data-perf]");if(!b)return;const k=b.dataset.perf;
+  if(k==="balcao"||k===PERFIL||!PINS[k]||(PERFIL==="dono")){if(k!=="balcao"&&!PINS[k])$("perfNota").textContent=`Dica: crie o PIN do ${PERF[k][1]} em Painel > Perfis da equipe e PIN.`;$("perfDlg").close();if(k!==PERFIL)setPerfil(k);return}
+  perfAlvo=k;$("perfPinL").textContent=`PIN do ${PERF[k][1]}`;$("perfPin").value="";$("perfPinBox").hidden=false;$("perfPin").focus()});
+async function perfEntrar(){const k=perfAlvo;if(!k)return;const v=$("perfPin").value.trim();if(!/^\d{4}$/.test(v)){$("perfErr").textContent="O PIN tem 4 números.";$("perfErr").hidden=false;return}
+  if(await pinH(v)!==PINS[k]){$("perfErr").textContent="PIN errado. Tente de novo.";$("perfErr").hidden=false;$("perfPin").value="";return}
+  $("perfDlg").close();setPerfil(k)}
+$("perfOk").onclick=perfEntrar;$("perfPin").addEventListener("keydown",e=>{if(e.key==="Enter")perfEntrar()});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-pinset]");if(!b)return;const k=b.dataset.pinset;
+  const v=(prompt(`Novo PIN do ${PERF[k][1]} (4 números). Deixe vazio para tirar o PIN.`)||"").trim();if(v===""){if(PINS[k]&&confirm(`Tirar o PIN do ${PERF[k][1]}?`)){delete PINS[k];ST.set("pins",PINS);paintPerf();toast("PIN retirado")}return}
+  if(!/^\d{4}$/.test(v)){toast("O PIN precisa ter 4 números");return}PINS[k]=await pinH(v);ST.set("pins",PINS);paintPerf();toast(`PIN do ${PERF[k][1]} salvo neste celular`)});
+/* visão do dono: semana e mês pelo app, caixa de hoje, Café na Porta */
+function paintDonoHero(){const el=$("donoHero");if(!el)return;const ini=new Date(Date.now()-6*864e5);ini.setHours(0,0,0,0);
+  const sem=Object.values(CONTA).flatMap(m=>Object.values(m)).filter(x=>x.d&&x.d>=ini.getTime()),st=sem.reduce((a,x)=>a+x.v,0),mr=contaRes(ymOf(Date.now())),cx=caixaHoje();
+  const at=ASS.filter(a=>a.st==="ativo"),cnS=at.reduce((s,a)=>s+a.pr*a.dias.length,0);
+  el.innerHTML=`<small>Visão do dono · últimos 7 dias</small><div class="big">${brl(st)}</div><div style="font-size:.9em;color:#F4EAD6">em ${sem.length} pedido${sem.length===1?"":"s"} pelo app entregue${sem.length===1?"":"s"}</div>
+  <div class="g"><div><b>${brl(cx.tot)}</b><span>no caixa hoje</span></div><div><b>${brl(mr.tot)}</b><span>pelo app em ${mesNome(ymOf(Date.now())).split(" ")[0].toLowerCase()}</span></div><div><b>${at.length}</b><span>assinante${at.length===1?"":"s"} do Café na Porta</span></div><div><b>${brl(cnS)}</b><span>por semana na assinatura</span></div></div>`}
+
 /* ===== planilha da equipe (Google Sheets) ===== */
 const SK=["bairros","cards","cfg","com","encs","encm","hist","hoje","lotes","menu","out","perda","prep","promo","rem","vend","vit","peds","hor","dest","conta","cestas","cncfg","ass"];
 const SY=(()=>{try{return JSON.parse(localStorage.getItem("pad__sync")||"null")}catch(e){return null}})()||{};
@@ -1621,7 +1673,7 @@ if(SY.url)setTimeout(syRun,800);
 
 /* abas */
 let tab="cardapio";
-const TABS={get cli(){return [["cardapio","🥐","Cardápio"],...(ENC.length?[["encomendas","🎂","Encomendas"]]:[]),["fidelidade","☕","Café Fiel"]]},get eq(){return [["pedidos","📲","Pedidos"],["comanda","🧾","Comanda"],["salgados","🥟","Salgados"],["validades","📦","Estoque"],["dono","📊","Painel"]].filter(x=>x[0]!=="validades"||ESTQ)}};
+const TABS={get cli(){return [["cardapio","🥐","Cardápio"],...(ENC.length?[["encomendas","🎂","Encomendas"]]:[]),["fidelidade","☕","Café Fiel"]]},get eq(){return [["pedidos","📲","Pedidos"],["comanda","🧾","Comanda"],["salgados","🥟","Salgados"],["validades","📦","Estoque"],["dono","📊","Painel"]].filter(x=>(x[0]!=="validades"||ESTQ)&&(x[0]!=="dono"||PERFIL!=="balcao"))}};
 const EQALL=["pedidos","comanda","salgados","validades","dono"];
 const ALL=["cardapio","encomendas","fidelidade",...EQALL];
 /* ícones de traço das abas (desenho no estilo Lucide, licença ISC): nítidos, seguem a cor do tema */
@@ -1629,7 +1681,7 @@ const SVGP={cardapio:"M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0
 const svgI=k=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${SVGP[k]}"/></svg>`;
 function bar(t){const m=TABS.cli.some(x=>x[0]===t)?"cli":"eq",o=m==="cli"?"eq":"cli";
   const nv=PEDS.filter(p=>p.st==="novo").length;$("tabbar").innerHTML=TABS[m].map(x=>`<button data-go="${x[0]}"${x[0]===t?' aria-current="page"':""}><span class="ti" aria-hidden="true">${svgI(x[0])}</span>${x[2]}${x[0]==="pedidos"&&nv?`<i class="bdg" aria-label="${nv} novos">${nv}</i>`:""}</button>`).join("")+(m==="cli"&&!ST.get("eqdev",0)?"":`<button class="sw2" data-go="${TABS[o][0][0]}"><span class="ti" aria-hidden="true">${svgI(m==="cli"?"eq":"cli")}</span>${m==="cli"?"Equipe":"Cliente"}</button>`)}
-function go(t){if(t==="validades"&&!ESTQ)t="dono";if(t==="encomendas"&&!ENC.length)t="cardapio";tab=t;if(!TABS.cli.some(x=>x[0]===t)&&!ST.get("eqdev",0))ST.set("eqdev",1);document.body.classList.toggle("eq",!TABS.cli.some(x=>x[0]===t));bar(t);document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.id!=="tab-"+t);
+function go(t){if(t==="validades"&&!ESTQ)t="dono";if(t==="dono"&&PERFIL==="balcao")t="pedidos";if(t==="encomendas"&&!ENC.length)t="cardapio";tab=t;if(!TABS.cli.some(x=>x[0]===t)&&!ST.get("eqdev",0))ST.set("eqdev",1);document.body.classList.toggle("eq",!TABS.cli.some(x=>x[0]===t));$("perfBtn").hidden=TABS.cli.some(x=>x[0]===t);bar(t);document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.id!=="tab-"+t);
   if(t==="comanda")paintMesas();if(t==="salgados")paintSalg();if(t==="dono")paintDono();if(t==="validades")paintVal();if(t==="pedidos"){paintPeds();paintCnEq()}if(t==="dono")paintSy();
   $("fornada").hidden=t!=="cardapio";window.scrollTo(0,0);upd();if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
@@ -1641,7 +1693,7 @@ $("bigBtn").onclick=()=>{const on=document.documentElement.classList.toggle("big
 
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
 
-head();setInterval(head,60000);paintMenu();paintDenovo();paintCn();paintCnCfg();paintCnEq();paintEnc();updEnc();paintEncm();setModo("ret");setF("cli");paintDono();paintOut();paintProd();paintBairros();
+paintPerf();head();setInterval(head,60000);paintMenu();paintDenovo();paintCn();paintCnCfg();paintCnEq();paintEnc();updEnc();paintEncm();setModo("ret");setF("cli");paintDono();paintOut();paintProd();paintBairros();
 /* com cartão de exemplo do modo vitrine mostra o KFP7QX; na padaria de verdade mostra um cartão vazio, sem código inventado */
 if(CARDS.KFP7QX&&!CARDS.KFP7QX.ex){$("fCode").value="KFP7QX";$("fCard").innerHTML=cartao("KFP7QX")}else $("fCard").innerHTML=`<div class="cardf vazio"><div class="hd"><h3>${esc(CFG.nome)} · Café Fiel</h3><span class="code">······</span></div><div class="cups">${[...Array(META)].map((_,i)=>`<div class="cup" aria-hidden="true">${i+1}</div>`).join("")}</div><div class="bar" role="progressbar" aria-label="Selos do Café Fiel" aria-valuemin="0" aria-valuemax="${META}" aria-valuenow="0"><i style="width:0%"></i></div><div><b>Peça o seu código no balcão no 1º café. A cada café, um selo.</b></div></div>`;
 const h0=location.hash.slice(1);go(ALL.includes(h0)?h0:"cardapio");
