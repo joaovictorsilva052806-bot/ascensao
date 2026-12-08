@@ -17,7 +17,7 @@ for(const [route,k,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','rai
   await ctx.route(/fonts|docs\.google|script\.google/,r=>r.fulfill({status:200,body:''}));
   await p.clock.install({time:T0});await p.goto(U+'privacidade/');
   await p.evaluate(([c,o,k])=>{localStorage.setItem(k+'-cfg',JSON.stringify(c));localStorage.setItem(k+'-prog',JSON.stringify(o));localStorage.setItem(k+'-season','2');localStorage.setItem(k+'-tele','{"asked":1}');
-    localStorage.setItem(k+'-news','5');localStorage.setItem(k+'-ver','1.3.0');for(const x of ['-intro','-perm','-tip','-guide'])localStorage.setItem(k+x,'9');},[CFG,base(),k]);
+    localStorage.setItem(k+'-news','5');localStorage.setItem(k+'-ver','1.4.0');for(const x of ['-intro','-perm','-tip','-guide'])localStorage.setItem(k+x,'9');},[CFG,base(),k]);
   await p.goto(U+route);await p.clock.runFor(3500);await fecha(p);await p.clock.runFor(800);
   const tx=()=>p.evaluate(()=>{const e=document.getElementById('dayxp');return e?e.textContent.trim():'';});
   let s=await p.evaluate(k=>JSON.parse(localStorage.getItem(k+'-prog')),k);const hoje=s.log['2026-11-30']||[];
