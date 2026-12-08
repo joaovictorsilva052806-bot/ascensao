@@ -201,7 +201,15 @@ h2{color:var(--accent)}
 .pic img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 /* busca + destaques (07/12) */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.denovo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 10px 10px 14px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--butter) 55%,var(--line));border-radius:14px}.denovo[hidden]{display:none}.denovo>div{display:flex;flex-direction:column;min-width:0}.denovo small{color:var(--muted);font-size:.86em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.denovo .btn{width:auto;flex:none;padding:0 18px}
+.adic{margin:12px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px}.adic>summary{min-height:52px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:8px 14px;cursor:pointer;font-weight:700;list-style:none}.adic>summary::-webkit-details-marker{display:none}.adic>summary small{font-weight:400;color:var(--muted)}.adic[open]>summary{border-bottom:1px solid var(--line)}.adic .list{padding:10px}
+.cn{margin:10px 0 0;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--butter) 16%,var(--card)));border:1.5px solid color-mix(in srgb,var(--butter) 55%,var(--line));border-radius:16px}.cn[hidden]{display:none}
+.cn>summary{list-style:none;cursor:pointer;min-height:56px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}.cn>summary::-webkit-details-marker{display:none}.cn .cnt{font-weight:800;font-size:1.08em}.cn>summary small{color:var(--muted)}
+.cn .in{padding:0 14px 14px;display:flex;flex-direction:column;gap:12px}.cnf{border:0;padding:0;margin:0}.cnf legend{font-weight:700;margin-bottom:6px;padding:0}
+.cnop{display:flex;flex-direction:column;gap:8px}.cnop label{display:flex;gap:10px;align-items:flex-start;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}.cnop label:has(input:checked){border-color:var(--accent);background:var(--soft)}.cnop input{accent-color:var(--accent);width:22px;height:22px;min-height:0;margin-top:2px;flex:none}.cnop small{display:block;color:var(--muted)}.cnop b.pr{margin-left:auto;white-space:nowrap}
+.cnd{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.cnd button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-weight:700}.cnd button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.cnv{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.cnrow .nm{flex:1 1 100%;font-weight:700}.cnrow .nm small{font-weight:400;color:var(--muted)}.cnrow button{min-height:44px;padding:0 12px;width:auto}.cnrow.pausa .nm{opacity:.6}
+.denovo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 10px 10px 14px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--butter) 55%,var(--line));border-radius:14px}.denovo[hidden]{display:none}.denovo>div:first-child{display:flex;flex-direction:column;min-width:0;flex:1}.denovo small{color:var(--muted);font-size:.86em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.denovo>div:first-child{flex:1 1 100%}.denovo .dnb{display:flex;gap:8px;flex:1 1 100%}.denovo .dnb .btn{flex:1;width:auto;padding:0 12px}
 .busca{padding:10px 0 0}.busca input{width:100%;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font:inherit;padding:0 18px;box-sizing:border-box}
 .dest{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.dest::-webkit-scrollbar{display:none}
 .dest .item{flex:0 0 82%;scroll-snap-align:start}
@@ -302,6 +310,19 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
     <div class="mbt"><button class="btn ghost" id="mesaChama">🙋 Chamar</button><button class="btn ghost" id="mesaConta">🧾 Pedir a conta</button></div><button class="abig msair" id="mesaSair" aria-label="Não estou na mesa">✕</button></div>
   <div class="busca"><label for="busca" class="sr">Buscar no cardápio</label><input id="busca" type="search" placeholder="🔎 Buscar: x-bacon, café, omelete…" autocomplete="off" enterkeyhint="search"></div>
   <div class="denovo" id="denovo" hidden></div>
+  <details class="cn" id="cnCard" hidden><summary><span class="cnt">☕ Café na Porta</span><small id="cnSub">Sua cesta de café da manhã separada toda semana, sem fila.</small></summary>
+    <div class="in">
+      <fieldset class="cnf"><legend>1. Escolha a cesta</legend><div id="cnCestas" class="cnop"></div></fieldset>
+      <fieldset class="cnf"><legend>2. Quais dias? (mínimo 3)</legend><div id="cnDias" class="cnd"></div></fieldset>
+      <label class="f">3. Que horas?<select id="cnJan"><option>06h30</option><option selected>07h00</option><option>07h30</option><option>08h00</option></select></label>
+      <div class="seg" id="cnModo" role="group" aria-label="Como vai receber a cesta"><button type="button" id="cnRet" aria-pressed="true">🏪 Retirar</button><button type="button" id="cnEntB" aria-pressed="false">🛵 Entregar</button></div>
+      <div id="cnEntBox" hidden><label class="f">Bairro<input id="cnBairro" autocomplete="address-level3"></label><label class="f">Endereço<input id="cnEnd" autocomplete="street-address" placeholder="Rua, número, referência"></label></div>
+      <label class="f">Seu nome<input id="cnNome" autocomplete="name"></label>
+      <div class="sum" id="cnSum"></div>
+      <p class="err" id="cnErr" hidden></p>
+      <button class="btn" id="cnSend">Quero assinar pelo WhatsApp</button>
+      <p class="note">Pix da semana adiantado até sexta 18h. Pular um dia: avise até 18h da véspera, sem multa. Pausar quando quiser.</p>
+    </div></details>
   <nav class="cats" id="cats" aria-label="Categorias"></nav>
   <div id="destBox"></div>
   <div id="menu"></div>
@@ -510,6 +531,7 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
     <button class="btn" id="pdAdd">📋 Colar e pôr na fila</button>
     <p class="note">Funciona com o pedido que vem do cardápio (com #código) e também com mensagem escrita à mão.</p>
   </div>
+  <div id="cnEq" hidden><h2>☕ Café na Porta</h2><div class="box" id="cnEqBox" style="gap:8px"></div></div>
   <h2 id="pdTit">Na fila</h2>
   <div class="peds" id="pdList"></div>
   <h2>Feitos hoje</h2>
@@ -577,6 +599,17 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
     <button class="btn" id="ecAdd">Pôr no cardápio de encomendas</button>
     <div class="box" id="ecList" style="gap:0;margin-top:10px"></div>
     <p class="note">Natal fecha em 20/12 e Réveillon em 27/12: depois disso o item aparece como "Encomendas encerradas". A aba Encomendas só aparece para o cliente quando houver pelo menos 1 item.</p>
+  </div></details>
+  <details class="cfg" id="gCn"><summary>☕ Café na Porta (assinatura)</summary><div class="in">
+    <p class="sub">Cole 1 cesta por linha: <b>nome | itens | preço</b>. Itens separados por "+", com a quantidade na frente (ex.: 6 pães franceses + 4 pães de queijo). Preço "A CONFERIR" ou vazio deixa a cesta escondida do cliente.</p>
+    <label class="f">Cestas<textarea id="cnTxt" rows="3" placeholder="Pão nosso | 6 pães franceses + 4 pães de queijo | 15"></textarea></label>
+    <p class="err" id="cnPErr" hidden></p>
+    <button class="btn" id="cnAdd">Salvar cestas</button>
+    <div class="box" id="cnList" style="gap:0;margin-top:10px"></div>
+    <label class="chk"><input type="checkbox" id="cnEntOn"> Entrega na assinatura (começa desligada: só retirada)</label>
+    <label class="f">Taxa de entrega da assinatura, por dia (R$)<input id="cnTaxa" inputmode="decimal" placeholder="4"></label>
+    <button class="btn ghost" id="cnCfgSave">Salvar entrega da assinatura</button>
+    <p class="note">Desligada, quem quiser entrega fala com a padaria e paga a taxa avulsa. Quando passar de 8 cestas na mesma janela e bairro, vale ligar a rota.</p>
   </div></details>
   <details class="cfg" id="gEnt"><summary>🛵 Entrega e horário</summary><div class="in">
   <h2>Entrega</h2>
@@ -759,7 +792,12 @@ function slots(d=new Date()){const o=[],add=(rot,a,b,ini)=>{for(let m=Math.ceil(
   if(aberto(d)){const h=HOR[d.getDay()],n=d.getHours()*60+d.getMinutes();o.push("O quanto antes");add("",hm(h[0]),hm(h[1]),n+prep+15);return o}
   const pa=proxAbre(d);if(!pa)return ["A combinar"];const h=HOR[pa.dia];const rot=pa.rot==="hoje"?"Hoje ":pa.rot==="amanhã"?"Amanhã ":pa.rot[0].toUpperCase()+pa.rot.slice(1,3)+" ";
   add(rot,hm(h[0]),hm(h[1]),hm(h[0])+prep);if(!o.length)o.push("A combinar");return o}
-function horas(){const sel=$("cHora"),v=sel.value,o=slots();sel.innerHTML=o.map(x=>`<option>${x}</option>`).join("");if(o.includes(v))sel.value=v}
+/* 08/12 "Amanhã cedo": depois dos horários de hoje, um grupo com 6h30-9h de amanhã (dentro do horário de amanhã) */
+const CEDO=["06:30","07:00","07:30","08:00","09:00"];
+function amanha(d=new Date()){const x=new Date(d);x.setDate(d.getDate()+1);const h=HOR[x.getDay()];if(!h)return[];return CEDO.filter(t=>hm(t)>=hm(h[0])&&hm(t)<hm(h[1])).map(t=>"Amanhã "+t.replace(":","h"))}
+function horas(){const sel=$("cHora"),v=sel.value,o=slots(),am=o.some(x=>/^Amanhã/.test(x))||mesaN()?[]:amanha();
+  const dd=(()=>{const x=new Date();x.setDate(x.getDate()+1);return x.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})})();
+  sel.innerHTML=o.map(x=>`<option>${x}</option>`).join("")+(am.length?`<optgroup label="📅 Amanhã cedo (${dd})">${am.map(x=>`<option>${x}</option>`).join("")}</optgroup>`:"");if([...o,...am].includes(v))sel.value=v}
 function aberto(d=new Date()){const h=HOR[d.getDay()];if(!h)return false;const n=d.getHours()*60+d.getMinutes();return n>=hm(h[0])&&n<hm(h[1])}
 function head(){
   $("nomeLoja").textContent=CFG.nome;document.title=CFG.nome;
@@ -775,9 +813,15 @@ function head(){
 const norm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function paintMenu(){
   const q=norm(($("busca")&&$("busca").value||"").trim());
-  const cs=MENU.map((c,i)=>({c,i,it:q?c.itens.filter(it=>norm(it[1]+" "+it[2]+" "+c.cat).includes(q)):c.itens})).filter(x=>x.it.length);
+  let cs=MENU.map((c,i)=>({c,i,it:q?c.itens.filter(it=>norm(it[1]+" "+it[2]+" "+c.cat).includes(q)):c.itens})).filter(x=>x.it.length);
+  /* 08/12: até 11h o café da manhã vem primeiro; "Adicionais" não é categoria solta: abre dentro dos lanches (na busca aparece normal) */
+  const MANHA=/bebidas quentes|p[ãa]es|caf[ée] da manh[ãa]|vitrine|padaria/i,ADIC=/adiciona/i;
+  if(new Date().getHours()<11)cs=[...cs.filter(x=>MANHA.test(x.c.cat)),...cs.filter(x=>!MANHA.test(x.c.cat))];
+  const ad=q?null:cs.find(x=>ADIC.test(x.c.cat));if(ad)cs=cs.filter(x=>x!==ad);
+  const adAfter=ad?([...cs].reverse().find(x=>/burger|lanche/i.test(x.c.cat))||cs[cs.length-1]):null;
+  const adHtml=ad?`<details class="adic" id="c${ad.i}"><summary>➕ ${esc(ad.c.cat)} para o seu lanche <small>${ad.it.slice(0,3).map(it=>esc(it[1].toLowerCase())).join(", ")}…</small></summary><div class="list">${ad.it.map(it=>card(it,cart)).join("")}</div></details>`:"";
   $("cats").innerHTML=cs.map(x=>`<a href="#c${x.i}" data-c="${x.i}">${esc(x.c.cat)}</a>`).join("");
-  $("menu").innerHTML=cs.length?cs.map(x=>`<h2 id="c${x.i}">${esc(x.c.cat)}</h2><div class="list">${x.it.map(it=>card(it,cart)).join("")}</div>`).join("")
+  $("menu").innerHTML=cs.length?cs.map(x=>`<h2 id="c${x.i}">${esc(x.c.cat)}</h2><div class="list">${x.it.map(it=>card(it,cart)).join("")}</div>${x===adAfter?adHtml:""}`).join("")
     :`<div class="vazio">Nada com “${esc($("busca").value.trim())}” no cardápio.<br>Manda no WhatsApp que a padaria te responde.</div>`;
   const d=q?[]:DEST.map(id=>ITEM[id]).filter(it=>it&&MENU.some(c=>c.itens.includes(it)));
   $("destBox").innerHTML=d.length?`<h2>⭐ Destaques da casa</h2><div class="dest" role="list">${d.map(it=>card(it,cart)).join("")}</div>`:"";
@@ -821,7 +865,8 @@ function upd(){
   if(modo==="ent"&&PREP.min&&t<PREP.min&&q)h+=`<div class="note" id="falta">Faltam <b>${brl(PREP.min-t)}</b> para o pedido mínimo da entrega (${brl(PREP.min)}).</div>`;
   $("sum").innerHTML=h;
 }
-function eta(){$("eta").innerHTML=modo==="ent"?`<span aria-hidden="true">🛵</span><span>Chega em cerca de <b>${PREP.ent} min</b> depois que a padaria confirmar${PREP.min?` · pedido mínimo <b>${brl(PREP.min)}</b>`:""}</span>`:`<span aria-hidden="true">🏪</span><span>Fica pronto em cerca de <b>${PREP.ret} min</b> no balcão</span>`;$("send").textContent=modo==="ent"?"Pedir em casa pelo WhatsApp":"Enviar pedido no WhatsApp"}
+function eta(){const hv=($("cHora")&&$("cHora").value)||"";if(/^Amanhã/.test(hv)){$("eta").innerHTML=`<span aria-hidden="true">📅</span><span>Para <b>amanhã às ${esc(hv.replace(/^Amanhã\s*/,""))}</b>: ${modo==="ent"?"a gente leva na sua casa":"fica separado no balcão, sem fila"}</span>`;$("send").textContent=modo==="ent"?"Pedir em casa pelo WhatsApp":"Enviar pedido no WhatsApp";return}
+  $("eta").innerHTML=modo==="ent"?`<span aria-hidden="true">🛵</span><span>Chega em cerca de <b>${PREP.ent} min</b> depois que a padaria confirmar${PREP.min?` · pedido mínimo <b>${brl(PREP.min)}</b>`:""}</span>`:`<span aria-hidden="true">🏪</span><span>Fica pronto em cerca de <b>${PREP.ret} min</b> no balcão</span>`;$("send").textContent=modo==="ent"?"Pedir em casa pelo WhatsApp":"Enviar pedido no WhatsApp"}
 function setModo(m){modo=m;eta();$("mRet").setAttribute("aria-pressed",m==="ret");$("mEnt").setAttribute("aria-pressed",m==="ent");$("entBox").hidden=m!=="ent";$("lHora").firstChild.textContent=m==="ent"?"Entregar que horas?":"Buscar que horas?";horas();upd()}
 ["cNome","cEnd","cTroco","cBairroTx"].forEach(i=>$(i).addEventListener("input",()=>{$("cErr").hidden=true}));
 $("mRet").onclick=()=>setModo("ret");$("mEnt").onclick=()=>setModo("ent");
@@ -838,7 +883,7 @@ function paintBairroSel(){const one=BAIRROS.length===1;$("lBairroSel").hidden=on
   if(one)$("taxaUnica").textContent=BAIRROS[0][1]?`🛵 Entrega ${brl(BAIRROS[0][1])} para qualquer bairro.`:"🛵 Taxa de entrega a combinar.";
   $("cBairro").innerHTML=BAIRROS.map(b=>`<option>${esc(b[0])}${b[1]?" · "+brl(b[1]):/a combinar/i.test(b[0])?"":" · a combinar"}</option>`).join("")}
 paintBairroSel();
-$("cBairro").onchange=upd;
+$("cBairro").onchange=upd;$("cHora").addEventListener("change",eta);
 $("cPag").addEventListener("change",()=>{$("lTroco").hidden=$("cPag").value!=="Dinheiro";pixVis()});
 function pixVis(){$("pixK").textContent=CFG.pix;$("pixBox").hidden=$("cPag").value!=="Pix"}pixVis();
 $("pixCp").onclick=()=>copiar(CFG.pix.replace(/\D/g,""),"Chave Pix copiada: "+CFG.pix);
@@ -867,8 +912,10 @@ $("send").onclick=()=>{
   const cod=novoCod();let m=`*Pedido #${cod} · ${CFG.nome}*\n`;
   for(const id in cart)m+=`${cart[id]}× ${ITEM[id][1]}${promoOn(id)?" (queima -"+PROMO[id].pct+"%)":""} · ${brl(cart[id]*pv(id))}\n`;
   if(f)m+=`Subtotal: ${brl(t)}\n`;
-  m+=`\n${modo==="ent"?"🛵 Entregar em casa":"🏪 Retirar no balcão"} · ${$("cHora").value}${fech?"":` · previsão ~${modo==="ent"?PREP.ent:PREP.ret} min`}\n`;
-  if(fech)m+=`⏰ Pedido feito com a padaria fechada: agendado para ${$("cHora").value}\n`;
+  m+=`\n${modo==="ent"?"🛵 Entregar em casa":"🏪 Retirar no balcão"} · ${$("cHora").value}${fech||/^Amanhã/.test($("cHora").value)?"":` · previsão ~${modo==="ent"?PREP.ent:PREP.ret} min`}\n`;
+  const hv=$("cHora").value,dAm=(()=>{const x=new Date();x.setDate(x.getDate()+1);return x.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})})();
+  if(fech)m+=`⏰ Pedido feito com a padaria fechada: agendado para ${hv}\n`;
+  if(/^Amanhã/.test(hv))m+=`📅 Para AMANHÃ (${dAm}) às ${hv.replace(/^Amanhã\s*/,"")}\n`;
   if(modo==="ent")m+=`Bairro: ${BAIRROS.length===1?$("cBairroTx").value.trim():BAIRROS[$("cBairro").selectedIndex][0]}\nEndereço: ${$("cEnd").value.trim()}\nEntrega: ${f?brl(f):"a combinar"}\n`;
   const tr=num($("cTroco").value);m+=`Pagamento: ${$("cPag").value}${$("cPag").value==="Dinheiro"&&tr?" · troco para "+brl(tr):""}\n*Total: ${brl(t+f)}*\nNome: ${nome}`;
   if($("cObs").value.trim())m+=`\nObs.: ${$("cObs").value.trim()}`;
@@ -879,11 +926,12 @@ $("send").onclick=()=>{
 /* pedir de novo (08/12): o último pedido fica só neste celular; 1 toque repõe itens, nome e endereço. Item que saiu ou acabou hoje fica de fora */
 function denovoIts(){const u=ST.get("ultimo",null);if(!u||!u.c)return[];const vis=new Set(MENU.flatMap(c=>c.itens.map(i=>i[0])));return Object.keys(u.c).filter(id=>vis.has(id)&&!OUT.includes(id)&&u.c[id]>0).map(id=>[id,u.c[id]])}
 function paintDenovo(){const el=$("denovo"),its=denovoIts();el.hidden=!its.length||!!mesaN();if(el.hidden)return;
-  el.innerHTML=`<div><b>🔁 Pedir de novo</b><small>${its.map(([id,q])=>`${q}× ${esc(ITEM[id][1])}`).join(" · ")}</small></div><button class="btn" id="dnBt">Repetir</button>`}
-document.addEventListener("click",e=>{if(!e.target.closest("#dnBt"))return;const u=ST.get("ultimo",{}),its=denovoIts();if(!its.length)return;
+  el.innerHTML=`<div><b>🔁 Pedir de novo</b><small>${its.map(([id,q])=>`${q}× ${esc(ITEM[id][1])}`).join(" · ")}</small></div><div class="dnb"><button class="btn" id="dnBt">Repetir</button>${amanha().length?`<button class="btn ghost" id="dnAm">📅 Amanhã cedo</button>`:""}</div>`}
+document.addEventListener("click",e=>{const am=e.target.closest("#dnAm");if(!e.target.closest("#dnBt")&&!am)return;const u=ST.get("ultimo",{}),its=denovoIts();if(!its.length)return;
   Object.keys(cart).forEach(k=>delete cart[k]);its.forEach(([id,q])=>cart[id]=q);
   if(u.n&&!$("cNome").value)$("cNome").value=u.n;if(u.mo==="ent"&&!mesaN()){setModo("ent");if(u.b&&!$("cBairroTx").value)$("cBairroTx").value=u.b;if(u.e&&!$("cEnd").value)$("cEnd").value=u.e}
-  paintMenu();upd();toast("Pedido repetido: confira e envie");const f=$("send");f&&f.scrollIntoView({block:"center",behavior:"smooth"})});
+  paintMenu();upd();if(am){horas();const op=[...$("cHora").options].find(o=>/^Amanhã 07h00$/.test(o.value))||[...$("cHora").options].find(o=>/^Amanhã/.test(o.value));if(op)$("cHora").value=op.value;eta()}
+  toast(am?"Pedido de novo para amanhã cedo: confira e envie":"Pedido repetido: confira e envie");const f=$("send");f&&f.scrollIntoView({block:"center",behavior:"smooth"})});
 
 /* encomendas */
 function paintEnc(){const cs=[...ECATS,...new Set(ENC.map(i=>i[7]).filter(c=>!ECATS.includes(c)))];
@@ -986,7 +1034,7 @@ function paintDono(){paintTop();paintConta();
   ${sob.s?`<div class="kpi"><b>${sob.pct.toFixed(0)}%</b><small>dos salgados viraram sobra nesta semana</small></div>`:""}
   ${ESTQ?`<div class="kpi"><b style="color:var(--bad)">${LOTES.filter(l=>!l.ret&&l.q>0&&dias(l.val)<=3).length}</b><small>itens vencem em até 3 dias · <a href="#validades">abrir Estoque</a></small></div>`:""}
   ${ESTQ?`<div class="kpi"><b style="color:#B4520C">${Object.keys(ITEM).filter(promoOn).length}/${queimaCands(LOTES.filter(l=>!l.ret&&l.q>0)).length}</b><small>queimas ativas hoje / sugeridas · <a href="#validades">ativar</a></small></div>`:""}
-  ${origKpi()}${mesaKpi()}
+  ${cnKpi()}${origKpi()}${mesaKpi()}
   ${totEnc?`<div class="kpi"><b>${brl(totEnc).replace(",00","")}</b><small>em encomendas de festas · ${all.length}</small></div>`:""}
   ${ativos?`<div class="kpi"><b>${ativos}</b><small>cartões Café Fiel ativos · ${sem} selo${sem===1?"":"s"} na semana · ${pr} grátis no mês</small></div>`:""}`;
   $("encTable").innerHTML=(all.length?`<tr><th>Cliente</th><th>Buscar</th><th>Itens</th><th>Total</th></tr>`:`<tr><td class="note">Nenhuma encomenda ainda. Elas aparecem aqui quando o cliente envia pelo app.</td></tr>`)+all.map(e=>`<tr><td>${esc(e.n)}</td><td>${esc(e.d)}</td><td>${e.i}</td><td style="font-variant-numeric:tabular-nums">${brl(e.t)}</td></tr>`).join("");
@@ -1353,7 +1401,7 @@ function lerPedido(txt){const s=String(txt||"").replace(/\r/g,"").trim();if(!s)r
   const nome=g(/^Nome:\s*(.+)$/m)||g(/^\[[^\]]*\]\s*([^:\n]{1,40}):/m);
   return {id:cod||novoCod(),n:nome,modo,hora:hm?hm[1].trim():"",bairro:g(/^Bairro:\s*(.+)$/m),end:g(/^Endereço:\s*(.+)$/m),pag:g(/^Pagamento:\s*(.+)$/m),
     tot:num(g(/Total:\s*R\$\s*([\d.]+,\d{2})/))||Math.round(it.reduce((a,x)=>a+x[3],0)*100)/100,obs:g(/^Obs\.:\s*(.+)$/m),o:Object.keys(ORIG).find(k=>g(/^Origem:\s*(.+)$/m).startsWith(ORIG[k]))||"",mesa:mm?+mm[1]:0,it,raw:it.length?"":s.slice(0,600),st:"novo",t:Date.now()}}
-function addPedido(txt){const p=lerPedido(txt);if(!p){toast("Cole a mensagem do pedido primeiro");return false}
+function addPedido(txt){if(/Quero assinar o Café na Porta/i.test(txt))return addAss(txt);const p=lerPedido(txt);if(!p){toast("Cole a mensagem do pedido primeiro");return false}
   if(PEDS.some(x=>x.id===p.id)){toast(`Pedido #${p.id} já está na fila`);return false}
   PEDS.push(p);savePeds();paintPeds();bar(tab);toast(p.it.length?`Pedido #${p.id} na fila · ${p.it.length} ite${p.it.length>1?"ns":"m"}`:`Mensagem na fila como #${p.id}: confira os itens`);return true}
 $("pdAdd").onclick=async()=>{let t=$("pdTxt").value;
@@ -1387,8 +1435,77 @@ $("pdList").addEventListener("click",e=>{const b=e.target.closest("[data-pn],[da
   savePeds();paintPeds();bar(tab);
   copiar(resposta(p,nx),nx==="entregue"?(COM[comNome(p)]?"Entregue. Feche a conta na Comanda. Agradecimento copiado":"Entregue. Agradecimento copiado"):nx==="aceito"&&COM[comNome(p)]?"Aceito e lançado na Comanda. Resposta copiada: cole no WhatsApp":"Resposta copiada: cole no WhatsApp do cliente")});
 
+/* ===== Café na Porta (08/12, spec 8-cafe-na-porta-spec.md): assinatura de café da manhã, Pix da semana adiantado, sem robô =====
+   CESTAS = [[id,nome,itens,preço]] (Painel, "Colar lista"; sem preço = escondida) · CNCFG = {ent,taxa} (entrega começa desligada)
+   ASS = assinantes [{id:"CN-XXXX",n,ce,ceN,pr,dias:[1..6],j,mo,b,e,st:"ativo"|"pausado",pg:{semana:1},pula:["aaaa-mm-dd"],t}] */
+let CESTAS=ST.get("cestas",[]),CNCFG=Object.assign({ent:false,taxa:4},ST.get("cncfg",{})),ASS=ST.get("ass",[]);
+const DS=["dom","seg","ter","qua","qui","sex","sáb"],saveAss=()=>ST.set("ass",ASS);
+const cnVis=()=>CESTAS.filter(c=>c[3]>0);
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function semKey(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);const w=x.getDay()||7;x.setDate(x.getDate()-w+1);if(d.getDay()===5&&d.getHours()>=18||d.getDay()===6||d.getDay()===0)x.setDate(x.getDate()+7);return ymd(x)} /* semana a pagar: a partir de sex 18h já é a próxima */
+let cnSel={ce:"",dias:[1,3,5],mo:"ret"};
+function cnTot(){const c=CESTAS.find(x=>x[0]===cnSel.ce);if(!c)return 0;return Math.round((c[3]+(cnSel.mo==="ent"&&CNCFG.ent?CNCFG.taxa:0))*cnSel.dias.length*100)/100}
+function paintCn(){const card=$("cnCard"),vs=cnVis();card.hidden=!vs.length||!!mesaN();if(card.hidden)return;
+  if(!vs.some(c=>c[0]===cnSel.ce))cnSel.ce=vs[0][0];
+  /* de manhã fica no topo; à tarde desce para depois dos destaques */
+  const manha=new Date().getHours()<11,ref=manha?$("cats"):$("destBox");if(ref&&card.nextElementSibling!==ref&&manha)ref.parentNode.insertBefore(card,ref);if(!manha&&$("destBox")&&$("destBox").nextElementSibling!==card)$("destBox").after(card);
+  $("cnCestas").innerHTML=vs.map(c=>`<label><input type="radio" name="cnce" value="${esc(c[0])}"${c[0]===cnSel.ce?" checked":""}><span><b>${esc(c[1])}</b><small>${esc(c[2])}</small></span><b class="pr">${brl(c[3])}/dia</b></label>`).join("");
+  $("cnDias").innerHTML=[1,2,3,4,5,6].map(d=>`<button type="button" data-cnd="${d}" aria-pressed="${cnSel.dias.includes(d)}" aria-label="${["","segunda","terça","quarta","quinta","sexta","sábado"][d]}">${DS[d]}</button>`).join("");
+  $("cnModo").hidden=!CNCFG.ent;if(!CNCFG.ent)cnSel.mo="ret";$("cnRet").setAttribute("aria-pressed",cnSel.mo==="ret");$("cnEntB").setAttribute("aria-pressed",cnSel.mo==="ent");$("cnEntBox").hidden=cnSel.mo!=="ent";
+  const c=CESTAS.find(x=>x[0]===cnSel.ce),tx=cnSel.mo==="ent"&&CNCFG.ent?CNCFG.taxa:0;
+  $("cnSum").innerHTML=c?`<div><span>${esc(c[1])} × ${cnSel.dias.length} dia${cnSel.dias.length===1?"":"s"}</span><span>${brl(c[3]*cnSel.dias.length)}</span></div>${tx?`<div><span>Entrega × ${cnSel.dias.length}</span><span>${brl(tx*cnSel.dias.length)}</span></div>`:""}<div class="grand"><span>Por semana</span><span>${brl(cnTot())}</span></div>`:""}
+document.addEventListener("click",e=>{const d=e.target.closest("[data-cnd]");if(d){const n=+d.dataset.cnd;cnSel.dias=cnSel.dias.includes(n)?cnSel.dias.filter(x=>x!==n):[...cnSel.dias,n].sort();$("cnErr").hidden=true;paintCn();return}
+  if(e.target.closest("#cnRet")){cnSel.mo="ret";paintCn()}else if(e.target.closest("#cnEntB")){cnSel.mo="ent";paintCn()}});
+$("cnCestas").addEventListener("change",e=>{if(e.target.name==="cnce"){cnSel.ce=e.target.value;paintCn()}});
+$("cnSend").onclick=()=>{const err=$("cnErr"),fail=m=>{err.textContent=m;err.hidden=false};err.hidden=true;
+  const c=CESTAS.find(x=>x[0]===cnSel.ce),nome=$("cnNome").value.trim();
+  if(!c)return fail("Escolha uma cesta.");if(cnSel.dias.length<3)return fail("Marque pelo menos 3 dias.");if(!nome)return fail("Coloque o seu nome.");
+  if(cnSel.mo==="ent"&&(!$("cnBairro").value.trim()||!$("cnEnd").value.trim()))return fail("Coloque bairro e endereço da entrega.");
+  const cod="CN-"+novoCod();let m=`☕ *Quero assinar o Café na Porta* · #${cod}\n${CFG.nome}\n\nCesta: ${c[1]} (${brl(c[3])}/dia)\nItens: ${c[2]}\nDias: ${cnSel.dias.map(d=>DS[d]).join(", ")}\nHorário: ${$("cnJan").value}\n`;
+  m+=cnSel.mo==="ent"?`🛵 Entregar · Bairro: ${$("cnBairro").value.trim()}\nEndereço: ${$("cnEnd").value.trim()}\nEntrega: ${brl(CNCFG.taxa)}/dia\n`:`🏪 Retirar no balcão (já separado, sem fila)\n`;
+  m+=`*Valor da semana: ${brl(cnTot())}*\n${pixTxt()}\nNome: ${nome}`;if(origem())m+=`\nOrigem: ${ORIG[origem()]}`;
+  openWa(m);toast("Abrindo o WhatsApp com o pedido de assinatura")};
+/* equipe: colar a mensagem "Quero assinar" vira assinante */
+function addAss(txt){const g=r=>{const m=txt.match(r);return m?m[1].trim():""};const id=g(/#(CN-[A-Z0-9]{4})/);if(!id){toast("Mensagem de assinatura sem código #CN");return false}
+  if(ASS.some(a=>a.id===id)){toast(`Assinatura #${id} já está na lista`);return false}
+  const ceN=g(/^Cesta:\s*(.+?)\s*\(/m),pr=num(g(/^Cesta:.*\(R\$\s*([\d.]+,\d{2})/m)),dias=g(/^Dias:\s*(.+)$/m).split(/,\s*/).map(x=>DS.indexOf(x.trim())).filter(x=>x>=1);
+  const c=CESTAS.find(x=>x[1]===ceN);
+  ASS.push({id,n:g(/^Nome:\s*(.+)$/m),ce:c?c[0]:"",ceN,it:g(/^Itens:\s*(.+)$/m)||(c?c[2]:""),pr:pr||(c?c[3]:0),dias,j:g(/^Horário:\s*(.+)$/m),mo:/Entregar/.test(txt)?"ent":"ret",b:g(/Bairro:\s*(.+)$/m),e:g(/^Endereço:\s*(.+)$/m),st:"ativo",pg:{},pula:[],t:Date.now()});
+  saveAss();paintCnEq();toast(`☕ Assinatura #${id} entrou na lista`);return true}
+function amanhaD(){const x=new Date();x.setDate(x.getDate()+1);return x}
+function listaAm(){const d=amanhaD(),k=ymd(d);return ASS.filter(a=>a.st==="ativo"&&a.dias.includes(d.getDay())&&!a.pula.includes(k)).sort((a,b)=>a.j.localeCompare(b.j)||(a.mo>b.mo?1:-1))}
+function producao(l){const t={};l.forEach(a=>String(a.it||"").split(/\s*\+\s*|,\s*/).forEach(x=>{const m=x.trim().match(/^(\d+)\s+(.+)$/);if(m){const k=m[2].toLowerCase();t[k]=(t[k]||0)+ +m[1]}}));return t}
+function listaTxt(){const d=amanhaD(),l=listaAm(),pr=producao(l);
+  return `☕ *Café na Porta · ${DS[d.getDay()]} ${d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}*\n${l.length} cesta${l.length===1?"":"s"}\n\n*Produção*\n`+(Object.keys(pr).length?Object.keys(pr).map(k=>`${pr[k]} ${k}`).join("\n"):"(sem itens)")+
+    `\n\n*Separação*\n`+l.map(a=>`${a.j} · ${a.n} · ${a.ceN}${a.mo==="ent"?` · 🛵 ${a.b} · ${a.e}`:" · 🏪 balcão"}`).join("\n")}
+function paintCnEq(){const el=$("cnEq");el.hidden=!ASS.length&&!cnVis().length;if(el.hidden)return;const sk=semKey(),hoje=new Date(),pode=hoje.getHours()<18,k=ymd(amanhaD()),l=listaAm();
+  const fsk=new Date(sk+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+  $("cnEqBox").innerHTML=`<div class="crow" style="display:flex;justify-content:space-between;gap:8px"><b>Amanhã: ${l.length} cesta${l.length===1?"":"s"}</b><span class="note" style="margin:0">${ASS.filter(a=>a.st==="ativo").length} ativo(s)</span></div>
+  <button class="btn" id="cnLista"${l.length?"":" disabled"}>📋 Copiar lista de amanhã</button>`+
+  (ASS.length?ASS.map(a=>`<div class="cnrow${a.st==="pausado"?" pausa":""}"><span class="nm">${esc(a.n||"Cliente")} <small>#${esc(a.id)} · ${esc(a.ceN)} · ${a.dias.map(d=>DS[d]).join(", ")} · ${esc(a.j)} · ${a.mo==="ent"?"🛵":"🏪"}${a.st==="pausado"?" · pausado":""}</small></span>
+    <button class="btn ${a.pg[sk]?"":"ghost"}" data-cnpg="${esc(a.id)}" aria-pressed="${!!a.pg[sk]}">${a.pg[sk]?"✅ Pix pago":"Pix da semana de "+fsk}</button>
+    ${a.st==="ativo"&&a.dias.includes(amanhaD().getDay())?`<button class="btn ghost" data-cnpu="${esc(a.id)}"${pode?"":" disabled"}>${a.pula.includes(k)?"↩️ Volta amanhã":"Pular amanhã"}</button>`:""}
+    <button class="btn ghost" data-cnpa="${esc(a.id)}">${a.st==="pausado"?"▶️ Retomar":"⏸ Pausar"}</button></div>`).join("")+(!pode?'<p class="note" style="margin:0">Depois das 18h não dá para pular amanhã: a produção já foi fechada.</p>':""):'<p class="note" style="margin:0">Quando o cliente mandar "Quero assinar", cole a mensagem acima e ele entra aqui.</p>')}
+$("cnEqBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="cnLista"){copiar(listaTxt(),"Lista de amanhã copiada");return}
+  const a=ASS.find(x=>x.id===(b.dataset.cnpg||b.dataset.cnpu||b.dataset.cnpa));if(!a)return;
+  if(b.dataset.cnpg){const sk=semKey();if(a.pg[sk])delete a.pg[sk];else a.pg[sk]=1}
+  if(b.dataset.cnpu){if(new Date().getHours()>=18){toast("Depois das 18h não dá para pular amanhã");return}const k=ymd(amanhaD());a.pula=a.pula.includes(k)?a.pula.filter(x=>x!==k):[...a.pula,k]}
+  if(b.dataset.cnpa)a.st=a.st==="pausado"?"ativo":"pausado";
+  saveAss();paintCnEq()});
+/* Painel: cestas e entrega */
+function paintCnCfg(){$("cnEntOn").checked=!!CNCFG.ent;$("cnTaxa").value=String(CNCFG.taxa).replace(".",",");
+  $("cnList").innerHTML=CESTAS.length?CESTAS.map(c=>`<div class="sw"><span>${esc(c[1])} <small class="note">${esc(c[2])}</small></span><span>${c[3]>0?brl(c[3]):"A CONFERIR (escondida)"}</span></div>`).join(""):'<p class="note" style="margin:0">Nenhuma cesta ainda. O Café na Porta só aparece para o cliente quando houver cesta com preço.</p>'}
+$("cnAdd").onclick=()=>{const err=$("cnPErr");err.hidden=true;const ls=$("cnTxt").value.split("\n").map(l=>l.trim()).filter(Boolean);if(!ls.length){err.textContent="Cole pelo menos 1 linha: nome | itens | preço";err.hidden=false;return}
+  for(const l of ls){const p=l.split("|").map(x=>x.trim());if(p.length<2||!p[0]){err.textContent=`Linha sem "|": ${l}`;err.hidden=false;return}
+    const pr=num(p[2]||"")||0,ex=CESTAS.find(c=>norm(c[1])===norm(p[0]));if(ex){ex[2]=p[1];ex[3]=pr}else CESTAS.push(["ce"+Date.now().toString(36)+CESTAS.length,p[0],p[1],pr])}
+  ST.set("cestas",CESTAS);$("cnTxt").value="";paintCnCfg();paintCn();paintCnEq();toast("Cestas salvas")};
+$("cnCfgSave").onclick=()=>{CNCFG.ent=$("cnEntOn").checked;CNCFG.taxa=Math.max(0,num($("cnTaxa").value)||0);ST.set("cncfg",CNCFG);paintCn();toast(CNCFG.ent?"Entrega da assinatura ligada":"Assinatura só com retirada")};
+function cnKpi(){const at=ASS.filter(a=>a.st==="ativo");if(!at.length)return"";const sk=semKey(),v=at.reduce((s,a)=>s+a.pr*a.dias.length,0),pg=at.filter(a=>a.pg[sk]).length;
+  const jb={};listaAm().forEach(a=>{const k=a.j+(a.mo==="ent"?" · "+(a.b||"?"):" · balcão");jb[k]=(jb[k]||0)+1});
+  return `<div class="kpi" id="cnKpi" style="grid-column:1/-1"><small>☕ Café na Porta</small><div style="margin-top:6px"><div class="crow" style="display:flex;justify-content:space-between"><span>${at.length} assinante${at.length===1?"":"s"} ativo${at.length===1?"":"s"}</span><span class="cnv">${brl(v)}/semana</span></div><div class="crow" style="display:flex;justify-content:space-between"><span>Pix da semana pago</span><span class="cnv">${pg} de ${at.length}</span></div>${Object.keys(jb).length?`<p class="note" style="margin:6px 0 0">Amanhã por janela: ${Object.keys(jb).sort().map(k=>`${k}: ${jb[k]}${jb[k]>8?" ⚠️ ligar rota":""}`).join(" · ")}</p>`:""}</div></div>`}
+
 /* ===== planilha da equipe (Google Sheets) ===== */
-const SK=["bairros","cards","cfg","com","encs","encm","hist","hoje","lotes","menu","out","perda","prep","promo","rem","vend","vit","peds","hor","dest","conta"];
+const SK=["bairros","cards","cfg","com","encs","encm","hist","hoje","lotes","menu","out","perda","prep","promo","rem","vend","vit","peds","hor","dest","conta","cestas","cncfg","ass"];
 const SY=(()=>{try{return JSON.parse(localStorage.getItem("pad__sync")||"null")}catch(e){return null}})()||{};
 SY.ver=SY.ver||{};SY.base=SY.base||{};
 const sySave=()=>{try{localStorage.setItem("pad__sync",JSON.stringify(SY))}catch(e){}};
@@ -1436,11 +1553,11 @@ function syApply(ks){const g=(k,d)=>ST.get(k,d),antes=new Set(PEDS.map(p=>p.id))
     case"dest":DEST=g(k,DEST);try{paintMenu();paintProd()}catch(e){}break;
     case"hor":HOR=Object.assign({},HOR0,g(k,{}));try{paintHor();head();horas()}catch(e){}break;
     case"menu":MENU=g(k,MENU);break;case"encm":ENC=g(k,[]);break;case"rem":REM=g(k,[]);break;case"out":OUT=g(k,[]);break;case"perda":PERDA=g(k,{});break;case"prep":Object.assign(PREP,g(k,{}));break;
-    case"promo":PROMO=g(k,{});break;case"vit":VIT=g(k,VIT);break;case"peds":PEDS=g(k,[]);break;case"conta":CONTA=g(k,{});break}});
+    case"promo":PROMO=g(k,{});break;case"vit":VIT=g(k,VIT);break;case"peds":PEDS=g(k,[]);break;case"conta":CONTA=g(k,{});break;case"cestas":CESTAS=g(k,[]);break;case"cncfg":Object.assign(CNCFG,g(k,{}));break;case"ass":ASS=g(k,[]);break}});
   ITEM=idx();
   const novos=PEDS.filter(p=>p.st==="novo"&&!antes.has(p.id));if(novos.length){toast(`📲 Pedido novo: #${novos[0].id}${novos[0].n?" · "+novos[0].n:""}`);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
   const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){syPend=true;return}repaint()}
-function repaint(){syPend=false;try{head();paintMenu();upd();paintEnc();updEnc();paintEncm();paintBairroSel();eta()}catch(e){}bar(tab);
+function repaint(){syPend=false;try{head();paintMenu();paintCn();paintCnCfg();paintCnEq();upd();paintEnc();updEnc();paintEncm();paintBairroSel();eta()}catch(e){}bar(tab);
   try{if(tab==="comanda"){paintMesas();if(comAtual)paintCom()}else if(tab==="salgados")paintSalg();else if(tab==="dono")paintDono();else if(tab==="validades")paintVal();else if(tab==="pedidos")paintPeds()}catch(e){}}
 document.addEventListener("focusout",()=>setTimeout(()=>{if(syPend&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""))repaint()},300));
 function paintSy(){if(!$("syStatus"))return;const on=!!SY.url;$("syForm").hidden=on;$("syOn").hidden=!on;$("syOn").style.display=on?"flex":"none";
@@ -1488,7 +1605,7 @@ const ALL=["cardapio","encomendas","fidelidade",...EQALL];
 function bar(t){const m=TABS.cli.some(x=>x[0]===t)?"cli":"eq",o=m==="cli"?"eq":"cli";
   const nv=PEDS.filter(p=>p.st==="novo").length;$("tabbar").innerHTML=TABS[m].map(x=>`<button data-go="${x[0]}"${x[0]===t?' aria-current="page"':""}><span aria-hidden="true">${x[1]}</span>${x[2]}${x[0]==="pedidos"&&nv?`<i class="bdg" aria-label="${nv} novos">${nv}</i>`:""}</button>`).join("")+(m==="cli"&&!ST.get("eqdev",0)?"":`<button class="sw2" data-go="${TABS[o][0][0]}"><span aria-hidden="true">${m==="cli"?"👩‍🍳":"🙋"}</span>${m==="cli"?"Equipe":"Cliente"}</button>`)}
 function go(t){if(t==="validades"&&!ESTQ)t="dono";if(t==="encomendas"&&!ENC.length)t="cardapio";tab=t;if(!TABS.cli.some(x=>x[0]===t)&&!ST.get("eqdev",0))ST.set("eqdev",1);document.body.classList.toggle("eq",!TABS.cli.some(x=>x[0]===t));bar(t);document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.id!=="tab-"+t);
-  if(t==="comanda")paintMesas();if(t==="salgados")paintSalg();if(t==="dono")paintDono();if(t==="validades")paintVal();if(t==="pedidos")paintPeds();if(t==="dono")paintSy();
+  if(t==="comanda")paintMesas();if(t==="salgados")paintSalg();if(t==="dono")paintDono();if(t==="validades")paintVal();if(t==="pedidos"){paintPeds();paintCnEq()}if(t==="dono")paintSy();
   $("fornada").hidden=t!=="cardapio";window.scrollTo(0,0);upd();if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(ALL.includes(h))go(h)});
@@ -1499,7 +1616,7 @@ $("bigBtn").onclick=()=>{const on=document.documentElement.classList.toggle("big
 
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
 
-head();setInterval(head,60000);paintMenu();paintDenovo();paintEnc();updEnc();paintEncm();setModo("ret");setF("cli");paintDono();paintOut();paintProd();paintBairros();
+head();setInterval(head,60000);paintMenu();paintDenovo();paintCn();paintCnCfg();paintCnEq();paintEnc();updEnc();paintEncm();setModo("ret");setF("cli");paintDono();paintOut();paintProd();paintBairros();
 $("fCode").value="KFP7QX";$("fCard").innerHTML=cartao("KFP7QX");
 const h0=location.hash.slice(1);go(ALL.includes(h0)?h0:"cardapio");
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});

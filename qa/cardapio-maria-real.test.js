@@ -26,7 +26,7 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   const errados=Object.entries(REAL).filter(([n,v])=>!its.some(([a,pr])=>a===n&&pr===brl(v)));
   ok(tag+': todos os itens e preços do cardápio impresso',errados.length===0,errados.map(x=>x[0]).join(', '));
   const cats=await p.$$eval('#cats a',a=>a.map(x=>x.textContent));
-  ok(tag+': categorias do cardápio impresso',cats.join('|')==='Lanches|Burgers|Adicionais|Bebidas quentes|Sucos|Omeletes e crepiocas',cats.join('|'));
+  ok(tag+': categorias do cardápio impresso (ordem muda pela hora; Adicionais fica dentro dos lanches desde 08/12)',[...cats].sort().join('|')==='Bebidas quentes|Burgers|Lanches|Omeletes e crepiocas|Sucos'&&await p.locator('details.adic').count()===1,cats.join('|'));
   ok(tag+': sem faixa de demonstração',!/Demonstração/i.test(await p.textContent('body')));
   ok(tag+': salgados de exemplo fora do cardápio do cliente',!its.some(([n])=>/Coxinha|Enroladinho/.test(n)));
   ok(tag+': aba Encomendas só com itens reais (08/12: cardápio de encomendas do Sandro)',!/Panetone|Rosca de Natal|Pavê/.test(await p.textContent('#tab-encomendas')));
