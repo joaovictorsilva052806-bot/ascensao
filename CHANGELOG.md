@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Entrada do Guardião pelo teclado (08/12/2026)
+
+### Corrigido
+- Durante a cena de entrada do Guardião, Enter, Espaço ou Esc só pulam a cena. Antes, a tecla atacava por baixo, sem o jogador ver o dado. Caches `ascensao-v904` / `ascensao-u-v916`. Teste: `node qa/guardiao-teclado.test.js`.
+
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
 ### Adicionado
