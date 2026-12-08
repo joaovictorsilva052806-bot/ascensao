@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Sem bronca depois do Feito (08/12/2026)
+
+### Corrigido
+- O cartão "🔧 Ajuste sugerido" ("ficou para trás N vezes") não aparece mais para a principal que você acabou de fazer hoje. Antes ele ficava no topo da aba Hoje logo depois do Feito, ao lado de "Missão diária completa". Se faltar de novo amanhã, ele volta. Nada salvo muda. Caches `ascensao-v840` / `ascensao-u-v852`. Teste: `node qa/ajuste-feito-hoje.test.js`.
+
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
 ### Adicionado
