@@ -11764,12 +11764,12 @@ window.v14QA={map:V14_IC,scan:v14Scan,render:()=>render()};
 const FX14_RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}};
 // ---- 1) tarefa feita ----
 let fx14Own=false;
-{const _fx=fx;fx=function(xp,gold){if(fx14Own)return _fx.call(this,0,gold);return _fx.apply(this,arguments);};}
+// o +XP solto e os raios do app continuam (são a recompensa que o jogador já conhece); o brilho só acompanha
 function fx14Burst(r,xp,gold){if(!r||r.width<40||r.height<20)return;
   const b=document.createElement("div");b.className="fx14burst"+(gold?" gold":"");b.setAttribute("aria-hidden","true");
   b.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";
-  const sw=document.createElement("i");sw.className="fx14sweep";const n=document.createElement("b");n.className="fx14xp";n.textContent="+"+xp+" XP";
-  b.append(sw,n);document.body.append(b);const tira=()=>{if(b.isConnected)b.remove();};n.addEventListener("animationend",tira);setTimeout(tira,900);}
+  const sw=document.createElement("i");sw.className="fx14sweep";
+  b.append(sw);document.body.append(b);const tira=()=>{if(b.isConnected)b.remove();};sw.addEventListener("animationend",tira);setTimeout(tira,900);}
 {const _tg=toggle;toggle=function(q,kind){
   let r=null,had=null,anim=false;
   try{const tk=todayKey();had=(prog.log[tk]||[]).find(e=>e&&q&&e.q===q.id)||null;

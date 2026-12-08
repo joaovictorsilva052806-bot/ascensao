@@ -31,9 +31,9 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   await aba(p,'hoje');
   const btn=p.locator('.quest[data-q="q1"] button.go').first();await btn.scrollIntoViewIfNeeded();await btn.click();await p.clock.runFor(60);
   const B=await p.evaluate(()=>{const e=document.querySelector('.fx14burst');return e&&{t:e.textContent,fl:document.querySelectorAll('.xpfloat').length,sw:!!e.querySelector('.fx14sweep'),
-    an:getComputedStyle(e.querySelector('.fx14xp')).animationName,h:e.getBoundingClientRect().height};});
-  ok(tag+': "Feito" solta brilho no cartão com +20 XP',B&&/\+20 XP/.test(B.t)&&B.sw&&B.h>20,JSON.stringify(B));
-  ok(tag+': o +XP do cartão sobe (animação) e não duplica o +XP solto',B&&B.an==='fx14Up'&&B.fl===0,JSON.stringify(B));
+    an:getComputedStyle(e.querySelector('.fx14sweep')).animationName,h:e.getBoundingClientRect().height};});
+  ok(tag+': "Feito" solta brilho no cartão',B&&B.sw&&B.h>20,JSON.stringify(B));
+  ok(tag+': o brilho varre o cartão (animação) e o +XP do app continua',B&&B.an&&B.an!=='none'&&B.fl>=1,JSON.stringify(B));
   ok(tag+': XP da tarefa continua o mesmo (20)',await p.evaluate(k=>{const o=JSON.parse(localStorage.getItem(k+'-prog'));const e=(o.log['2026-11-26']||[]).find(x=>x.q==='q1');return !!e&&e.xp===20;},pre));
   await p.clock.runFor(1000);await p.waitForTimeout(700);ok(tag+': brilho some sozinho',await p.evaluate(()=>!document.querySelector('.fx14burst')));
   await p.evaluate(()=>{const d=[...document.querySelectorAll('#quests details')].find(x=>/Concluídas/.test(x.textContent));if(d)d.open=true;});
