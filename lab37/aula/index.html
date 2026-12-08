@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aula de inglês grátis · LAB 37</title>
+<meta name="description" content="20 minutos de conversa em inglês com um professor de verdade, de graça, e 7 dias de LAB 37 no celular.">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aula de inglês grátis, só conversa 🧪">
+<meta property="og:description" content="20 min com o professor + 7 dias de LAB 37. Sem cartão, sem compromisso.">
+<meta property="og:image" content="https://joaovictorsilva052806-bot.github.io/ascensao/lab37/convite-dudu/og.jpg">
+<meta property="og:url" content="https://joaovictorsilva052806-bot.github.io/ascensao/lab37/aula/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1020;--card:#151c33;--card2:#1c2545;--line:#2a3560;--tx:#eef1fb;--mu:#a7b0d0;--gold:#f5c451;--gold2:#e0a526;--ok:#3ddc97}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(900px 500px at 50% -120px,#24305b 0,transparent 70%),var(--bg);min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:24px 16px 40px}
+.logo{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--mu);font-weight:700;letter-spacing:.12em;font-size:13px}
+.logo img{width:34px;height:34px;border-radius:9px}
+.in{opacity:0;transform:translateY(10px);animation:in .6s .1s forwards}
+.in2{opacity:0;transform:translateY(10px);animation:in .6s .35s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in,.in2{animation:none;opacity:1;transform:none}}
+h1{font-size:32px;line-height:1.12;margin:20px 0 8px;text-align:center}
+h1 b{color:var(--gold)}
+.sub{color:var(--mu);text-align:center;margin:0 0 20px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.card.gold{border-color:var(--gold2);background:linear-gradient(135deg,#2a2410,#151c33 60%)}
+.tag{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.card h2{margin:6px 0 10px;font-size:21px}
+ol,ul{margin:0;padding-left:22px}
+li{margin:7px 0}
+.mu{color:var(--mu);font-size:14px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;padding:16px;font:800 18px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:var(--gold);color:#1a1300;box-shadow:0 8px 24px rgba(245,196,81,.25)}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line);box-shadow:none;font-weight:700;font-size:16px}
+.btn+.btn{margin-top:10px}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vagas{display:flex;gap:6px;justify-content:center;margin:10px 0 4px}
+.vagas i{width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);display:block}
+.ass{text-align:center;color:var(--mu);font-size:14px;margin-top:24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="logo in"><img src="../icon.svg" alt="">LAB 37</div>
+  <h1 class="in">Aula de inglês <b>grátis</b>.<br>Só conversa.</h1>
+  <p class="sub in2">20 minutos falando com o professor <span id="prof">Dudu</span>, sem prova e sem vergonha. Depois, 7 dias de LAB 37 no celular.</p>
+
+  <div class="in2">
+    <a class="btn" id="quero" href="../" hidden>Quero minha aula grátis</a>
+    <a class="btn" id="app" href="../">Começar pela missão 1</a>
+
+    <div class="card">
+      <span class="tag">Como funciona</span>
+      <h2>3 passos, nenhum compromisso</h2>
+      <ol>
+        <li>Você chama no WhatsApp e marca 20 min por chamada de vídeo.</li>
+        <li>O professor conversa com você e descobre o seu nível de verdade.</li>
+        <li>Você ganha 7 dias de LAB 37: 5 min por dia, falando em voz alta, e 1 áudio corrigido pelo professor.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <span class="tag">Por que é diferente</span>
+      <h2>O Duolingo te dá as palavras. O LAB 37 te faz falar.</h2>
+      <p class="mu" style="margin:0">Pode continuar no Duolingo. Aqui o foco é abrir a boca, com um professor de verdade ouvindo e corrigindo.</p>
+    </div>
+
+    <div class="card gold" id="fund">
+      <span class="tag">Turma fundadora</span>
+      <h2 id="fundT">R$ 29/mês nos 3 primeiros meses</h2>
+      <p class="mu" style="margin:0">Só para quem fizer a aula grátis e quiser continuar. Inclui o app e 1 áudio corrigido por semana. Sem fidelidade.</p>
+      <div class="vagas" id="vagas" aria-hidden="true"></div>
+      <p class="mu" style="margin:0;text-align:center" id="vagasT">6 vagas</p>
+    </div>
+
+    <a class="btn sec" href="../">Abrir o LAB 37</a>
+    <p class="ass">LAB 37 · teu inglês, em modo falado · DDD 37</p>
+  </div>
+</main>
+<script src="../missoes.js"></script>
+<script>
+(function(){
+  var C=window.CONFIG||{},F=C.turmaFundadora;
+  var limpa=function(v,n){return String(v||"").replace(/[^\p{L}\p{N} .'-]/gu,"").slice(0,n)};
+  var prof=limpa(C.professor,24)||"Dudu";
+  document.getElementById("prof").textContent=prof;
+  // quem indicou: ?de=Nome (mede a indicação e entra na mensagem)
+  var de=limpa(new URLSearchParams(location.search).get("de"),24);
+  var num=String(C.whatsappProfessor||"").replace(/\D/g,"");
+  if(num.length>=12){
+    var t="Oi "+prof+", vi o LAB 37 e quero a aula grátis de 20 min."+(de?" Quem me indicou: "+de+".":"")+" Meu nível de inglês: ";
+    var q=document.getElementById("quero");
+    q.href="https://wa.me/"+num+"?text="+encodeURIComponent(t);q.target="_blank";q.rel="noopener";q.hidden=false;
+    var a=document.getElementById("app");a.className="btn sec";
+  }
+  if(F&&F.preco){
+    document.getElementById("fundT").textContent=F.preco+" nos "+(F.meses||3)+" primeiros meses";
+    var v=+F.vagas||0,box=document.getElementById("vagas");
+    for(var i=0;i<v&&i<12;i++)box.appendChild(document.createElement("i"));
+    document.getElementById("vagasT").textContent=v+" vagas";
+  }else document.getElementById("fund").hidden=true;
+})();
+</script>
+</body>
+</html>

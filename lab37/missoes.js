@@ -14,6 +14,8 @@ window.CONFIG = {
     { nome: "Entre Aulas", preco: "R$ 39/mês", inclui: "App + Guilda + 1 áudio corrigido pelo professor por semana" },
     { nome: "Guilda", preco: "R$ 129/mês", inclui: "Tudo do Entre Aulas + clube de conversa ao vivo toda semana (até 6 alunos)" }
   ],
+  // Página da aula grátis (/lab37/aula/). Preço e vagas só valem depois do ok do Dudu.
+  turmaFundadora: { preco: "R$ 29/mês", meses: 3, vagas: 6 },
   whatsappGrupo: "",                      // link de convite do grupo (opcional)
   planilhaCSV: "",                        // link CSV publicado do placar (opcional)
   metaGuildaSemana: 30                    // missões somadas da turma para vencer o chefe
