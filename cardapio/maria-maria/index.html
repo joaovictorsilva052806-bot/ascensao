@@ -131,6 +131,7 @@ body.nmesa #checkout .seg,body.nmesa #eta,body.nmesa #lHora,body.nmesa #entBox,b
 .seg3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+#contaApp .ctop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}#contaApp .ctop span{font-weight:600}#contaApp .ctop b{font-size:1.6em;font-variant-numeric:tabular-nums}#contaApp .crow{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
 .kpi b{display:block;font-family:var(--display);font-size:1.7em;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
 .kpi small{color:var(--muted);font-size:.82em}
 table{width:100%;border-collapse:collapse;font-size:.88em}
@@ -506,6 +507,10 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
   <h2>Painel da padaria</h2>
   <p class="sub">Só aparece no celular da padaria.</p>
   <div class="kpis" id="kpis"></div>
+
+  <h2>Pedidos pelo app no mês</h2>
+  <p class="sub">Só os pedidos com código #XXXX que foram entregues. Balcão não entra.</p>
+  <div class="box" id="contaApp" style="gap:8px"></div>
 
   <h2>Mais vendidos hoje</h2>
   <p class="sub">Somando as comandas fechadas. Ajuda a decidir o que produzir e o que pôr em promoção.</p>
@@ -933,7 +938,7 @@ function mesaKpi(){const d=Date.now()-7*864e5,g={mesa:[],ret:[],ent:[]};PEDS.for
   if(!g.mesa.length&&!g.ret.length&&!g.ent.length)return"";const tm=a=>a.length?brl(a.reduce((x,y)=>x+y,0)/a.length):"—";
   const pm={};PEDS.forEach(p=>{if(p.t>=d&&p.modo==="mesa"&&p.st!=="cancelado")pm[p.mesa]=(pm[p.mesa]||0)+1});
   return `<div class="kpi" id="mesaKpi" style="grid-column:1/-1"><small>Ticket médio dos pedidos pelo app (7 dias)</small><div style="margin-top:6px">${[["🪑 Mesa",g.mesa],["🏪 Retirada",g.ret],["🛵 Entrega",g.ent]].map(([l,a])=>`<div style="display:flex;justify-content:space-between;gap:8px"><span>${l} · ${a.length} pedido${a.length===1?"":"s"}</span><b style="font-variant-numeric:tabular-nums">${tm(a)}</b></div>`).join("")}${Object.keys(pm).length?`<p class="note" style="margin:6px 0 0">Por mesa: ${Object.keys(pm).sort((a,b)=>a-b).map(k=>`Mesa ${k}: ${pm[k]}`).join(" · ")}</p>`:""}</div></div>`}
-function paintDono(){paintTop();
+function paintDono(){paintTop();paintConta();
   const ativos=Object.keys(CARDS).length,sem=Object.values(CARDS).reduce((a,c)=>a+(c.semana||0),0),pr=Object.values(CARDS).reduce((a,c)=>a+(c.premios||0),0);
   const encs=ST.get("encs",[]);
   const all=encs.filter(e=>!e.ex);
@@ -1260,6 +1265,22 @@ let PEDS=ST.get("peds",null);
 if(!PEDS)PEDS=[];
 PEDS=PEDS.filter(p=>!["entregue","cancelado"].includes(p.st)||Date.now()-p.t<2*864e5);
 const savePeds=()=>ST.set("peds",PEDS);
+/* conta do app: pedidos #XXXX entregues, por mês. Fica à parte porque a fila apaga o que acabou depois de 2 dias */
+let CONTA=ST.get("conta",{});
+const ymOf=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const mesNome=ym=>{const[y,m]=ym.split("-");return new Date(+y,+m-1,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"})};
+function contaReg(p){if(p.ex||p.st!=="entregue"||!p.tot)return false;const ym=ymOf((p.h&&p.h.entregue)||p.t),m=CONTA[ym]=CONTA[ym]||{};if(m[p.id])return false;m[p.id]={v:p.tot,m:p.modo||"",o:p.o||""};return true}
+if(PEDS.filter(contaReg).length)ST.set("conta",CONTA);
+function contaRes(ym){const a=Object.values(CONTA[ym]||{}),g={mesa:[0,0],ret:[0,0],ent:[0,0]};a.forEach(x=>{if(g[x.m]){g[x.m][0]++;g[x.m][1]+=x.v}});return{n:a.length,tot:a.reduce((s,x)=>s+x.v,0),g}}
+function paintConta(){const el=$("contaApp");if(!el)return;const ym=ymOf(Date.now()),r=contaRes(ym),ant=Object.keys(CONTA).filter(k=>k<ym&&Object.keys(CONTA[k]).length).sort().reverse().slice(0,3);
+  const L=[["🪑 Mesa","mesa"],["🏪 Retirada","ret"],["🛵 Entrega","ent"]];
+  el.innerHTML=`<div class="ctop"><span>${mesNome(ym).replace(/^./,c=>c.toUpperCase())}</span><b>${brl(r.tot)}</b></div><p class="note" style="margin:0">${r.n} pedido${r.n===1?"":"s"} entregue${r.n===1?"":"s"}${r.n?" · ticket médio "+brl(r.tot/r.n):""}</p>`+
+  (r.n?L.filter(([,k])=>r.g[k][0]).map(([l,k])=>`<div class="crow"><span>${l} · ${r.g[k][0]}</span><span>${brl(r.g[k][1])}</span></div>`).join(""):'<p class="note" style="margin:0">Aparece quando o 1º pedido do app for marcado como entregue na aba Pedidos.</p>')+
+  (ant.length?`<p class="note" style="margin:4px 0 0">${ant.map(k=>{const x=contaRes(k);return`${mesNome(k)}: ${brl(x.tot)} (${x.n})`}).join(" · ")}</p>`:"")+
+  (r.n?`<button class="btn ghost" id="contaCp">📋 Copiar resumo do mês</button>`:"")}
+function contaTxt(){const ym=ymOf(Date.now()),r=contaRes(ym),L=[["🪑 Mesa","mesa"],["🏪 Retirada","ret"],["🛵 Entrega","ent"]];
+  return `📊 *Pedidos pelo app · ${mesNome(ym)}*\n${CFG.nome}\n\nEntregues: ${r.n}\nTotal: ${brl(r.tot)}\n`+L.filter(([,k])=>r.g[k][0]).map(([l,k])=>`${l}: ${r.g[k][0]} · ${brl(r.g[k][1])}`).join("\n")+`\n\nSó pedidos com código #XXXX do app. Balcão não entra.`}
+document.addEventListener("click",e=>{if(e.target.closest("#contaCp"))copiar(contaTxt(),"Resumo do mês copiado")});
 const FL={mesa:["novo","aceito","preparo","entregue"],ent:["novo","aceito","preparo","saiu","entregue"],ret:["novo","aceito","preparo","pronto","entregue"],livre:["novo","aceito","preparo","pronto","entregue"]};
 const LB={novo:"Novo",aceito:"Aceito",preparo:"Preparando",saiu:"Saiu pra entrega",pronto:"Pronto no balcão",entregue:"Entregue",cancelado:"Cancelado"};
 const BT={aceito:"Aceitar",preparo:"Começar preparo",saiu:"Saiu pra entrega",pronto:"Pronto no balcão",entregue:"Entregue"};
@@ -1317,11 +1338,12 @@ $("pdList").addEventListener("click",e=>{const b=e.target.closest("[data-pn],[da
     desfazerItens(p);p.st="cancelado";p.t2=Date.now();savePeds();paintPeds();bar(tab);copiar(resposta(p,"cancelado"),"Cancelado. Aviso pro cliente copiado");return}
   const nx=prox(p);if(!nx)return;p.st=nx;(p.h=p.h||{})[nx]=Date.now();
   if(nx==="aceito")aceitarItens(p);
+  if(nx==="entregue"&&contaReg(p))ST.set("conta",CONTA);
   savePeds();paintPeds();bar(tab);
   copiar(resposta(p,nx),nx==="entregue"?(COM[comNome(p)]?"Entregue. Feche a conta na Comanda. Agradecimento copiado":"Entregue. Agradecimento copiado"):nx==="aceito"&&COM[comNome(p)]?"Aceito e lançado na Comanda. Resposta copiada: cole no WhatsApp":"Resposta copiada: cole no WhatsApp do cliente")});
 
 /* ===== planilha da equipe (Google Sheets) ===== */
-const SK=["bairros","cards","cfg","com","encs","encm","hist","hoje","lotes","menu","out","perda","prep","promo","rem","vend","vit","peds","hor","dest"];
+const SK=["bairros","cards","cfg","com","encs","encm","hist","hoje","lotes","menu","out","perda","prep","promo","rem","vend","vit","peds","hor","dest","conta"];
 const SY=(()=>{try{return JSON.parse(localStorage.getItem("pad__sync")||"null")}catch(e){return null}})()||{};
 SY.ver=SY.ver||{};SY.base=SY.base||{};
 const sySave=()=>{try{localStorage.setItem("pad__sync",JSON.stringify(SY))}catch(e){}};
@@ -1369,7 +1391,7 @@ function syApply(ks){const g=(k,d)=>ST.get(k,d),antes=new Set(PEDS.map(p=>p.id))
     case"dest":DEST=g(k,DEST);try{paintMenu();paintProd()}catch(e){}break;
     case"hor":HOR=Object.assign({},HOR0,g(k,{}));try{paintHor();head();horas()}catch(e){}break;
     case"menu":MENU=g(k,MENU);break;case"encm":ENC=g(k,[]);break;case"rem":REM=g(k,[]);break;case"out":OUT=g(k,[]);break;case"perda":PERDA=g(k,{});break;case"prep":Object.assign(PREP,g(k,{}));break;
-    case"promo":PROMO=g(k,{});break;case"vit":VIT=g(k,VIT);break;case"peds":PEDS=g(k,[]);break}});
+    case"promo":PROMO=g(k,{});break;case"vit":VIT=g(k,VIT);break;case"peds":PEDS=g(k,[]);break;case"conta":CONTA=g(k,{});break}});
   ITEM=idx();
   const novos=PEDS.filter(p=>p.st==="novo"&&!antes.has(p.id));if(novos.length){toast(`📲 Pedido novo: #${novos[0].id}${novos[0].n?" · "+novos[0].n:""}`);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}}
   const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){syPend=true;return}repaint()}
