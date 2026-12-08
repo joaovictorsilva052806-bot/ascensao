@@ -3,6 +3,7 @@
 #   bash qa/hora/rodar.sh <URL base com / no fim> [rodada]
 # 1) Deploy vivo: a página no ar abre e o sw.js publicado é o do main (pega Pages que não subiu).
 # 2) 6 testes da lista qa/hora/lista.txt (rodízio pela rodada: passa pela lista toda ~1x por dia).
+#    Fora da lista: testes que bloqueiam todo host que não é localhost (no site real bloqueariam o próprio app).
 #    Cada teste que falha roda de novo 1x; só conta como falha real se falhar 2 vezes.
 # Nunca toca em dado real: qa/hora/bloqueio.js impede o navegador de alcançar planilha, Form e Apps Script.
 # Saída: resultado em $OUT/falhas.md; código 1 se houver falha real.
@@ -22,6 +23,8 @@ else echo "deploy ok: $VPUB"; fi
 mapfile -t L < qa/hora/lista.txt; N=${#L[@]}
 for i in 0 1 2 3 4 5; do
   T="${L[$(( (RODADA*6 + i) % N ))]}"
+  # parte dos testes usa a base SEM barra no fim (BASE+'/comecar/'): "//" vira 404 no github.io
+  if grep -q "QA_URL||'http://localhost:8000'" "qa/$T.test.js"; then export QA_URL="${URL%/}"; else export QA_URL="$URL"; fi
   if timeout 300 node "qa/$T.test.js" > "$OUT/$T.log" 2>&1; then echo "PASS $T"; continue; fi
   if timeout 300 node "qa/$T.test.js" > "$OUT/$T.2.log" 2>&1; then echo "PASS $T (2ª tentativa)"; continue; fi
   echo "FAIL $T"; FAL=1
