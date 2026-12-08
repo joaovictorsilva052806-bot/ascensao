@@ -315,6 +315,7 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
   </div>
   <div class="fornada" id="fornada" style="display:none"><span aria-hidden="true">🥖</span><span>Próxima fornada de pão francês: <b id="fornadaHora">…</b></span></div>
 </header>
+<main>
 
 <!-- ABA CARDÁPIO -->
 <section id="tab-cardapio" data-tab>
@@ -678,6 +679,7 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
   </div>
   </div></details>
 </section>
+</main>
 </div>
 
 <div class="bag" id="bag" hidden><button id="bagBtn"><span id="bagQ">0 itens</span><span id="bagT">Ver pedido · R$ 0,00</span></button></div>
@@ -837,7 +839,7 @@ function paintMenu(){
   $("menu").innerHTML=cs.length?cs.map(x=>`<h2 id="c${x.i}">${esc(x.c.cat)}</h2><div class="list">${x.it.map(it=>card(it,cart)).join("")}</div>${x===adAfter?adHtml:""}`).join("")
     :`<div class="vazio">Nada com “${esc($("busca").value.trim())}” no cardápio.<br>Manda no WhatsApp que a padaria te responde.</div>`;
   const d=q?[]:DEST.map(id=>ITEM[id]).filter(it=>it&&MENU.some(c=>c.itens.includes(it)));
-  $("destBox").innerHTML=d.length?`<h2>Destaques da casa</h2><div class="dest" role="list">${d.map(it=>card(it,cart)).join("")}</div>`:"";
+  $("destBox").innerHTML=d.length?`<h2>Destaques da casa</h2><div class="dest">${d.map(it=>card(it,cart)).join("")}</div>`:"";
 }
 $("busca").addEventListener("input",()=>{paintMenu();window.scrollTo(0,$("tab-cardapio").offsetTop)});
 /* ícones em gravura dourada (arte do Adapta ONE, 08/12): folha 6x5 em arte/icones.webp; emoji fica de reserva p/ item novo */
