@@ -7,11 +7,9 @@ amigos-alvos
 atributo-na-hora
 atributos-dicas
 avatar-padrao
-aviso-agenda
 aviso-barra
 aviso-folha
 aviso-largura
-aviso-visivel
 backup-ida-volta
 barra-proxima
 bau-sozinho
@@ -25,10 +23,8 @@ convite-campo
 corpo
 correntes-foco
 cronicas-foco
-desfazer-nome
 despertar-espaco
 dia-nenhuma-feita
-dialogo
 dias-legiveis
 editar-botoes
 estacionamento-campo
@@ -39,10 +35,7 @@ figurinha-aba
 foco-segue-missao
 foco-sem-repetir
 guilda-cartao
-ia-menor14
-janelas-empilhadas
 lab37-movimento
-lembrete
 lendarias-abrir-agora
 lendarias-foco
 lendarias-requisito
@@ -59,7 +52,6 @@ onb-foco
 onboarding-tela-pequena
 ouro-painel
 pagina-404
-pilulas-teclado
 plataformas-valores
 primeira-vitoria
 proxima-madrugada
@@ -71,8 +63,6 @@ ranking-ponto
 recuperar-planilha
 reduce-entrada
 relampago-instrucao
-rolagem
-rolagem-teclado
 sala-foco-teclado
 segredos-ficha-foco
 sistema-agora
