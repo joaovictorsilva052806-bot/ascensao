@@ -13,7 +13,7 @@ async function abre(b,route,pre,vp,rm){const ctx=await b.newContext({viewport:vp
   await ctx.route(/fonts|docs\.google|script\.google/,r=>r.fulfill({status:200,body:''}));
   await p.clock.install({time:new Date('2026-11-30T10:00:00-03:00')});await p.goto(U+'privacidade/');
   await p.evaluate(([c,o,k])=>{localStorage.setItem(k+'-cfg',JSON.stringify(c));localStorage.setItem(k+'-prog',JSON.stringify(o));localStorage.setItem(k+'-season','2');localStorage.setItem(k+'-tele','{"asked":1}');
-    localStorage.setItem('asc-d1-qa','1');localStorage.setItem(k+'-news','5');localStorage.setItem(k+'-ver','1.4.0');for(const x of ['-intro','-perm','-tip','-guide'])localStorage.setItem(k+x,'9');},[CFG,base(),pre]);
+    localStorage.setItem('asc-d1-qa','1');localStorage.setItem(k+'-news','5');localStorage.setItem(k+'-ver','1.3.0');for(const x of ['-intro','-perm','-tip','-guide'])localStorage.setItem(k+x,'9');},[CFG,base(),pre]);
   await p.goto(U+route);await p.clock.runFor(3500);await fecha(p);await p.clock.runFor(800);return {ctx,p,errs};}
 async function fecha(p){for(let i=0;i<10;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal:not([hidden]):not(#clsModal) button.go, #levelup:not([hidden]) #luClose')].find(x=>x.getClientRects().length);if(m){m.click();return 1;}return 0;});if(!n)break;await p.clock.runFor(300);}}
 const chip=p=>p.evaluate(()=>{const c=document.getElementById('muChip');return !!(c&&c.getClientRects().length);});
