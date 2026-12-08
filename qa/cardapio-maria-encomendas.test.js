@@ -70,6 +70,7 @@ async function run(b,dataFake,tag){
   const falta=REAL.filter(([n,v])=>!its.some(([a,pr])=>a===n&&pr.trim()===v));
   ok('real: 6 itens com preços da foto',its.length===6&&falta.length===0,JSON.stringify(its));
   ok('real: doces pedem 2 dias de antecedência',/Pedir com 2 dias/.test(t));
+  ok('real: assados dizem "Assados na hora" e fritos "Fritos na hora" (JV 08/12)',(t.match(/Assados na hora/g)||[]).length===2&&(t.match(/Fritos na hora/g)||[]).length===2);
   ok('real: sem item inventado (panetone, rosca, pavê)',!/Panetone|Rosca|Pavê/.test(t));
   const tam=await p.$$eval('#bTam option',a=>a.map(o=>o.textContent));
   ok('real: 8 tamanhos de bolo com preços da foto',tam.length===8&&/^R\$ 145 · Redondo 20 cm/.test(tam[0])&&/^R\$ 480 · Retangular 45x33/.test(tam[7]),tam.join(' | '));
