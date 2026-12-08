@@ -17,10 +17,10 @@ async function abre(b,route,pre,vp,block){const ctx=await b.newContext({viewport
 for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','raiz']]){
   let {ctx,p,errs}=await abre(b,route,pre);
   const S=await p.evaluate(()=>{const ic=[...document.querySelectorAll('.v14ic')].filter(x=>x.getClientRects().length);const h=[...document.querySelectorAll('section h2')].find(x=>/Forja/i.test(x.textContent));
-    return {n:ic.length,bg:ic[0]&&getComputedStyle(ic[0]).backgroundImage,forja:h&&h.querySelector('.v14ic')&&h.querySelector('.v14ic').style.backgroundPosition,forjaTxt:h&&h.textContent.trim().slice(0,12),
+    return {n:ic.length,bg:ic[0]&&getComputedStyle(ic[0]).backgroundImage,forja:h&&h.querySelector('.v14ic')&&h.querySelector('.v14ic').style.backgroundPosition,forjaTxt:h&&h.textContent.trim().slice(0,12),fs:h&&getComputedStyle(h.querySelector('.v14ic')).fontSize,
       pills:document.querySelectorAll('.status .pill .v14ic').length,w:ic[0]&&ic[0].getBoundingClientRect().width};});
   ok(tag+": títulos ganham ícones do jogo (folha icones.webp)",S.n>=8&&/icones\.webp/.test(S.bg)&&S.w>=16,JSON.stringify(S));
-  ok(tag+': Forja usa a bigorna, não a chama, e o emoji sai do texto',S.forja&&/^(57\.1|57.14)/.test(S.forja)&&!/🔥/.test(S.forjaTxt),JSON.stringify(S));
+  ok(tag+': Forja usa a bigorna, não a chama; o emoji fica só como texto invisível',S.forja&&/^(57\.1|57.14)/.test(S.forja)&&/🔥/.test(S.forjaTxt)&&S.fs==='0px',JSON.stringify(S));
   ok(tag+': selos do herói (sequência, escudo, ouro, classe) com ícones',S.pills>=3,JSON.stringify(S));
   const fr=await p.evaluate(()=>{const a=document.getElementById('heroAv');const s=a&&getComputedStyle(a,'::after');return s&&{bg:s.backgroundImage,pe:s.pointerEvents};});
   ok(tag+': moldura lendária no retrato e não rouba o toque',fr&&/moldura\.webp/.test(fr.bg)&&fr.pe==='none',JSON.stringify(fr));
