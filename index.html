@@ -2369,6 +2369,9 @@ html[data-fase=aurora] #imCeu .imstars{opacity:.2}
 #arPanel .twlive{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
 #arPanel .twlive i{position:absolute;display:block}
 #arPanel .twlbg{inset:-6%;background-size:cover;background-position:center top;opacity:.72;animation:twBreath 26s ease-in-out infinite alternate;will-change:transform}
+/* véu escuro POR CIMA da arte (08/12): o fundo do painel fica por baixo da camada z-index:-1, então a arte (opacidade .72)
+   cobria o escurecido e textos ficavam sem contraste no andar claro (Torre Dourada: "Nível recomendado" 2,3:1, legenda do Elite). */
+#arPanel .twlive::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,23,.62),rgba(7,12,23,.9) 55%,rgba(7,12,23,.97))}
 #arPanel .twlmist{left:-40%;width:180%;top:20%;height:50%;opacity:.55;background:radial-gradient(ellipse 30% 40% at 30% 50%,rgba(123,44,255,.35),transparent 70%),radial-gradient(ellipse 25% 35% at 75% 60%,rgba(140,242,255,.12),transparent 70%);
   animation:imMist 40s linear infinite alternate;will-change:transform}
 @keyframes twBreath{from{transform:scale(1) translateY(0)}to{transform:scale(1.08) translateY(-2%)}}
