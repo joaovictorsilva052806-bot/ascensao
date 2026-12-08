@@ -9031,7 +9031,13 @@ function arSet(id,v,mx){const w=$(id);if(!w)return;const p=Math.max(0,v)/mx*100;
 function arDraw(){const B=arB_;if(!B)return;const pct=Math.round(Math.max(0,B.fh)/B.foe.hp*100);const s=$("arStage");if(s){try{s.innerHTML=tbArt(B.foe.b,pct,B.fh<=0);}catch(e){}s.classList.toggle("dead",B.fh<=0);}
   arSet("arFoeBar",B.fh,B.foe.hp);arSet("arHeroBar",B.hp,B.h.hp);
   for(const b of document.querySelectorAll("#arActs .aract")){const k=b.dataset.k;let lbl=b.querySelector("small");
-    if(k==="a"){lbl.textContent="Intelecto · "+B.arc+"x";b.disabled=B.busy||!B.arc;}else if(k==="c"){lbl.textContent="Sabedoria · "+B.heal+"x";b.disabled=B.busy||!B.heal||B.hp>=B.h.hp;}else b.disabled=B.busy;}}
+    const had=document.activeElement===b;
+    if(k==="a"){lbl.textContent="Intelecto · "+B.arc+"x";b.disabled=B.busy||!B.arc;}else if(k==="c"){lbl.textContent="Sabedoria · "+B.heal+"x";b.disabled=B.busy||!B.heal||B.hp>=B.h.hp;}else b.disabled=B.busy;
+    if(had&&b.disabled)B.fk=k;}
+  // Teclado e leitor de tela: o botão tocado fica desligado durante o turno do inimigo e o navegador jogava o foco no topo da página.
+  // Quando a vez volta, o foco volta para a mesma ação (ou a primeira ligada), só se ninguém moveu o foco no meio.
+  if(B.fk&&!B.busy&&!B.over){const a=document.activeElement;if(!a||a===document.body){const bs=[...document.querySelectorAll("#arActs .aract")];
+    const t=bs.find(x=>x.dataset.k===B.fk&&!x.disabled)||bs.find(x=>!x.disabled);if(t)try{t.focus({preventScroll:true});}catch(e){}}B.fk="";}}
 function arSay(html,cl){const r=$("arRoll");if(!r)return;r.className="arroll"+(cl?" "+cl:"");r.innerHTML=html;}
 function arDie(n,cl){return '<span class="ard20'+(cl?" "+cl:"")+'">'+'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4L90 27V73L50 96L10 73V27Z" fill="#0d1830" stroke="currentColor" stroke-width="4"/><path d="M50 22L22 66H78Z M50 4V22M10 27L50 22M90 27L50 22M10 27L22 66M90 27L78 66M10 73L22 66M90 73L78 66M50 96L22 66M50 96L78 66" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2.5"/></svg>'+'<b>'+n+'</b></span>';}
 function arShake(id){if(arRM())return;const e=$(id);if(!e)return;e.classList.remove("hit");void e.offsetWidth;e.classList.add("hit");}
