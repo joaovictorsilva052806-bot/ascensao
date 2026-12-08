@@ -37,7 +37,7 @@ for(const [w,h] of [[320,568],[390,844]]){const tag=w+'px';
   ok(tag+': título "Painel da padaria"',/Painel da padaria/.test(await p.textContent('#tab-dono h2')));
   const hAntes=await p.evaluate(()=>document.documentElement.scrollHeight);
   ok(tag+': Painel enxuto (configuração fechada)',hAntes<4500,hAntes+'');
-  ok(tag+': 3 grupos que abrem e fecham',await p.locator('details.cfg').count()===3);
+  ok(tag+': 4 grupos que abrem e fecham (Encomendas entrou 08/12)',await p.locator('details.cfg').count()===4);
   ok(tag+': "Acabou hoje" fica à vista (uso diário)',await p.evaluate(()=>!document.getElementById('outList').closest('details')));
   const cor=await p.evaluate(()=>{const a=document.querySelector('#kpis a');return a?[getComputedStyle(a).color,getComputedStyle(a).textDecorationLine]:null});
   ok(tag+': link do Painel na cor da marca, sem sublinhado azul',cor&&cor[0]!=='rgb(0, 0, 238)'&&cor[1]==='none',JSON.stringify(cor));
