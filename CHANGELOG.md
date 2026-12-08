@@ -41,6 +41,10 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Corrigido
 - De dia e no entardecer as estrelas do céu vivo acendiam até 25% (a cintilação rodava em toda hora). Agora só aparecem na aurora e à noite, e de dia não sobra animação rodando à toa. Caches `ascensao-v888` / `ascensao-u-v900`. Teste: `node qa/ceu-dia-sem-estrelas.test.js`.
+## Entrada do Guardião pelo teclado (08/12/2026)
+
+### Corrigido
+- Durante a cena de entrada do Guardião, Enter, Espaço ou Esc só pulam a cena. Antes, a tecla atacava por baixo, sem o jogador ver o dado. Caches `ascensao-v904` / `ascensao-u-v916`. Teste: `node qa/guardiao-teclado.test.js`.
 
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
