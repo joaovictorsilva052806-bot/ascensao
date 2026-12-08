@@ -2372,6 +2372,8 @@ html[data-fase=tarde]{--im1:rgba(255,95,110,.20);--im2:rgba(242,193,78,.18);--im
 html[data-fase=noite]{--im1:rgba(123,44,255,.22);--im2:rgba(31,46,138,.25);--im3:rgba(199,125,255,.8)}
 html[data-fase=noite] #imCeu .imstars{opacity:.55}
 html[data-fase=aurora] #imCeu .imstars{opacity:.2}
+/* de dia e no entardecer não há estrelas: sem cintilar (o imTw levava a opacidade de 0 a .25 e acendia as estrelas de dia) */
+html:not([data-fase=noite]):not([data-fase=aurora]) #imCeu .imstars{animation:none}
 @keyframes imTw{to{transform:translateY(-6px);opacity:.25}}
 @keyframes imMist{to{transform:translateX(25%)}}
 @keyframes imUp{0%{transform:translateY(0) scale(var(--s));opacity:0}10%{opacity:.7}80%{opacity:.35}100%{transform:translateY(-105vh) scale(var(--s));opacity:0}}
