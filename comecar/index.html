@@ -2382,6 +2382,65 @@ button.cpmin{text-align:left;min-height:44px}
 @media (prefers-reduced-motion:reduce){.cpbar>i,.cpafg{transition:none}.cppulse{animation:none;outline:2px solid var(--glow)}.cpadd:active{transform:none}}
 .cpbtns.cpag{flex-wrap:nowrap}
 .cpbtns.cpag>.cpadd{flex:1 1 0;min-width:0;padding:6px;white-space:normal;line-height:1.15}
+/* 🎨 artes pintadas (tools/arte.js) */
+.tbsvg.tbart .tbpaint image{filter:drop-shadow(0 0 10px rgba(140,242,255,.25))}
+.tbsvg.tbart.hurt .tbpaint image{filter:saturate(1.15) drop-shadow(0 0 12px rgba(255,95,210,.45))}
+.tbsvg.tbart.crit .tbpaint image{filter:saturate(1.3) hue-rotate(-12deg) drop-shadow(0 0 14px rgba(255,61,110,.6))}
+.tbsvg.tbart .tbbody:not(.tbpaint),.tbsvg.tbart .tbeyes,.tbsvg.tbart .tblines{opacity:0}
+.arico .tbsvg.tbart,.tbsico .tbsvg.tbart{overflow:hidden}
+#arPanel.twart,#arModal.twart .arstage{background-image:linear-gradient(180deg,rgba(7,9,15,.72),rgba(7,9,15,.93)),var(--twbg);background-size:cover;background-position:center}
+.crart{margin:0 0 12px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:#0b0b10;box-shadow:0 0 0 1px rgba(140,242,255,.18),0 8px 28px rgba(0,0,0,.45)}
+.crart img{display:block;width:100%;height:100%;object-fit:cover}
+.crart.crtall{aspect-ratio:3/2}
+.crart.crtall img{object-position:50% 30%}
+@media (prefers-reduced-motion:reduce){.tbsvg.tbart .tbpaint{animation:none}}
+/* ✨ Imersão: céu vivo (hora do dia), Torre viva e entrada do Guardião. Só transform/opacity nas animações. */
+#imCeu{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+#imCeu i,#imCeu b{position:absolute;display:block}
+#imCeu .imsky{inset:-10% -10% auto;height:70%;opacity:.9;transition:opacity 2s;
+  background:radial-gradient(ellipse 70% 60% at 30% 0%,var(--im1),transparent 70%),radial-gradient(ellipse 60% 50% at 85% 10%,var(--im2),transparent 70%)}
+#imCeu .imstars{inset:0;opacity:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 68% 9%,#cfe9ff,transparent),
+  radial-gradient(1.5px 1.5px at 42% 32%,#fff,transparent),radial-gradient(1px 1px at 88% 41%,#ffd6f5,transparent),radial-gradient(1px 1px at 23% 56%,#cfe9ff,transparent),
+  radial-gradient(1.5px 1.5px at 77% 66%,#fff,transparent),radial-gradient(1px 1px at 5% 80%,#fff,transparent),radial-gradient(1px 1px at 55% 88%,#cfe9ff,transparent);
+  animation:imTw 7s ease-in-out infinite alternate}
+#imCeu .immist{left:-50%;width:200%;bottom:8%;height:38%;opacity:.5;
+  background:radial-gradient(ellipse 35% 45% at 25% 60%,rgba(123,44,255,.22),transparent 70%),radial-gradient(ellipse 30% 40% at 70% 40%,rgba(255,95,210,.12),transparent 70%);
+  animation:imMist 60s linear infinite alternate;will-change:transform}
+#imCeu .immist.im2{bottom:40%;opacity:.35;animation-duration:85s;animation-direction:alternate-reverse}
+#imCeu .imember{left:var(--x);bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--im3);box-shadow:0 0 8px 2px var(--im3);opacity:0;
+  transform:scale(var(--s));animation:imUp var(--d) linear var(--w) infinite;will-change:transform,opacity}
+html[data-fase=aurora]{--im1:rgba(255,159,67,.22);--im2:rgba(255,95,210,.18);--im3:rgba(255,209,102,.8)}
+html[data-fase=dia]{--im1:rgba(0,212,255,.16);--im2:rgba(140,242,255,.10);--im3:rgba(140,242,255,.7)}
+html[data-fase=tarde]{--im1:rgba(255,95,110,.20);--im2:rgba(242,193,78,.18);--im3:rgba(255,159,67,.8)}
+html[data-fase=noite]{--im1:rgba(123,44,255,.22);--im2:rgba(31,46,138,.25);--im3:rgba(199,125,255,.8)}
+html[data-fase=noite] #imCeu .imstars{opacity:.55}
+html[data-fase=aurora] #imCeu .imstars{opacity:.2}
+@keyframes imTw{to{transform:translateY(-6px);opacity:.25}}
+@keyframes imMist{to{transform:translateX(25%)}}
+@keyframes imUp{0%{transform:translateY(0) scale(var(--s));opacity:0}10%{opacity:.7}80%{opacity:.35}100%{transform:translateY(-105vh) scale(var(--s));opacity:0}}
+/* Torre viva */
+#arPanel.twviva{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,rgba(7,12,23,.62),rgba(7,12,23,.9) 55%,rgba(7,12,23,.97))}
+#arPanel .twlive{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
+#arPanel .twlive i{position:absolute;display:block}
+#arPanel .twlbg{inset:-6%;background-size:cover;background-position:center top;opacity:.72;animation:twBreath 26s ease-in-out infinite alternate;will-change:transform}
+#arPanel .twlmist{left:-40%;width:180%;top:20%;height:50%;opacity:.55;background:radial-gradient(ellipse 30% 40% at 30% 50%,rgba(123,44,255,.35),transparent 70%),radial-gradient(ellipse 25% 35% at 75% 60%,rgba(140,242,255,.12),transparent 70%);
+  animation:imMist 40s linear infinite alternate;will-change:transform}
+@keyframes twBreath{from{transform:scale(1) translateY(0)}to{transform:scale(1.08) translateY(-2%)}}
+/* Entrada do Guardião */
+.imintro{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,rgba(20,8,40,.92),#02040a 75%);
+  cursor:pointer;animation:imIn .25s ease-out both;border-radius:inherit;overflow:hidden}
+.imintro .imiflash{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,var(--gc),transparent 60%);opacity:0;animation:imFlash 1s ease-out .15s both}
+.imintro img{width:min(68vw,300px);aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 0 0 1px var(--gc),0 0 60px -10px var(--gc);animation:imRise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.imintro .imitxt{text-align:center;padding:0 20px;animation:imIn .5s ease-out .45s both}
+.imintro small{display:block;letter-spacing:.3em;font-size:11px;color:var(--gc);font-weight:700}
+.imintro b{display:block;font-size:22px;color:#fff;margin:6px 0 4px;text-shadow:0 0 18px var(--gc)}
+.imintro em{display:block;font-size:13px;color:#cbd5e1}
+.imintro.imout{animation:imOut .3s ease-in both}
+@keyframes imIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes imOut{to{opacity:0;transform:scale(1.04)}}
+@keyframes imFlash{0%{opacity:0}25%{opacity:.55}100%{opacity:0}}
+@keyframes imRise{from{opacity:0;transform:scale(.82) translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#imCeu *,#arPanel .twlive i{animation:none!important}#imCeu .imember{display:none}}
 /* ---- Acabamento visual (tools/visual.css): só aparência, entra por último no CSS dos dois geradores ---- */
 /* 1. Painéis dourados (Forja, Comece por aqui, Lendárias, chamada "???"): cantos da moldura na mesma cor da borda */
 .panel:is(.gd,.fjhome,.gthero,.tpline,.tppanel)::before,.panel:is(.gd,.fjhome,.gthero,.tpline,.tppanel)::after{border-color:var(--gold)}
@@ -11459,6 +11518,67 @@ function ptTick(){try{if(!ptHeld.length||ptClosed())return;const tk=todayKey();i
   if(ptBusy()||Date.now()-ptTouch<2500){ptFree=0;return;}if(!ptFree){ptFree=Date.now();return;}if(Date.now()-ptFree<2500||ptOut>=ptSess())return;
   const h=ptHeld.shift();ptOut++;ptFree=0;ptRel=true;ptBurst.t=-1;ptPass.add(h.key);try{h.fn();}finally{ptRel=false;}}catch(e){}}
 setInterval(ptTick,1000);
+
+// ---------- 🎨 Artes da Torre do Véu e das Crônicas (Adapta ONE, estilo aprovado pelo JV em 08/12) ----------
+// Só visual: troca o desenho vetorial dos Guardiões pela arte pintada, põe o fundo do andar no painel da Torre
+// e uma ilustração no topo de cada capítulo das Crônicas. Imagens em /arte/*.webp (17-50 KB), carregadas só quando
+// aparecem (lazy). Se a imagem não carregar, o desenho antigo continua por baixo. Não mexe em prog nem em cfg.
+const ART_DIR=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/";
+const ART_G={"Golem da Distração":"g10-golem","Fera do Scroll Infinito":"g20-fera","Quimera do Caos":"g30-quimera","Vaelgor, o Adiador":"g40-vaelgor",
+ "Ossário das Desculpas":"g50-ossario","Mórdax, Dragão do Cansaço":"g60-mordax","Umbra da Madrugada":"g70-umbra","Grummok, o Perfeccionista":"g80-grummok",
+ "Talos, o Desistente":"g90-talos","O Reflexo":"g100-reflexo",
+ "Kurogane, Titã do Sofá":"b-kurogane","Nyxar, Sombra da Dúvida":"b-nyxar","Colosso do Barulho":"b-colosso","Ignis, Fera da Pressa":"b-ignis"};
+const ART_BAND={"Porão das Sombras":"a1-porao","Salões do Eco":"a2-eco","Escadaria do Vento":"a3-vento","Galeria Escura":"a4-galeria","Torre Dourada":"a5-dourada","Coroa do Véu":"a6-coroa"};
+const ART_CR={"O Véu":"h-veu","O Arquiteto":"h-arquiteto","A Torre do Véu":"torre","Você":"h-voce","O Pantheon":"h-pantheon","O Portão do Arquiteto":"h-portao"};
+function artSrc(k){return ART_DIR+k+".webp";}
+// Guardião: mesmo <svg class="tbsvg"> (as animações de dano, tremor e derrota seguem valendo), com a pintura dentro
+{const _a=tbArt;tbArt=function(b,pct,dead){const k=b&&ART_G[b[0]];const svg=_a.apply(this,arguments);if(!k)return svg;
+  try{const id="ta"+Math.random().toString(36).slice(2,7);
+    const img='<defs><clipPath id="'+id+'"><rect x="22" y="2" width="156" height="156" rx="18"/></clipPath></defs>'+
+      '<g class="tbbody tbpaint"><image href="'+artSrc(k)+'" x="22" y="2" width="156" height="156" clip-path="url(#'+id+')" preserveAspectRatio="xMidYMid slice"/>'+
+      '<rect x="22" y="2" width="156" height="156" rx="18" fill="none" stroke="'+(b[4]||"#8cf2ff")+'" stroke-opacity=".55" stroke-width="1.5"/></g>';
+    return svg.replace(/(<svg[^>]*class="tbsvg)([^"]*)"/,'$1$2 tbart"').replace(/<\/svg>$/,img+"</svg>");}catch(e){return svg;}};}
+// Fundo do andar no painel da Torre (faixa de rank) e na janela da luta
+{const _u=arUI;arUI=function(){_u.apply(this,arguments);try{const p=$("arPanel");if(!p||p.hidden)return;const bd=twBand(arSt().fl),k=ART_BAND[bd&&bd[2]];
+  for(const el of [p,$("arModal")]){if(!el)continue;if(k){el.classList.add("twart");el.style.setProperty("--twbg",'url("'+artSrc(k)+'")');}else el.classList.remove("twart");}}catch(e){}};}
+// Ilustração no topo do capítulo das Crônicas (capítulo selado fica sem imagem: não entrega o que está atrás do selo)
+{const _c=crUI;crUI=function(){_c.apply(this,arguments);try{const p=$("cnPanel");if(!p||p.hidden)return;const pg=CR_PAGES[crPage];const k=pg&&ART_CR[pg[0]];
+  const lk=pg&&pg[2]&&pg[2].lock&&pg[2].lock();const body=p.querySelector(".crbody");if(!k||lk||!body)return;
+  const f=document.createElement("figure");f.className="crart";const im=document.createElement("img");im.src=artSrc(k);im.alt="";im.loading="lazy";im.decoding="async";
+  im.width=k==="torre"?512:768;im.height=k==="torre"?768:512;if(k==="torre")f.classList.add("crtall");im.addEventListener("error",()=>f.remove());f.append(im);body.prepend(f);}catch(e){}};}
+
+// ---------- ✨ Imersão (08/12, pedido do JV: "mais bonito, mais imersivo, inovador") ----------
+// 1) Céu vivo: uma camada fixa atrás do app muda de cor com a hora do dia (aurora, dia, entardecer, noite com estrelas)
+//    e tem névoa do Véu e brasas subindo bem devagar. Só transform/opacity (regra do app: nada que repinte a tela).
+// 2) Torre viva: o fundo pintado do andar respira (zoom lento) e a névoa passa por cima.
+// 3) Entrada do Guardião: ao começar a luta num andar de Guardião, 1,6 s de cena (arte grande, nome, fala). Toque pula.
+// Tudo some com "reduzir movimento" e quando a aba fica escondida o navegador já pausa as animações. Não grava nada.
+const IM_RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}};
+function imFase(h){return h>=5&&h<8?"aurora":h>=8&&h<17?"dia":h>=17&&h<19?"tarde":"noite";}
+function imCeu(){try{let c=document.getElementById("imCeu");
+  if(!c){c=document.createElement("div");c.id="imCeu";c.setAttribute("aria-hidden","true");
+    let h='<i class="imsky"></i><i class="imstars"></i><i class="immist"></i><i class="immist im2"></i>';
+    for(let i=0;i<9;i++)h+='<b class="imember" style="--x:'+((i*37+11)%100)+'%;--d:'+(18+(i*7)%14)+'s;--w:'+(-(i*3.1)%20).toFixed(1)+'s;--s:'+(.6+(i%3)*.35)+'"></b>';
+    c.innerHTML=h;document.body.prepend(c);}
+  const f=imFase(new Date().getHours());if(document.documentElement.dataset.fase!==f)document.documentElement.dataset.fase=f;}catch(e){}}
+// Torre viva: camada própria (transform) com a arte do andar; a classe twart do arte.js continua como reserva
+{const _u=arUI;arUI=function(){_u.apply(this,arguments);try{const p=$("arPanel");if(!p||p.hidden||!p.classList.contains("twart"))return;
+  const bg=p.style.getPropertyValue("--twbg");let l=p.querySelector(":scope>.twlive");
+  if(!l){l=document.createElement("div");l.className="twlive";l.setAttribute("aria-hidden","true");l.innerHTML='<i class="twlbg"></i><i class="twlmist"></i>';p.prepend(l);}
+  const i=l.firstChild;if(i.dataset.bg!==bg){i.dataset.bg=bg;i.style.backgroundImage=bg;}p.classList.add("twviva");}catch(e){}};}
+// Entrada do Guardião
+function imIntro(){try{const B=arB_,m=$("arModal");if(!B||!m||!B.foe||!B.foe.b)return;const k=ART_G[B.foe.b[0]];if(!k||!B.foe.guard&&!(B.foe.n%10===0))return;
+  if(IM_RM()||navigator.webdriver)return;
+  const o=document.createElement("div");o.className="imintro";o.setAttribute("aria-hidden","true");o.style.setProperty("--gc",B.foe.b[4]||"#ff5fd2");
+  o.innerHTML='<i class="imiflash"></i><img alt="" src="'+artSrc(k)+'"><div class="imitxt"><small>GUARDIÃO · ANDAR '+B.foe.n+'</small><b></b><em></em></div>';
+  o.querySelector("b").textContent=B.foe.b[0];o.querySelector("em").textContent=B.foe.b[5]||"";
+  const fim=()=>{if(!o.isConnected)return;o.classList.add("imout");setTimeout(()=>o.remove(),320);};
+  o.addEventListener("click",fim);m.append(o);setTimeout(fim,1900);
+  try{if(navigator.vibrate)navigator.vibrate([25,60,45]);}catch(e){}}catch(e){}}
+{const _o=arOpen;arOpen=function(){const r=_o.apply(this,arguments);imIntro();return r;};}
+// Liga o céu ao abrir e confere a fase a cada 5 min (troca de aurora para dia etc. sem recarregar)
+try{if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",imCeu);else imCeu();setInterval(imCeu,300000);}catch(e){}
+try{window.imQA={fase:imFase,ceu:imCeu};}catch(e){}
 
 let saveTimer=null, SYNC="";
 try{SYNC=localStorage.getItem("asc-u-sync")||"";}catch(e){}
