@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forno da Helê · Bolo caseiro por encomenda</title>
+<meta name="description" content="Bolo caseiro feito um a um, por encomenda, em Oliveira-MG. Encomende o bolo da sua ceia de Natal pelo WhatsApp.">
+<meta name="theme-color" content="#5A2E22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="Forno da Helê · Bolo caseiro por encomenda">
+<meta property="og:description" content="O bolo da sua ceia de Natal, feito em casa, um a um. Encomendas até 20/12.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF4EA;--card:#fff;--txt:#3B2219;--sub:#6E5146;--cacau:#5A2E22;--rosa:#B5452F;--rosa2:#F6DCD3;--verde:#3F6A3B;--linha:#EADBC9;--ouro:#9A6A12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;color:var(--cacau);line-height:1.15;margin:0}
+main{max-width:560px;margin:0 auto;padding:0 18px 120px}
+a{color:var(--rosa)}
+.previa{background:#FFF3C4;color:#5B4300;font-size:14px;padding:8px 16px;text-align:center}
+.previa b{font-weight:800}
+header.hero{text-align:center;padding:26px 0 8px}
+.marca{font-size:40px;letter-spacing:-.5px}
+.marca small{display:block;font:700 13px/1.4 Nunito,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--rosa);margin-bottom:6px}
+.lema{color:var(--sub);margin:8px auto 0;max-width:380px}
+.ilus{display:block;width:min(300px,82%);margin:14px auto 4px;animation:flutua 5s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-6px)}}
+.prazo{display:inline-flex;align-items:center;gap:8px;background:var(--rosa2);color:#7A2A1B;font-weight:800;font-size:15px;border-radius:999px;padding:8px 16px;margin-top:6px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--rosa);color:#fff;font:800 18px Nunito,sans-serif;text-decoration:none;margin-top:18px;box-shadow:0 6px 18px rgba(181,69,47,.28);cursor:pointer}
+.cta:active{transform:translateY(1px)}
+.cta[disabled]{background:#B9A79C;box-shadow:none;cursor:not-allowed}
+section{margin-top:28px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:20px;box-shadow:0 4px 20px rgba(90,46,34,.06)}
+.prod-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.prod-top h2{font-size:26px}
+.preco{font:700 26px Fraunces,Georgia,serif;color:var(--rosa);white-space:nowrap}
+.meta{color:var(--sub);font-size:15px;margin:4px 0 0}
+.passo{font:800 13px Nunito,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--rosa);margin:22px 0 10px}
+.sabor{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px dashed var(--linha)}
+.sabor:first-of-type{border-top:0}
+.sabor b{display:block;font-size:17px}
+.sabor span{font-size:14px;color:var(--sub)}
+.qtd{display:flex;align-items:center;gap:6px}
+.qtd button{width:44px;height:44px;border-radius:50%;border:2px solid var(--linha);background:#fff;color:var(--cacau);font:800 22px/1 Nunito,sans-serif;cursor:pointer}
+.qtd button.mais{background:var(--cacau);border-color:var(--cacau);color:#fff}
+.qtd output{min-width:26px;text-align:center;font-weight:800;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid var(--linha);background:#fff;color:var(--txt);font:700 16px Nunito,sans-serif;cursor:pointer;flex:1 1 140px;text-align:center}
+.chip[aria-pressed="true"]{border-color:var(--cacau);background:var(--cacau);color:#fff}
+label.campo{display:block;font-weight:700;margin-top:14px}
+label.campo span{font-weight:400;color:var(--sub);font-size:14px}
+input[type=text],textarea{width:100%;min-height:48px;margin-top:6px;padding:12px 14px;border:2px solid var(--linha);border-radius:14px;font:17px Nunito,sans-serif;color:var(--txt);background:#fff}
+textarea{min-height:76px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2C6BED;outline-offset:2px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:14px;border-top:2px solid var(--linha);font-weight:800}
+.total strong{font:700 28px Fraunces,Georgia,serif;color:var(--cacau)}
+.dica{font-size:14px;color:var(--sub);margin:8px 0 0;text-align:center}
+.aviso{background:#FFF7E8;border:1px solid #F0D9AE;border-radius:14px;padding:12px 14px;font-size:15px;color:#5B4300;margin-top:14px}
+.msgprev{white-space:pre-wrap;background:#EAF4E4;border:1px solid #C9DFC0;border-radius:14px;padding:14px;font-size:15px;margin-top:14px}
+.como{counter-reset:p;list-style:none;padding:0;margin:14px 0 0}
+.como li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;padding:10px 0}
+.como li::before{content:counter(p);flex:0 0 36px;height:36px;border-radius:50%;background:var(--rosa2);color:#7A2A1B;font:800 17px/36px Nunito,sans-serif;text-align:center}
+.como b{display:block}
+.sobre p{color:var(--sub);margin:10px 0 0}
+.assin{font:italic 600 20px Fraunces,Georgia,serif;color:var(--cacau);margin-top:12px}
+.fechado{text-align:center}
+.fechado h2{font-size:24px;margin-bottom:8px}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:36px}
+footer a{color:var(--sub)}
+.barra{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:rgba(251,244,234,.96);border-top:1px solid var(--linha);display:none;backdrop-filter:blur(6px)}
+.barra.on{display:block}
+.barra .cta{margin:0;max-width:524px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ilus{animation:none}.cta:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="previa" id="previa" hidden role="note"><b>Prévia.</b> <span id="previaTxt"></span></div>
+<main>
+<header class="hero">
+  <h1 class="marca"><small id="cidade">Bolo caseiro · Oliveira-MG</small><span id="nomeMarca">Forno da Helê</span></h1>
+  <p class="lema" id="lema">Bolo de mãe, feito em casa, um de cada vez. Do jeito que a família inteira pede de novo.</p>
+  <img class="ilus" src="bolo.svg" width="300" height="244" alt="Ilustração de um bolo caseiro com cobertura de chocolate e um raminho de Natal">
+  <div class="prazo" id="prazo">🎄 Encomendas de Natal até dom 20/12</div>
+  <a class="cta" href="#pedido" id="ctaTopo">Encomendar o bolo da ceia</a>
+</header>
+
+<section id="pedido" aria-labelledby="tProd">
+ <div class="card" id="cardPedido">
+  <div class="prod-top">
+    <div><h2 id="tProd">Bolo da Ceia</h2><p class="meta" id="prodMeta">Redondo de 20 cm · serve umas 15 fatias</p></div>
+    <div class="preco" id="prodPreco">R$ 110</div>
+  </div>
+
+  <h3 class="passo">1. Escolha o sabor</h3>
+  <div id="sabores"></div>
+
+  <h3 class="passo">2. Dia de buscar</h3>
+  <div class="chips" id="dias" role="group" aria-label="Dia de buscar"></div>
+  <h3 class="passo">3. Horário</h3>
+  <div class="chips" id="horas" role="group" aria-label="Horário de buscar"></div>
+
+  <label class="campo" for="nome">Seu nome</label>
+  <input type="text" id="nome" autocomplete="name" maxlength="60" placeholder="Ex.: Ana Souza">
+  <label class="campo" for="obs">Algum pedido especial? <span>(opcional)</span></label>
+  <textarea id="obs" maxlength="200" placeholder="Ex.: sem coco, é para 12 pessoas"></textarea>
+
+  <div class="total"><span>Total</span><strong id="total">R$ 0</strong></div>
+  <div class="aviso" id="avisoPix">💚 O bolo é reservado quando o Pix entra. A chave vem na resposta do WhatsApp, e com ela a gente já separa os ingredientes do seu bolo.</div>
+  <button class="cta" id="enviar" type="button" disabled>Escolha um sabor</button>
+  <p class="dica" id="dica" aria-live="polite"></p>
+  <div class="msgprev" id="msgprev" hidden></div>
+ </div>
+ <div class="card fechado" id="cardFechado" hidden>
+  <h2>As encomendas de Natal fecharam 🎄</h2>
+  <p class="meta">Obrigada por cada pedido! Quer bolo para outra data? Chama no WhatsApp.</p>
+  <a class="cta" id="ctaFechado" href="#" rel="noopener">Falar no WhatsApp</a>
+ </div>
+</section>
+
+<section aria-labelledby="tComo">
+  <h2 id="tComo" style="font-size:24px">Como funciona</h2>
+  <ol class="como">
+    <li><div><b>Escolha aqui</b>Sabor, quantos bolos e o dia de buscar.</div></li>
+    <li><div><b>Mande no WhatsApp</b>O pedido chega pronto, com a conta feita.</div></li>
+    <li><div><b>Pague no Pix</b>Com o Pix, o seu bolo fica garantido.</div></li>
+    <li><div><b>Busque fresquinho</b>No dia e no horário que você escolheu.</div></li>
+  </ol>
+</section>
+
+<section class="sobre" aria-labelledby="tSobre">
+  <div class="card">
+    <h2 id="tSobre" style="font-size:24px">Feito por quem cozinha com amor</h2>
+    <p id="sobreTxt">Cada bolo sai da mesma cozinha onde nasceram as receitas da família: massa batida na hora, recheio caprichado e nada de pressa. Poucos bolos por dia, para cada um sair do jeito certo.</p>
+    <p class="assin" id="assin">Helenice</p>
+  </div>
+</section>
+
+<footer>
+  <p id="alergia">Contém leite, ovos e glúten.</p>
+  <p>Retirada em Oliveira-MG · o endereço vem na confirmação</p>
+  <p>app <a href="https://joaovictorsilva052806-bot.github.io/ascensao/" rel="noopener">by Bellardi</a></p>
+</footer>
+</main>
+<div class="barra" id="barra"><button class="cta" type="button" id="enviar2" disabled>Escolha um sabor</button></div>
+
+<script>
+(()=>{"use strict";
+/* ===== TUDO O QUE A HELENICE PODE MUDAR FICA AQUI (um lugar só) ===== */
+const CONFIG={
+  marca:"Forno da Helê",                 // nome provisório (JV 08/12); ela pode trocar
+  assinatura:"Helenice",
+  cidade:"Oliveira-MG",
+  whatsapp:"",                           // A CONFERIR: só números com DDI+DDD, ex. "5537999999999". Vazio = modo prévia
+  produto:{nome:"Bolo da Ceia",tamanho:"Redondo de 20 cm · serve umas 15 fatias",preco:110},
+  sabores:[                              // A CONFERIR com ela (os 3 que ela faz melhor)
+    {nome:"Chocolate com brigadeiro",desc:"massa fofinha de chocolate e brigadeiro de colher"},
+    {nome:"Ninho com morango",desc:"massa branca, creme de leite Ninho e morango"},
+    {nome:"Cenoura com chocolate",desc:"o clássico de casa, com calda de chocolate"}
+  ],
+  dias:[{id:"2026-12-23",rot:"qua 23/12"},{id:"2026-12-24",rot:"qui 24/12"}],
+  horas:["Manhã · 9h às 12h","Tarde · 14h às 18h"],   // A CONFERIR
+  prazo:"2026-12-20T23:59:59-03:00",      // depois disso, encomendas de Natal fecham sozinhas
+  prazoRot:"dom 20/12",
+  maxPorPedido:6
+};
+/* ===================================================================== */
+const $=s=>document.querySelector(s);
+const real=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/,00$/,"");
+const K="fh-";
+const st={q:CONFIG.sabores.map(()=>0),dia:null,hora:null};
+try{const u=JSON.parse(localStorage.getItem(K+"ult")||"null");if(u&&u.nome)$("#nome").value=u.nome}catch(e){}
+
+// textos vindos do CONFIG
+document.title=CONFIG.marca+" · Bolo caseiro por encomenda";
+$("#nomeMarca").textContent=CONFIG.marca;
+$("#cidade").textContent="Bolo caseiro · "+CONFIG.cidade;
+$("#assin").textContent=CONFIG.assinatura;
+$("#tProd").textContent=CONFIG.produto.nome;
+$("#prodMeta").textContent=CONFIG.produto.tamanho;
+$("#prodPreco").textContent=real(CONFIG.produto.preco);
+const temZap=/^\d{12,13}$/.test(CONFIG.whatsapp);
+if(!temZap){$("#previa").hidden=false;$("#previaTxt").textContent="Nome, sabores, horários e WhatsApp ainda a conferir. O pedido aparece aqui embaixo em vez de abrir o WhatsApp."}
+
+// prazo
+const agora=new Date(),fim=new Date(CONFIG.prazo);
+const dias=Math.ceil((fim-agora)/864e5);
+if(agora>fim){$("#cardPedido").hidden=true;$("#cardFechado").hidden=false;$("#prazo").textContent="🎄 Encomendas de Natal encerradas";$("#ctaTopo").textContent="Falar no WhatsApp";$("#ctaTopo").href=zap("Oi! Vi o site do "+CONFIG.marca+" e queria encomendar um bolo.");$("#ctaFechado").href=zap("Oi! Vi o site do "+CONFIG.marca+" e queria encomendar um bolo.")}
+else $("#prazo").textContent="🎄 Encomendas de Natal até "+CONFIG.prazoRot+(dias<=1?" · último dia!":" · faltam "+dias+" dias");
+
+function zap(t){return temZap?"https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t):"#pedido"}
+
+// sabores
+const box=$("#sabores");
+CONFIG.sabores.forEach((s,i)=>{
+  const row=document.createElement("div");row.className="sabor";
+  const t=document.createElement("div");const b=document.createElement("b");b.textContent=s.nome;const d=document.createElement("span");d.textContent=s.desc;t.append(b,d);
+  const q=document.createElement("div");q.className="qtd";
+  const m=document.createElement("button");m.type="button";m.textContent="−";m.setAttribute("aria-label","Tirar um bolo de "+s.nome);
+  const o=document.createElement("output");o.id="q"+i;o.textContent="0";o.setAttribute("aria-live","polite");o.setAttribute("aria-label","Bolos de "+s.nome);
+  const p=document.createElement("button");p.type="button";p.className="mais";p.textContent="+";p.setAttribute("aria-label","Pôr um bolo de "+s.nome);
+  m.onclick=()=>{st.q[i]=Math.max(0,st.q[i]-1);upd()};
+  p.onclick=()=>{const tot=st.q.reduce((a,b)=>a+b,0);if(tot>=CONFIG.maxPorPedido){dica("Para mais de "+CONFIG.maxPorPedido+" bolos, combine direto no WhatsApp.");return}st.q[i]++;if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}upd()};
+  q.append(m,o,p);row.append(t,q);box.append(row);
+});
+function chips(el,lista,campo){lista.forEach(x=>{const id=typeof x==="string"?x:x.id,rot=typeof x==="string"?x:x.rot;
+  const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=rot;c.setAttribute("aria-pressed","false");c.dataset.v=id;
+  c.onclick=()=>{st[campo]=id;el.querySelectorAll(".chip").forEach(z=>z.setAttribute("aria-pressed",String(z===c)));upd()};el.append(c)})}
+chips($("#dias"),CONFIG.dias,"dia");chips($("#horas"),CONFIG.horas,"hora");
+function dica(t){$("#dica").textContent=t}
+
+function falta(){const n=st.q.reduce((a,b)=>a+b,0);
+  if(!n)return"Escolha um sabor";if(!st.dia)return"Escolha o dia de buscar";if(!st.hora)return"Escolha o horário";
+  if($("#nome").value.trim().length<2)return"Escreva seu nome";return""}
+function upd(){
+  st.q.forEach((v,i)=>{$("#q"+i).textContent=v});
+  const n=st.q.reduce((a,b)=>a+b,0);$("#total").textContent=real(n*CONFIG.produto.preco);
+  const f=falta();
+  [$("#enviar"),$("#enviar2")].forEach(b=>{b.disabled=!!f;b.textContent=f||("Enviar pedido no WhatsApp · "+real(n*CONFIG.produto.preco))});
+  $("#barra").classList.toggle("on",n>0&&!$("#cardPedido").hidden);
+  if(!f)dica("");
+}
+$("#nome").addEventListener("input",upd);
+
+function codigo(){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";const r=new Uint32Array(4);crypto.getRandomValues(r);r.forEach(x=>s+=a[x%a.length]);return"#H-"+s}
+function mensagem(cod){
+  const linhas=["Oi! Quero encomendar no "+CONFIG.marca+" 🎄","","Pedido "+cod];
+  CONFIG.sabores.forEach((s,i)=>{if(st.q[i])linhas.push("• "+st.q[i]+"x "+CONFIG.produto.nome+" "+s.nome+" · "+real(st.q[i]*CONFIG.produto.preco))});
+  const n=st.q.reduce((a,b)=>a+b,0);
+  const dia=CONFIG.dias.find(d=>d.id===st.dia);
+  linhas.push("Total: "+real(n*CONFIG.produto.preco),"","Buscar: "+dia.rot+" · "+st.hora,"Nome: "+$("#nome").value.trim());
+  const o=$("#obs").value.trim();if(o)linhas.push("Pedido especial: "+o);
+  linhas.push("","Pode me mandar a chave Pix? 💚");
+  return linhas.join("\n");
+}
+function enviar(){
+  const f=falta();if(f){dica(f);return}
+  const cod=codigo(),t=mensagem(cod);
+  try{localStorage.setItem(K+"ult",JSON.stringify({nome:$("#nome").value.trim(),cod,quando:Date.now()}))}catch(e){}
+  if(temZap){const a=document.createElement("a");a.href=zap(t);a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();dica("Abrimos o WhatsApp com o pedido "+cod+". É só tocar em enviar.")}
+  else{const m=$("#msgprev");m.hidden=false;m.textContent="Assim o pedido chega no WhatsApp:\n\n"+t;dica("Prévia: o WhatsApp ainda não foi configurado.");m.scrollIntoView({block:"nearest"})}
+}
+$("#enviar").onclick=enviar;$("#enviar2").onclick=()=>{const f=falta();if(f){$("#pedido").scrollIntoView();dica(f);return}enviar()};
+upd();
+if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
