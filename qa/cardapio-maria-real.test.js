@@ -29,7 +29,7 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   ok(tag+': categorias do cardápio impresso',cats.join('|')==='Lanches|Burgers|Adicionais|Bebidas quentes|Sucos|Omeletes e crepiocas',cats.join('|'));
   ok(tag+': sem faixa de demonstração',!/Demonstração/i.test(await p.textContent('body')));
   ok(tag+': salgados de exemplo fora do cardápio do cliente',!its.some(([n])=>/Coxinha|Enroladinho/.test(n)));
-  ok(tag+': aba Encomendas (itens inventados) escondida',!(await p.$$eval('#tabbar button',b=>b.map(x=>x.textContent))).some(t=>/Encomendas/.test(t)));
+  ok(tag+': aba Encomendas só com itens reais (08/12: cardápio de encomendas do Sandro)',!/Panetone|Rosca de Natal|Pavê/.test(await p.textContent('#tab-encomendas')));
   await p.locator('#menu .item .add').first().click();await p.fill('#cNome','Teste');await p.click('#send');await p.waitForTimeout(300);
   ok(tag+': pedido vai para o WhatsApp da padaria',!!msg&&/wa\.me\/553733314970\?/.test(msg),msg);
   await p.goto(U+'#pedidos');await p.waitForTimeout(300);
