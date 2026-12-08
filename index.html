@@ -2388,23 +2388,34 @@ html[data-fase=aurora] #imCeu .imstars{opacity:.2}
 @keyframes imRise{from{opacity:0;transform:scale(.82) translateY(24px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#imCeu *,#arPanel .twlive i{animation:none!important}#imCeu .imember{display:none}}
 /* Ascension 1.3: abertura, transição de aba e Torre compacta. Só transform/opacity. */
-#v13Splash{position:fixed;inset:0;z-index:9999;background:#02040a;display:grid;place-items:center;overflow:hidden;cursor:pointer}
-#v13Splash i{position:absolute;display:block}
-#v13Splash .v13bg{inset:-4%;background-size:cover;background-position:center 30%;opacity:0;transform:scale(1.12);animation:v13Bg 1.7s cubic-bezier(.2,.7,.2,1) forwards}
-#v13Splash .v13vig{inset:0;background:radial-gradient(ellipse 70% 55% at 50% 45%,transparent 30%,rgba(2,4,10,.75) 70%,#02040a 100%)}
-#v13Splash .v13ray{left:50%;top:-20%;width:1px;height:140%;margin-left:-1px;background:linear-gradient(transparent,rgba(140,242,255,.9),transparent);opacity:0;transform:scaleY(.2);animation:v13Ray 1.1s ease-out .25s forwards}
-#v13Splash .v13mark{position:relative;text-align:center;margin-top:46vh}
+#v13Splash{position:fixed;inset:0;z-index:9999;background:#02070d;overflow:hidden;cursor:pointer;contain:strict}
+#v13Splash i{position:absolute;display:block;pointer-events:none}
+/* logo = recorte da tela de início do iPhone, no mesmo lugar e tamanho (52,33% da largura, centro a 53,25% da altura) */
+#v13Splash .v13logo{left:calc(50% - 26.165vw);top:calc(53.25% - 26.165vw);width:52.33vw;height:52.33vw;background:center/contain no-repeat;mix-blend-mode:screen}
+#v13Splash .v13glow{left:50%;top:calc(53.25% - 6vw);width:70vw;height:70vw;margin:-35vw 0 0 -35vw;border-radius:50%;background:radial-gradient(circle,rgba(140,242,255,.35),rgba(140,242,255,0) 62%);opacity:0}
+#v13Splash .v13bg{inset:-4%;background-size:cover;background-position:center 30%;opacity:0;transform:scale(1.1)}
+#v13Splash .v13vig{inset:0;opacity:0;background:radial-gradient(ellipse 70% 55% at 50% 45%,transparent 30%,rgba(2,4,10,.72) 70%,#02040a 100%)}
+#v13Splash .v13mark{position:absolute;left:0;right:0;top:69%;text-align:center}
 #v13Splash .v13t{display:block;font-family:Orbitron,"Chakra Petch",system-ui,sans-serif;font-weight:700;font-size:clamp(26px,8vw,40px);letter-spacing:.32em;padding-left:.32em;color:#f4fbff;
-  text-shadow:0 0 24px rgba(140,242,255,.55);opacity:0;transform:translateY(10px);animation:v13Up .7s cubic-bezier(.2,.8,.2,1) .35s forwards}
-#v13Splash .v13line{position:relative;display:block;width:160px;height:1px;margin:12px auto;background:linear-gradient(90deg,transparent,#8cf2ff,transparent);transform:scaleX(0);animation:v13Line .8s ease-out .6s forwards}
-#v13Splash .v13s{display:block;font-size:11px;letter-spacing:.5em;padding-left:.5em;color:#ff9fe6;opacity:0;animation:v13Fade .6s ease-out .85s forwards}
-#v13Splash.v13out{animation:v13Out .6s cubic-bezier(.6,0,.4,1) forwards;pointer-events:none}
+  text-shadow:0 0 22px rgba(140,242,255,.5);opacity:0;transform:translateY(-7.9vh) scale(.754)}
+#v13Splash .v13line{position:relative;display:block;width:160px;height:1px;margin:12px auto;background:linear-gradient(90deg,transparent,#8cf2ff,transparent);transform:scaleX(0)}
+#v13Splash .v13s{display:block;font-size:11px;letter-spacing:.5em;padding-left:.5em;color:#ff9fe6;opacity:0}
+/* linha do tempo (2,2 s): logo respira e acende → Torre surge atrás → o nome desce do logo para o lugar dele → some revelando o app */
+#v13Splash.v13go .v13logo{animation:v13LogoOut .75s cubic-bezier(.5,0,.2,1) .15s forwards}
+#v13Splash.v13go .v13glow{animation:v13Glow .9s ease-out .1s forwards}
+#v13Splash.v13go .v13bg{animation:v13Bg 1.85s cubic-bezier(.2,.7,.2,1) .35s forwards}
+#v13Splash.v13go .v13vig{animation:v13Fade .8s ease-out .35s forwards}
+#v13Splash.v13go .v13t{animation:v13Name 1.05s cubic-bezier(.4,0,.2,1) .5s forwards}
+#v13Splash.v13go .v13line{animation:v13Line .7s ease-out 1.25s forwards}
+#v13Splash.v13go .v13s{animation:v13Fade .6s ease-out 1.4s forwards}
+#v13Splash.v13out{animation:v13Out .55s cubic-bezier(.6,0,.4,1) forwards;pointer-events:none}
+@keyframes v13LogoOut{0%{opacity:1;transform:none}45%{opacity:1;transform:scale(1.03)}100%{opacity:0;transform:scale(1.06)}}
+@keyframes v13Glow{40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 @keyframes v13Bg{to{opacity:.95;transform:scale(1)}}
-@keyframes v13Ray{40%{opacity:.45}100%{opacity:0;transform:scaleY(1)}}
-@keyframes v13Up{to{opacity:1;transform:none}}
+@keyframes v13Name{30%{opacity:1;transform:translateY(-7.9vh) scale(.754)}100%{opacity:1;transform:none}}
 @keyframes v13Line{to{transform:scaleX(1)}}
 @keyframes v13Fade{to{opacity:1}}
-@keyframes v13Out{to{opacity:0;transform:scale(1.06)}}
+@keyframes v13Out{to{opacity:0;transform:scale(1.05)}}
 body.v13reveal .wrap{animation:v13Reveal .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes v13Reveal{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 /* troca de aba em cascata */
@@ -2431,6 +2442,35 @@ body.v13tab .wrap>section:nth-of-type(n+4){animation-delay:.12s}
 .clsbtn.v13cls .v13clsart{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center 15%;opacity:.85}
 .clsbtn.v13cls .v13clsart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(2,6,14,.92))}
 .clsbtn.v13cls b,.clsbtn.v13cls small{position:relative;text-shadow:0 1px 6px #000}
+/* ---------- 💠 1.4: ícones do jogo nos títulos (folha única /arte/icones.webp, 8x5) ---------- */
+.v14ic{display:inline-block;width:20px;height:20px;vertical-align:-5px;margin:0 7px 0 1px;flex:none;background:var(--v14sheet) no-repeat;background-size:800% 500%;filter:drop-shadow(0 0 5px rgba(120,235,255,.3));font-size:0;line-height:0;color:transparent;overflow:hidden}
+summary .v14ic,h3 .v14ic{width:18px;height:18px;vertical-align:-4px}
+/* moldura lendária pintada em volta do retrato do herói (só enfeite: não recebe toque) */
+#heroAv{position:relative;overflow:visible}
+#heroAv::after{content:"";position:absolute;inset:-21px;background:var(--v14frame) center/contain no-repeat;pointer-events:none;z-index:2;animation:v14Frame 4.5s ease-in-out infinite}
+@keyframes v14Frame{0%,100%{opacity:.92}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#heroAv::after{animation:none}}
+.status .pill .v14ic{width:16px;height:16px;vertical-align:-3px;margin:0 4px 0 0}
+/* ---------- 🎭 1.5: retratos pintados ---------- */
+img.v15pt{border-radius:50%;object-fit:cover;display:block;background:#140c24;box-shadow:0 0 0 2px rgba(140,242,255,.35),0 0 18px rgba(150,90,255,.35)}
+.v15gal{position:fixed;inset:0;z-index:9000;background:rgba(3,6,14,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;animation:v15In .22s ease-out}
+.v15gal.v15out{opacity:0;transition:opacity .18s}
+.v15card{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#0c1626,#070d18);border:1px solid rgba(140,242,255,.25);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:v15Up .28s cubic-bezier(.2,.8,.2,1)}
+.v15hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.v15hd h2{margin:0}
+.v15x{min-width:44px;min-height:44px;border-radius:12px;background:transparent;border:1px solid rgba(140,242,255,.25);color:#cfe9ff;font-size:16px}
+.v15cnt{font-size:12px;color:#f2c14e;margin:4px 0 10px;letter-spacing:.04em}
+.v15grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.v15opt{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(140,242,255,.14);color:#e6f2ff;min-height:44px;transition:transform .15s}
+.v15opt:active{transform:scale(.96)}
+.v15opt img.v15pt,.v15opt .v15ph{width:72px;height:72px}
+.v15opt .v15ph svg{width:72px;height:72px}
+.v15opt b{font-size:13px;margin-top:4px}.v15opt small{font-size:10.5px;color:#9fb3c8;text-align:center;line-height:1.2}
+.v15opt.on{border-color:#8cf2ff;box-shadow:0 0 0 1px #8cf2ff inset,0 0 16px rgba(140,242,255,.25)}
+.v15opt.lock img.v15pt{filter:grayscale(1) brightness(.35) blur(1.5px)}
+.v15opt.lock{opacity:.85}
+.heroav .hav img.v15pt{width:100%;height:100%}
+@keyframes v15In{from{opacity:0}to{opacity:1}}@keyframes v15Up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.v15gal,.v15card{animation:none}}
 /* ---- Acabamento visual (tools/visual.css): só aparência, entra por último no CSS dos dois geradores ---- */
 /* 1. Painéis dourados (Forja, Comece por aqui, Lendárias, chamada "???"): cantos da moldura na mesma cor da borda */
 .panel:is(.gd,.fjhome,.gthero,.tpline,.tppanel)::before,.panel:is(.gd,.fjhome,.gthero,.tpline,.tppanel)::after{border-color:var(--gold)}
@@ -2715,6 +2755,61 @@ button.link:active{color:var(--fg)}
   button:active:not(:disabled){transform:none}
 }
 #edNew{min-height:44px}
+/* ---------- Ascension 1.4: microinterações e estados vazios (tools/v14fx.js) ---------- */
+/* 1. Tarefa feita: brilho que varre o cartão e +XP que sobe (só transform/opacity) */
+.fx14burst{position:fixed;z-index:69;pointer-events:none;border-radius:12px;overflow:hidden;contain:strict;
+  box-shadow:0 0 0 1px rgba(53,212,154,.55),0 0 22px -4px rgba(53,212,154,.55);animation:fx14Ring .6s cubic-bezier(.22,.9,.24,1) forwards}
+.fx14sweep{position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,transparent,rgba(160,255,225,.06) 30%,rgba(200,255,240,.32) 50%,rgba(160,255,225,.06) 70%,transparent);
+  transform:translateX(-110%);animation:fx14Sweep .55s cubic-bezier(.4,0,.2,1) forwards}
+.fx14xp{position:absolute;right:18px;top:50%;margin-top:-.7em;font-family:var(--f-hud);font-weight:700;font-size:1.05rem;letter-spacing:.04em;white-space:nowrap;
+  color:#eafff6;text-shadow:0 0 10px rgba(53,212,154,.9),0 0 22px rgba(0,212,255,.6);animation:fx14Up .62s cubic-bezier(.22,.9,.24,1) forwards}
+.fx14burst.gold{box-shadow:0 0 0 1px rgba(255,200,87,.6),0 0 22px -4px rgba(255,200,87,.6)}
+.fx14burst.gold .fx14xp{color:#fff3cf;text-shadow:0 0 10px var(--gold),0 0 22px var(--gold)}
+@keyframes fx14Sweep{to{transform:translateX(190%)}}
+@keyframes fx14Up{0%{opacity:0;transform:translateY(6px) scale(.9)}25%{opacity:1;transform:translateY(-4px) scale(1.06)}100%{opacity:0;transform:translateY(-30px) scale(1)}}
+@keyframes fx14Ring{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+
+/* 2. Toque: botões principais e abas afundam; ícone da aba ativa com halo */
+button.go:active:not(:disabled),.tabbar button:active{transform:scale(.97)}
+.tabbar button{transition:transform .14s cubic-bezier(.22,.9,.24,1),color .2s}
+.tabbar button svg{transition:transform .2s cubic-bezier(.22,.9,.24,1)}
+.tabbar button:active svg{transform:scale(.9)}
+.tabbar button::after{content:"";position:absolute;left:50%;top:3px;width:34px;height:34px;margin-left:-17px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(0,212,255,.28),rgba(0,212,255,0) 68%);opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s cubic-bezier(.22,.9,.24,1)}
+.tabbar button.on::after{opacity:1;transform:none}
+.tabbar button[data-go=lenda]::after{background:radial-gradient(circle,rgba(245,197,66,.26),rgba(245,197,66,0) 68%)}
+.tabbar button.on svg{animation:fx14Tab .34s cubic-bezier(.3,1.4,.5,1)}
+@keyframes fx14Tab{0%{transform:scale(.86)}100%{transform:none}}
+
+/* 3. Estados vazios com runa */
+.fx14empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 0}
+.fx14empty.fx14row{flex-direction:row;text-align:left;gap:12px;padding:10px 12px;border:1px dashed rgba(140,242,255,.16);border-radius:10px;background:rgba(140,242,255,.025)}
+.fx14txt{font-size:.86rem;line-height:1.45;color:var(--muted);min-width:0;flex:1 1 auto;text-wrap:pretty}
+.fx14ico{display:inline-flex;flex:none;width:44px;height:44px;position:relative}
+.fx14ico::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.16),rgba(0,212,255,0) 70%)}
+.fx14rune{position:relative;width:100%;height:100%;fill:none;stroke:#7cf4ff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(0,212,255,.55))}
+.fx14rune .fx14hex{stroke:rgba(124,244,255,.55)}
+.fx14rune .fx14tick{stroke:rgba(124,244,255,.4)}
+.fx14ico{animation:fx14Glow 3.2s ease-in-out infinite}
+@keyframes fx14Glow{0%,100%{opacity:.85}50%{opacity:1}}
+.fzpl li.fx14li{display:block}
+.tmjoin.fx14join{align-items:center;text-align:center;border-style:solid;border-color:rgba(0,212,255,.22);
+  background:radial-gradient(120% 80% at 50% 0%,rgba(0,212,255,.08),rgba(0,212,255,0) 60%)}
+.tmjoin.fx14join .fx14ico{width:52px;height:52px}
+.tmjoin.fx14join>b{font-family:var(--f-hud);letter-spacing:.08em;text-transform:uppercase;font-size:.9rem;color:#dffbff}
+.tmjoin.fx14join>p{margin:0}
+.tmjoin.fx14join>button{align-self:stretch}
+
+/* 5. Painel dobrável fechando: o conteúdo sai suave antes de recolher */
+.panel.fold.fx14shut>:not(.fhd){animation:fx14Shut .13s ease-in forwards!important}
+@keyframes fx14Shut{to{opacity:0;transform:translateY(-6px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .fx14burst{display:none}
+  .fx14ico,.tabbar button.on svg,.panel.fold.fx14shut>*{animation:none!important}
+  .tabbar button,.tabbar button svg,.tabbar button::after{transition:none}
+  button.go:active:not(:disabled),.tabbar button:active,.tabbar button:active svg{transform:none}
+}
 .bpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:6px 0}
 .bptile{border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.15);color:var(--fg)}
 .bptile b{font-size:1.25rem;color:var(--glow);font-variant-numeric:tabular-nums}.bptile span{font-size:.7rem;line-height:1.2}
@@ -2804,7 +2899,7 @@ button.link:active{color:var(--fg)}
 .cmth{width:36px;height:36px;border-radius:6px;object-fit:cover;flex:none}
 .cmbox,.cmbox>*,.cmcard>*,.cmform>*{min-width:0}
 .cmfile input{max-width:100%}
-</style></head><body>
+</style></head><body><div id="v13Splash" aria-hidden="true"><i class="v13bg"></i><i class="v13vig"></i><i class="v13logo"></i><i class="v13glow"></i><div class="v13mark"><span class="v13t">ASCENSION</span><i class="v13line"></i><span class="v13s">O VÉU ESPERA</span></div></div><script>/* 1.5: a abertura nasce no 1º quadro, idêntica à tela de início do iPhone (sem piscar o app por baixo) */(function(){var s=document.getElementById("v13Splash");try{if(navigator.webdriver||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("asc-splash")){s.remove();return;}sessionStorage.setItem("asc-splash","1");var d=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/";s.querySelector(".v13bg").style.backgroundImage="url('"+d+"torre.webp')";s.querySelector(".v13logo").style.backgroundImage="url('"+d+"abertura-logo.webp')";s.className="v13go";}catch(e){if(s)s.remove();}})();</script>
 
 <div class="hudtop"><span>ASCENSION<i>//</i>SISTEMA ONLINE</span><span class="mono" id="clock">--:--</span></div>
 <div class="wrap">
@@ -8813,10 +8908,10 @@ setTimeout(fjUI,0);
 // ---------- Versão do app e tela "Novidades" (1x por versão, só para quem já jogava) ----------
 // Quem é novo não vê: o onboarding já apresenta o jogo, e a versão fica marcada como vista ao terminar.
 // Não abre para navegador automatizado (navigator.webdriver), para não travar os testes da qa/. Nunca abre em cima de outro modal, do onboarding ou de missão ativa. Grava só a chave *-ver, fora do progresso.
-const APP_VERSION="1.3.0";
+const APP_VERSION="1.5.0";
 const VS_KEY=location.pathname.includes("/comecar/")?"ascensao-ver":"ascensao-ver";
 const VS_BASE=location.pathname.includes("/comecar/")?"../":"./";
-const VS_NEWS=[["🏰","Abertura nova","a Torre do Véu recebe você quando o app abre"],["🎨","Arte pintada","Guardiões, chefões, classes e a história ganharam pintura"],["🌌","Céu vivo","o fundo muda com a hora: aurora, dia, entardecer e noite"],["✨","Tela mais limpa","o essencial fica à vista; o resto abre com um toque"]];
+const VS_NEWS=[["🎭","Retratos pintados","24 heróis em 6 linhagens: humana, élfica, anã, de presas, celestial e sombria"],["🔓","Ganhe novos rostos","nível, dias seguidos e andares da Torre liberam retratos raros"],["✨","Seu avatar, seu jeito","toque em Retratos no seu avatar; o montável continua lá"]];
 function vsGet(){try{return localStorage.getItem(VS_KEY)||"";}catch(e){return "";}}
 function vsSet(){try{localStorage.setItem(VS_KEY,APP_VERSION);}catch(e){}}
 function vsPlaying(){return !!(typeof cfg!=="undefined"&&cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length);}
@@ -8828,7 +8923,7 @@ function vsOpen(){if(document.getElementById("vsModal"))return;const prev=docume
   const m=document.createElement("div");m.className="sysmodal vsnews";m.id="vsModal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","vsTitle");
   const c=document.createElement("div");c.className="card";const t=document.createElement("div");t.className="tag";t.textContent="[ SISTEMA ] ATUALIZAÇÃO "+APP_VERSION.replace(/\.0$/,"");
   const h=document.createElement("h3");h.id="vsTitle";h.textContent="Ascension "+APP_VERSION.replace(/\.0$/,"");
-  const p=document.createElement("p");p.className="sm";p.textContent="O Sistema ganhou um visual novo: mais fino, mais vivo e com menos texto na tela.";
+  const p=document.createElement("p");p.className="sm";p.textContent="O Sistema ganhou acabamento de jogo: ícones próprios, moldura lendária e resposta a cada toque.";
   const ul=document.createElement("ul");ul.className="vsl";for(const [i,b,r] of VS_NEWS){const li=document.createElement("li");const e=document.createElement("span");e.className="vsi";e.setAttribute("aria-hidden","true");e.textContent=i;const s=document.createElement("span");const bb=document.createElement("b");bb.textContent=b;s.append(bb," "+r);li.append(e,s);ul.append(li);}
   const k=document.createElement("p");k.className="sm muted";k.textContent="Seu XP, sua sequência e seu histórico continuam iguais.";
   const go=document.createElement("button");go.type="button";go.className="go";go.textContent="Continuar";
@@ -11623,15 +11718,11 @@ try{window.imQA={fase:imFase,ceu:imCeu};}catch(e){}
 // 3) Torre compacta: tesouro, status, relicário, engrenagem e "como cada atributo luta" ficam em "Ver detalhes da Torre".
 // Não grava nada no progresso; a abertura usa sessionStorage, o "ver detalhes" só a memória da página.
 const V13_RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}};
-function v13Splash(){try{if(navigator.webdriver||V13_RM())return;if(sessionStorage.getItem("asc-splash"))return;sessionStorage.setItem("asc-splash","1");}catch(e){return;}
-  const s=document.createElement("div");s.id="v13Splash";s.setAttribute("aria-hidden","true");
-  s.innerHTML='<i class="v13bg" style="background-image:url(\''+(typeof ART_DIR!=="undefined"?ART_DIR:"arte/")+'torre.webp\')"></i><i class="v13vig"></i><i class="v13ray"></i>'+
-    '<div class="v13mark"><span class="v13t">ASCENSION</span><i class="v13line"></i><span class="v13s">O VÉU ESPERA</span></div>';
+function v13Splash(){const s=document.getElementById("v13Splash");if(!s)return;
+  // a abertura já está na tela desde o 1º quadro (tools/base.html); aqui só o fim: pela animação da Torre e, de reserva, pelo timer
   let done=false;const fim=()=>{if(done)return;done=true;s.classList.add("v13out");document.body.classList.add("v13reveal");
-    const tira=()=>{if(s.isConnected)s.remove();document.body.classList.remove("v13reveal");};s.addEventListener("animationend",e=>{if(e.target===s)tira();});setTimeout(tira,700);};
-  s.addEventListener("click",fim);document.body.append(s);
-  // fim pela própria animação (relógio real) e, de reserva, pelo timer: um timer atrasado nunca deixa a abertura presa na tela
-  const bg=s.querySelector(".v13bg");if(bg)bg.addEventListener("animationend",fim);setTimeout(fim,1700);}
+    const tira=()=>{if(s.isConnected)s.remove();document.body.classList.remove("v13reveal");};s.addEventListener("animationend",e=>{if(e.target===s)tira();});setTimeout(tira,650);};
+  s.addEventListener("click",fim);const bg=s.querySelector(".v13bg");if(bg)bg.addEventListener("animationend",fim);setTimeout(fim,2000);}
 // Transição de aba: reinicia a cascata a cada troca
 function v13Tab(){const b=document.body;b.classList.remove("v13tab");void b.offsetWidth;b.classList.add("v13tab");clearTimeout(v13Tab._t);v13Tab._t=setTimeout(()=>b.classList.remove("v13tab"),700);}
 try{document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#tabbar [data-go]");if(t&&t.dataset.go!==document.body.dataset.tab)setTimeout(v13Tab,0);},true);}catch(e){}
@@ -11660,6 +11751,165 @@ function v13ClsCards(m){try{for(const b of m.querySelectorAll(".clsbtn:not([data
   if(!k)continue;const i=document.createElement("i");i.className="v13clsart";i.setAttribute("aria-hidden","true");i.style.backgroundImage='url("'+artSrc(k)+'")';b.prepend(i);b.classList.add("v13cls");}}catch(e){}}
 try{new MutationObserver(ms=>{for(const x of ms)for(const n of x.addedNodes)if(n.nodeType===1&&(n.id==="clsModal"||n.closest&&n.closest("#clsModal"))){v13ClsCards(document.getElementById("clsModal"));return;}}).observe(document.body,{childList:true,subtree:true});}catch(e){}
 try{window.v13QA={hero:v13Hero,art:v13ClsArt};}catch(e){}
+
+// ---------- 💠 Ascension 1.4: ícones pintados no Adapta ONE no lugar dos emojis dos títulos + moldura do retrato ----------
+// Só visual. Cobre o emoji do começo de cada título de painel (h2, h3, summary) por um ícone neon do jogo, todos numa folha
+// só (/arte/icones.webp, 8x5 de 64 px, ~125 KB, 1 requisição). Se a folha não carregar, o emoji volta.
+const V14_ART=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/";
+const V14_POS={"alerta":0,"alvo":1,"ampulheta":2,"aperto":3,"arsenal":4,"bandeira":5,"bau":6,"braco":7,"brilho":8,"bussola":9,"calendario":10,"cerebro":11,"chama":12,"chave":13,"chave-inglesa":14,"correntes":15,"dna":16,"engrenagem":17,"estrela":18,"estudo":19,"forja":20,"guilda":21,"halter":22,"ia":23,"leitura":24,"lendaria":25,"masmorra":26,"missoes":27,"ouro":28,"pena":29,"pensar":30,"pocao":31,"raio":32,"raizes":33,"renda":34,"satelite":35,"sino":36,"torre":37,"treino":38,"trofeu":39};
+const V14_IC={"✨":"brilho","🔧":"chave-inglesa","🏆":"trofeu","🧪":"pocao","⚡":"raio","🧭":"bussola","📜":"missoes","🔥":"chama","⛓":"correntes",
+ "🔔":"sino","📘":"treino","⚔":"torre","💼":"renda","💭":"pensar","🪙":"ouro","🧬":"dna","🎁":"bau","📖":"leitura","⭐":"estrela","🏰":"masmorra",
+ "🎯":"alvo","🏁":"bandeira","🧠":"cerebro","💪":"braco","👥":"guilda","🗝":"chave","🛰":"satelite","🌱":"raizes","📅":"calendario","⏱":"ampulheta",
+ "🏋":"halter","🤝":"aperto","⚜":"lendaria","⚠":"alerta","🤖":"ia","✏":"pena","🛡":"arsenal","📚":"estudo","⚙":"engrenagem","🎓":"estudo","📣":"sino"};
+const V14_RE=/^([\s▸]*)((?:\p{Extended_Pictographic}|[☀-➿])️?(?:‍\p{Extended_Pictographic}️?)*)\s*/u;
+function v14Key(em,h){const k=V14_IC[em.replace(/️/g,"")];if(k==="chama"&&/forja/i.test(h.textContent))return "forja";return k;}
+function v14Icon(h){if(h.querySelector(".v14ic")||v14Bad)return;
+  const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())&&!t.nodeValue.trim()){}
+  if(!t)return;const m=t.nodeValue.match(V14_RE);if(!m)return;const k=v14Key(m[2],h);if(!k)return;
+  const i=V14_POS[k];if(i==null)return;const sp=document.createElement("span");sp.className="v14ic";sp.dataset.em=m[2];
+  sp.style.backgroundPosition=(i%8)*100/7+"% "+Math.floor(i/8)*100/4+"%";
+  // o emoji fica dentro do ícone (invisível, font-size 0): o texto da página não muda (leitor de tela, busca e testes seguem iguais)
+  sp.textContent=m[2];const rest=t.nodeValue.slice(m[1].length+m[2].length);t.nodeValue=m[1];t.parentNode.insertBefore(sp,t.nextSibling);sp.after(document.createTextNode(rest));}
+function v14Scan(){try{document.querySelectorAll("section h2,section h3,section summary,.sysmodal h2,.status .pill").forEach(v14Icon);}catch(e){}}
+let v14T=0;function v14Soon(){if(v14T)return;v14T=setTimeout(()=>{v14T=0;v14Scan();},120);}
+// redesenhos trocam o título por texto novo: o ícone volta no próximo passe (120 ms depois)
+let v14Bad=0;
+function v14Start(){{const t=new Image();t.onerror=()=>{v14Bad=1;document.querySelectorAll(".v14ic").forEach(x=>x.replaceWith(document.createTextNode(x.dataset.em)));};t.src=V14_ART+"icones.webp";}
+  document.documentElement.style.setProperty("--v14sheet",'url("'+V14_ART+'icones.webp")');document.documentElement.style.setProperty("--v14frame",'url("'+V14_ART+'moldura.webp")');v14Scan();try{new MutationObserver(v14Soon).observe(document.body,{childList:true,subtree:true});}catch(e){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",v14Start);else setTimeout(v14Start,0);
+// passe síncrono logo depois de cada render (sem piscar o emoji antes do ícone)
+{const _r=render;render=function(){const x=_r.apply(this,arguments);v14Scan();return x;};}
+window.v14QA={map:V14_IC,scan:v14Scan,render:()=>render()};
+
+// ---------- Ascension 1.4: microinterações e estados vazios (tools/v14fx.*) ----------
+// Só embrulha funções que já existem (toggle, fx, showNews, fzHeat, fzParkUI, lrUI, tmUI): não muda XP, não grava nada no progresso.
+// 1) Tarefa feita: brilho que varre o cartão e o +XP sobe dele (~600 ms, só transform/opacity).
+// 3) Estados vazios com runa (SVG em linha, sem imagem nova): Guilda sem ranking, Estacionamento, Mapa de foco zerado, Meta de leitura sem meta.
+// 4) Cartão antigo "Novidades no app" (era 1.0) não aparece para quem já tem classe e mais de 7 dias de registro.
+// 5) Painéis dobráveis: o que está abaixo desliza para o novo lugar (FLIP) e o conteúdo some suave ao fechar.
+// Tudo desligado com "reduzir movimento".
+const FX14_RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}};
+// ---- 1) tarefa feita ----
+let fx14Own=false;
+// o +XP solto e os raios do app continuam (são a recompensa que o jogador já conhece); o brilho só acompanha
+function fx14Burst(r,xp,gold){if(!r||r.width<40||r.height<20)return;
+  const b=document.createElement("div");b.className="fx14burst"+(gold?" gold":"");b.setAttribute("aria-hidden","true");
+  b.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";
+  const sw=document.createElement("i");sw.className="fx14sweep";
+  b.append(sw);document.body.append(b);const tira=()=>{if(b.isConnected)b.remove();};sw.addEventListener("animationend",tira);setTimeout(tira,900);}
+{const _tg=toggle;toggle=function(q,kind){
+  let r=null,had=null,anim=false;
+  try{const tk=todayKey();had=(prog.log[tk]||[]).find(e=>e&&q&&e.q===q.id)||null;
+    if(!FX14_RM()&&q&&!(had&&had.kind===kind)){const sel='.quest[data-q="'+CSS.escape(String(q.id))+'"]';
+      const ae=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(sel);
+      let lp=null;try{lp=lastPt&&lastPt.el;}catch(e){}if(lp&&!(lp.isConnected&&lp.matches(sel)))lp=null;
+      const c=ae||lp||[...document.querySelectorAll(sel)].find(x=>x.getClientRects().length);
+      if(c){r=c.getBoundingClientRect();anim=r.bottom>0&&r.top<innerHeight;}}}catch(e){}
+  fx14Own=anim;let out;try{out=_tg.apply(this,arguments);}finally{fx14Own=false;}
+  if(anim)try{const now=(prog.log[todayKey()]||[]).find(e=>e&&e.q===q.id);
+    if(now&&now.kind===kind){const xp=(now.xp||0)+(had?0:(now.bonus||0));if(xp>0)fx14Burst(r,xp,!had&&(now.bonus||0)>0);}}catch(e){}
+  return out;};}
+// ---- 3) estados vazios ----
+const FX14_G={
+  guilda:'<circle cx="24" cy="21" r="4.5"/><circle cx="16" cy="29" r="3.2"/><circle cx="32" cy="29" r="3.2"/><path d="M24 25.5v4M19 28l2.5-1.5M29 28l-2.5-1.5"/>',
+  park:'<path d="M17 27a6 6 0 0 1 1-11.9 7 7 0 0 1 13 1.4A5 5 0 0 1 31 27z"/><circle cx="20" cy="32" r="1.6"/><circle cx="17" cy="35.5" r="1"/>',
+  mapa:'<path d="M24 14c4 5 7 8 7 12.5a7 7 0 0 1-14 0c0-3 1.6-5 3.4-6.8.2 2.6 1.4 3.8 2.6 4.3-.4-3.4.4-6.6 1-10z"/>',
+  ler:'<path d="M14 17c4-1.5 7-1 10 1.5 3-2.5 6-3 10-1.5v14c-4-1.5-7-1-10 1.5-3-2.5-6-3-10-1.5z"/><path d="M24 18.5v14"/>'};
+function fx14Rune(k){return '<svg class="fx14rune" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="fx14hex" d="M24 3l18 10.5v21L24 45 6 34.5v-21z"/><path class="fx14tick" d="M24 3v4M24 41v4M6 13.5l3.4 2M38.6 32.5l3.4 2M42 13.5l-3.4 2M9.4 32.5L6 34.5"/>'+(FX14_G[k]||"")+'</svg>';}
+function fx14Empty(k,txt,row){const d=document.createElement("div");d.className="fx14empty"+(row?" fx14row":"");d.dataset.fx=k;
+  const i=document.createElement("span");i.className="fx14ico";i.innerHTML=fx14Rune(k);d.append(i);
+  if(txt){const p=document.createElement("span");p.className="fx14txt";p.textContent=txt;d.append(p);}return d;}
+if(typeof tmUI==="function"){const _u=tmUI;tmUI=function(){const r=_u.apply(this,arguments);
+  try{const c=document.querySelector(".tmjoin");if(c&&!c.querySelector(":scope>.fx14ico")){c.classList.add("fx14join");const i=document.createElement("span");i.className="fx14ico";i.innerHTML=fx14Rune("guilda");c.prepend(i);}}catch(e){}return r;};}
+if(typeof fzParkUI==="function"){const _u=fzParkUI;fzParkUI=function(){const r=_u.apply(this,arguments);
+  try{const ul=document.getElementById("fzPl");const li=ul&&ul.children.length===1&&ul.firstElementChild;
+    if(li&&li.classList.contains("muted")&&!li.querySelector("button")){li.className="fx14li";li.textContent="";
+      li.append(fx14Empty("park","Mente livre. No foco, toque em 💭 para guardar o que distrair e voltar.",true));}}catch(e){}return r;};}
+if(typeof fzHeat==="function"){const _u=fzHeat;fzHeat=function(){const r=_u.apply(this,arguments);
+  try{const w=document.getElementById("fzHeat"),g=w&&w.querySelector(".fzgrid");
+    if(g&&!g.querySelector(".fzc.l1,.fzc.l2,.fzc.l3,.fzc.l4")&&!w.querySelector(".fx14empty")){w.classList.add("fx14zero");
+      g.before(fx14Empty("mapa","O mapa acende a cada bloco de foco. O primeiro já pinta o dia de hoje.",true));}}catch(e){}return r;};}
+if(typeof lrUI==="function"){const _u=lrUI;lrUI=function(){const r=_u.apply(this,arguments);
+  try{const p=document.getElementById("lrPanel"),s=typeof lrSt==="function"?lrSt():null;
+    if(p&&s&&!s.goal&&!p.querySelector(".fx14empty")){const hd=p.querySelector(":scope>.lrhd");if(hd)hd.after(fx14Empty("ler","Nenhuma meta ainda. Escolha um ritmo pequeno e a estante começa a encher.",true));}}catch(e){}return r;};}
+// ---- 4) cartão antigo de Novidades: só para quem está começando ----
+function fx14Veteran(){try{if(typeof prog==="undefined"||!prog)return false;const c=prog.rpg&&prog.rpg.cls;if(!c)return false;
+  let n=0;for(const k in prog.log||{})if(Array.isArray(prog.log[k])&&prog.log[k].length&&++n>7)return true;}catch(e){}return false;}
+function fx14News(){try{const n=document.getElementById("newsCard");if(n&&!n.hidden&&fx14Veteran())n.hidden=true;}catch(e){}}
+if(typeof showNews==="function"){const _s=showNews;showNews=function(){const r=_s.apply(this,arguments);fx14News();return r;};}
+setTimeout(fx14News,0);
+// ---- 5) painéis dobráveis: FLIP do que está abaixo + fechar suave ----
+function fx14FoldHd(e){const t=e.target;if(!t||!t.closest)return null;const h=t.closest(".fhd");const sec=h&&h.parentElement;
+  if(!sec||!sec.matches(".wrap>section.panel.fold")||sec.firstElementChild!==h)return null;
+  if(t.closest("a,input,select,textarea"))return null;const bt=t.closest("button");if(bt&&bt!==h)return null;return sec;}
+let fx14Snap=null;
+function fx14Take(sec){const tab=sec.dataset.tab;const L=[];
+  for(const s of document.querySelectorAll('.wrap>section.panel[data-tab="'+tab+'"]')){if(!s.getClientRects().length)continue;L.push([s,s.getBoundingClientRect().top+scrollY]);}return L;}
+function fx14Play(){const S=fx14Snap;fx14Snap=null;if(!S)return;const vh=innerHeight;
+  for(const [s,y0] of S){if(!s.isConnected||!s.getClientRects().length)continue;const r=s.getBoundingClientRect(),dy=y0-(r.top+scrollY);
+    if(Math.abs(dy)<2||r.top>vh+80||r.bottom<-80)continue;
+    try{s.animate([{transform:"translateY("+dy+"px)"},{transform:"none"}],{duration:280,easing:"cubic-bezier(.22,.9,.24,1)"});}catch(e){}}}
+function fx14Pre(e){fx14Snap=null;if(FX14_RM())return;if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const sec=fx14FoldHd(e);if(!sec)return;
+  if(e.type==="keydown"&&!(e.target.classList.contains("fhdb")||e.target===sec.firstElementChild))return;
+  // fechar: o conteúdo sai suave e só depois o painel recolhe (o clique original é repetido no cabeçalho)
+  if(e.type==="click"&&sec.classList.contains("open")&&!sec._fx14go){e.stopPropagation();e.preventDefault();if(sec.classList.contains("fx14shut"))return;
+    sec.classList.add("fx14shut");setTimeout(()=>{sec._fx14go=1;try{sec.firstElementChild.click();}finally{sec._fx14go=0;sec.classList.remove("fx14shut");}},130);return;}
+  fx14Snap=fx14Take(sec);}
+try{document.addEventListener("click",fx14Pre,true);document.addEventListener("keydown",fx14Pre,true);
+  window.addEventListener("click",()=>{if(fx14Snap)fx14Play();});window.addEventListener("keydown",()=>{if(fx14Snap)fx14Play();});}catch(e){}
+// ganchos para a qa/ (não gravam nada sozinhos)
+try{window.v14fx={burst:fx14Burst,veteran:fx14Veteran,rune:fx14Rune,
+  qa:{heat:m=>{fzSt().min[todayKey()]=m;fzHeat();},park:t=>{fzSt().park.unshift({t,d:todayKey()});fzParkUI();},news:()=>showNews()}};}catch(e){}
+
+// ---------- 🎭 Ascension 1.5: Retratos pintados (Adapta ONE) para o herói ----------
+// 24 retratos de fantasia pintados, em 6 linhagens. O jogador escolhe usar um retrato pintado OU o avatar montável de sempre.
+// 6 vêm liberados (1 por linhagem); os outros se ganham por nível, sequência de dias e andares da Torre, e ficam ganhos para sempre
+// (prog.avatar.ptu). Escolha em prog.avatar.pt. As imagens (/arte/rt/*.webp, 256 px, ~15 KB) só carregam quando aparecem.
+// Só no aparelho: no ranking e para os amigos continua indo o avatar montável (código curto de sempre).
+const V15_DIR=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/rt/";
+const V15_LIN=["Humana","Élfica","Anã","de Presas","Celestial","Sombria"];
+// [id, nome, linhagem (índice), requisito] · requisito: null = livre; ["lv",n] nível; ["sq",n] dias seguidos; ["tw",n] andar da Torre
+const V15_PT=[
+ ["h1","Kael",0,null],["h2","Inaê",0,["lv",3]],["h3","Doran",0,["sq",7]],["h4","Mei",0,["tw",20]],
+ ["e1","Lyra",1,null],["e2","Thalen",1,["lv",5]],["e3","Sylva",1,["sq",14]],["e4","Aerin",1,["tw",40]],
+ ["a1","Brom",2,null],["a2","Hilda",2,["lv",8]],["a3","Durgan",2,["sq",3]],["a4","Runa",2,["tw",10]],
+ ["p1","Grokk",3,null],["p2","Zarah",3,["lv",10]],["p3","Ulfgar",3,["sq",21]],["p4","Sheva",3,["tw",60]],
+ ["c1","Seraph",4,null],["c2","Aurel",4,["lv",12]],["c3","Elyon",4,["lv",15]],["c4","Solenne",4,["tw",80]],
+ ["s1","Vesper",5,null],["s2","Nyx",5,["lv",20]],["s3","Morrow",5,["sq",30]],["s4","Umbral",5,["tw",100]]];
+function v15Av(){if(!prog.avatar||typeof prog.avatar!=="object")prog.avatar={};return prog.avatar;}
+function v15Req(r){if(!r)return "Livre";return r[0]==="lv"?"Nível "+r[1]:r[0]==="sq"?r[1]+" dias seguidos":"Andar "+r[1]+" da Torre";}
+function v15Now(r){try{if(!r)return true;if(r[0]==="lv")return avLv()>=r[1];if(r[0]==="sq")return streakDays()>=r[1];
+  if(r[0]==="tw"){const a=prog.arena||{};return Math.max(+a.best||0,(+a.fl||1)-1)>=r[1];}}catch(e){}return false;}
+// ganha o que já cumpriu (fica para sempre) e devolve os novos
+function v15Sync(){const a=v15Av();const u=Array.isArray(a.ptu)?a.ptu:(a.ptu=[]);const nov=[];
+  for(const p of V15_PT)if(p[3]&&!u.includes(p[0])&&v15Now(p[3])){u.push(p[0]);nov.push(p);}return nov;}
+function v15Has(id){const p=V15_PT.find(x=>x[0]===id);if(!p)return false;return !p[3]||(v15Av().ptu||[]).includes(id);}
+function v15Img(id,sz,cls){return '<img class="av v15pt'+(cls?" "+cls:"")+'" src="'+V15_DIR+id+'.webp" width="'+sz+'" height="'+sz+'" alt="" decoding="async" loading="lazy">';}
+// o retrato escolhido aparece em todo lugar que mostra "o meu avatar" (Hoje, Progresso, subir de nível, baú, loja, Torre)
+{const _m=avMine;avMine=function(size){try{const a=prog&&prog.avatar;if(a&&a.pt&&v15Has(a.pt))return v15Img(a.pt,size||48);}catch(e){}return _m.apply(this,arguments);};}
+function v15Pick(id){const a=v15Av();a.pt=id||"";try{save();}catch(e){}try{render();}catch(e){}try{avUI();}catch(e){}v15Grid();}
+let v15Box=null;
+function v15Grid(){if(!v15Box)return;const g=v15Box.querySelector(".v15grid");if(!g)return;g.textContent="";const cur=v15Av().pt||"";
+  const mk=avEl("button","v15opt v15mk"+(cur?"":" on"));mk.type="button";mk.innerHTML='<span class="v15ph">'+_v15Svg()+'</span><b>Montável</b><small>o seu de sempre</small>';
+  mk.addEventListener("click",()=>v15Pick(""));g.append(mk);
+  for(const p of V15_PT){const ok=v15Has(p[0]);const b=avEl("button","v15opt"+(ok?"":" lock")+(cur===p[0]?" on":""));b.type="button";
+    b.innerHTML=v15Img(p[0],96)+'<b>'+(ok?p[1]:"???")+'</b><small>'+(ok?"Linhagem "+V15_LIN[p[2]]:"🔒 "+v15Req(p[3]))+'</small>';
+    b.setAttribute("aria-label",ok?p[1]+", linhagem "+V15_LIN[p[2]]:"Bloqueado: "+v15Req(p[3]));
+    if(ok)b.addEventListener("click",()=>v15Pick(p[0]));else b.disabled=true;g.append(b);}
+  const n=V15_PT.filter(p=>v15Has(p[0])).length;const c=v15Box.querySelector(".v15cnt");if(c)c.textContent=n+"/"+V15_PT.length+" liberados";}
+function _v15Svg(){try{const a=prog.avatar,pt=a&&a.pt;if(pt)a.pt="";const s=avMine(72);if(pt)a.pt=pt;return s;}catch(e){return "";}}
+function v15Open(){v15Sync();try{save();}catch(e){}if(v15Box)v15Box.remove();const o=avEl("div","v15gal");o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Retratos pintados");
+  const c=avEl("div","v15card");const hd=avEl("div","v15hd");const h=avEl("h2",null,"🎭 Retratos do herói");const x=avEl("button","v15x","✕");x.type="button";x.setAttribute("aria-label","Fechar");
+  hd.append(h,x);const sm=avEl("p","sm muted","Escolha um retrato pintado ou fique com o seu avatar montável. Os bloqueados se ganham jogando e ficam seus para sempre.");
+  const cnt=avEl("div","v15cnt");const g=avEl("div","v15grid");c.append(hd,sm,cnt,g);o.append(c);document.body.append(o);v15Box=o;v15Grid();
+  const fecha=()=>{o.classList.add("v15out");setTimeout(()=>{o.remove();if(v15Box===o)v15Box=null;},180);};
+  x.addEventListener("click",fecha);o.addEventListener("click",e=>{if(e.target===o)fecha();});o.addEventListener("keydown",e=>{if(e.key==="Escape")fecha();});setTimeout(()=>x.focus(),0);}
+// botão na ficha do avatar (Progresso) e aviso quando um retrato novo é ganho
+{const _u=avUI;avUI=function(){_u.apply(this,arguments);try{const p=$("avPanel");const row=p&&p.querySelector(".avtop .row");if(!row||row.querySelector(".v15btn"))return;
+  const b=avEl("button","ghost v15btn","Retratos ✦");b.type="button";b.addEventListener("click",v15Open);row.append(b);}catch(e){}};}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(cfg&&!cfg.blank){const nv=v15Sync();if(nv.length){save();v15Last=nv.map(x=>x[0]);toast("🎭 Retrato novo liberado: "+nv[0][1]+" (linhagem "+V15_LIN[nv[0][2]]+"). Veja em Progresso > Retratos.");}}}catch(e){}return x;};}
+let v15Last=[];
+window.v15QA={last:()=>v15Last,list:V15_PT,open:v15Open,sync:v15Sync,has:v15Has,pick:v15Pick};
 
 // ---------- Modo Criador (só no app do JV): jogadores, XP manual, esconder módulos, atalhos ----------
 const CR_HIDE="ascensao-hide",CR_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTyr0ZbAqlFWbOWEZXpjcRPXPE04u9EfktPhrq5Mf_vnQ2YjeVEARfhqGrrpqVXxkIVsvnE_x8DMdpr/pub?gid=1002&single=true&output=csv";
