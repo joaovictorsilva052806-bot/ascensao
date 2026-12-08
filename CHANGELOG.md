@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Reduzir movimento na Torre (08/12/2026)
+
+### Corrigido
+- Com "reduzir movimento" ligado, o ícone do aviso "golpe pesado" na luta da Torre não pulsa mais (a regra parada perdia para a do pulso). Caches `ascensao-v860` / `ascensao-u-v872`. Teste: `node qa/reduce-torre-golpe.test.js`.
+
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
 ### Adicionado
