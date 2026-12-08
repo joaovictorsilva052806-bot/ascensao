@@ -1,0 +1,20 @@
+/* ---------- 🎭 1.5: retratos pintados ---------- */
+img.v15pt{border-radius:50%;object-fit:cover;display:block;background:#140c24;box-shadow:0 0 0 2px rgba(140,242,255,.35),0 0 18px rgba(150,90,255,.35)}
+.v15gal{position:fixed;inset:0;z-index:9000;background:rgba(3,6,14,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;animation:v15In .22s ease-out}
+.v15gal.v15out{opacity:0;transition:opacity .18s}
+.v15card{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#0c1626,#070d18);border:1px solid rgba(140,242,255,.25);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:v15Up .28s cubic-bezier(.2,.8,.2,1)}
+.v15hd{display:flex;align-items:center;justify-content:space-between;gap:8px}.v15hd h2{margin:0}
+.v15x{min-width:44px;min-height:44px;border-radius:12px;background:transparent;border:1px solid rgba(140,242,255,.25);color:#cfe9ff;font-size:16px}
+.v15cnt{font-size:12px;color:#f2c14e;margin:4px 0 10px;letter-spacing:.04em}
+.v15grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.v15opt{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(140,242,255,.14);color:#e6f2ff;min-height:44px;transition:transform .15s}
+.v15opt:active{transform:scale(.96)}
+.v15opt img.v15pt,.v15opt .v15ph{width:72px;height:72px}
+.v15opt .v15ph svg{width:72px;height:72px}
+.v15opt b{font-size:13px;margin-top:4px}.v15opt small{font-size:10.5px;color:#9fb3c8;text-align:center;line-height:1.2}
+.v15opt.on{border-color:#8cf2ff;box-shadow:0 0 0 1px #8cf2ff inset,0 0 16px rgba(140,242,255,.25)}
+.v15opt.lock img.v15pt{filter:grayscale(1) brightness(.35) blur(1.5px)}
+.v15opt.lock{opacity:.85}
+.heroav .hav img.v15pt{width:100%;height:100%}
+@keyframes v15In{from{opacity:0}to{opacity:1}}@keyframes v15Up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.v15gal,.v15card{animation:none}}
