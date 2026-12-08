@@ -10,7 +10,9 @@ const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,
 for(const [w,h] of [[390,844],[320,640]])for(const sc of ['light','dark']){const tag=`${w} ${sc}`;
   const ctx=await b.newContext({viewport:{width:w,height:h},colorScheme:sc});
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
-  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_/.test(m.text()))errs.push(m.text())});
+  const p=await ctx.newPage();
+  // cardápio real (07/12) não traz item esgotado: marca o Misto quente como "Acabou hoje" para medir o contraste do esgotado
+  await p.addInitScript(()=>{if(!localStorage.getItem('pad_menuv')){localStorage.setItem('pad_menuv','2');localStorage.setItem('pad_out','["mq"]')}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_/.test(m.text()))errs.push(m.text())});
   await p.goto(U);await p.waitForTimeout(800);
   // texto do item esgotado: sem transparência herdada e contraste AA contra o cartão
   const out=await p.evaluate(()=>{const it=document.querySelector('.item.out');if(!it)return null;const card=getComputedStyle(it).backgroundColor;
