@@ -1,0 +1,9 @@
+/* ---------- 💠 1.4: ícones do jogo nos títulos (folha única /arte/icones.webp, 8x5) ---------- */
+.v14ic{display:inline-block;width:20px;height:20px;vertical-align:-5px;margin:0 7px 0 1px;flex:none;background:var(--v14sheet) no-repeat;background-size:800% 500%;filter:drop-shadow(0 0 5px rgba(120,235,255,.3))}
+summary .v14ic,h3 .v14ic{width:18px;height:18px;vertical-align:-4px}
+/* moldura lendária pintada em volta do retrato do herói (só enfeite: não recebe toque) */
+#heroAv{position:relative;overflow:visible}
+#heroAv::after{content:"";position:absolute;inset:-21px;background:var(--v14frame) center/contain no-repeat;pointer-events:none;z-index:2;animation:v14Frame 4.5s ease-in-out infinite}
+@keyframes v14Frame{0%,100%{opacity:.92}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#heroAv::after{animation:none}}
+.status .pill .v14ic{width:16px;height:16px;vertical-align:-3px;margin:0 4px 0 0}
