@@ -5,7 +5,8 @@
 const ART_DIR=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/";
 const ART_G={"Golem da Distração":"g10-golem","Fera do Scroll Infinito":"g20-fera","Quimera do Caos":"g30-quimera","Vaelgor, o Adiador":"g40-vaelgor",
  "Ossário das Desculpas":"g50-ossario","Mórdax, Dragão do Cansaço":"g60-mordax","Umbra da Madrugada":"g70-umbra","Grummok, o Perfeccionista":"g80-grummok",
- "Talos, o Desistente":"g90-talos","O Reflexo":"g100-reflexo"};
+ "Talos, o Desistente":"g90-talos","O Reflexo":"g100-reflexo",
+ "Kurogane, Titã do Sofá":"b-kurogane","Nyxar, Sombra da Dúvida":"b-nyxar","Colosso do Barulho":"b-colosso","Ignis, Fera da Pressa":"b-ignis"};
 const ART_BAND={"Porão das Sombras":"a1-porao","Salões do Eco":"a2-eco","Escadaria do Vento":"a3-vento","Galeria Escura":"a4-galeria","Torre Dourada":"a5-dourada","Coroa do Véu":"a6-coroa"};
 const ART_CR={"O Véu":"h-veu","O Arquiteto":"h-arquiteto","A Torre do Véu":"torre","Você":"h-voce","O Pantheon":"h-pantheon","O Portão do Arquiteto":"h-portao"};
 function artSrc(k){return ART_DIR+k+".webp";}

@@ -272,6 +272,9 @@ rep('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preco
 # Artes pintadas da Torre do Véu e das Crônicas (Adapta ONE; imagens em /arte/, carregadas só quando aparecem)
 rep('</style></head>',R('arte.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('arte.js')+'\nlet saveTimer=null, SYNC="";')
+# Imersão: céu vivo pela hora do dia, Torre viva e entrada do Guardião (tools/imersao.*)
+rep('</style></head>',R('imersao.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('imersao.js')+'\nlet saveTimer=null, SYNC="";')
 # acabamento visual (tools/visual.css): só CSS, por último para valer sobre os módulos
 rep('</style></head>',R('visual.css')+'</style></head>')
 if not ROOT: open('comecar/index.html','w').write(s)
