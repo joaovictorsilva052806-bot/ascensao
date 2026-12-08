@@ -11,6 +11,8 @@ const U='http://localhost:'+(process.env.QA_PORT||8000)+'/cardapio/maria-maria/'
 (async()=>{const b=await chromium.launch();
 for(const [w,h] of [[320,568],[390,844]]){const tag=w+'px';
   const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true});
+await ctx.addInitScript(()=>{if(!localStorage.getItem('pad_perfil'))localStorage.setItem('pad_perfil','"dono"')}); /* 08/12: celular novo entra como Balcão; este teste usa a equipe inteira (perfil Dono) */
+
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_/.test(m.text()))errs.push(m.text())});
   await p.goto(U);await p.waitForTimeout(500);
@@ -37,7 +39,7 @@ for(const [w,h] of [[320,568],[390,844]]){const tag=w+'px';
   ok(tag+': título "Painel da padaria"',/Painel da padaria/.test(await p.textContent('#tab-dono h2')));
   const hAntes=await p.evaluate(()=>document.documentElement.scrollHeight);
   ok(tag+': Painel enxuto (configuração fechada)',hAntes<4500,hAntes+'');
-  ok(tag+': 5 grupos que abrem e fecham (Encomendas 08/12; Café na Porta 08/12)',await p.locator('details.cfg').count()===5);
+  ok(tag+': 6 grupos que abrem e fecham (Encomendas e Café na Porta 08/12; Perfis e PIN 08/12)',await p.locator('details.cfg').count()===6);
   ok(tag+': "Acabou hoje" fica à vista (uso diário)',await p.evaluate(()=>!document.getElementById('outList').closest('details')));
   const cor=await p.evaluate(()=>{const a=document.querySelector('#kpis a');return a?[getComputedStyle(a).color,getComputedStyle(a).textDecorationLine]:null});
   ok(tag+': link do Painel na cor da marca, sem sublinhado azul',cor&&cor[0]!=='rgb(0, 0, 238)'&&cor[1]==='none',JSON.stringify(cor));
