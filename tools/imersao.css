@@ -19,6 +19,8 @@ html[data-fase=tarde]{--im1:rgba(255,95,110,.20);--im2:rgba(242,193,78,.18);--im
 html[data-fase=noite]{--im1:rgba(123,44,255,.22);--im2:rgba(31,46,138,.25);--im3:rgba(199,125,255,.8)}
 html[data-fase=noite] #imCeu .imstars{opacity:.55}
 html[data-fase=aurora] #imCeu .imstars{opacity:.2}
+/* de dia e no entardecer não há estrelas: sem cintilar (o imTw levava a opacidade de 0 a .25 e acendia as estrelas de dia) */
+html:not([data-fase=noite]):not([data-fase=aurora]) #imCeu .imstars{animation:none}
 @keyframes imTw{to{transform:translateY(-6px);opacity:.25}}
 @keyframes imMist{to{transform:translateX(25%)}}
 @keyframes imUp{0%{transform:translateY(0) scale(var(--s));opacity:0}10%{opacity:.7}80%{opacity:.35}100%{transform:translateY(-105vh) scale(var(--s));opacity:0}}
@@ -27,6 +29,9 @@ html[data-fase=aurora] #imCeu .imstars{opacity:.2}
 #arPanel .twlive{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
 #arPanel .twlive i{position:absolute;display:block}
 #arPanel .twlbg{inset:-6%;background-size:cover;background-position:center top;opacity:.72;animation:twBreath 26s ease-in-out infinite alternate;will-change:transform}
+/* véu escuro POR CIMA da arte (08/12): o fundo do painel fica por baixo da camada z-index:-1, então a arte (opacidade .72)
+   cobria o escurecido e textos ficavam sem contraste no andar claro (Torre Dourada: "Nível recomendado" 2,3:1, legenda do Elite). */
+#arPanel .twlive::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,23,.62),rgba(7,12,23,.9) 55%,rgba(7,12,23,.97))}
 #arPanel .twlmist{left:-40%;width:180%;top:20%;height:50%;opacity:.55;background:radial-gradient(ellipse 30% 40% at 30% 50%,rgba(123,44,255,.35),transparent 70%),radial-gradient(ellipse 25% 35% at 75% 60%,rgba(140,242,255,.12),transparent 70%);
   animation:imMist 40s linear infinite alternate;will-change:transform}
 @keyframes twBreath{from{transform:scale(1) translateY(0)}to{transform:scale(1.08) translateY(-2%)}}

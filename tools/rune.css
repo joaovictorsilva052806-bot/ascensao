@@ -15,10 +15,11 @@
 .hxorb .rn path{opacity:.6}
 
 /* "Feito": círculo rúnico */
-.rncirc{position:fixed;width:120px;height:120px;pointer-events:none;z-index:69;animation:rnCirc .85s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 0 6px var(--accent))}
+/* efeitos do toque (círculo, CRÍTICO!, +XP, faíscas) ficam em z-index 59: por baixo de toda janela do Sistema (60+), que o mesmo toque pode abrir, e acima da tela e do LEVEL UP (50). qa/efeitos-sob-janela */
+.rncirc{position:fixed;width:120px;height:120px;pointer-events:none;z-index:59;animation:rnCirc .85s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 0 6px var(--accent))}
 .rncirc circle:first-child{stroke-dasharray:3 5}
 .rncirc.gold path,.rncirc.gold circle{stroke:var(--gold,#f2c14e)}.rncirc.gold{filter:drop-shadow(0 0 8px var(--gold,#f2c14e))}
-.rncrit{position:fixed;z-index:71;pointer-events:none;display:flex;align-items:center;gap:6px;animation:rnCrit 1.4s cubic-bezier(.2,.8,.2,1) forwards;font-family:var(--f-hud,inherit);font-weight:700;letter-spacing:.12em;color:#fff3cf;text-shadow:0 0 10px var(--gold,#f2c14e),0 0 22px var(--gold,#f2c14e)}
+.rncrit{position:fixed;z-index:59;pointer-events:none;display:flex;align-items:center;gap:6px;animation:rnCrit 1.4s cubic-bezier(.2,.8,.2,1) forwards;font-family:var(--f-hud,inherit);font-weight:700;letter-spacing:.12em;color:#fff3cf;text-shadow:0 0 10px var(--gold,#f2c14e),0 0 22px var(--gold,#f2c14e)}
 .rncrit .rnd20{width:34px;height:34px}
 
 /* d20 */

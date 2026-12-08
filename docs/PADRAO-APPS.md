@@ -68,4 +68,4 @@ Checklist de tela:
 
 ## 8. Aplicar nos apps que já existem
 
-Conferido em 07/12/2026: `lab37/` ganhou reduce-motion no #430 e ainda não tem CSP; `cardapio/maria-maria/` voltou a ter toque de 44 px e contraste no #429 e não tem CSP. Próximo passo de cada um: passar no checklist acima e ganhar o próprio teste no `qa/rodar.sh`.
+Conferido em 07/12/2026: `lab37/` ganhou reduce-motion no #430 e `cardapio/maria-maria/` voltou a ter toque de 44 px e contraste no #429. Todos os apps vizinhos (LAB 37, convite do Dudu e os 9 cardápios) têm CSP desde 07/12, vigiada por `qa/csp-vizinhos.test.js` no CI: app novo em `cardapio/<nome>/` entra no teste sozinho. Próximo passo de cada um: passar no checklist acima e ganhar o próprio teste no `qa/rodar.sh`.

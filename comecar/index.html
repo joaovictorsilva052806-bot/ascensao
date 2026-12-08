@@ -207,6 +207,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!
 #quests details>summary::-webkit-details-marker{display:none}
 #quests details>summary::after{content:"+";font-size:1rem;color:var(--accent);transition:transform .25s var(--ease)}
 #quests details[open]>summary::after{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){#quests details>summary::after{transition:none}} /* o "+" vira "×" sem girar */
 .day{border-radius:2px!important}
 .day.today{outline:none;box-shadow:0 0 0 1px var(--glow);animation:blink 2s infinite}
 .toast{animation:toastIn .35s var(--ease)}
@@ -214,7 +215,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!
 .toast{pointer-events:none}
 .srlive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.toast button,.toast a{pointer-events:auto}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
-.xpfloat{position:fixed;z-index:70;pointer-events:none;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-hud);font-weight:700;font-size:1rem;color:#eaffff;text-shadow:0 0 10px var(--accent),0 0 20px var(--accent);animation:xpUp 1.1s var(--ease) forwards}
+.xpfloat{position:fixed;z-index:59;pointer-events:none;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-hud);font-weight:700;font-size:1rem;color:#eaffff;text-shadow:0 0 10px var(--accent),0 0 20px var(--accent);animation:xpUp 1.1s var(--ease) forwards}
 .xpfloat.gold{color:#fff3cf;text-shadow:0 0 10px var(--gold),0 0 22px var(--gold)}
 @keyframes xpUp{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1;transform:translate(-50%,-10px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
 .levelup .card{animation:holo .5s var(--ease)}
@@ -400,6 +401,8 @@ input,select,textarea{font-size:16px!important}
 .edform input:not([type=checkbox]),.edform select{font:inherit;background:rgba(0,212,255,.04);border:1px solid var(--line);color:var(--fg);border-radius:3px;padding:8px 10px;min-width:0}
 .edform .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.edform .row{flex-wrap:wrap}.edform .row>*{flex:1 1 auto;min-width:min-content}.link.danger{color:#ff7a7a}
 .panel.tip:not([hidden])~.panel.tip{display:none!important}
+/* 08/12: com reduce-motion, o ponto ativo dos passos troca de largura sem deslizar */
+@media (prefers-reduced-motion:reduce){.dots i{transition:none}}
 /* ---- IA de 1 toque (tools/ai1.js) ---- */
 .aimode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .aimode .chip{min-height:40px;justify-content:center;text-align:center}
@@ -447,7 +450,7 @@ details>*:not(summary){animation:openIn .28s ease-out}
 body.enter .quest{animation:qIn .35s ease-out backwards}
 .quest:nth-child(2){animation-delay:.04s}.quest:nth-child(3){animation-delay:.08s}.quest:nth-child(4){animation-delay:.12s}.quest:nth-child(5){animation-delay:.16s}.quest:nth-child(n+6){animation-delay:.2s}
 @keyframes qIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px var(--glow);pointer-events:none;z-index:70;animation:spark .7s ease-out forwards}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px var(--glow);pointer-events:none;z-index:59;animation:spark .7s ease-out forwards}
 .spark.g{background:var(--gold);box-shadow:0 0 8px var(--gold)}
 @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 .levelup .card{animation:sysIn .5s cubic-bezier(.2,.9,.3,1.2)}
@@ -1395,6 +1398,7 @@ h1#titleName{text-shadow:-1px 0 rgba(255,70,140,.32),1px 0 rgba(0,240,255,.55),0
 .arhow>summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer}
 .arhow>summary::before{content:"▸";color:var(--accent);transition:transform .2s}.arhow[open]>summary::before{transform:rotate(90deg)}
 .arhow>summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){.arhow>summary::before{transition:none}}
 /* nomes em Orbitron sempre em caixa alta (padrão das etiquetas) */
 .tbname{text-transform:uppercase}
 /* ---------- Runa: RPG de mesa dentro do HUD (tools/rune.js) ---------- */
@@ -1414,10 +1418,11 @@ h1#titleName{text-shadow:-1px 0 rgba(255,70,140,.32),1px 0 rgba(0,240,255,.55),0
 .hxorb .rn path{opacity:.6}
 
 /* "Feito": círculo rúnico */
-.rncirc{position:fixed;width:120px;height:120px;pointer-events:none;z-index:69;animation:rnCirc .85s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 0 6px var(--accent))}
+/* efeitos do toque (círculo, CRÍTICO!, +XP, faíscas) ficam em z-index 59: por baixo de toda janela do Sistema (60+), que o mesmo toque pode abrir, e acima da tela e do LEVEL UP (50). qa/efeitos-sob-janela */
+.rncirc{position:fixed;width:120px;height:120px;pointer-events:none;z-index:59;animation:rnCirc .85s cubic-bezier(.2,.8,.2,1) forwards;filter:drop-shadow(0 0 6px var(--accent))}
 .rncirc circle:first-child{stroke-dasharray:3 5}
 .rncirc.gold path,.rncirc.gold circle{stroke:var(--gold,#f2c14e)}.rncirc.gold{filter:drop-shadow(0 0 8px var(--gold,#f2c14e))}
-.rncrit{position:fixed;z-index:71;pointer-events:none;display:flex;align-items:center;gap:6px;animation:rnCrit 1.4s cubic-bezier(.2,.8,.2,1) forwards;font-family:var(--f-hud,inherit);font-weight:700;letter-spacing:.12em;color:#fff3cf;text-shadow:0 0 10px var(--gold,#f2c14e),0 0 22px var(--gold,#f2c14e)}
+.rncrit{position:fixed;z-index:59;pointer-events:none;display:flex;align-items:center;gap:6px;animation:rnCrit 1.4s cubic-bezier(.2,.8,.2,1) forwards;font-family:var(--f-hud,inherit);font-weight:700;letter-spacing:.12em;color:#fff3cf;text-shadow:0 0 10px var(--gold,#f2c14e),0 0 22px var(--gold,#f2c14e)}
 .rncrit .rnd20{width:34px;height:34px}
 
 /* d20 */
@@ -1505,8 +1510,9 @@ body.insm{overflow:hidden}
    Agora quebra em até 2 linhas; só um nome enorme ganha reticências na 2ª. */
 .smbar .smbn{flex:1;min-width:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;font-size:.95rem}
 .smbar .smbg{flex:none;font-weight:700;color:var(--accent);font-size:.85rem}
-/* tela estreita (≤ 359px): o selo [ SISTEMA ] vai para cima e o nome usa a largura toda */
-@media (max-width:359px){.smbar{flex-wrap:wrap;row-gap:2px}.smbar .smbt{flex-basis:100%}}
+/* celular (≤ 479px, 08/12): o selo [ SISTEMA ] vai para cima e o nome usa a largura toda. Antes só em ≤ 359px: em 360-390 o nome
+   ficava com 130-160 px ao lado do selo e do "ACEITAR ›" e cortava na 2ª linha (fonte larga do aparelho ou nome um pouco maior). */
+@media (max-width:479px){.smbar{flex-wrap:wrap;row-gap:2px}.smbar .smbt{flex-basis:100%}}
 /* tela baixa ou estreita (07/12): a folha centralizada cortava em cima e embaixo sem rolar (celular deitado: título e
    "Ver todas as tarefas" fora da tela) e o ✕ cobria o selo [ SISTEMA ] em 320/360 px. Agora a folha rola, o cartão
    centraliza com margin:auto (que nunca corta) e, no celular em pé, o topo guarda a faixa do ✕. */
@@ -1621,6 +1627,10 @@ body.infz .sysmodal:not([hidden]),body.infz .levelup:not([hidden]){z-index:90}
 .fjwalk{min-height:44px;width:100%;text-align:left}
 .fjwt{font-size:2.2rem}
 .fjhome .fjwk{color:var(--gold);margin:2px 0 6px}
+/* temporada da Forja: 1 tela, 1 botão (sem animação, nada a desligar no reduce-motion) */
+.fjtemp{border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-top:6px;display:grid;gap:8px}
+.fjtemp h3{margin:0;font-size:1rem;color:var(--gold)}
+.fjtemp .fjbig{width:100%;min-height:46px}
 .lemb .lembchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .lemb .lembchip{min-width:56px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#0a1222;color:var(--fg);font:inherit;font-weight:600;cursor:pointer}
 .lemb .lembchip.on{border-color:var(--accent);background:rgba(0,212,255,.16);color:var(--glow);box-shadow:0 0 0 1px var(--accent)}
@@ -2274,7 +2284,7 @@ body.asc-fresh #mqPanel{display:none!important}
 .twgs{font-family:var(--f-display,inherit);font-size:.6rem;letter-spacing:.1em;color:var(--muted,#9fb0c8)}
 .twgt button{align-self:flex-start;margin-top:4px;min-height:44px;padding:0 14px}
 .twhint{margin-top:8px;font-style:italic;opacity:.75}
-@media (prefers-reduced-motion:reduce){.twint .twik,#arModal .arstage.twgate::before,#arModal .arstage.twgate::after,.twalert{animation:none}}
+@media (prefers-reduced-motion:reduce){.twint .twik,.twint.twi-heavy .twik,#arModal .arstage.twgate::before,#arModal .arstage.twgate::after,.twalert{animation:none}}
 /* 🎚️ Nível da Torre */
 #arPanel .twlvl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:10px 0 8px;padding:9px 12px;border-radius:12px;border:1px solid rgba(61,220,151,.45);background:rgba(61,220,151,.07);font-size:14px}
 #arPanel .twlvl small{flex:1 1 100%;opacity:.85;font-size:12.5px;line-height:1.35}
@@ -2322,23 +2332,60 @@ a.aflink{justify-self:start;min-height:44px;display:inline-flex;align-items:cent
 a.inlink{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;text-decoration:none;font-weight:600;color:var(--glow);border:1px solid var(--glow);background:rgba(0,212,255,.08)}
 .incopy{min-height:44px}
 .inhint,.inlaw{margin:0}
-/* Corpo de hoje: água e passos (tools/corpo.js) */
+/* Corpo de hoje: água e passos (tools/corpo.js) · v2: anel azul de água, barra dourada de passos, faixa da semana */
 .cpp .qhead{display:flex;justify-content:space-between;align-items:center}
+.cpp .qhead h2{font-family:"Chakra Petch",var(--f-mono),sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 .cpp .cpx{min-height:44px}
+.cpp.cpall{border-color:var(--gold)}
 .cprow{display:flex;align-items:center;gap:10px}
-.cpnum{background:none;border:0;padding:0 2px;min-height:44px;color:var(--fg);font-family:var(--f-mono);font-size:.95rem;white-space:nowrap;flex:0 0 auto;cursor:pointer}
+.cpnum{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0 2px;min-height:44px;color:var(--fg);font-family:var(--f-mono);font-size:.95rem;white-space:nowrap;flex:0 0 auto;cursor:pointer}
 .cpnum:disabled{cursor:default;opacity:1}
+.cpic{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cpagua{align-items:flex-start;gap:14px}
+.cpring{padding:0;position:relative}
+.cpanel{position:relative;width:116px;height:116px}
+.cpanel svg{width:116px;height:116px;transform:rotate(-90deg)}
+.cpabg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10}
+.cpafg{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.cpanel.ok .cpafg{stroke:var(--gold)}
+.cpacen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cpacen b{font-family:var(--f-mono);font-size:1.45rem}
+.cpacen small{font-size:.72rem;color:var(--muted)}
+.cplado{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto}
+.cppill{align-self:flex-start;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;border:1px solid var(--accent);color:var(--accent)}
+.cppill.late{border-color:var(--gold);color:var(--gold)}
+.cpchip{min-height:44px;border-radius:999px;font-size:.78rem;padding:6px 12px;text-align:left}
+.cpchip.fixo{display:flex;align-items:center;border:1px solid var(--gold);color:var(--gold);min-height:auto}
+.cpchip.on{border-color:var(--gold);color:var(--gold)}
 .cpbar{flex:1 1 auto;min-width:60px;height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
-.cpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--glow));transition:width .4s ease}
-.cpbar.ok>i{background:var(--gold)}
+.cpbar>i{display:block;height:100%;background:var(--gold);transition:width .4s ease}
+.cpnum .cpic{color:var(--gold)}
 .cpbtns,.cpchips{display:flex;flex-wrap:wrap;gap:8px}
-.cpbtns>button,.cpchips>button{min-height:44px;min-width:44px;flex:1 1 auto}
+.cpbtns>button,.cpchips>button{min-height:44px;min-width:44px;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.cpbtns>.cpadd,.cpbtns>.cpundo{min-height:52px}
+.cpbtns>.cpundo{flex:0 0 52px;width:52px}
+.cpbtns>.cpsaude{min-height:48px}
+.cpadd .cpic{color:var(--accent)}
+.cpgarrafa{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .cpchips>button.on{border-color:var(--gold);color:var(--gold)}
+.cpmin{color:var(--fg)}
+button.cpmin{text-align:left;min-height:44px}
 .cpp .add input{min-height:44px}
+.cpsem{display:flex;flex-direction:column;gap:4px}
+.cpdias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;list-style:none;margin:0;padding:0}
+.cpdias li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;border-radius:6px;font-size:.7rem;color:var(--muted)}
+.cpdias li.hj{background:rgba(255,255,255,.06);color:var(--fg);font-weight:700}
+.cpdias i{width:8px;height:8px;border-radius:50%;border:1px solid var(--line);display:block}
+.cpdias i.cpda.on{background:var(--accent);border-color:var(--accent)}
+.cpdias i.cpdp.on{background:var(--gold);border-color:var(--gold)}
 .cpnote:empty{display:none}
+.cpdes{min-height:44px;padding:0 6px}
 .cppulse{animation:cpPulse 1s ease 1}
 @keyframes cpPulse{50%{box-shadow:0 0 0 6px rgba(111,177,255,.45)}}
-@media (prefers-reduced-motion:reduce){.cpbar>i{transition:none}.cppulse{animation:none;outline:2px solid var(--glow)}}
+@media (hover:hover){.cpadd:active{transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.cpbar>i,.cpafg{transition:none}.cppulse{animation:none;outline:2px solid var(--glow)}.cpadd:active{transform:none}}
+.cpbtns.cpag{flex-wrap:nowrap}
+.cpbtns.cpag>.cpadd{flex:1 1 0;min-width:0;padding:6px;white-space:normal;line-height:1.15}
 /* 🎨 artes pintadas (tools/arte.js) */
 .tbsvg.tbart .tbpaint image{filter:drop-shadow(0 0 10px rgba(140,242,255,.25))}
 .tbsvg.tbart.hurt .tbpaint image{filter:saturate(1.15) drop-shadow(0 0 12px rgba(255,95,210,.45))}
@@ -2372,6 +2419,8 @@ html[data-fase=tarde]{--im1:rgba(255,95,110,.20);--im2:rgba(242,193,78,.18);--im
 html[data-fase=noite]{--im1:rgba(123,44,255,.22);--im2:rgba(31,46,138,.25);--im3:rgba(199,125,255,.8)}
 html[data-fase=noite] #imCeu .imstars{opacity:.55}
 html[data-fase=aurora] #imCeu .imstars{opacity:.2}
+/* de dia e no entardecer não há estrelas: sem cintilar (o imTw levava a opacidade de 0 a .25 e acendia as estrelas de dia) */
+html:not([data-fase=noite]):not([data-fase=aurora]) #imCeu .imstars{animation:none}
 @keyframes imTw{to{transform:translateY(-6px);opacity:.25}}
 @keyframes imMist{to{transform:translateX(25%)}}
 @keyframes imUp{0%{transform:translateY(0) scale(var(--s));opacity:0}10%{opacity:.7}80%{opacity:.35}100%{transform:translateY(-105vh) scale(var(--s));opacity:0}}
@@ -2380,6 +2429,9 @@ html[data-fase=aurora] #imCeu .imstars{opacity:.2}
 #arPanel .twlive{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
 #arPanel .twlive i{position:absolute;display:block}
 #arPanel .twlbg{inset:-6%;background-size:cover;background-position:center top;opacity:.72;animation:twBreath 26s ease-in-out infinite alternate;will-change:transform}
+/* véu escuro POR CIMA da arte (08/12): o fundo do painel fica por baixo da camada z-index:-1, então a arte (opacidade .72)
+   cobria o escurecido e textos ficavam sem contraste no andar claro (Torre Dourada: "Nível recomendado" 2,3:1, legenda do Elite). */
+#arPanel .twlive::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,23,.62),rgba(7,12,23,.9) 55%,rgba(7,12,23,.97))}
 #arPanel .twlmist{left:-40%;width:180%;top:20%;height:50%;opacity:.55;background:radial-gradient(ellipse 30% 40% at 30% 50%,rgba(123,44,255,.35),transparent 70%),radial-gradient(ellipse 25% 35% at 75% 60%,rgba(140,242,255,.12),transparent 70%);
   animation:imMist 40s linear infinite alternate;will-change:transform}
 @keyframes twBreath{from{transform:scale(1) translateY(0)}to{transform:scale(1.08) translateY(-2%)}}
@@ -2442,7 +2494,7 @@ body.v13tab .wrap>section:nth-of-type(n+4){animation-delay:.12s}
 #arPanel>details.v13more[open]>summary::after{transform:rotate(180deg)}
 #arPanel>details.v13more .v13cnt{color:#94a3b8;letter-spacing:0}
 #arPanel>details.v13more[open]>*:not(summary){animation:v13In .35s ease-out both;margin-top:12px}
-@media (prefers-reduced-motion:reduce){body.v13tab .wrap>section,body.v13reveal .wrap,#arPanel>details.v13more>*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){body.v13tab .wrap>section,body.v13reveal .wrap,#arPanel>details.v13more>*{animation:none!important}#arPanel>details.v13more>summary::after{transition:none}}
 /* retrato da classe no cartão do herói: à direita, esmaecido para o texto continuar legível */
 .wrap>section.v13hero{isolation:isolate;overflow:hidden}
 .wrap>section.v13hero>.v13heroart{position:absolute;right:0;top:0;bottom:0;width:62%;height:auto;z-index:0;pointer-events:none;background-size:cover;background-position:center 18%;opacity:.5;
@@ -2641,8 +2693,10 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 :root:root #avPanel .avtop .row{display:flex;flex-wrap:wrap;gap:8px}
 :root:root #avPanel .avtop .row>button{flex:1 1 auto;white-space:nowrap;padding-inline:12px}
 /* 33. Torre do Véu na aba Foco (aberta e alta): a entrada "holo" inclina o painel em 3D e, num painel desse tamanho, ele passava da largura da tela durante a animação (rolagem lateral). Na Torre a entrada é só subir e aparecer. */
-@keyframes arIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){:root:root #arPanel{animation-name:arIn}} /* reduce: sem animação, como todo painel (antes o arIn valia por cima do animation:none) */
+/*    08/12: nome próprio (arPnIn). Com o mesmo nome "arIn", este @keyframes substituía o da janela de batalha (.armodal, tools/arena.css, só opacidade)
+      e a janela subia 10 px mesmo com reduce-motion ligado. */
+@keyframes arPnIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){:root:root #arPanel{animation-name:arPnIn}} /* reduce: sem animação, como todo painel (antes o arIn valia por cima do animation:none) */
 
 /* 34 · Torre (05/12): o botão Lutar do rank E saía cinza-claro e parecia desligado.
    No rank E ele usa o ciano do Sistema; em todos os ranks ganha brilho na cor do rank e ícone de espadas.
@@ -4478,11 +4532,15 @@ $("newsIntro").addEventListener("click",()=>{showIntro(true);});
 $("newsClose").addEventListener("click",newsDone);
 $("introMais").addEventListener("click",()=>showIntro(true));
 // Começar do zero: o backup fica a 1 toque (wipeBk) e o 2º toque some sozinho em 5 s; antes de apagar, 1 cópia de segurança fica em asc-wipe-bk (fora do prefixo asc-u-)
-let wipeArmed=0,wipeT0="";
+// A cópia é por app (o site é 1 origem: raiz e /comecar/ dividem o localStorage): /comecar/ = asc-wipe-bk, raiz = asc-wipe-bk-raiz
+// ("asc-u-" vira "ascensao-" na raiz, por isso o tamanho). Apagar de novo um perfil sem nenhum Feito não troca a cópia boa por uma vazia.
+let wipeArmed=0,wipeT0="";const wipeP="asc-u-",wipeK=wipeP.length===6?"asc-wipe-bk":"asc-wipe-bk-raiz";
+function wipeFeitos(o){try{const g=JSON.parse(o[wipeP+"prog"]||"{}");return Object.values(g.log||{}).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0);}catch(e){return 0;}}
 $("wipeBk").addEventListener("click",()=>{const c=$("bkCopy");if(c)c.click();});
 $("wipe").addEventListener("click",()=>{const b=$("wipe");
   if(Date.now()-wipeArmed>5000){wipeArmed=Date.now();wipeT0=wipeT0||b.textContent;b.textContent="Tem certeza? Toque de novo para apagar";setTimeout(()=>{if(b.isConnected&&Date.now()-wipeArmed>=5000)b.textContent=wipeT0;},5000);return;}
-  try{const ks=Object.keys(localStorage).filter(k=>k.startsWith("asc-u-"));const o={};ks.forEach(k=>{o[k]=localStorage.getItem(k);});try{localStorage.setItem("asc-wipe-bk",JSON.stringify({t:Date.now(),keys:o}));}catch(e){}
+  try{const ks=Object.keys(localStorage).filter(k=>k.startsWith(wipeP));const o={};ks.forEach(k=>{o[k]=localStorage.getItem(k);});
+    try{if(wipeFeitos(o)>0||!localStorage.getItem(wipeK))localStorage.setItem(wipeK,JSON.stringify({t:Date.now(),keys:o}));}catch(e){}
     ks.forEach(k=>localStorage.removeItem(k));}catch(e){}
   location.replace(location.pathname);});
 setTimeout(showNews,0);
@@ -4583,7 +4641,8 @@ $("rkLeave").addEventListener("click",leaveRank);
 $("rkNickSave").addEventListener("click",()=>{const n=cleanNick($("rkNick").value);prog.rank=Object.assign(prog.rank||{asked:true,on:false},{nick:n});save();if(prog.rank.on)sendRank("apelido",true);renderRankUI();toast(n?"Apelido salvo: "+n:"Apelido apagado.");});
 for(const b of document.querySelectorAll('#tabbar [data-go="prog"]'))b.addEventListener("click",loadRank);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)sendRank("uso");});
-setTimeout(()=>{sendRank("abriu");loadRank();},0);
+// menor de 14: nada sai do aparelho e nada é buscado sozinho ao abrir (a lista só carrega se ele tocar em Progresso)
+setTimeout(()=>{sendRank("abriu");if(ageNow()!=="kid")loadRank();},0);
 
 // ---------- Linguagem: simples x completo (só neste aparelho) ----------
 const LANG_SIMPLE_OCC=["casa","motorista","aposentado"];
@@ -4716,8 +4775,10 @@ $("edDel").addEventListener("click",()=>{const b=$("edDel");if(!edCur)return;if(
 // Carência (02/12): os mesmos DEBT_GRACE primeiros dias que nunca geram dívida também não contam como "ficou para trás"
 // (antes, no 4º dia o jogador novo já via o cartão cobrando os dias do onboarding).
 function adjGrace(){if(!cfg||!/^\d{4}-\d{2}-\d{2}$/.test(cfg.startDate||""))return "";const [y,m,d]=cfg.startDate.split("-").map(Number);return dkey(new Date(y,m-1,d+(typeof DEBT_GRACE==="number"?DEBT_GRACE:0)));}
-function adjFind(){if(!cfg||cfg.blank)return null;const sn=(prog.adj||{});const now=todayKey();const g0=adjGrace();
-  for(const q of (cfg.quests||[]).filter(q=>q.main&&q.id!=="s_fech")){if(sn[q.id]&&sn[q.id]>now)continue;let elig=0,miss=0;
+// 08/12: principal FEITA HOJE não vira cartão. Antes, logo depois do "Feito" (e com "Missão diária completa" na tela), o topo da
+//    aba Hoje dizia que ela "ficou para trás 5 vezes" e oferecia deixá-la mais leve: bronca na hora da vitória. Amanhã, se faltar de novo, volta.
+function adjFind(){if(!cfg||cfg.blank)return null;const sn=(prog.adj||{});const now=todayKey();const g0=adjGrace();const hoje=prog.log[now]||[];
+  for(const q of (cfg.quests||[]).filter(q=>q.main&&q.id!=="s_fech")){if(sn[q.id]&&sn[q.id]>now)continue;if(hoje.some(e=>e.q===q.id))continue;let elig=0,miss=0;
     for(let i=1;i<=7&&elig<5;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);if(cfg.startDate&&k<cfg.startDate)break;if(g0&&k<g0)break;const dow=(d.getDay()+6)%7;
       if(q.days&&!q.days.includes(dow))continue;if(isRest(k))continue;elig++;if(!(prog.log[k]||[]).some(e=>e.q===q.id))miss++;}
     if(elig>=3&&miss>=3)return {q,miss,elig};}return null;}
@@ -4787,10 +4848,15 @@ function rpgTip(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYea
 // (revisão 02/12 13h23: no dia de subir de nível vinham LEVEL UP + HABILIDADE + ATRIBUTO). Junta no último da fila se ele
 // ainda não abriu, ou se abriu há menos de 1,5 s (ninguém leu ainda). Máximo de 4 avisos por janela.
 const SYS_FAM=/^(ATRIBUTO|HABILIDADE DESBLOQUEADA)$/;
+// Procura a janela de evolução da fila em que o aviso entra (08/12: antes só olhava a ÚLTIMA da fila; com CHEFÃO DERROTADO
+// no meio, HABILIDADE + CHEFÃO + ATRIBUTO viravam 3 janelas, o Portão segurava a 3ª na memória e ela sumia ao fechar o app).
+function sysFamAt(tag,cb,lbl){if(!SYS_FAM.test(tag)||cb||lbl)return -1;
+  for(let i=sysQ.length-1;i>=0;i--){const q=sysQ[i];if(!SYS_FAM.test(q[0])||q[3]||q[4]||(q[5]||[]).length>=3)continue;
+    const shown=i===0&&sysShown&&sysShown.isConnected;if(!shown||Date.now()-(sysShown._at||0)<1500)return i;}
+  return -1;}
 let sysQ=[];function sysPop(tag,title,text,cb,lbl){
-  if(SYS_FAM.test(tag)&&!cb&&!lbl&&sysQ.length){const q=sysQ[sysQ.length-1];const shown=sysQ.length===1&&sysShown&&sysShown.isConnected;
-    if(SYS_FAM.test(q[0])&&!q[3]&&!q[4]&&(q[5]||[]).length<3&&(!shown||Date.now()-(sysShown._at||0)<1500)){
-      (q[5]=q[5]||[]).push([tag,title,text]);if(shown)sysExtra(sysShown,[tag,title,text]);return;}}
+  const i=sysFamAt(tag,cb,lbl);if(i>=0){const q=sysQ[i];(q[5]=q[5]||[]).push([tag,title,text]);
+    if(i===0&&sysShown&&sysShown.isConnected)sysExtra(sysShown,[tag,title,text]);return;}
   sysQ.push([tag,title,text,cb,lbl]);if(sysQ.length===1)sysNext();}
 function sysExtra(m,x){const c=m.querySelector(".card"),b=c&&c.querySelector("button.go");if(!b)return;const d=document.createElement("div");d.className="sysx";
   const t=document.createElement("div");t.className="tag";t.textContent=x[0];const h=document.createElement("strong");h.textContent=x[1];const p=document.createElement("p");p.className="sm";p.textContent=x[2];p.id="sysP"+(sysNext._n=(sysNext._n||0)+1);
@@ -5893,7 +5959,9 @@ function ntTabFitSoon(){const bar=document.getElementById("tabbar");if(!bar)retu
 (function(){try{const bar=document.getElementById("tabbar");if(!bar)return;
   new MutationObserver(ntTabFitSoon).observe(bar,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   new MutationObserver(ntTabFitSoon).observe(document.body,{attributes:true,attributeFilter:["class"]});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ntTabFitSoon);ntTabFitSoon();}catch(e){}})();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ntTabFitSoon);
+  // fonte que chega depois (rede lenta, 1ª visita): o fonts.ready já tinha resolvido e a barra ficava presa no tamanho medido com a fonte reserva (9px em vez de 11,5px)
+  if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",ntTabFitSoon);ntTabFitSoon();}catch(e){}})();
 // 6) Aviso em cima da barra [ SISTEMA ]: o "+XP · Desfazer" e o "⭐ Colar figurinha" ficam fixos no rodapé e caíam bem em cima de
 //    "Próxima: … ACEITAR" logo depois de concluir. O nome da próxima missão sumia e o toque na barra podia cair no "Desfazer"
 //    (desmarcava a tarefa recém-feita). Agora, enquanto um deles está na tela e encostaria na barra, os dois sobem para logo
@@ -6823,7 +6891,7 @@ function dyAfterLoad(){if(!(prog.rank&&prog.rank.on)||!rankRows)return;const bef
   dyEvening();}
 {const _rr=renderRankUI;renderRankUI=function(){_rr();try{dyAfterLoad();}catch(e){}};}
 // com o aviso ligado e o app em segundo plano, confere de vez em quando (o celular pode segurar quando o app está fechado)
-setInterval(()=>{try{if(document.hidden&&dySt().ntf){if(typeof loadRank==="function")loadRank();dyEvening();}}catch(e){}},15*60*1000);
+setInterval(()=>{try{if(document.hidden&&dySt().ntf&&ageNow()!=="kid"){if(typeof loadRank==="function")loadRank();dyEvening();}}catch(e){}},15*60*1000);
 document.addEventListener("visibilitychange",()=>{try{if(!document.hidden)dyEvening();}catch(e){}});
 setTimeout(()=>{try{dyEvening();}catch(e){}},4000);
 // ---------- Aba Amigos: todo mundo joga junto (liga da semana, turma, novidades, parabéns e cutucar) ----------
@@ -8342,7 +8410,8 @@ setInterval(fdTick,5000);setTimeout(()=>{fdTick();fdBadge();},1500);
 (function(){
   // 06/12 (testador "Caio", teclado): folhas do Sistema (.smsheet "Missões") e do relâmpago/missão (.mssheet) já se diziam
   // aria-modal, mas o Tab escapava para a página escura atrás (22 de 25 Tabs). Entram na mesma regra das janelas.
-  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet";let n=0;const back=new WeakMap();
+  // 08/12: a galeria de Retratos do herói (.v15gal, 1.5) também: o Tab escapava para a ficha de trás.
+  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet,.v15gal";let n=0;const back=new WeakMap();
   const vis=m=>m.isConnected&&!m.hidden&&m.getClientRects().length>0;
   const open=()=>[...document.querySelectorAll(SEL)].filter(vis);
   const focaveis=m=>[...m.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);
@@ -8397,7 +8466,7 @@ setInterval(fdTick,5000);setTimeout(()=>{fdTick();fdBadge();},1500);
 // ---------- Forja: treino em casa, sem equipamento, que evolui sozinho (tools/forja.*) ----------
 // Escada de 5 níveis por movimento + dupla progressão (8 a 12 repetições; core 20 a 45 s), mínimo viável de 10 min
 // e quests opcionais dos 4 pilares (Alimentação, Rotina, Exercício, Sono). Nada sai do aparelho.
-// Só ADICIONA dados: prog.forja = {lv, last, ses, ok, dias, pil, pt, cur}. Nenhum campo antigo muda.
+// Só ADICIONA dados: prog.forja = {lv, last, ses, ok, dias, pil, pt, cur, wk, temp}. Nenhum campo antigo muda.
 // XP: "forja:<AAAA-MM-DD>" (1 treino com XP por dia), "forja:lv:<mov>:<n>" (subida, uma vez por nível),
 // "forja:sem:<segunda>" (3 treinos na semana), "forja:volta:<dia>" (voltou depois de faltar, 1x/semana; spec ARES 07/12).
 // Semanas seguidas com coringa (spec ARES 07/12): prog.forja.wk = {n, cor, usado:{<segunda>:1}} é recalculado de f.ses. Base: Schoenfeld 2017, Kikuchi & Nakazato 2017, Refalo 2023, OMS 2020.
@@ -8639,6 +8708,38 @@ function fjHora(f){return /^\d{2}:\d{2}$/.test(f.hora||"")?f.hora:"";}
 function fjHoraIn(box){const f=fjS();const l=fjEl("label","sm fjhr");l.append(document.createTextNode("Horário fixo (opcional) "));const i=fjEl("input");i.type="time";i.value=fjHora(f);i.id=box.id==="fjCard"?"fjHoraC":"fjHoraP";
   i.addEventListener("change",()=>{const v=String(i.value||"");f.hora=/^\d{2}:\d{2}$/.test(v)?v:"";save();if(f.pil===true)fjEnsure();render();toast(f.hora?"Treino marcado para "+f.hora+". Mesmo horário vira hábito mais rápido.":"Horário tirado.");});l.append(i);box.append(l);}
 function fjDays(box){const r=fjEl("div","fjdays");for(let d=0;d<7;d++){const on=fjS().dias.includes(d);const b=fjBtn("fjday"+(on?" on":""),FJ_DN[d],()=>fjSetDay(d));b.setAttribute("aria-pressed",on?"true":"false");b.dataset.d=d;r.append(b);}box.append(r);}
+// ---------- Temporada da Forja (spec ARES 07/12, adesão nº 3): a cada 4 segundas desde 07/12/2026 ----------
+// Na 1ª abertura do dia na temporada nova, o card mostra 1 tela com 1 botão: treinos feitos x planejados nas 4 semanas,
+// níveis subidos e 1 quest nova de um rodízio fixo, já colocada em Hoje (sem decisão). Marco = "fresh start" (Dai 2014);
+// o efeito da novidade cai em semanas (Mazeas 2022). Só ADICIONA prog.forja.temp = {k, d, q, ok}.
+const FJ_T0="2026-12-07";
+const FJ_TQ=[
+  {id:"fjt_tela",title:"Tela fora 30 min antes de deitar",xp:15,stat:"corpo",minTitle:"10 min",ifThen:"Quando der o horário, celular no carregador longe da cama.",fj:1,alt:"fj_tela"},
+  {id:"fjt_cam",title:"Caminhada de 10 min depois do almoço",xp:10,stat:"corpo",minTitle:"5 min",ifThen:"Quando terminar o almoço, tênis no pé e porta afora.",fj:1},
+  {id:"fjt_ombw",title:"Ombro em W na porta: 10 deslizes",xp:10,stat:"corpo",ifThen:"Quando passar pela porta do quarto, costas no batente e 10 deslizes em W.",fj:1},
+  {id:"fjt_peit",title:"Alongar o peitoral no batente: 1 min",xp:10,stat:"corpo",ifThen:"Quando levantar da cadeira, antebraço no batente e 30 s de cada lado.",fj:1}];
+function fjDay(k){const [y,m,d]=k.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5;}
+function fjAdd(k,n){const [y,m,d]=k.split("-").map(Number);return dkey(new Date(y,m-1,d+n));}
+function fjTk(k){return Math.floor((fjDay(k)-fjDay(FJ_T0))/28);}
+// devolve os dados da tela da temporada se ela deve aparecer hoje; grava o 1º dia e a quest nova uma vez por temporada
+function fjTemp(f){const hj=todayKey(),k=fjTk(hj);if(k<1||!f.ses.length)return null;const ini=fjAdd(FJ_T0,28*k),ant=fjAdd(ini,-28);
+  if(!f.ses.some(s=>s&&s.d&&s.d<ini))return null; // só para quem já usava a Forja antes da temporada começar
+  let t=f.temp&&typeof f.temp==="object"?f.temp:null;
+  if(t&&t.k===k&&(t.ok||t.d!==hj))return null;
+  if(!t||t.k!==k){let q=null;const has=id=>cfg&&Array.isArray(cfg.quests)&&cfg.quests.some(x=>x.id===id);
+    for(let i=0;i<FJ_TQ.length&&!q;i++){const c=FJ_TQ[(k-1+i)%FJ_TQ.length];if(!has(c.id)&&!(c.alt&&has(c.alt)))q=c;}
+    if(q&&cfg&&Array.isArray(cfg.quests)){const o=Object.assign({},q);delete o.alt;cfg.quests.push(o);fjCfgSave();}
+    t=f.temp={k,d:hj,q:q?q.id:"",ok:0};setTimeout(()=>{try{save();}catch(e){}},0);}
+  const feitos=new Set(f.ses.filter(s=>s&&s.d&&s.tipo!=="C"&&s.d>=ant&&s.d<ini).map(s=>s.d)).size;
+  let niv=0;try{niv=entries().filter(e=>/^forja:lv:/.test(e.q)&&String(e.date)>=ant&&String(e.date)<ini).length;}catch(e){}
+  const q=FJ_TQ.find(x=>x.id===t.q);return {k,feitos,plan:fjWkGoal(f)*4,niv,q:q?q.title:""};}
+function fjTempV(p,r){const b=fjEl("div","fjtemp");b.id="fjTemp";b.setAttribute("role","group");b.setAttribute("aria-labelledby","fjTempH");
+  const h=fjEl("h3",null,"Nova temporada da Forja");h.id="fjTempH";b.append(h);
+  const ul=fjEl("ul","sm fjsum");ul.append(fjEl("li",null,"Últimas 4 semanas: "+r.feitos+" de "+r.plan+" treinos"),fjEl("li",null,r.niv?r.niv+(r.niv>1?" níveis subidos":" nível subido"):"Níveis: firmes no lugar"));b.append(ul);
+  if(r.q)b.append(fjEl("div","sm fjok","Quest nova já está em Hoje: "+r.q));
+  b.append(fjBtn("go fjbig","Bora",()=>{const f=fjS();if(f.temp)f.temp.ok=1;save();fjCard();try{const s=$("fjStart")||$("fjFirst");if(s)s.focus({preventScroll:true});}catch(e){}},"fjTempOk"));p.append(b);
+  // telas enxutas (tools/simple.js) podem ter recolhido o card da Forja: a tela da temporada não tem cabeçalho para abrir, então abre sozinha
+  try{const sec=p.closest?p.closest("section.panel"):null;if(sec&&sec.classList.contains("fold")&&!sec.classList.contains("open")&&sec._fset)sec._fset(true);}catch(e){}}
 // ---------- card em Hoje ----------
 let fjEdit=false;
 function fjReady(){const hid=id=>{const e=$(id);return !e||e.hidden;};return !!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length)&&hid("quick")&&hid("onb")&&!document.body.classList.contains("onboarding");}
@@ -8656,6 +8757,8 @@ function fjCard(){let p=$("fjCard");const q=$("quests");const anchor=q&&q.closes
   if(fjEdit){fjDays(p);fjHoraIn(p);}
   if(f.walk&&!cu){p.append(fjEl("div","sm","Caminhada em andamento · "+Math.floor(fjWalkMin(f))+" min"));p.append(fjBtn("go fjbig","Continuar caminhada",()=>fjOpen(),"fjResume"));return;}
   if(cu){p.append(fjEl("div","sm","Treino "+cu.tipo+" em andamento · exercício "+(cu.i+1)+" de "+FJ_TR[cu.tipo].length));p.append(fjBtn("go fjbig","Continuar treino",()=>fjOpen(),"fjResume"));return;}
+  // temporada nova (1 tela, 1 botão); nunca por cima de treino aberto ou de outra janela (inmission)
+  if(!document.body.classList.contains("inmission")){let r=null;try{r=fjTemp(f);}catch(e){}if(r){fjTempV(p,r);return;}}
   if(feito){const hj=f.ses.filter(s=>s&&s.d===todayKey()),so=hj.length&&hj.every(s=>s.tipo==="C");p.append(fjEl("div","sm fjok",(so?"Caminhada de hoje feita ✓":"Treino de hoje feito ✓")+" · próximo: Treino "+t+(fjNextDay(f)?" ("+fjNextDay(f)+")":"")));p.append(fjWkLine(f));return;}
   const wk=fjWeekDays(f,weekStart(todayKey())),ms=fjMissed(f);
   // 1º treino: começa pequeno (10 min, sem equipamento); o completo fica a 1 toque
@@ -9065,7 +9168,13 @@ function arSet(id,v,mx){const w=$(id);if(!w)return;const p=Math.max(0,v)/mx*100;
 function arDraw(){const B=arB_;if(!B)return;const pct=Math.round(Math.max(0,B.fh)/B.foe.hp*100);const s=$("arStage");if(s){try{s.innerHTML=tbArt(B.foe.b,pct,B.fh<=0);}catch(e){}s.classList.toggle("dead",B.fh<=0);}
   arSet("arFoeBar",B.fh,B.foe.hp);arSet("arHeroBar",B.hp,B.h.hp);
   for(const b of document.querySelectorAll("#arActs .aract")){const k=b.dataset.k;let lbl=b.querySelector("small");
-    if(k==="a"){lbl.textContent="Intelecto · "+B.arc+"x";b.disabled=B.busy||!B.arc;}else if(k==="c"){lbl.textContent="Sabedoria · "+B.heal+"x";b.disabled=B.busy||!B.heal||B.hp>=B.h.hp;}else b.disabled=B.busy;}}
+    const had=document.activeElement===b;
+    if(k==="a"){lbl.textContent="Intelecto · "+B.arc+"x";b.disabled=B.busy||!B.arc;}else if(k==="c"){lbl.textContent="Sabedoria · "+B.heal+"x";b.disabled=B.busy||!B.heal||B.hp>=B.h.hp;}else b.disabled=B.busy;
+    if(had&&b.disabled)B.fk=k;}
+  // Teclado e leitor de tela: o botão tocado fica desligado durante o turno do inimigo e o navegador jogava o foco no topo da página.
+  // Quando a vez volta, o foco volta para a mesma ação (ou a primeira ligada), só se ninguém moveu o foco no meio.
+  if(B.fk&&!B.busy&&!B.over){const a=document.activeElement;if(!a||a===document.body){const bs=[...document.querySelectorAll("#arActs .aract")];
+    const t=bs.find(x=>x.dataset.k===B.fk&&!x.disabled)||bs.find(x=>!x.disabled);if(t)try{t.focus({preventScroll:true});}catch(e){}}B.fk="";}}
 function arSay(html,cl){const r=$("arRoll");if(!r)return;r.className="arroll"+(cl?" "+cl:"");r.innerHTML=html;}
 function arDie(n,cl){return '<span class="ard20'+(cl?" "+cl:"")+'">'+'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4L90 27V73L50 96L10 73V27Z" fill="#0d1830" stroke="currentColor" stroke-width="4"/><path d="M50 22L22 66H78Z M50 4V22M10 27L50 22M90 27L50 22M10 27L22 66M90 27L78 66M10 73L22 66M90 73L78 66M50 96L22 66M50 96L78 66" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2.5"/></svg>'+'<b>'+n+'</b></span>';}
 function arShake(id){if(arRM())return;const e=$(id);if(!e)return;e.classList.remove("hit");void e.offsetWidth;e.classList.add("hit");}
@@ -11447,11 +11556,15 @@ try{mkTab(document.body.dataset.tab||"hoje");}catch(e){}
 // ("Ascension · Saúde" copia ASC1|data|p=passos|a=ml) ou à mão. Água do dia = máx(app, Saúde), nunca soma.
 // XP: agua:<dia> e passos:<dia> +10 uma vez ao bater a meta (desfazer não tira); corpo:sem:<segunda> +20 com as 2 metas em 5 de 7 dias.
 // Com a tarefa s_agua na rotina, o contador marca a tarefa (metade = mínimo, meta = completa) e agua:<dia> não é dado.
+// v2 (spec do ARES, #22 comentário 7485401997): anel de água, ritmo do dia, meta que se ajusta (treino da Forja +500, dia quente +500,
+// teto 4,5 L), passos em minutos, faixa da semana, garrafa própria, linha de origem e Atalho com |h=HH:mm.
+// Adesão nº 2 (#22 comentário 7485717153): meta de passos "Auto" = P60 dos últimos 9 dias com dado (múltiplo de 250, 5-10 mil; <5 dias = 7.000), 1x por dia.
 // DADOS: litros e passos NUNCA saem do aparelho. Ficam numa chave própria (…-prog-corpo), fora do prog, então não sobem
 // para a planilha, não entram nas linhas A nem no Mural (o pull da planilha também não pode apagá-los). Só o XP vai no log.
 const CP_KEY="asc-u-prog-corpo",CP_COPO=250,CP_ALTO=5000;
 const CP_AGUA=[2000,2500,3000,3500],CP_PASSOS=[5000,6000,7000,8000,10000];
-const CP_RE=/^ASC1\|(\d{4}-\d{2}-\d{2})\|p=(\d{1,6})\|a=(\d{1,5})$/;
+const CP_RE=/^ASC1\|(\d{4}-\d{2}-\d{2})\|p=(\d{1,6})\|a=(\d{1,5})(?:\|h=(\d{2}:\d{2}))?$/;
+const CP_GARRAFA=[300,500,600,750,1000],CP_TETO=4500,CP_EXTRA=500;
 const CP_DOC="https://github.com/joaovictorsilva052806-bot/ascensao/blob/main/docs/atalho-saude.md";
 function cpEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function cpBtn(c,x,lab,fn){const b=cpEl("button",c,x);b.type="button";if(lab)b.setAttribute("aria-label",lab);b.addEventListener("click",fn);return b;}
@@ -11461,13 +11574,21 @@ function cpIOS(){const u=navigator.userAgent||"";return /iPhone|iPad|iPod/.test(
 function cpLoad(){let c=null;try{c=JSON.parse(localStorage.getItem(CP_KEY)||"null");}catch(e){}
   if(!c||typeof c!=="object"||Array.isArray(c))c={v:1};if(!c.dias||typeof c.dias!=="object"||Array.isArray(c.dias))c.dias={};
   if(!CP_AGUA.includes(+c.metaAgua))c.metaAgua=(cfg&&cfg.profile&&cfg.profile.sexo==="f")?2000:2500;
-  if(!CP_PASSOS.includes(+c.metaPassos))c.metaPassos=7000;c.v=c.v||1;return c;}
+  if(!CP_PASSOS.includes(+c.metaPassos))c.metaPassos=7000;if(!CP_GARRAFA.includes(+c.garrafa))c.garrafa=500;c.v=c.v||1;return c;}
 let cp=null;
 function cpSave(){try{localStorage.setItem(CP_KEY,JSON.stringify(cp));return true;}catch(e){toast("Sem espaço no aparelho para salvar a água.");return false;}}
 function cpDia(k){const d=cp.dias[k];if(d&&typeof d==="object"&&!Array.isArray(d)){if(!Array.isArray(d.agua))d.agua=[];return d;}return cp.dias[k]={agua:[]};}
 function cpMl(d){if(!d)return 0;const app=Array.isArray(d.agua)?d.agua.reduce((s,x)=>s+(Array.isArray(x)?+x[1]||0:0),0):(+d.ml||0);return Math.max(app,+d.aguaSaude||0);}
 function cpPas(d){return d?+d.passos||0:0;}
-function cpMetaA(){return cpKid()?6*CP_COPO:cp.metaAgua;}
+// meta de água do dia k = base + dia quente + treino da Forja (teto 4,5 L). Calculada, nunca gravada.
+function cpTreino(k){try{return typeof fjDia==="function"&&!!fjDia(k);}catch(e){return false;}}
+function cpMetaA(k){if(cpKid())return 6*CP_COPO;k=k||todayKey();const d=cp.dias[k];
+  return Math.min(CP_TETO,cp.metaAgua+(d&&d.quente===true?CP_EXTRA:0)+(cpTreino(k)?CP_EXTRA:0));}
+// meta de passos: fixa ou Auto (P60 dos últimos 9 dias com dado, antes de hoje; recalcula 1x por dia)
+function cpAutoCalc(tk){const t=Date.parse(tk+"T12:00:00"),v=[];for(let i=1;i<=60&&v.length<9;i++){const d=cp.dias[dkey(new Date(t-i*864e5))];if(d&&cpPas(d)>0)v.push(cpPas(d));}
+  if(v.length<5)return 7000;v.sort((a,b)=>a-b);const p=v[Math.ceil(.6*v.length)-1];return Math.max(5000,Math.min(10000,Math.ceil(p/250)*250));}
+function cpMetaP(){if(cp.passosAuto!==true)return cp.metaPassos;const tk=todayKey();
+  if(!cp.autoMeta||cp.autoMeta.d!==tk||!(+cp.autoMeta.v>0)){cp.autoMeta={d:tk,v:cpAutoCalc(tk)};cpSave();}return +cp.autoMeta.v;}
 // dias com mais de 60 dias viram {ml, passos}: o número do dia fica, a lista de toques sai
 function cpCompact(){const t=Date.parse(todayKey()+"T12:00:00");for(const k in cp.dias){const d=cp.dias[k];if(!d||d.ml!=null)continue;
   if(t-Date.parse(k+"T12:00:00")>60*864e5)cp.dias[k]={ml:cpMl(d),passos:cpPas(d)};}}
@@ -11483,33 +11604,40 @@ function cpQuest(ml){const q=typeof questById==="function"&&questById("s_agua");
   prog.log[tk]=list.filter(x=>x!==ex).concat([e]);save();render();try{fx(e.xp-(ex?ex.xp:0),false);}catch(x){}
   toast(want==="full"?"Hidratação completa. Tarefa marcada.":"Metade da água. Tarefa marcada no mínimo.");return true;}
 function cpWeek(){const ws=weekStart(todayKey());const t0=Date.parse(ws+"T12:00:00");let n=0;
-  for(let i=0;i<7;i++){const k=dkey(new Date(t0+i*864e5)),d=cp.dias[k];if(d&&cpMl(d)>=cpMetaA()&&cpPas(d)>=cp.metaPassos)n++;}
+  for(let i=0;i<7;i++){const k=dkey(new Date(t0+i*864e5)),d=cp.dias[k];if(d&&cpMl(d)>=cpMetaA(k)&&cpPas(d)>=cpMetaP())n++;}
   if(n>=5)cpGive("corpo:sem:"+ws,20,"Corpo da semana: 5 dias com as duas metas. +20 XP");}
 // confere metas de HOJE (XP só para hoje: importação de ontem não dá XP retroativo)
 function cpCheck(){const tk=todayKey(),d=cp.dias[tk];if(!d)return;const ml=cpMl(d),ps=cpPas(d);
   if(!cpQuest(ml)&&ml>=cpMetaA())cpGive("agua:"+tk,10,"Hidratação completa. +10 XP.");
-  if(ps>=cp.metaPassos)cpGive("passos:"+tk,10,"Meta de passos batida. +10 XP.");
+  if(ml>=cpMetaA()&&!d.bateu){d.bateu=1;cpSave();cpVib([30,40,60]);}
+  if(ps>=cpMetaP())cpGive("passos:"+tk,10,"Meta de passos batida. +10 XP.");
   if(ml>CP_ALTO&&!d.alto){d.alto=1;cpSave();cpMsg("Acima de 5 L hoje. Mais não é melhor; em dúvida, fale com um profissional de saúde.");}
   cpWeek();}
-let cpNote="";function cpMsg(t){cpNote=t;const n=document.querySelector("#cpPanel .cpnote");if(n)n.textContent=t;}
+let cpNote="",cpUndoAte=0;function cpMsg(t,undo){cpNote=t;cpUndoAte=undo?Date.now()+4000:0;const n=document.querySelector("#cpPanel .cpnote");if(n){n.textContent=t;cpNoteUndo(n);}try{if(t)toastSr(t);}catch(e){}}
+function cpVib(x){try{navigator.vibrate&&navigator.vibrate(x);}catch(e){}}
+// "+250 ml · 1,5 L hoje [Desfazer]": o Desfazer some em 4 s e faz o mesmo que o ↶
+function cpNoteUndo(n){if(!cpUndoAte||Date.now()>cpUndoAte)return;const b=cpBtn("link cpdes","Desfazer","Desfazer o último registro de água",cpUndo);n.append(" ",b);
+  clearTimeout(cpNoteUndo._t);cpNoteUndo._t=setTimeout(()=>{const x=document.querySelector("#cpPanel .cpdes");if(x)x.remove();cpUndoAte=0;},Math.max(0,cpUndoAte-Date.now()));}
 // ---------- ações ----------
-function cpAdd(ml){cp=cpLoad();const d=cpDia(todayKey());d.agua.push([Date.now(),ml]);if(!cpSave())return;try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
-  cpMsg("+"+ml+" ml");cpRender();cpCheck();}
-function cpUndo(){cp=cpLoad();const d=cp.dias[todayKey()];if(!d||!Array.isArray(d.agua)||!d.agua.length)return;const x=d.agua.pop();cpSave();cpMsg("Desfeito: −"+(+x[1]||0)+" ml");cpRender();}
+function cpAdd(ml){cp=cpLoad();const d=cpDia(todayKey());d.agua.push([Date.now(),ml]);if(!cpSave())return;cpVib(10);
+  cpMsg("+"+ml+" ml · "+cpL(cpMl(d))+" L hoje",1);cpRender();cpCheck();}
+function cpUndo(){cp=cpLoad();const d=cp.dias[todayKey()];if(!d||!Array.isArray(d.agua)||!d.agua.length)return;const x=d.agua.pop();cpSave();cpUndoAte=0;cpMsg("Desfeito: −"+(+x[1]||0)+" ml");cpRender();}
 function cpPassosMan(v){cp=cpLoad();const n=Math.round(+String(v).replace(/\D/g,""));if(!(n>=0&&n<=100000)){cpMsg("Passos entre 0 e 100.000.");return;}
   const d=cpDia(todayKey());d.passos=n;d.passosFonte="manual";cpSave();cpUI.ed=false;cpMsg("Passos de hoje: "+cpN(n)+".");cpRender();cpCheck();}
 // texto do Atalho → grava (ou recusa sem gravar nada)
 function cpImport(txt){cp=cpLoad();const m=CP_RE.exec(String(txt||"").trim());
   if(!m){cpMsg("Não reconheci. Rode o Atalho \"Ascension · Saúde\" e toque de novo.");return false;}
-  const dia=m[1],p=+m[2],a=+m[3],tk=todayKey(),ont=dkey(new Date(Date.parse(tk+"T12:00:00")-864e5));
+  const dia=m[1],p=+m[2],a=+m[3],h=m[4]&&/^([01]\d|2[0-3]):[0-5]\d$/.test(m[4])?m[4]:"",tk=todayKey(),ont=dkey(new Date(Date.parse(tk+"T12:00:00")-864e5));
+  if(m[4]&&!h){cpMsg("Hora do Atalho inválida. Nada foi gravado.");return false;}
   if(p>100000||a>10000){cpMsg("Números fora do normal (passos até 100.000, água até 10 L). Nada foi gravado.");return false;}
   if(dia!==tk&&dia!==ont){cpMsg("Esses números são de "+dia.split("-").reverse().join("/")+". Rode o Atalho de novo.");return false;}
-  const d=cpDia(dia);d.aguaSaude=a;if(p>cpPas(d)){d.passos=p;d.passosFonte="saude";}d.em=Date.now();cp.atalho=1;cpSave();cpUI.cola=false;
+  const d=cpDia(dia);d.aguaSaude=a;if(p>cpPas(d)){d.passos=p;d.passosFonte="saude";}d.em=Date.now();if(h)d.hSaude=h;else delete d.hSaude;cp.atalho=1;cpSave();cpUI.cola=false;
   cpMsg((dia===ont?"Ontem · ":"")+"Saúde: "+cpN(cpPas(d))+" passos · "+cpL(cpMl(d))+" L.");cpRender();if(dia===tk)cpCheck();return true;}
 async function cpPull(){let t="";try{t=navigator.clipboard&&navigator.clipboard.readText?await navigator.clipboard.readText():"";}catch(e){t="";}
   if(!t||!CP_RE.test(t.trim())){cpUI.cola=true;cpMsg(t?"A área de transferência não tem os números do Atalho.":"Não consegui ler a área de transferência. Cole aqui:");cpRender();const i=$("cpCola");if(i)i.focus();return;}
   cpImport(t);}
-function cpMeta(tipo,v){cp=cpLoad();if(tipo==="a")cp.metaAgua=v;else cp.metaPassos=v;cpSave();cpUI.meta="";cpRender();cpCheck();}
+function cpMeta(tipo,v){cp=cpLoad();if(tipo==="a")cp.metaAgua=v;else if(tipo==="g")cp.garrafa=v;else if(v==="auto"){cp.passosAuto=true;cp.autoMeta=null;}else{cp.passosAuto=false;cp.metaPassos=v;}cpSave();cpUI.meta="";cpRender();cpCheck();}
+function cpQuente(){cp=cpLoad();const d=cpDia(todayKey());d.quente=d.quente!==true;cpSave();cpMsg(d.quente?"Dia quente: meta +500 ml só hoje.":"Dia quente desligado.");cpRender();cpCheck();}
 function cpHide(h){cp=cpLoad();cp.oculto=!!h;cpSave();cpRender();if(h)toast("Card escondido. Volta em Mais → Corpo de hoje.");}
 // ---------- tela ----------
 const cpUI={ed:false,cola:false,meta:""};
@@ -11522,38 +11650,82 @@ function cpPanel(){let p=$("cpPanel");if(p)return p;const q=$("quests"),ref=q&&q
 function cpMais(){let b=$("cpVolta");const r=$("redo"),sec=r&&r.closest("section");if(!sec)return;
   if(!b){b=cpBtn("link","Mostrar o card Corpo de hoje (água e passos)","",()=>{cpHide(false);try{goTab("hoje");}catch(e){}});b.id="cpVolta";const w=cpEl("div","row");w.append(b);sec.append(w);}
   b.parentNode.hidden=!(cp&&cp.oculto);}
+// ícones SVG de traço (sem emoji dentro do card)
+const CP_IC={gota:"M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z",pes:"M8 4c1.7 0 2.5 2 2.5 4.5S9.5 13 8 13s-2.5-2-2.5-4.5S6.3 4 8 4zM6 15.5h4V18a2 2 0 0 1-4 0zM16 7c1.7 0 2.5 2 2.5 4.5S17.5 16 16 16s-2.5-2-2.5-4.5S14.3 7 16 7zM14 18h4v.5a2 2 0 0 1-4 0z",
+  volta:"M9 7H5V3M5.5 7A8 8 0 1 1 4 12",cor:"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10zM6 12h3l1.5-2.5 2 5 1.5-2.5h4",lapis:"M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"};
+function cpIc(n){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.setAttribute("class","cpic");
+  const q=document.createElementNS(s.namespaceURI,"path");q.setAttribute("d",CP_IC[n]);s.append(q);return s;}
+function cpBtnI(c,ic,x,lab,fn){const b=cpBtn(c,"",lab,fn);b.append(cpIc(ic));if(x)b.append(cpEl("span","",x));return b;}
+// anel de água (116 px, traço 10): fica dourado na meta
+function cpAnel(pct,ok,big,small){const S="http://www.w3.org/2000/svg",R=53,C=2*Math.PI*R,w=cpEl("div","cpanel"+(ok?" ok":""));
+  const s=document.createElementNS(S,"svg");s.setAttribute("viewBox","0 0 116 116");s.setAttribute("aria-hidden","true");
+  for(const k of ["bg","fg"]){const c=document.createElementNS(S,"circle");c.setAttribute("cx","58");c.setAttribute("cy","58");c.setAttribute("r",String(R));c.setAttribute("class","cpa"+k);
+    if(k==="fg"){c.setAttribute("stroke-dasharray",C.toFixed(1));c.style.strokeDashoffset=(C*(1-Math.min(1,pct/100))).toFixed(1);}s.append(c);}
+  const t=cpEl("div","cpacen");t.append(cpEl("b","",big),cpEl("small","",small));w.append(s,t);return w;}
+// ritmo: esperado = meta × (agora − acordar) / (dormir − 2 h − acordar), arredondado a 50 ml (sem perfil: 7h a 21h)
+function cpHm(h,def){return /^([01]\d|2[0-3]):[0-5]\d$/.test(h||"")?+h.slice(0,2)*60+ +h.slice(3):def;}
+function cpEsperado(meta){const pf=(cfg&&cfg.profile)||{},ac=cpHm(pf.wake,420);let dm=cpHm(pf.sleep,1260);if(dm<=ac)dm+=1440;
+  const fim=dm-120,n=new Date();let ag=n.getHours()*60+n.getMinutes();if(ag<ac&&dm>1440)ag+=1440;
+  if(fim<=ac)return meta;const f=Math.max(0,Math.min(1,(ag-ac)/(fim-ac)));return Math.round(meta*f/50)*50;}
+function cpRitmo(ml,meta){if(ml>=meta)return {c:"ok",t:"Meta batida"};const esp=cpEsperado(meta),f=esp-ml;
+  if(f<=150)return {c:"ok",t:"No ritmo"};const n=Math.round(f/50)*50,g=cp.garrafa,q=Math.ceil(n/g);
+  return {c:"late",t:"Atrasado "+cpN(n)+" ml",dica:(q<=1?"1 garrafa":q+" garrafas")+" agora e você volta ao ritmo"};}
+// faixa da semana: 2 pontinhos por dia (água em cima, passos embaixo)
+function cpSemana(tk){const ws=weekStart(tk),t0=Date.parse(ws+"T12:00:00"),L=["S","T","Q","Q","S","S","D"],w=cpEl("div","cpsem");let n=0;
+  const ul=cpEl("ol","cpdias");for(let i=0;i<7;i++){const k=dkey(new Date(t0+i*864e5)),d=cp.dias[k],a=!!d&&cpMl(d)>=cpMetaA(k),ps=!!d&&cpPas(d)>=cpMetaP();if(a&&ps)n++;
+    const li=cpEl("li",k===tk?"hj":"");li.append(cpEl("span","cpdl",L[i]),cpEl("i","cpda"+(a?" on":"")),cpEl("i","cpdp"+(ps?" on":"")));
+    li.setAttribute("aria-label",L[i]+(k===tk?" (hoje)":"")+": água "+(a?"feita":"não")+", passos "+(ps?"feitos":"não"));ul.append(li);}
+  w.append(ul,cpEl("div","sm muted",n+" de 7 com os dois · 5 de 7 = +20 XP"));return w;}
 function cpRender(){cp=cp||cpLoad();const p=cpPanel();cpMais();if(!p)return;
   if(!cfg||cfg.blank||cp.oculto){p.hidden=true;p.textContent="";return;}p.hidden=false;p.textContent="";
-  const tk=todayKey(),d=cp.dias[tk]||{agua:[]},ml=cpMl(d),ps=cpPas(d),kid=cpKid(),meta=cpMetaA();
+  const tk=todayKey(),d=cp.dias[tk]||{agua:[]},ml=cpMl(d),ps=cpPas(d),kid=cpKid(),meta=cpMetaA(),mp=cpMetaP();
+  const aok=ml>=meta,pok=ps>=mp;p.classList.toggle("cpall",aok&&pok);
   const hd=cpEl("div","qhead");hd.append(cpEl("h2","","Corpo de hoje"),cpBtn("link cpx","Ocultar","Ocultar o card Corpo de hoje",()=>cpHide(true)));p.append(hd);
-  // água
-  const aok=ml>=meta,av=kid?Math.floor(ml/CP_COPO)+" / 6 copos":cpL(ml)+" / "+cpL(meta)+" L";
-  const ra=cpEl("div","cprow");const na=cpBtn("cpnum","💧 "+av,kid?"Água: "+av:"Água: "+av+". Tocar muda a meta",()=>{if(kid)return;cpUI.meta=cpUI.meta==="a"?"":"a";cpRender();});
-  if(kid)na.disabled=true;ra.append(na,cpBar(ml/meta*100,aok,"Água de hoje",av));p.append(ra);
+  // água: anel + ritmo + chips
+  const av=kid?Math.floor(ml/CP_COPO)+" / 6 copos":cpL(ml)+" / "+cpL(meta)+" L";
+  const ra=cpEl("div","cprow cpagua");const na=cpBtn("cpnum cpring","",kid?"Água: "+av:"Água: "+av+". Tocar muda a meta e a garrafa",()=>{if(kid)return;cpUI.meta=cpUI.meta==="a"?"":"a";cpRender();});
+  na.append(cpAnel(ml/meta*100,aok,kid?String(Math.floor(ml/CP_COPO)):cpL(ml),kid?"de 6 copos":"de "+cpL(meta)+" L"));
+  const tx=cpEl("span","srlive",av);na.append(tx);if(kid)na.disabled=true;
+  const lado=cpEl("div","cplado");
+  if(!kid){const r=cpRitmo(ml,meta),pl=cpEl("div","cppill "+r.c,r.t);lado.append(pl);if(r.dica)lado.append(cpEl("div","sm muted",r.dica));
+    if(cpTreino(tk))lado.append(cpEl("div","cpchip fixo","Treino da Forja +500 ml"));
+    const q=cpBtn("cpchip"+(d.quente===true?" on":""),"Dia quente +500 ml","",cpQuente);q.setAttribute("aria-pressed",String(d.quente===true));lado.append(q);}
+  ra.append(na,lado);p.append(ra);
   if(cpUI.meta==="a"){const c=cpEl("div","cpchips");c.setAttribute("role","group");c.setAttribute("aria-label","Meta de água");
-    for(const v of CP_AGUA){const b=cpBtn("ghost"+(v===cp.metaAgua?" on":""),cpL(v)+" L","",()=>cpMeta("a",v));b.setAttribute("aria-pressed",String(v===cp.metaAgua));c.append(b);}p.append(c);}
-  const ba=cpEl("div","cpbtns");ba.append(cpBtn("ghost","+ copo 250","Mais um copo, 250 ml",()=>cpAdd(250)));
-  if(!kid)ba.append(cpBtn("ghost","+ garrafa 500","Mais uma garrafa, 500 ml",()=>cpAdd(500)));
-  if(Array.isArray(d.agua)&&d.agua.length)ba.append(cpBtn("ghost cpundo","↶","Desfazer o último registro de água",cpUndo));p.append(ba);
-  // passos
-  const pok=ps>=cp.metaPassos,pv=cpN(ps)+" / "+cpN(cp.metaPassos);
-  const rp=cpEl("div","cprow");rp.append(cpBtn("cpnum","👟 "+pv,"Passos: "+pv+". Tocar muda a meta",()=>{cpUI.meta=cpUI.meta==="p"?"":"p";cpRender();}),cpBar(ps/cp.metaPassos*100,pok,"Passos de hoje",pv+" passos"));p.append(rp);
-  if(cpUI.meta==="p"){const c=cpEl("div","cpchips");c.setAttribute("role","group");c.setAttribute("aria-label","Meta de passos");
-    for(const v of CP_PASSOS){const b=cpBtn("ghost"+(v===cp.metaPassos?" on":""),(v/1000)+" mil","",()=>cpMeta("p",v));b.setAttribute("aria-pressed",String(v===cp.metaPassos));c.append(b);}p.append(c);}
+    for(const v of CP_AGUA){const b=cpBtn("ghost"+(v===cp.metaAgua?" on":""),cpL(v)+" L","",()=>cpMeta("a",v));b.setAttribute("aria-pressed",String(v===cp.metaAgua));c.append(b);}p.append(c);
+    const g=cpEl("div","cpchips cpgar");g.setAttribute("role","group");g.setAttribute("aria-label","Tamanho da sua garrafa");
+    for(const v of CP_GARRAFA){const b=cpBtn("ghost"+(v===cp.garrafa?" on":""),v+" ml","Garrafa de "+v+" ml",()=>cpMeta("g",v));b.setAttribute("aria-pressed",String(v===cp.garrafa));g.append(b);}p.append(g);}
+  const ba=cpEl("div","cpbtns cpag");ba.append(cpBtnI("ghost cpadd","gota","+250 copo","Mais um copo, 250 ml",()=>cpAdd(250)));
+  if(!kid){const g=cp.garrafa,bg=cpBtnI("ghost cpadd cpgarrafa","gota","+"+g+" garrafa","Mais uma garrafa, "+g+" ml. Segure para trocar o tamanho",()=>{if(bg._lp){bg._lp=0;return;}cpAdd(g);});
+    let t=0;const fim=()=>clearTimeout(t);bg.addEventListener("pointerdown",()=>{bg._lp=0;t=setTimeout(()=>{bg._lp=1;cpVib(10);cpUI.meta="a";cpRender();const x=document.querySelector("#cpPanel .cpgar button.on");if(x)x.focus();},550);});
+    for(const e of ["pointerup","pointerleave","pointercancel"])bg.addEventListener(e,fim);bg.addEventListener("contextmenu",e=>e.preventDefault());ba.append(bg);}
+  if(Array.isArray(d.agua)&&d.agua.length)ba.append(cpBtnI("ghost cpundo","volta","","Desfazer o último registro de água",cpUndo));p.append(ba);
+  // passos: barra dourada + minutos de caminhada + origem
+  const pv=cpN(ps)+" / "+cpN(mp);
+  const rp=cpEl("div","cprow");const np=cpBtn("cpnum","","Passos: "+pv+". Tocar muda a meta",()=>{cpUI.meta=cpUI.meta==="p"?"":"p";cpRender();});np.append(cpIc("pes"),cpEl("span","",pv));
+  rp.append(np,cpBar(ps/mp*100,pok,"Passos de hoje",pv+" passos"));p.append(rp);
+  if(!pok){const f=mp-ps,mi=Math.ceil(f/100),t="Faltam "+cpN(f)+" passos ≈ "+mi+" min de caminhada";
+    if(f>=1500&&typeof fjWalk==="function"&&!kid){const a=cpBtn("link cpmin",t+" · caminhar 20 min","",()=>{try{goTab("hoje");}catch(e){}fjWalk();});p.append(a);}else p.append(cpEl("div","sm cpmin",t));}
+  if(d.em){const h=d.hSaude||new Date(+d.em).toTimeString().slice(0,5);p.append(cpEl("div","sm muted cporig","Última leitura: Saúde, às "+h.replace(":","h")+". Água conta o maior entre app e Saúde, nunca soma."));}
+  if(cpUI.meta==="p"){const c=cpEl("div","cpchips");c.setAttribute("role","group");c.setAttribute("aria-label","Meta de passos");const au=cp.passosAuto===true;
+    for(const v of CP_PASSOS){const on=!au&&v===cp.metaPassos,b=cpBtn("ghost"+(on?" on":""),(v/1000)+" mil","",()=>cpMeta("p",v));b.setAttribute("aria-pressed",String(on));c.append(b);}
+    const b=cpBtn("ghost"+(au?" on":""),"Auto","Meta automática: acompanha seus últimos 9 dias",()=>cpMeta("p","auto"));b.setAttribute("aria-pressed",String(au));c.append(b);p.append(c);
+    if(au)p.append(cpEl("div","sm muted","Auto: "+cpN(mp)+" hoje, pelo seu ritmo dos últimos 9 dias. Muda 1 vez por dia."));}
   const bp=cpEl("div","cpbtns");
-  if(cpIOS()){const s=cpBtn("ghost cpsaude","📲 Trazer do Saúde","",cpPull);s.id="cpSaude";if(cpUI.pulse)s.classList.add("cppulse");bp.append(s);}
-  bp.append(cpBtn("ghost",cpIOS()?"✎":"✎ Passos de hoje",cpIOS()?"Digitar os passos de hoje":"",()=>{cpUI.ed=!cpUI.ed;cpRender();const i=$("cpPas");if(i)i.focus();}));p.append(bp);
+  if(cpIOS()){const s=cpBtnI("ghost cpsaude","cor","Trazer do Saúde","",cpPull);s.id="cpSaude";if(cpUI.pulse)s.classList.add("cppulse");bp.append(s);}
+  bp.append(cpBtnI("ghost","lapis",cpIOS()?"":"Passos de hoje",cpIOS()?"Digitar os passos de hoje":"",()=>{cpUI.ed=!cpUI.ed;cpRender();const i=$("cpPas");if(i)i.focus();}));p.append(bp);
   if(cpUI.ed){const f=cpEl("form","add");const i=cpEl("input");i.id="cpPas";i.setAttribute("aria-label","Passos de hoje");i.type="number";i.inputMode="numeric";i.min="0";i.max="100000";i.placeholder="Ex.: 6230";if(ps)i.value=String(ps);
     f.append(i,cpEl("button","go","Salvar"));f.lastChild.type="submit";f.addEventListener("submit",ev=>{ev.preventDefault();cpPassosMan(i.value);});p.append(f);}
   if(cpUI.cola){const f=cpEl("form","add");const i=cpEl("input");i.id="cpCola";i.setAttribute("aria-label","Texto copiado pelo Atalho");i.placeholder="ASC1|…";i.autocomplete="off";
     f.append(i,cpEl("button","go","Usar"));f.lastChild.type="submit";f.addEventListener("submit",ev=>{ev.preventDefault();cpImport(i.value);});p.append(f);
     const a=cpEl("a","sm","Como instalar o Atalho");a.href=CP_DOC;a.target="_blank";a.rel="noopener";p.append(a);}
-  const n=cpEl("div","sm muted cpnote",cpNote);n.setAttribute("aria-live","polite");p.append(n);}
+  p.append(cpSemana(tk));
+  const n=cpEl("div","sm muted cpnote",cpNote);n.setAttribute("aria-live","polite");cpNoteUndo(n);p.append(n);}
 // botão 📲 pisca 1x ao voltar para o app se o Atalho já foi usado e a última importação é de outro dia (sem ler a área sozinho)
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;try{cp=cpLoad();if(!cp.atalho||!cpIOS())return;
   const d=cp.dias[todayKey()];if(d&&d.em)return;cpUI.pulse=true;cpRender();setTimeout(()=>{cpUI.pulse=false;const b=$("cpSaude");if(b)b.classList.remove("cppulse");},2000);}catch(e){}});
 {const _r=render;let sig="";render=function(){_r.apply(this,arguments);try{cp=cpLoad();cpCompact();
-  const s=todayKey()+"|"+JSON.stringify(cp)+"|"+(cfg&&!cfg.blank?1:0)+"|"+(typeof ageNow==="function"?ageNow():"");if(s!==sig||!$("cpPanel")){sig=s;cpRender();}}catch(e){}};}
+  const s=todayKey()+"|"+JSON.stringify(cp)+"|"+(cfg&&!cfg.blank?1:0)+"|"+(typeof ageNow==="function"?ageNow():"")+"|"+cpTreino(todayKey());if(s!==sig||!$("cpPanel")){sig=s;cpRender();}}catch(e){}};}
 
 // ---------- Portão do dia (tools/portao.js): no máximo 1 janela antes da 1ª ação ----------
 // Testadores simulados (06/12): do dia 2 em diante abriam 4 a 9 janelas antes de a pessoa conseguir marcar 1 tarefa
@@ -11586,7 +11758,8 @@ function ptHold(key,fn){if(ptHeld.some(h=>h.key===key))return;ptHeld.push({key,f
     if(tag==="CHECK-IN DIÁRIO"&&cb){const tk=todayKey();if(ptCi===tk)return;ptCi=tk;cb();try{toast("Você voltou, e isso já conta. Check-in feito.");}catch(e){}return;}
     if(!ptAsked()){const a=arguments;ptHold("s:"+tag+"|"+title,()=>_sp.apply(this,a));return;}}
     // depois da 1ª ação: um toque traz no máximo 2 avisos na hora (a resposta e 1 comemoração); o resto entra na fila
-    else if(ptOn()&&!ptRel){if(ptBurst.t!==ptTouch){ptBurst.t=ptTouch;ptBurst.n=0;}
+    // aviso de evolução que entra numa janela já na fila não abre janela nova: não conta nos 2 do toque
+    else if(ptOn()&&!ptRel&&!(typeof sysFamAt==="function"&&sysFamAt(tag,cb,lbl)>=0)){if(ptBurst.t!==ptTouch){ptBurst.t=ptTouch;ptBurst.n=0;}
       if(++ptBurst.n>2&&!/^CHECK-IN/.test(tag)){const a=arguments;ptHold("s:"+tag+"|"+title,()=>_sp.apply(this,a));return;}}}catch(e){}
   return _sp.apply(this,arguments);};}
 // 3) galeria de classes e convite do avatar que abrem sozinhos
@@ -11660,7 +11833,12 @@ function imIntro(){try{const B=arB_,m=$("arModal");if(!B||!m||!B.foe||!B.foe.b)r
   const o=document.createElement("div");o.className="imintro";o.setAttribute("aria-hidden","true");o.style.setProperty("--gc",B.foe.b[4]||"#ff5fd2");
   o.innerHTML='<i class="imiflash"></i><img alt="" src="'+artSrc(k)+'"><div class="imitxt"><small>GUARDIÃO · ANDAR '+B.foe.n+'</small><b></b><em></em></div>';
   o.querySelector("b").textContent=B.foe.b[0];o.querySelector("em").textContent=B.foe.b[5]||"";
-  const fim=()=>{if(!o.isConnected)return;o.classList.add("imout");setTimeout(()=>o.remove(),320);};
+  // Teclado: Enter/Espaço/Esc durante a cena só pulam a cena (antes atacavam por baixo, sem ver o dado)
+  const tec=e=>{if(!o.isConnected){off();return;}if(e.key!=="Enter"&&e.key!==" "&&e.key!=="Spacebar"&&e.key!=="Escape")return;
+    e.preventDefault();e.stopImmediatePropagation();if(e.type==="keydown")fim();};
+  const off=()=>{window.removeEventListener("keydown",tec,true);window.removeEventListener("keyup",tec,true);};
+  const fim=()=>{if(!o.isConnected||o.classList.contains("imout"))return;o.classList.add("imout");setTimeout(()=>{o.remove();setTimeout(off,60);},320);};
+  window.addEventListener("keydown",tec,true);window.addEventListener("keyup",tec,true);
   o.addEventListener("click",fim);m.append(o);setTimeout(fim,1900);
   try{if(navigator.vibrate)navigator.vibrate([25,60,45]);}catch(e){}}catch(e){}}
 {const _o=arOpen;arOpen=function(){const r=_o.apply(this,arguments);imIntro();return r;};}
@@ -11845,20 +12023,24 @@ function v15Img(id,sz,cls){return '<img class="av v15pt'+(cls?" "+cls:"")+'" src
 {const _m=avMine;avMine=function(size){try{const a=prog&&prog.avatar;if(a&&a.pt&&v15Has(a.pt))return v15Img(a.pt,size||48);}catch(e){}return _m.apply(this,arguments);};}
 function v15Pick(id){const a=v15Av();a.pt=id||"";try{save();}catch(e){}try{render();}catch(e){}try{avUI();}catch(e){}v15Grid();}
 let v15Box=null;
-function v15Grid(){if(!v15Box)return;const g=v15Box.querySelector(".v15grid");if(!g)return;g.textContent="";const cur=v15Av().pt||"";
+// teclado (08/12): refazer a grade não pode jogar o foco no <body> (o Esc parava de fechar); o foco volta ao mesmo retrato
+function v15Grid(){if(!v15Box)return;const g=v15Box.querySelector(".v15grid");if(!g)return;const ae=document.activeElement;const fid=ae&&g.contains(ae)?ae.dataset.pt:null;g.textContent="";const cur=v15Av().pt||"";
   const mk=avEl("button","v15opt v15mk"+(cur?"":" on"));mk.type="button";mk.innerHTML='<span class="v15ph">'+_v15Svg()+'</span><b>Montável</b><small>o seu de sempre</small>';
-  mk.addEventListener("click",()=>v15Pick(""));g.append(mk);
+  mk.dataset.pt="";mk.addEventListener("click",()=>v15Pick(""));g.append(mk);
   for(const p of V15_PT){const ok=v15Has(p[0]);const b=avEl("button","v15opt"+(ok?"":" lock")+(cur===p[0]?" on":""));b.type="button";
     b.innerHTML=v15Img(p[0],96)+'<b>'+(ok?p[1]:"???")+'</b><small>'+(ok?"Linhagem "+V15_LIN[p[2]]:"🔒 "+v15Req(p[3]))+'</small>';
     b.setAttribute("aria-label",ok?p[1]+", linhagem "+V15_LIN[p[2]]:"Bloqueado: "+v15Req(p[3]));
-    if(ok)b.addEventListener("click",()=>v15Pick(p[0]));else b.disabled=true;g.append(b);}
+    b.dataset.pt=p[0];if(ok)b.addEventListener("click",()=>v15Pick(p[0]));else b.disabled=true;g.append(b);}
+  if(fid!=null){const f=[...g.querySelectorAll(".v15opt")].find(x=>x.dataset.pt===fid);if(f)try{f.focus({preventScroll:true});}catch(e){}}
   const n=V15_PT.filter(p=>v15Has(p[0])).length;const c=v15Box.querySelector(".v15cnt");if(c)c.textContent=n+"/"+V15_PT.length+" liberados";}
 function _v15Svg(){try{const a=prog.avatar,pt=a&&a.pt;if(pt)a.pt="";const s=avMine(72);if(pt)a.pt=pt;return s;}catch(e){return "";}}
 function v15Open(){v15Sync();try{save();}catch(e){}if(v15Box)v15Box.remove();const o=avEl("div","v15gal");o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Retratos pintados");
   const c=avEl("div","v15card");const hd=avEl("div","v15hd");const h=avEl("h2",null,"🎭 Retratos do herói");const x=avEl("button","v15x","✕");x.type="button";x.setAttribute("aria-label","Fechar");
   hd.append(h,x);const sm=avEl("p","sm muted","Escolha um retrato pintado ou fique com o seu avatar montável. Os bloqueados se ganham jogando e ficam seus para sempre.");
   const cnt=avEl("div","v15cnt");const g=avEl("div","v15grid");c.append(hd,sm,cnt,g);o.append(c);document.body.append(o);v15Box=o;v15Grid();
-  const fecha=()=>{o.classList.add("v15out");setTimeout(()=>{o.remove();if(v15Box===o)v15Box=null;},180);};
+  // ao fechar, o foco volta ao botão "Retratos" (a ficha pode ter sido refeita ao escolher: procura o botão de novo)
+  const fecha=()=>{if(o.classList.contains("v15out"))return;o.classList.add("v15out");setTimeout(()=>{o.remove();if(v15Box===o)v15Box=null;
+    const b=document.querySelector("#avPanel .v15btn");const ae=document.activeElement;if(b&&b.getClientRects().length&&(!ae||ae===document.body||!ae.isConnected))try{b.focus({preventScroll:true});}catch(e){}},180);};
   x.addEventListener("click",fecha);o.addEventListener("click",e=>{if(e.target===o)fecha();});o.addEventListener("keydown",e=>{if(e.key==="Escape")fecha();});setTimeout(()=>x.focus(),0);}
 // botão na ficha do avatar (Progresso) e aviso quando um retrato novo é ganho
 {const _u=avUI;avUI=function(){_u.apply(this,arguments);try{const p=$("avPanel");const row=p&&p.querySelector(".avtop .row");if(!row||row.querySelector(".v15btn"))return;
@@ -11902,7 +12084,7 @@ function syncResolve(p,n){const loc=prog;
     const L=loc.log||{};for(const k of Object.keys(L))if(Array.isArray(L[k])&&L[k].length&&!(Array.isArray(prog.log[k])&&prog.log[k].length))prog.log[k]=L[k];
     if(!prog.rpg&&loc.rpg)prog.rpg=loc.rpg;save();}
   else{try{localStorage.setItem("asc-u-prog"+"-planilha",JSON.stringify(p));}catch(e){}save();}}
-// 1ª ligação da planilha num aparelho: a planilha vence e o local vira backup, SALVO se o local for mais novo (ex.: restaurou backup e jogou dias sem link) — aí o local sobe.
+// 1ª ligação da planilha num aparelho: a planilha vence e o local vira backup, SALVO se o local for mais novo E já tiver todos os dias da planilha (ex.: restaurou backup e jogou dias sem link) — aí o local sobe. Aparelho reinstalado que só fez check-in tem data mais nova mas não tem os dias: a planilha vence.
 const SYNC_FIRST="asc-u-sync"+"-first";
 function syncFirst(){try{return localStorage.getItem(SYNC_FIRST)==="1";}catch(e){return false;}}
 function markSyncFirst(){try{localStorage.setItem(SYNC_FIRST,"1");}catch(e){}}
@@ -11919,7 +12101,7 @@ async function pull(force){
     if(d.config&&d.config.painel){try{localStorage.setItem("ascensao-painel",JSON.stringify(d.config.painel));}catch(e){}}
     if(sanCfg(d.config)&&d.config.quests.length&&(d.config.version||1)>=DEFAULT_CFG.version){cfg=d.config;try{localStorage.setItem("asc-u-cfg",JSON.stringify(cfg));}catch(e){}}
     const p=d.progress;const first=!syncPulled;syncPulled=true;
-    if(syncFirst()){const locNew=prog&&prog.log&&Object.keys(prog.log).length&&prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt);if(locNew){try{if(p&&p.log)localStorage.setItem("asc-u-prog"+"-planilha",JSON.stringify(p));}catch(e){}try{localStorage.removeItem(SYNC_FIRST);}catch(e){}save();}else{if(p&&p.log&&Object.keys(p.log).length)adoptSheet(p);try{localStorage.removeItem(SYNC_FIRST);}catch(e){}if(!(p&&p.log&&Object.keys(p.log).length))save();}}
+    if(syncFirst()){const locNew=prog&&prog.log&&Object.keys(prog.log).length&&prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt)&&(!p||!p.log||Object.keys(p.log).every(d=>prog.log[d]));if(locNew){try{if(p&&p.log)localStorage.setItem("asc-u-prog"+"-planilha",JSON.stringify(p));}catch(e){}try{localStorage.removeItem(SYNC_FIRST);}catch(e){}save();}else{if(p&&p.log&&Object.keys(p.log).length)adoptSheet(p);try{localStorage.removeItem(SYNC_FIRST);}catch(e){}if(!(p&&p.log&&Object.keys(p.log).length))save();}}
     else if(first&&syncStale(p))syncResolve(p,syncStale(p));
     else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt))){prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},sanProg(p)||{});delete prog.totalXP;delete prog.level;try{localStorage.setItem("asc-u-prog",JSON.stringify(prog));}catch(e){}}
     else if(prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt))save();

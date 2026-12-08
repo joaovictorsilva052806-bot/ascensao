@@ -3,6 +3,49 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Corpo de hoje v2: anel de água, ritmo e meta de passos Auto (07/12/2026)
+
+### Adicionado
+- Água vira um anel azul (dourado na meta) com os litros no centro; passos numa barra dourada. Borda dourada quando as duas metas saem. Ícones em SVG, sem emoji no card.
+- Ritmo do dia ao lado do anel: "No ritmo", "Atrasado N ml" (com "1 garrafa agora e você volta ao ritmo") ou "Meta batida", pelo horário de acordar e dormir do perfil (sem perfil: 7h a 21h).
+- Meta de água que se ajusta sozinha: treino da Forja feito hoje +500 ml, chip "Dia quente +500 ml" (só hoje), teto 4,5 L. A meta do dia é calculada, não gravada.
+- "Faltam 770 passos ≈ 8 min de caminhada"; faltando 1.500 ou mais, vira atalho para a caminhada de 20 min da Forja.
+- Faixa da semana (S T Q Q S S D) com um pontinho de água e um de passos por dia e "N de 7 com os dois · 5 de 7 = +20 XP".
+- Garrafa própria (300, 500, 600, 750 ou 1000 ml): segure o botão da garrafa ou toque no anel.
+- Nota "+250 ml · 1,5 L hoje" com Desfazer por 4 s; linha "Última leitura: Saúde, às 14h02".
+- Atalho v2 com a hora (`|h=HH:mm`); o v1 continua valendo.
+- Meta de passos "Auto": percentil 60 dos últimos 9 dias com dado (múltiplo de 250, entre 5 e 10 mil; com menos de 5 dias, 7.000), recalculada 1 vez por dia.
+- Dados: só adiciona `garrafa`, `passosAuto`, `autoMeta`, `dias[d].quente`, `dias[d].hSaude` e `dias[d].bateu` na chave do Corpo (fora da planilha). Spec do ARES (#22, v2 e adesão nº 2). Caches `ascensao-v808` / `ascensao-u-v820`. Teste: `node qa/corpo.test.js`.
+## Forja: temporadas de 4 semanas (07/12/2026)
+
+### Adicionado
+- A cada 4 segundas desde 07/12/2026 (04/01, 01/02, 01/03/2027...), na 1ª abertura da temporada nova, o card da Forja mostra "Nova temporada da Forja": treinos feitos x planejados nas últimas 4 semanas, níveis subidos e 1 quest nova de um rodízio (tela fora antes de deitar → caminhada pós-almoço → ombro em W na porta → alongar peitoral), já colocada em Hoje. 1 tela, 1 botão ("Bora"), 1x por temporada; nunca por cima de treino aberto.
+- Só adiciona `prog.forja.temp = {k, d, q, ok}`. Caches `ascensao-v812` / `ascensao-u-v824`. Teste: `node qa/forja-temporada.test.js`. Spec do ARES (#22, ajuste de adesão nº 3, parte 1).
+## Menor de 14: o app não busca o ranking sozinho ao abrir (07/12/2026)
+
+### Corrigido
+- Para quem tem até 13 anos, abrir o app (e o lembrete de fundo a cada 15 min) não baixa mais a lista do ranking da planilha do Google: o celular da criança não fala com nenhum servidor sem ela tocar em nada. A lista só carrega se ela mesma abrir Progresso. Adulto e 14-17 seguem iguais. Caches `ascensao-v828` / `ascensao-u-v840`. Teste: `node qa/menor14-sem-rede.test.js`.
+## Sem bronca depois do Feito (08/12/2026)
+
+### Corrigido
+- O cartão "🔧 Ajuste sugerido" ("ficou para trás N vezes") não aparece mais para a principal que você acabou de fazer hoje. Antes ele ficava no topo da aba Hoje logo depois do Feito, ao lado de "Missão diária completa". Se faltar de novo amanhã, ele volta. Nada salvo muda. Caches `ascensao-v840` / `ascensao-u-v852`. Teste: `node qa/ajuste-feito-hoje.test.js`.
+## Abas legíveis com rede lenta (07/12/2026)
+
+### Corrigido
+- Na 1ª visita com internet lenta, a fonte das abas chegava depois da medida e os rótulos ficavam em 9px (o certo é 11,5px) até trocar de aba. Agora a barra mede de novo quando a fonte termina de carregar. Nada salvo muda. Caches `ascensao-v844` / `ascensao-u-v856`. Teste: `node qa/abas-fonte-atrasada.test.js`.
+## Reduzir movimento na Torre (08/12/2026)
+
+### Corrigido
+- Com "reduzir movimento" ligado, o ícone do aviso "golpe pesado" na luta da Torre não pulsa mais (a regra parada perdia para a do pulso). Caches `ascensao-v860` / `ascensao-u-v872`. Teste: `node qa/reduce-torre-golpe.test.js`.
+## Céu vivo: estrelas só à noite (08/12/2026)
+
+### Corrigido
+- De dia e no entardecer as estrelas do céu vivo acendiam até 25% (a cintilação rodava em toda hora). Agora só aparecem na aurora e à noite, e de dia não sobra animação rodando à toa. Caches `ascensao-v888` / `ascensao-u-v900`. Teste: `node qa/ceu-dia-sem-estrelas.test.js`.
+## Entrada do Guardião pelo teclado (08/12/2026)
+
+### Corrigido
+- Durante a cena de entrada do Guardião, Enter, Espaço ou Esc só pulam a cena. Antes, a tecla atacava por baixo, sem o jogador ver o dado. Caches `ascensao-v904` / `ascensao-u-v916`. Teste: `node qa/guardiao-teclado.test.js`.
+
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
 ### Adicionado

@@ -35,7 +35,7 @@ for(const [vp,rm,vt] of [[{width:320,height:640},0,'320'],[{width:390,height:844
   ok(T+(rm?'reduce: painel sem animação':'painel ainda tem a entrada holo'),rm?a.n==='none':/^(holo|acIn)$/.test(a.n),a.n); // 1.3: entrada acIn (acabamento.css) substitui a holo
   // 06/12: no computador a .wrap é a coluna de 720 px (não corta: a inclinação cabe na sobra); no celular ocupa a tela e corta só o que passa dela
   if(!rm)ok(T+'a faixa do conteúdo corta só o que passa da tela (celular) ou não corta (coluna do computador)',await p.evaluate(()=>{const w=document.querySelector('.wrap');const r=w.getBoundingClientRect(),cw=document.documentElement.clientWidth,o=getComputedStyle(w).overflowX;return cw>760?(o==='visible'&&r.width<=720&&r.left>0):(o==='clip'&&r.left<=0&&r.right>=cw);}));
-  ok(T+(rm?'reduce: Torre sem animação':'Torre segue com a entrada dela (sem 3D)'),await p.evaluate(()=>getComputedStyle(document.getElementById('arPanel')).animationName)===(rm?'none':'arIn'));
+  ok(T+(rm?'reduce: Torre sem animação':'Torre segue com a entrada dela (sem 3D)'),await p.evaluate(()=>getComputedStyle(document.getElementById('arPanel')).animationName)===(rm?'none':'arIn')||(!rm&&await p.evaluate(()=>getComputedStyle(document.getElementById('arPanel')).animationName)==='arPnIn')); // arPnIn (visual.css, #456) = entrada 2D com deslize; continua sem 3D
   ok(T+'console limpo',!errs.length,errs.join(' | '));
   await ctx.close();}
 await b.close();const f=R.filter(x=>x.startsWith('FAIL'));console.log(R.join('\n'));console.log((R.length-f.length)+'/'+R.length+' passaram');process.exit(f.length?1:0);})();

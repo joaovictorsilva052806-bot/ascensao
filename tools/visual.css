@@ -157,8 +157,10 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 :root:root #avPanel .avtop .row{display:flex;flex-wrap:wrap;gap:8px}
 :root:root #avPanel .avtop .row>button{flex:1 1 auto;white-space:nowrap;padding-inline:12px}
 /* 33. Torre do Véu na aba Foco (aberta e alta): a entrada "holo" inclina o painel em 3D e, num painel desse tamanho, ele passava da largura da tela durante a animação (rolagem lateral). Na Torre a entrada é só subir e aparecer. */
-@keyframes arIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){:root:root #arPanel{animation-name:arIn}} /* reduce: sem animação, como todo painel (antes o arIn valia por cima do animation:none) */
+/*    08/12: nome próprio (arPnIn). Com o mesmo nome "arIn", este @keyframes substituía o da janela de batalha (.armodal, tools/arena.css, só opacidade)
+      e a janela subia 10 px mesmo com reduce-motion ligado. */
+@keyframes arPnIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){:root:root #arPanel{animation-name:arPnIn}} /* reduce: sem animação, como todo painel (antes o arIn valia por cima do animation:none) */
 
 /* 34 · Torre (05/12): o botão Lutar do rank E saía cinza-claro e parecia desligado.
    No rank E ele usa o ciano do Sistema; em todos os ranks ganha brilho na cor do rank e ícone de espadas.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1F4D2E">
 <meta name="description" content="Maria Maria Padaria: cardápio, encomendas, Café Fiel, comanda virtual e controle de salgados.">
@@ -310,6 +310,10 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
+<script>/* reduce-motion também na rolagem (igual ao tools/rolagem.js do Ascension): com "reduzir movimento" ligado, rolagem "smooth" vira salto direto. Sem a preferência, nada muda. */
+{const rm=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}},fix=o=>(o&&typeof o==="object"&&o.behavior==="smooth"&&rm())?Object.assign({},o,{behavior:"auto"}):o,
+wrap=(b,k)=>{const f=b&&b[k];if(typeof f!=="function"||f.__rmFix)return;const g=function(a,...r){return f.call(this,fix(a),...r)};g.__rmFix=1;b[k]=g};
+try{for(const k of["scrollIntoView","scrollTo","scrollBy","scroll"])wrap(Element.prototype,k);for(const k of["scrollTo","scrollBy","scroll"])wrap(window,k)}catch(e){}}</script>
 </head>
 <body>
 <div class="wrap">
@@ -326,6 +330,7 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
   </div>
   <div class="fornada" id="fornada" style="display:none"><span aria-hidden="true">🥖</span><span>Próxima fornada de pão francês: <b id="fornadaHora">…</b></span></div>
 </header>
+<main>
 
 <!-- ABA CARDÁPIO -->
 <section id="tab-cardapio" data-tab>
@@ -697,6 +702,7 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
   </div>
   </div></details>
 </section>
+</main>
 </div>
 
 <div class="bag" id="bag" hidden><button id="bagBtn"><span id="bagQ">0 itens</span><span id="bagT">Ver pedido · R$ 0,00</span></button></div>
@@ -863,7 +869,7 @@ function paintMenu(){
   $("menu").innerHTML=cs.length?cs.map(x=>`<h2 id="c${x.i}">${esc(x.c.cat)}</h2><div class="list">${x.it.map(it=>card(it,cart)).join("")}</div>${x===adAfter?adHtml:""}`).join("")
     :`<div class="vazio">Nada com “${esc($("busca").value.trim())}” no cardápio.<br>Manda no WhatsApp que a padaria te responde.</div>`;
   const d=q?[]:DEST.map(id=>ITEM[id]).filter(it=>it&&MENU.some(c=>c.itens.includes(it)));
-  $("destBox").innerHTML=d.length?`<h2>Destaques da casa</h2><div class="dest" role="list">${d.map(it=>card(it,cart)).join("")}</div>`:"";
+  $("destBox").innerHTML=d.length?`<h2>Destaques da casa</h2><div class="dest">${d.map(it=>card(it,cart)).join("")}</div>`:"";
 }
 $("busca").addEventListener("input",()=>{paintMenu();window.scrollTo(0,$("tab-cardapio").offsetTop)});
 /* ícones em gravura dourada (arte do Adapta ONE, 08/12): folha 6x5 em arte/icones.webp; emoji fica de reserva p/ item novo */

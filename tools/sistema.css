@@ -24,8 +24,9 @@ body.insm{overflow:hidden}
    Agora quebra em até 2 linhas; só um nome enorme ganha reticências na 2ª. */
 .smbar .smbn{flex:1;min-width:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;font-size:.95rem}
 .smbar .smbg{flex:none;font-weight:700;color:var(--accent);font-size:.85rem}
-/* tela estreita (≤ 359px): o selo [ SISTEMA ] vai para cima e o nome usa a largura toda */
-@media (max-width:359px){.smbar{flex-wrap:wrap;row-gap:2px}.smbar .smbt{flex-basis:100%}}
+/* celular (≤ 479px, 08/12): o selo [ SISTEMA ] vai para cima e o nome usa a largura toda. Antes só em ≤ 359px: em 360-390 o nome
+   ficava com 130-160 px ao lado do selo e do "ACEITAR ›" e cortava na 2ª linha (fonte larga do aparelho ou nome um pouco maior). */
+@media (max-width:479px){.smbar{flex-wrap:wrap;row-gap:2px}.smbar .smbt{flex-basis:100%}}
 /* tela baixa ou estreita (07/12): a folha centralizada cortava em cima e embaixo sem rolar (celular deitado: título e
    "Ver todas as tarefas" fora da tela) e o ✕ cobria o selo [ SISTEMA ] em 320/360 px. Agora a folha rola, o cartão
    centraliza com margin:auto (que nunca corta) e, no celular em pé, o topo guarda a faixa do ✕. */
