@@ -17,11 +17,11 @@ const E={q:'q1',kind:'full',xp:20,stat:'corpo',bonus:0,t:'x'};
 const fs=require('fs'),path=require('path');
 (async()=>{const b=await chromium.launch();
 const fx=fs.readdirSync(path.join(__dirname,'..','arte')).filter(f=>f.endsWith('.webp'));
-ok('22 imagens .webp, nenhuma acima de 60 KB',fx.length===22&&fx.every(f=>fs.statSync(path.join(__dirname,'..','arte',f)).size<60000),fx.length+'');
+ok('26 imagens .webp, nenhuma acima de 60 KB',fx.length===26&&fx.every(f=>fs.statSync(path.join(__dirname,'..','arte',f)).size<60000),fx.length+'');
 for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','raiz']]){
   const {ctx,p,errs}=await abre(b,base({arena:{fl:40,best:39},gd:{off:1},log:{'2026-11-20':[E],'2026-11-21':[E],'2026-11-22':[E],'2026-11-24':[E]}}),route,pre);
   const st=await Promise.all(fx.map(f=>p.evaluate(u=>fetch(u).then(r=>r.status),'arte/'.replace(/^/,route?'../':'')+f)));
-  ok(tag+': as 22 imagens respondem 200',st.every(s=>s===200),st.join(','));
+  ok(tag+': as 26 imagens respondem 200',st.every(s=>s===200),st.join(','));
   const a=await p.evaluate(()=>{const p=document.getElementById('arPanel');if(!p)return null;const s=p.querySelector('svg.tbsvg');const im=s&&s.querySelector('image');
     return {c:p.className,bg:p.style.getPropertyValue('--twbg'),vis:!!p.getClientRects().length,svg:s&&s.getAttribute('class'),img:im&&im.getAttribute('href'),old:s&&getComputedStyle(s.querySelector('.tbbody:not(.tbpaint)')||s).opacity};});
   ok(tag+': painel da Torre ganha o fundo do andar',a&&a.vis&&/twart/.test(a.c)&&/arte\/a\d-\w+\.webp/.test(a.bg),JSON.stringify(a));
