@@ -6,7 +6,7 @@
 // 320 px; e mais: passos em minutos, faixa da semana, Desfazer na nota, linha de origem. Adesão nº 2 (#22 7485717153): meta de passos Auto (P60 de 9 dias).
 // Antes (main 2ad3ab3): 43/43 nos casos A–H e FAIL em todos os casos v2/Auto.
 // Rode com: python3 -m http.server 8000 & node qa/corpo.test.js
-const {chromium,devices}=require('playwright');const U=process.env.QA_URL||'http://localhost:8000/';const SP=process.env.SHOTS||'/tmp/';
+const {chromium,devices}=require('playwright');require('./hoje-aberto');const U=process.env.QA_URL||'http://localhost:8000/';const SP=process.env.SHOTS||'/tmp/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const SYNC='https://script.google.com/macros/s/TESTE_sem_chave_real_0000000/exec';
 const CFGa={version:3,name:'Teste',startDate:'2026-11-01',profile:{age:'adult'},quests:[{id:'q1',title:'Ler',xp:10,stat:'mente',main:true}]};

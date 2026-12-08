@@ -22,7 +22,7 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   await p.addInitScript(()=>{const o=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(/wa\.me/.test(this.href)){window.__wa(this.href);return}return o.apply(this,arguments)}});
   await p.goto(U);await p.waitForTimeout(500);
   const its=await p.$$eval('#menu .item',a=>a.map(i=>[i.querySelector('.t b').textContent,i.querySelector('.price').textContent.trim()]));
-  ok(tag+': 30 itens no cardápio',its.length===30,its.length+'');
+  ok(tag+': 31 itens no cardápio (30 do impresso + café coado R$ 3, Sandro 08/12)',its.length===31,its.length+'');
   const errados=Object.entries(REAL).filter(([n,v])=>!its.some(([a,pr])=>a===n&&pr===brl(v)));
   ok(tag+': todos os itens e preços do cardápio impresso',errados.length===0,errados.map(x=>x[0]).join(', '));
   const cats=await p.$$eval('#cats a',a=>a.map(x=>x.textContent));

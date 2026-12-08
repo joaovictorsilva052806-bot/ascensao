@@ -17,7 +17,7 @@ for(const [dev,vp] of [['iPhone',{width:390,height:844}],['Pixel7',{width:412,he
   await p.waitForTimeout(100);
   const m=await p.evaluate(()=>{const c=document.querySelector('#hxT .card'),f=c.querySelector('.hxfx'),cs=getComputedStyle(c);return {f:!!f,pe:f&&getComputedStyle(f).pointerEvents,ah:f&&f.getAttribute('aria-hidden'),h3:c.querySelector('h3').textContent,anim:cs.animationName};});
   ok(`${tag}: janela ganha película holográfica`,m.f);ok(`${tag}: película não recebe toque`,m.pe==='none',m.pe);ok(`${tag}: película aria-hidden`,m.ah==='true');ok(`${tag}: texto da janela intacto`,m.h3==='Título intacto',m.h3);
-  ok(`${tag}: janela ${rm==='reduce'?'sem':'com'} animação`,rm==='reduce'?m.anim==='none':m.anim==='hxUnfold',m.anim);
+  ok(`${tag}: janela ${rm==='reduce'?'sem':'com'} animação`,rm==='reduce'?m.anim==='none':/^(hxUnfold|acPop)$/.test(m.anim),m.anim); // 1.3: acabamento.css troca o desdobrar pela entrada acPop (escala+opacidade)
   await p.click('#hxT .go',{timeout:3000}).then(()=>ok(`${tag}: botão da janela clicável`,true)).catch(e=>ok(`${tag}: botão da janela clicável`,false,e.message.slice(0,80)));
   ok(`${tag}: sem erro de JS`,!errs.length,errs.join(' | '));await ctx.close();}
 // app do JV (raiz) não quebra

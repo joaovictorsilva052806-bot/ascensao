@@ -3,7 +3,7 @@
 // acende em 5 de 5."), leitura dobrada no desafio que destrava as Lendárias. Agora a linha diz só "O Concluir acende em 5 de 5."
 // e o leitor de tela, ao tocar antes da hora, ainda ouve a frase completa. Nada salvo muda; XP e regras iguais.
 // Rode com: python3 -m http.server 8000 & node qa/relampago-instrucao.test.js
-const {chromium}=require('playwright');const B=process.env.QA_URL||'http://localhost:8000/';
+const {chromium}=require('playwright');require('./hoje-aberto');const B=process.env.QA_URL||'http://localhost:8000/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const CFG={version:3,name:'Teste',startDate:'2026-11-20',profile:{age:'adult'},quests:[{id:'q1',title:'Ler',xp:10,stat:'mente',main:true}]};
 const PROG={log:{},extra:{},rpg:{cls:{id:'mago',style:'fant',name:'Mago'}},velho:'fica'};

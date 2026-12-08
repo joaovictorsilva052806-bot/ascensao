@@ -92,7 +92,7 @@ function cpBar(pct,ok,lab,txt){const b=cpEl("div","cpbar"+(ok?" ok":""));b.setAt
   b.setAttribute("aria-valuemin","0");b.setAttribute("aria-valuemax","100");b.setAttribute("aria-valuenow",String(Math.round(pct)));b.setAttribute("aria-valuetext",txt);
   const i=cpEl("i");i.style.width=Math.min(100,pct)+"%";b.append(i);return b;}
 function cpPanel(){let p=$("cpPanel");if(p)return p;const q=$("quests"),ref=q&&q.closest("section");if(!ref)return null;
-  p=cpEl("section","panel cpp");p.id="cpPanel";p.dataset.tab="hoje";p.dataset.sf="1";// fora do "dobrar" do Hoje: card fixo, zero toque para abrir
+  p=cpEl("section","panel cpp");p.id="cpPanel";p.dataset.tab="hoje";// fora do "dobrar" do Hoje: card fixo, zero toque para abrir
   p.setAttribute("aria-label","Corpo de hoje");ref.after(p);return p;}
 function cpMais(){let b=$("cpVolta");const r=$("redo"),sec=r&&r.closest("section");if(!sec)return;
   if(!b){b=cpBtn("link","Mostrar o card Corpo de hoje (água e passos)","",()=>{cpHide(false);try{goTab("hoje");}catch(e){}});b.id="cpVolta";const w=cpEl("div","row");w.append(b);sec.append(w);}

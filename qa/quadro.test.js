@@ -3,7 +3,7 @@
 // no máx. 3; concluir marca "✓ Feita"; 5 na semana = +20 Ouro uma vez; quem não estuda não recebe missão que pede aula;
 // 1º uso (asc-fresh) não mostra o Quadro; raiz e /comecar/; 320 px sem rolagem lateral; console limpo; progresso intacto.
 // Rode com: python3 -m http.server 8000 & node qa/quadro.test.js
-const {chromium,devices}=require('playwright');const U='http://localhost:8000/';
+const {chromium,devices}=require('playwright');require('./hoje-aberto');const U='http://localhost:8000/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const AULA=['mq_e01','mq_e02','mq_e04','mq_e05','mq_e08','mq_e09','mq_e13','mq_e14'];
 const CFG=(prof)=>({version:3,name:'Teste',startDate:'2026-11-10',profile:Object.assign({age:'18 a 29'},prof),quests:[{id:'q1',title:'Ler 10 páginas',xp:10,stat:'mente',main:true}]});

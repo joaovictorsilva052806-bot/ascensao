@@ -275,8 +275,12 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('arte.js')+'\nlet saveTimer=null, SY
 # Imersão: céu vivo pela hora do dia, Torre viva e entrada do Guardião (tools/imersao.*)
 rep('</style></head>',R('imersao.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('imersao.js')+'\nlet saveTimer=null, SYNC="";')
+# Ascension 1.3: abertura, transições, Torre compacta (tools/v13.*) e acabamento visual (tools/acabamento.css)
+rep('</style></head>',R('v13.css')+'</style></head>')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('v13.js')+'\nlet saveTimer=null, SYNC="";')
 # acabamento visual (tools/visual.css): só CSS, por último para valer sobre os módulos
 rep('</style></head>',R('visual.css')+'</style></head>')
+rep('</style></head>',R('acabamento.css')+'</style></head>')  # 1.3: acabamento fino (por último, vence no empate)
 if not ROOT: open('comecar/index.html','w').write(s)
 pass
 

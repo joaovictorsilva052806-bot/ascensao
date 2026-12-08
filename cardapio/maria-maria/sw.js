@@ -1,5 +1,5 @@
 // Maria Maria · funciona sem internet. Página: rede primeiro (sempre a versão nova), cópia guardada se cair.
-const C="mm-v13",BASE=["./","./manifest.webmanifest","./icon-192.png"];
+const C="mm-v15",BASE=["./","./manifest.webmanifest","./icon-192.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("mm-")&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);

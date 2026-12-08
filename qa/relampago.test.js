@@ -3,7 +3,7 @@
 // cada toque no contador recriava o botão (o foco se perdia) e a contagem não era anunciada.
 // Também confere: contar até o fim libera o "Concluir", XP entra no log e dado antigo continua intacto.
 // Rode com: python3 -m http.server 8000 & node qa/relampago.test.js
-const {chromium}=require('playwright');const U='http://localhost:8000/comecar/';
+const {chromium}=require('playwright');require('./hoje-aberto');const U='http://localhost:8000/comecar/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const CFG={version:3,name:'Teste Silva',startDate:'2026-11-20',profile:{age:'adult'},quests:[{id:'q1',title:'Ler',xp:10,stat:'mente',main:true}]};
 const PROG={log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{},rpg:{cls:{id:'mago',style:'fant',name:'Mago'}},velho:'fica'};
