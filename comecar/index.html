@@ -5649,7 +5649,9 @@ function ntTabFitSoon(){const bar=document.getElementById("tabbar");if(!bar)retu
 (function(){try{const bar=document.getElementById("tabbar");if(!bar)return;
   new MutationObserver(ntTabFitSoon).observe(bar,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   new MutationObserver(ntTabFitSoon).observe(document.body,{attributes:true,attributeFilter:["class"]});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ntTabFitSoon);ntTabFitSoon();}catch(e){}})();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ntTabFitSoon);
+  // fonte que chega depois (rede lenta, 1ª visita): o fonts.ready já tinha resolvido e a barra ficava presa no tamanho medido com a fonte reserva (9px em vez de 11,5px)
+  if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",ntTabFitSoon);ntTabFitSoon();}catch(e){}})();
 // 6) Aviso em cima da barra [ SISTEMA ]: o "+XP · Desfazer" e o "⭐ Colar figurinha" ficam fixos no rodapé e caíam bem em cima de
 //    "Próxima: … ACEITAR" logo depois de concluir. O nome da próxima missão sumia e o toque na barra podia cair no "Desfazer"
 //    (desmarcava a tarefa recém-feita). Agora, enquanto um deles está na tela e encostaria na barra, os dois sobem para logo

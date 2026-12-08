@@ -29,6 +29,10 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Corrigido
 - O cartão "🔧 Ajuste sugerido" ("ficou para trás N vezes") não aparece mais para a principal que você acabou de fazer hoje. Antes ele ficava no topo da aba Hoje logo depois do Feito, ao lado de "Missão diária completa". Se faltar de novo amanhã, ele volta. Nada salvo muda. Caches `ascensao-v840` / `ascensao-u-v852`. Teste: `node qa/ajuste-feito-hoje.test.js`.
+## Abas legíveis com rede lenta (07/12/2026)
+
+### Corrigido
+- Na 1ª visita com internet lenta, a fonte das abas chegava depois da medida e os rótulos ficavam em 9px (o certo é 11,5px) até trocar de aba. Agora a barra mede de novo quando a fonte termina de carregar. Nada salvo muda. Caches `ascensao-v844` / `ascensao-u-v856`. Teste: `node qa/abas-fonte-atrasada.test.js`.
 
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
