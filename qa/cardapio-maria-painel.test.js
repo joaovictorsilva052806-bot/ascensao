@@ -1,6 +1,7 @@
 // Cardápio Maria Maria: PAINEL DO DONO MAIS LIMPO, 08/12/2026.
 // Antes: 8 cartões do mesmo tamanho, a maioria "0" (Café Fiel, encomendas, sobra "—", pedidos de hoje repetido),
 // sem um número principal; "Acabou hoje" era uma lista de 35 linhas (~1.500 px de rolagem no Painel).
+// Balcão: "Venda rápida" (o toque mais usado do Germano) ficava abaixo das 12 mesas; agora vem primeiro.
 // Agora: 1 cartão grande "Hoje no caixa" (R$ do dia + contas, comandas abertas, pedidos pelo app, fila com link),
 // cartões vazios somem até ter dado, e "Acabou hoje" vira grade de 2 colunas com o item marcado riscado.
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/cardapio-maria-painel.test.js
@@ -32,6 +33,10 @@ ok(tag+': item marcado fica riscado e com fundo próprio',/line-through/.test(st
 const out=JSON.parse(await p.evaluate(()=>localStorage.getItem('pad_out')));ok(tag+': marcar continua gravando "acabou"',out.length===1,JSON.stringify(out));
 await lab.click();await W();
 const hs=await p.$$eval('#outList label',ls=>ls.map(l=>l.getBoundingClientRect().height).filter(x=>x<44));ok(tag+': cada quadradinho ≥ 44 px',hs.length===0,hs.join(','));
+await p.goto(U+'#comanda');await W(300);
+const bb=await p.locator('#balcao').boundingBox(),mb=await p.locator('#mesas').boundingBox();
+ok(tag+': balcão: "Venda rápida" no topo, antes das mesas e na 1ª tela',bb.y<mb.y&&bb.y+bb.height<=h,JSON.stringify([bb.y,mb.y]));
+const ph=await p.$eval('#novaCom',e=>e.scrollWidth<=e.clientWidth+1);ok(tag+': campo da comanda sem texto cortado',ph);
 const ov=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(tag+': sem rolagem lateral',ov<=1,ov);
 ok(tag+': console sem erro',!errs.length,errs.join(' | '));
 await ctx.close()}
