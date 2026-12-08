@@ -1,4 +1,5 @@
 // Cardápio Maria Maria: cardápio de ENCOMENDAS real e fim das sobras de exemplo no Painel (08/12/2026).
+// (08/12 1h) Cardápio de encomendas REAL das 4 fotos do Sandro: 6 centos de salgados/doces + bolo montado (8 tamanhos, 15 recheios, 6 coberturas, Nutella +10%).
 // Antes: a aba Encomendas tinha 6 itens e um bolo com preços inventados (por isso ficava escondida), sem antecedência por item,
 // sem como a padaria colar o cardápio de encomendas, e o Painel somava encomendas e caixa de exemplo ("Dona Rosa", R$ 412,50, "+44 contas").
 // Agora: Painel > Cardápio de encomendas aceita "nome | descrição | preço | antecedência | categoria" (Natal, Réveillon, Festa, Cestas, Doces),
@@ -19,6 +20,7 @@ async function run(b,dataFake,tag){
   return {ctx,p,errs,get msg(){return msg}};}
 (async()=>{const b=await chromium.launch();
 {const {ctx,p,errs}=await run(b,null);
+  await p.goto(U+'planilha/');await p.evaluate(()=>localStorage.setItem('pad_encm','[]'));
   await p.goto(U);await p.waitForTimeout(400);
   ok('sem item real: aba Encomendas escondida do cliente',!(await p.$$eval('#tabbar button',a=>a.map(x=>x.textContent))).some(t=>/Encomendas/.test(t)));
   await p.goto(U+'#encomendas');await p.waitForTimeout(300);
@@ -49,7 +51,7 @@ async function run(b,dataFake,tag){
   const cats=await p.$$eval('#encList .ecat',a=>a.map(x=>x.textContent.replace(/^\S+\s/,'')));
   ok('agrupado por categoria na ordem Natal, Réveillon, Festa, Cestas',cats.join('|')==='Natal|Réveillon|Festa|Cestas',cats.join('|'));
   ok('item mostra a antecedência',/Pedir com 5 dias de antecedência/.test(await p.textContent('#encList')));
-  ok('sem bolo com preço inventado',await p.isHidden('#bBox'));
+  ok('bolo montado aparece (tamanhos reais da foto)',await p.isVisible('#bBox'));
   // antecedência: cesta (5 dias) → 1ª data ≥ hoje+5
   await p.locator('#encList .item',{hasText:'Cesta de café'}).locator('.add').click();await p.waitForTimeout(200);
   const v=await p.$eval('#eDia',s=>s.options[0].value);const [dd,mm]=v.split('/').map(Number);
@@ -57,6 +59,29 @@ async function run(b,dataFake,tag){
   ok('1ª data de retirada respeita 5 dias de antecedência',(d-hoje)/864e5>=5,v);
   await p.fill('#eNome','Teste');await p.click('#eSend');await p.waitForTimeout(300);
   ok('console limpo',errs.length===0,errs.join(' | '));await ctx.close();}
+// aparelho novo: cardápio de encomendas REAL das fotos do Sandro (07/12) + bolo montado
+{const R0=await run(b,null);const {ctx,p,errs}=R0;const W=()=>p.waitForTimeout(250);
+  await p.goto(U);await p.waitForTimeout(400);
+  ok('real: aba Encomendas aparece para o cliente',(await p.$$eval('#tabbar button',a=>a.map(x=>x.textContent))).some(t=>/Encomendas/.test(t)));
+  await p.goto(U+'#encomendas');await p.waitForTimeout(400);
+  const t=await p.textContent('#encList');
+  const REAL=[['Cento de salgados fritos','R$ 120,00'],['Cento de salgados assados','R$ 120,00'],['Cento de salgados assados especiais','R$ 140,00'],['Cento de quibe ou espetinho','R$ 140,00'],['Cento de docinhos','R$ 150,00'],['Cento de bombons','R$ 200,00']];
+  const its=await p.$$eval('#encList .item',a=>a.map(i=>[i.querySelector('.t b').textContent,(i.querySelector('.price')||{}).textContent||'']));
+  const falta=REAL.filter(([n,v])=>!its.some(([a,pr])=>a===n&&pr.trim()===v));
+  ok('real: 6 itens com preços da foto',its.length===6&&falta.length===0,JSON.stringify(its));
+  ok('real: doces pedem 2 dias de antecedência',/Pedir com 2 dias/.test(t));
+  ok('real: sem item inventado (panetone, rosca, pavê)',!/Panetone|Rosca|Pavê/.test(t));
+  const tam=await p.$$eval('#bTam option',a=>a.map(o=>o.textContent));
+  ok('real: 8 tamanhos de bolo com preços da foto',tam.length===8&&/^R\$ 145 · Redondo 20 cm/.test(tam[0])&&/^R\$ 480 · Retangular 45x33/.test(tam[7]),tam.join(' | '));
+  ok('real: 15 recheios e 6 coberturas',await p.locator('#bRech option').count()===15&&await p.locator('#bCob option').count()===6);
+  await p.selectOption('#bTam',{index:0});await p.selectOption('#bRech',{label:'Nutella (+10% no bolo)'});await p.selectOption('#bCob',{label:'Ganache com raspas'});
+  await p.click('#bAdd');await W();
+  ok('real: Nutella soma 10% (R$ 145 → R$ 159,50)',/159,50/.test(await p.textContent('#encSum')),await p.textContent('#encSum'));
+  await p.locator('#encList .item',{hasText:'Cento de docinhos'}).locator('.add').click();await W();
+  await p.fill('#eNome','Teste');await p.click('#eSend');await W();
+  const m=decodeURIComponent((R0.msg||'').split('text=')[1]||'');
+  ok('real: msg da encomenda leva bolo com cobertura e o cento de docinhos',/Bolo Redondo 20 cm.*recheio Nutella · cobertura Ganache com raspas.*R\$ 159,50/.test(m)&&/1× Cento de docinhos · R\$ 150,00/.test(m),m);
+  ok('real: console limpo',errs.length===0,errs.join(' | '));await ctx.close();}
 // depois de 20/12: Natal encerrado, Réveillon aberto
 {const {ctx,p,errs}=await run(b,new Date(new Date().getFullYear(),11,22,10).getTime());
   await p.goto(U+'planilha/');
