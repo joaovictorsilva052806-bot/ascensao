@@ -15,7 +15,7 @@ async function abre(b,route,pre,vp,rm){const ctx=await b.newContext({viewport:vp
   for(let i=0;i<8;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal:not([hidden]):not(#clsModal) button, #levelup:not([hidden]) #luClose')].find(x=>x.getClientRects().length);if(m){m.click();return 1;}return 0;});if(!n)break;await p.clock.runFor(300);}
   return {ctx,p,errs};}
 
-const medir=p=>p.evaluate(()=>[...document.querySelectorAll('.fjhome button, .fjhome a, .fjhome [role=button]')].filter(e=>e.getClientRects().length&&!e.closest('[hidden]')&&getComputedStyle(e).visibility!=='hidden').map(e=>{const r=e.getBoundingClientRect();
+const medir=p=>p.evaluate(()=>[...document.querySelectorAll('.fjhome button, .fjhome a, .fjhome [role=button]')].filter(e=>e.getClientRects().length&&!e.closest('[hidden]')&&getComputedStyle(e).visibility!=='hidden').map(e=>{const r=(e.classList.contains('fhdb')&&e.closest('.fhd')||e).getBoundingClientRect(); /* 1.3: o título que dobra o painel (span.fhdb) recebe o toque na linha inteira do cabeçalho (.fhd, delegado em simple.js): mede a linha */
   return {id:e.id||e.className,t:(e.textContent||'').trim().slice(0,22),w:Math.round(r.width),h:Math.round(r.height),fit:document.documentElement.scrollWidth<=innerWidth}}));
 const txt=a=>a.filter(x=>x.h<44||x.w<44).map(x=>x.id+' "'+x.t+'" '+x.w+'x'+x.h).join(', ');
 (async()=>{const b=await chromium.launch();

@@ -9,7 +9,7 @@
   text-shadow:0 0 24px rgba(140,242,255,.55);opacity:0;transform:translateY(10px);animation:v13Up .7s cubic-bezier(.2,.8,.2,1) .35s forwards}
 #v13Splash .v13line{position:relative;display:block;width:160px;height:1px;margin:12px auto;background:linear-gradient(90deg,transparent,#8cf2ff,transparent);transform:scaleX(0);animation:v13Line .8s ease-out .6s forwards}
 #v13Splash .v13s{display:block;font-size:11px;letter-spacing:.5em;padding-left:.5em;color:#ff9fe6;opacity:0;animation:v13Fade .6s ease-out .85s forwards}
-#v13Splash.v13out{animation:v13Out .6s cubic-bezier(.6,0,.4,1) forwards}
+#v13Splash.v13out{animation:v13Out .6s cubic-bezier(.6,0,.4,1) forwards;pointer-events:none}
 @keyframes v13Bg{to{opacity:.95;transform:scale(1)}}
 @keyframes v13Ray{40%{opacity:.45}100%{opacity:0;transform:scaleY(1)}}
 @keyframes v13Up{to{opacity:1;transform:none}}

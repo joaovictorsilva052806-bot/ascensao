@@ -2398,7 +2398,7 @@ html[data-fase=aurora] #imCeu .imstars{opacity:.2}
   text-shadow:0 0 24px rgba(140,242,255,.55);opacity:0;transform:translateY(10px);animation:v13Up .7s cubic-bezier(.2,.8,.2,1) .35s forwards}
 #v13Splash .v13line{position:relative;display:block;width:160px;height:1px;margin:12px auto;background:linear-gradient(90deg,transparent,#8cf2ff,transparent);transform:scaleX(0);animation:v13Line .8s ease-out .6s forwards}
 #v13Splash .v13s{display:block;font-size:11px;letter-spacing:.5em;padding-left:.5em;color:#ff9fe6;opacity:0;animation:v13Fade .6s ease-out .85s forwards}
-#v13Splash.v13out{animation:v13Out .6s cubic-bezier(.6,0,.4,1) forwards}
+#v13Splash.v13out{animation:v13Out .6s cubic-bezier(.6,0,.4,1) forwards;pointer-events:none}
 @keyframes v13Bg{to{opacity:.95;transform:scale(1)}}
 @keyframes v13Ray{40%{opacity:.45}100%{opacity:0;transform:scaleY(1)}}
 @keyframes v13Up{to{opacity:1;transform:none}}
@@ -11628,8 +11628,10 @@ function v13Splash(){try{if(navigator.webdriver||V13_RM())return;if(sessionStora
   s.innerHTML='<i class="v13bg" style="background-image:url(\''+(typeof ART_DIR!=="undefined"?ART_DIR:"arte/")+'torre.webp\')"></i><i class="v13vig"></i><i class="v13ray"></i>'+
     '<div class="v13mark"><span class="v13t">ASCENSION</span><i class="v13line"></i><span class="v13s">O VÉU ESPERA</span></div>';
   let done=false;const fim=()=>{if(done)return;done=true;s.classList.add("v13out");document.body.classList.add("v13reveal");
-    setTimeout(()=>{s.remove();document.body.classList.remove("v13reveal");},700);};
-  s.addEventListener("click",fim);document.body.append(s);setTimeout(fim,1700);}
+    const tira=()=>{if(s.isConnected)s.remove();document.body.classList.remove("v13reveal");};s.addEventListener("animationend",e=>{if(e.target===s)tira();});setTimeout(tira,700);};
+  s.addEventListener("click",fim);document.body.append(s);
+  // fim pela própria animação (relógio real) e, de reserva, pelo timer: um timer atrasado nunca deixa a abertura presa na tela
+  const bg=s.querySelector(".v13bg");if(bg)bg.addEventListener("animationend",fim);setTimeout(fim,1700);}
 // Transição de aba: reinicia a cascata a cada troca
 function v13Tab(){const b=document.body;b.classList.remove("v13tab");void b.offsetWidth;b.classList.add("v13tab");clearTimeout(v13Tab._t);v13Tab._t=setTimeout(()=>b.classList.remove("v13tab"),700);}
 try{document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#tabbar [data-go]");if(t&&t.dataset.go!==document.body.dataset.tab)setTimeout(v13Tab,0);},true);}catch(e){}
