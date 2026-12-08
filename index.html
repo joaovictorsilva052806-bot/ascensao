@@ -2328,6 +2328,18 @@ a.inlink{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;b
 .cppulse{animation:cpPulse 1s ease 1}
 @keyframes cpPulse{50%{box-shadow:0 0 0 6px rgba(111,177,255,.45)}}
 @media (prefers-reduced-motion:reduce){.cpbar>i{transition:none}.cppulse{animation:none;outline:2px solid var(--glow)}}
+/* 🎨 artes pintadas (tools/arte.js) */
+.tbsvg.tbart .tbpaint image{filter:drop-shadow(0 0 10px rgba(140,242,255,.25))}
+.tbsvg.tbart.hurt .tbpaint image{filter:saturate(1.15) drop-shadow(0 0 12px rgba(255,95,210,.45))}
+.tbsvg.tbart.crit .tbpaint image{filter:saturate(1.3) hue-rotate(-12deg) drop-shadow(0 0 14px rgba(255,61,110,.6))}
+.tbsvg.tbart .tbbody:not(.tbpaint),.tbsvg.tbart .tbeyes,.tbsvg.tbart .tblines{opacity:0}
+.arico .tbsvg.tbart,.tbsico .tbsvg.tbart{overflow:hidden}
+#arPanel.twart,#arModal.twart .arstage{background-image:linear-gradient(180deg,rgba(7,9,15,.72),rgba(7,9,15,.93)),var(--twbg);background-size:cover;background-position:center}
+.crart{margin:0 0 12px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:#0b0b10;box-shadow:0 0 0 1px rgba(140,242,255,.18),0 8px 28px rgba(0,0,0,.45)}
+.crart img{display:block;width:100%;height:100%;object-fit:cover}
+.crart.crtall{aspect-ratio:3/2}
+.crart.crtall img{object-position:50% 30%}
+@media (prefers-reduced-motion:reduce){.tbsvg.tbart .tbpaint{animation:none}}
 /* ---- Acabamento visual (tools/visual.css): só aparência, entra por último no CSS dos dois geradores ---- */
 /* 1. Painéis dourados (Forja, Comece por aqui, Lendárias, chamada "???"): cantos da moldura na mesma cor da borda */
 .panel:is(.gd,.fjhome,.gthero,.tpline,.tppanel)::before,.panel:is(.gd,.fjhome,.gthero,.tpline,.tppanel)::after{border-color:var(--gold)}
@@ -11354,6 +11366,33 @@ function ptTick(){try{if(!ptHeld.length||ptClosed())return;const tk=todayKey();i
   if(ptBusy()||Date.now()-ptTouch<2500){ptFree=0;return;}if(!ptFree){ptFree=Date.now();return;}if(Date.now()-ptFree<2500||ptOut>=ptSess())return;
   const h=ptHeld.shift();ptOut++;ptFree=0;ptRel=true;ptBurst.t=-1;ptPass.add(h.key);try{h.fn();}finally{ptRel=false;}}catch(e){}}
 setInterval(ptTick,1000);
+
+// ---------- 🎨 Artes da Torre do Véu e das Crônicas (Adapta ONE, estilo aprovado pelo JV em 08/12) ----------
+// Só visual: troca o desenho vetorial dos Guardiões pela arte pintada, põe o fundo do andar no painel da Torre
+// e uma ilustração no topo de cada capítulo das Crônicas. Imagens em /arte/*.webp (17-50 KB), carregadas só quando
+// aparecem (lazy). Se a imagem não carregar, o desenho antigo continua por baixo. Não mexe em prog nem em cfg.
+const ART_DIR=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/";
+const ART_G={"Golem da Distração":"g10-golem","Fera do Scroll Infinito":"g20-fera","Quimera do Caos":"g30-quimera","Vaelgor, o Adiador":"g40-vaelgor",
+ "Ossário das Desculpas":"g50-ossario","Mórdax, Dragão do Cansaço":"g60-mordax","Umbra da Madrugada":"g70-umbra","Grummok, o Perfeccionista":"g80-grummok",
+ "Talos, o Desistente":"g90-talos","O Reflexo":"g100-reflexo"};
+const ART_BAND={"Porão das Sombras":"a1-porao","Salões do Eco":"a2-eco","Escadaria do Vento":"a3-vento","Galeria Escura":"a4-galeria","Torre Dourada":"a5-dourada","Coroa do Véu":"a6-coroa"};
+const ART_CR={"O Véu":"h-veu","O Arquiteto":"h-arquiteto","A Torre do Véu":"torre","Você":"h-voce","O Pantheon":"h-pantheon","O Portão do Arquiteto":"h-portao"};
+function artSrc(k){return ART_DIR+k+".webp";}
+// Guardião: mesmo <svg class="tbsvg"> (as animações de dano, tremor e derrota seguem valendo), com a pintura dentro
+{const _a=tbArt;tbArt=function(b,pct,dead){const k=b&&ART_G[b[0]];const svg=_a.apply(this,arguments);if(!k)return svg;
+  try{const id="ta"+Math.random().toString(36).slice(2,7);
+    const img='<defs><clipPath id="'+id+'"><rect x="22" y="2" width="156" height="156" rx="18"/></clipPath></defs>'+
+      '<g class="tbbody tbpaint"><image href="'+artSrc(k)+'" x="22" y="2" width="156" height="156" clip-path="url(#'+id+')" preserveAspectRatio="xMidYMid slice"/>'+
+      '<rect x="22" y="2" width="156" height="156" rx="18" fill="none" stroke="'+(b[4]||"#8cf2ff")+'" stroke-opacity=".55" stroke-width="1.5"/></g>';
+    return svg.replace(/(<svg[^>]*class="tbsvg)([^"]*)"/,'$1$2 tbart"').replace(/<\/svg>$/,img+"</svg>");}catch(e){return svg;}};}
+// Fundo do andar no painel da Torre (faixa de rank) e na janela da luta
+{const _u=arUI;arUI=function(){_u.apply(this,arguments);try{const p=$("arPanel");if(!p||p.hidden)return;const bd=twBand(arSt().fl),k=ART_BAND[bd&&bd[2]];
+  for(const el of [p,$("arModal")]){if(!el)continue;if(k){el.classList.add("twart");el.style.setProperty("--twbg",'url("'+artSrc(k)+'")');}else el.classList.remove("twart");}}catch(e){}};}
+// Ilustração no topo do capítulo das Crônicas (capítulo selado fica sem imagem: não entrega o que está atrás do selo)
+{const _c=crUI;crUI=function(){_c.apply(this,arguments);try{const p=$("cnPanel");if(!p||p.hidden)return;const pg=CR_PAGES[crPage];const k=pg&&ART_CR[pg[0]];
+  const lk=pg&&pg[2]&&pg[2].lock&&pg[2].lock();const body=p.querySelector(".crbody");if(!k||lk||!body)return;
+  const f=document.createElement("figure");f.className="crart";const im=document.createElement("img");im.src=artSrc(k);im.alt="";im.loading="lazy";im.decoding="async";
+  im.width=k==="torre"?512:768;im.height=k==="torre"?768:512;if(k==="torre")f.classList.add("crtall");im.addEventListener("error",()=>f.remove());f.append(im);body.prepend(f);}catch(e){}};}
 
 // ---------- Modo Criador (só no app do JV): jogadores, XP manual, esconder módulos, atalhos ----------
 const CR_HIDE="ascensao-hide",CR_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTyr0ZbAqlFWbOWEZXpjcRPXPE04u9EfktPhrq5Mf_vnQ2YjeVEARfhqGrrpqVXxkIVsvnE_x8DMdpr/pub?gid=1002&single=true&output=csv";

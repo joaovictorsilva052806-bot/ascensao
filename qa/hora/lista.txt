@@ -89,3 +89,4 @@ torre-nome
 volta
 volta-foco
 volta-um-cartao
+arte
