@@ -201,7 +201,8 @@ h2{color:var(--accent)}
 .pic img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 /* busca + destaques (07/12) */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.denovo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 10px 10px 14px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--butter) 55%,var(--line));border-radius:14px}.denovo[hidden]{display:none}.denovo>div{display:flex;flex-direction:column;min-width:0}.denovo small{color:var(--muted);font-size:.86em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.denovo .btn{width:auto;flex:none;padding:0 18px}
+.adic{margin:12px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px}.adic>summary{min-height:52px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:8px 14px;cursor:pointer;font-weight:700;list-style:none}.adic>summary::-webkit-details-marker{display:none}.adic>summary small{font-weight:400;color:var(--muted)}.adic[open]>summary{border-bottom:1px solid var(--line)}.adic .list{padding:10px}
+.denovo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 10px 10px 14px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--butter) 55%,var(--line));border-radius:14px}.denovo[hidden]{display:none}.denovo>div:first-child{display:flex;flex-direction:column;min-width:0;flex:1}.denovo small{color:var(--muted);font-size:.86em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.denovo>div:first-child{flex:1 1 100%}.denovo .dnb{display:flex;gap:8px;flex:1 1 100%}.denovo .dnb .btn{flex:1;width:auto;padding:0 12px}
 .busca{padding:10px 0 0}.busca input{width:100%;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font:inherit;padding:0 18px;box-sizing:border-box}
 .dest{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.dest::-webkit-scrollbar{display:none}
 .dest .item{flex:0 0 82%;scroll-snap-align:start}
@@ -759,7 +760,12 @@ function slots(d=new Date()){const o=[],add=(rot,a,b,ini)=>{for(let m=Math.ceil(
   if(aberto(d)){const h=HOR[d.getDay()],n=d.getHours()*60+d.getMinutes();o.push("O quanto antes");add("",hm(h[0]),hm(h[1]),n+prep+15);return o}
   const pa=proxAbre(d);if(!pa)return ["A combinar"];const h=HOR[pa.dia];const rot=pa.rot==="hoje"?"Hoje ":pa.rot==="amanhã"?"Amanhã ":pa.rot[0].toUpperCase()+pa.rot.slice(1,3)+" ";
   add(rot,hm(h[0]),hm(h[1]),hm(h[0])+prep);if(!o.length)o.push("A combinar");return o}
-function horas(){const sel=$("cHora"),v=sel.value,o=slots();sel.innerHTML=o.map(x=>`<option>${x}</option>`).join("");if(o.includes(v))sel.value=v}
+/* 08/12 "Amanhã cedo": depois dos horários de hoje, um grupo com 6h30-9h de amanhã (dentro do horário de amanhã) */
+const CEDO=["06:30","07:00","07:30","08:00","09:00"];
+function amanha(d=new Date()){const x=new Date(d);x.setDate(d.getDate()+1);const h=HOR[x.getDay()];if(!h)return[];return CEDO.filter(t=>hm(t)>=hm(h[0])&&hm(t)<hm(h[1])).map(t=>"Amanhã "+t.replace(":","h"))}
+function horas(){const sel=$("cHora"),v=sel.value,o=slots(),am=o.some(x=>/^Amanhã/.test(x))||mesaN()?[]:amanha();
+  const dd=(()=>{const x=new Date();x.setDate(x.getDate()+1);return x.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})})();
+  sel.innerHTML=o.map(x=>`<option>${x}</option>`).join("")+(am.length?`<optgroup label="📅 Amanhã cedo (${dd})">${am.map(x=>`<option>${x}</option>`).join("")}</optgroup>`:"");if([...o,...am].includes(v))sel.value=v}
 function aberto(d=new Date()){const h=HOR[d.getDay()];if(!h)return false;const n=d.getHours()*60+d.getMinutes();return n>=hm(h[0])&&n<hm(h[1])}
 function head(){
   $("nomeLoja").textContent=CFG.nome;document.title=CFG.nome;
@@ -775,9 +781,15 @@ function head(){
 const norm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function paintMenu(){
   const q=norm(($("busca")&&$("busca").value||"").trim());
-  const cs=MENU.map((c,i)=>({c,i,it:q?c.itens.filter(it=>norm(it[1]+" "+it[2]+" "+c.cat).includes(q)):c.itens})).filter(x=>x.it.length);
+  let cs=MENU.map((c,i)=>({c,i,it:q?c.itens.filter(it=>norm(it[1]+" "+it[2]+" "+c.cat).includes(q)):c.itens})).filter(x=>x.it.length);
+  /* 08/12: até 11h o café da manhã vem primeiro; "Adicionais" não é categoria solta: abre dentro dos lanches (na busca aparece normal) */
+  const MANHA=/bebidas quentes|p[ãa]es|caf[ée] da manh[ãa]|vitrine|padaria/i,ADIC=/adiciona/i;
+  if(new Date().getHours()<11)cs=[...cs.filter(x=>MANHA.test(x.c.cat)),...cs.filter(x=>!MANHA.test(x.c.cat))];
+  const ad=q?null:cs.find(x=>ADIC.test(x.c.cat));if(ad)cs=cs.filter(x=>x!==ad);
+  const adAfter=ad?([...cs].reverse().find(x=>/burger|lanche/i.test(x.c.cat))||cs[cs.length-1]):null;
+  const adHtml=ad?`<details class="adic" id="c${ad.i}"><summary>➕ ${esc(ad.c.cat)} para o seu lanche <small>${ad.it.slice(0,3).map(it=>esc(it[1].toLowerCase())).join(", ")}…</small></summary><div class="list">${ad.it.map(it=>card(it,cart)).join("")}</div></details>`:"";
   $("cats").innerHTML=cs.map(x=>`<a href="#c${x.i}" data-c="${x.i}">${esc(x.c.cat)}</a>`).join("");
-  $("menu").innerHTML=cs.length?cs.map(x=>`<h2 id="c${x.i}">${esc(x.c.cat)}</h2><div class="list">${x.it.map(it=>card(it,cart)).join("")}</div>`).join("")
+  $("menu").innerHTML=cs.length?cs.map(x=>`<h2 id="c${x.i}">${esc(x.c.cat)}</h2><div class="list">${x.it.map(it=>card(it,cart)).join("")}</div>${x===adAfter?adHtml:""}`).join("")
     :`<div class="vazio">Nada com “${esc($("busca").value.trim())}” no cardápio.<br>Manda no WhatsApp que a padaria te responde.</div>`;
   const d=q?[]:DEST.map(id=>ITEM[id]).filter(it=>it&&MENU.some(c=>c.itens.includes(it)));
   $("destBox").innerHTML=d.length?`<h2>⭐ Destaques da casa</h2><div class="dest" role="list">${d.map(it=>card(it,cart)).join("")}</div>`:"";
@@ -821,7 +833,8 @@ function upd(){
   if(modo==="ent"&&PREP.min&&t<PREP.min&&q)h+=`<div class="note" id="falta">Faltam <b>${brl(PREP.min-t)}</b> para o pedido mínimo da entrega (${brl(PREP.min)}).</div>`;
   $("sum").innerHTML=h;
 }
-function eta(){$("eta").innerHTML=modo==="ent"?`<span aria-hidden="true">🛵</span><span>Chega em cerca de <b>${PREP.ent} min</b> depois que a padaria confirmar${PREP.min?` · pedido mínimo <b>${brl(PREP.min)}</b>`:""}</span>`:`<span aria-hidden="true">🏪</span><span>Fica pronto em cerca de <b>${PREP.ret} min</b> no balcão</span>`;$("send").textContent=modo==="ent"?"Pedir em casa pelo WhatsApp":"Enviar pedido no WhatsApp"}
+function eta(){const hv=($("cHora")&&$("cHora").value)||"";if(/^Amanhã/.test(hv)){$("eta").innerHTML=`<span aria-hidden="true">📅</span><span>Para <b>amanhã às ${esc(hv.replace(/^Amanhã\s*/,""))}</b>: ${modo==="ent"?"a gente leva na sua casa":"fica separado no balcão, sem fila"}</span>`;$("send").textContent=modo==="ent"?"Pedir em casa pelo WhatsApp":"Enviar pedido no WhatsApp";return}
+  $("eta").innerHTML=modo==="ent"?`<span aria-hidden="true">🛵</span><span>Chega em cerca de <b>${PREP.ent} min</b> depois que a padaria confirmar${PREP.min?` · pedido mínimo <b>${brl(PREP.min)}</b>`:""}</span>`:`<span aria-hidden="true">🏪</span><span>Fica pronto em cerca de <b>${PREP.ret} min</b> no balcão</span>`;$("send").textContent=modo==="ent"?"Pedir em casa pelo WhatsApp":"Enviar pedido no WhatsApp"}
 function setModo(m){modo=m;eta();$("mRet").setAttribute("aria-pressed",m==="ret");$("mEnt").setAttribute("aria-pressed",m==="ent");$("entBox").hidden=m!=="ent";$("lHora").firstChild.textContent=m==="ent"?"Entregar que horas?":"Buscar que horas?";horas();upd()}
 ["cNome","cEnd","cTroco","cBairroTx"].forEach(i=>$(i).addEventListener("input",()=>{$("cErr").hidden=true}));
 $("mRet").onclick=()=>setModo("ret");$("mEnt").onclick=()=>setModo("ent");
@@ -838,7 +851,7 @@ function paintBairroSel(){const one=BAIRROS.length===1;$("lBairroSel").hidden=on
   if(one)$("taxaUnica").textContent=BAIRROS[0][1]?`🛵 Entrega ${brl(BAIRROS[0][1])} para qualquer bairro.`:"🛵 Taxa de entrega a combinar.";
   $("cBairro").innerHTML=BAIRROS.map(b=>`<option>${esc(b[0])}${b[1]?" · "+brl(b[1]):/a combinar/i.test(b[0])?"":" · a combinar"}</option>`).join("")}
 paintBairroSel();
-$("cBairro").onchange=upd;
+$("cBairro").onchange=upd;$("cHora").addEventListener("change",eta);
 $("cPag").addEventListener("change",()=>{$("lTroco").hidden=$("cPag").value!=="Dinheiro";pixVis()});
 function pixVis(){$("pixK").textContent=CFG.pix;$("pixBox").hidden=$("cPag").value!=="Pix"}pixVis();
 $("pixCp").onclick=()=>copiar(CFG.pix.replace(/\D/g,""),"Chave Pix copiada: "+CFG.pix);
@@ -867,8 +880,10 @@ $("send").onclick=()=>{
   const cod=novoCod();let m=`*Pedido #${cod} · ${CFG.nome}*\n`;
   for(const id in cart)m+=`${cart[id]}× ${ITEM[id][1]}${promoOn(id)?" (queima -"+PROMO[id].pct+"%)":""} · ${brl(cart[id]*pv(id))}\n`;
   if(f)m+=`Subtotal: ${brl(t)}\n`;
-  m+=`\n${modo==="ent"?"🛵 Entregar em casa":"🏪 Retirar no balcão"} · ${$("cHora").value}${fech?"":` · previsão ~${modo==="ent"?PREP.ent:PREP.ret} min`}\n`;
-  if(fech)m+=`⏰ Pedido feito com a padaria fechada: agendado para ${$("cHora").value}\n`;
+  m+=`\n${modo==="ent"?"🛵 Entregar em casa":"🏪 Retirar no balcão"} · ${$("cHora").value}${fech||/^Amanhã/.test($("cHora").value)?"":` · previsão ~${modo==="ent"?PREP.ent:PREP.ret} min`}\n`;
+  const hv=$("cHora").value,dAm=(()=>{const x=new Date();x.setDate(x.getDate()+1);return x.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})})();
+  if(fech)m+=`⏰ Pedido feito com a padaria fechada: agendado para ${hv}\n`;
+  if(/^Amanhã/.test(hv))m+=`📅 Para AMANHÃ (${dAm}) às ${hv.replace(/^Amanhã\s*/,"")}\n`;
   if(modo==="ent")m+=`Bairro: ${BAIRROS.length===1?$("cBairroTx").value.trim():BAIRROS[$("cBairro").selectedIndex][0]}\nEndereço: ${$("cEnd").value.trim()}\nEntrega: ${f?brl(f):"a combinar"}\n`;
   const tr=num($("cTroco").value);m+=`Pagamento: ${$("cPag").value}${$("cPag").value==="Dinheiro"&&tr?" · troco para "+brl(tr):""}\n*Total: ${brl(t+f)}*\nNome: ${nome}`;
   if($("cObs").value.trim())m+=`\nObs.: ${$("cObs").value.trim()}`;
@@ -879,11 +894,12 @@ $("send").onclick=()=>{
 /* pedir de novo (08/12): o último pedido fica só neste celular; 1 toque repõe itens, nome e endereço. Item que saiu ou acabou hoje fica de fora */
 function denovoIts(){const u=ST.get("ultimo",null);if(!u||!u.c)return[];const vis=new Set(MENU.flatMap(c=>c.itens.map(i=>i[0])));return Object.keys(u.c).filter(id=>vis.has(id)&&!OUT.includes(id)&&u.c[id]>0).map(id=>[id,u.c[id]])}
 function paintDenovo(){const el=$("denovo"),its=denovoIts();el.hidden=!its.length||!!mesaN();if(el.hidden)return;
-  el.innerHTML=`<div><b>🔁 Pedir de novo</b><small>${its.map(([id,q])=>`${q}× ${esc(ITEM[id][1])}`).join(" · ")}</small></div><button class="btn" id="dnBt">Repetir</button>`}
-document.addEventListener("click",e=>{if(!e.target.closest("#dnBt"))return;const u=ST.get("ultimo",{}),its=denovoIts();if(!its.length)return;
+  el.innerHTML=`<div><b>🔁 Pedir de novo</b><small>${its.map(([id,q])=>`${q}× ${esc(ITEM[id][1])}`).join(" · ")}</small></div><div class="dnb"><button class="btn" id="dnBt">Repetir</button>${amanha().length?`<button class="btn ghost" id="dnAm">📅 Amanhã cedo</button>`:""}</div>`}
+document.addEventListener("click",e=>{const am=e.target.closest("#dnAm");if(!e.target.closest("#dnBt")&&!am)return;const u=ST.get("ultimo",{}),its=denovoIts();if(!its.length)return;
   Object.keys(cart).forEach(k=>delete cart[k]);its.forEach(([id,q])=>cart[id]=q);
   if(u.n&&!$("cNome").value)$("cNome").value=u.n;if(u.mo==="ent"&&!mesaN()){setModo("ent");if(u.b&&!$("cBairroTx").value)$("cBairroTx").value=u.b;if(u.e&&!$("cEnd").value)$("cEnd").value=u.e}
-  paintMenu();upd();toast("Pedido repetido: confira e envie");const f=$("send");f&&f.scrollIntoView({block:"center",behavior:"smooth"})});
+  paintMenu();upd();if(am){horas();const op=[...$("cHora").options].find(o=>/^Amanhã 07h00$/.test(o.value))||[...$("cHora").options].find(o=>/^Amanhã/.test(o.value));if(op)$("cHora").value=op.value;eta()}
+  toast(am?"Pedido de novo para amanhã cedo: confira e envie":"Pedido repetido: confira e envie");const f=$("send");f&&f.scrollIntoView({block:"center",behavior:"smooth"})});
 
 /* encomendas */
 function paintEnc(){const cs=[...ECATS,...new Set(ENC.map(i=>i[7]).filter(c=>!ECATS.includes(c)))];
