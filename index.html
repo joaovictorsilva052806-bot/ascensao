@@ -8840,7 +8840,9 @@ function fjTempV(p,r){const b=fjEl("div","fjtemp");b.id="fjTemp";b.setAttribute(
   const h=fjEl("h3",null,"Nova temporada da Forja");h.id="fjTempH";b.append(h);
   const ul=fjEl("ul","sm fjsum");ul.append(fjEl("li",null,"Últimas 4 semanas: "+r.feitos+" de "+r.plan+" treinos"),fjEl("li",null,r.niv?r.niv+(r.niv>1?" níveis subidos":" nível subido"):"Níveis: firmes no lugar"));b.append(ul);
   if(r.q)b.append(fjEl("div","sm fjok","Quest nova já está em Hoje: "+r.q));
-  b.append(fjBtn("go fjbig","Bora",()=>{const f=fjS();if(f.temp)f.temp.ok=1;save();fjCard();try{const s=$("fjStart")||$("fjFirst");if(s)s.focus({preventScroll:true});}catch(e){}},"fjTempOk"));p.append(b);}
+  b.append(fjBtn("go fjbig","Bora",()=>{const f=fjS();if(f.temp)f.temp.ok=1;save();fjCard();try{const s=$("fjStart")||$("fjFirst");if(s)s.focus({preventScroll:true});}catch(e){}},"fjTempOk"));p.append(b);
+  // telas enxutas (tools/simple.js) podem ter recolhido o card da Forja: a tela da temporada não tem cabeçalho para abrir, então abre sozinha
+  try{const sec=p.closest?p.closest("section.panel"):null;if(sec&&sec.classList.contains("fold")&&!sec.classList.contains("open")&&sec._fset)sec._fset(true);}catch(e){}}
 // ---------- card em Hoje ----------
 let fjEdit=false;
 function fjReady(){const hid=id=>{const e=$(id);return !e||e.hidden;};return !!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length)&&hid("quick")&&hid("onb")&&!document.body.classList.contains("onboarding");}
