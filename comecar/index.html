@@ -207,6 +207,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!
 #quests details>summary::-webkit-details-marker{display:none}
 #quests details>summary::after{content:"+";font-size:1rem;color:var(--accent);transition:transform .25s var(--ease)}
 #quests details[open]>summary::after{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){#quests details>summary::after{transition:none}} /* o "+" vira "×" sem girar */
 .day{border-radius:2px!important}
 .day.today{outline:none;box-shadow:0 0 0 1px var(--glow);animation:blink 2s infinite}
 .toast{animation:toastIn .35s var(--ease)}
@@ -1395,6 +1396,7 @@ h1#titleName{text-shadow:-1px 0 rgba(255,70,140,.32),1px 0 rgba(0,240,255,.55),0
 .arhow>summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer}
 .arhow>summary::before{content:"▸";color:var(--accent);transition:transform .2s}.arhow[open]>summary::before{transform:rotate(90deg)}
 .arhow>summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){.arhow>summary::before{transition:none}}
 /* nomes em Orbitron sempre em caixa alta (padrão das etiquetas) */
 .tbname{text-transform:uppercase}
 /* ---------- Runa: RPG de mesa dentro do HUD (tools/rune.js) ---------- */
@@ -2431,7 +2433,7 @@ body.v13tab .wrap>section:nth-of-type(n+4){animation-delay:.12s}
 #arPanel>details.v13more[open]>summary::after{transform:rotate(180deg)}
 #arPanel>details.v13more .v13cnt{color:#94a3b8;letter-spacing:0}
 #arPanel>details.v13more[open]>*:not(summary){animation:v13In .35s ease-out both;margin-top:12px}
-@media (prefers-reduced-motion:reduce){body.v13tab .wrap>section,body.v13reveal .wrap,#arPanel>details.v13more>*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){body.v13tab .wrap>section,body.v13reveal .wrap,#arPanel>details.v13more>*{animation:none!important}#arPanel>details.v13more>summary::after{transition:none}}
 /* retrato da classe no cartão do herói: à direita, esmaecido para o texto continuar legível */
 .wrap>section.v13hero{isolation:isolate;overflow:hidden}
 .wrap>section.v13hero>.v13heroart{position:absolute;right:0;top:0;bottom:0;width:62%;height:auto;z-index:0;pointer-events:none;background-size:cover;background-position:center 18%;opacity:.5;

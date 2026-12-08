@@ -199,6 +199,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!
 #quests details>summary::-webkit-details-marker{display:none}
 #quests details>summary::after{content:"+";font-size:1rem;color:var(--accent);transition:transform .25s var(--ease)}
 #quests details[open]>summary::after{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){#quests details>summary::after{transition:none}} /* o "+" vira "×" sem girar */
 .day{border-radius:2px!important}
 .day.today{outline:none;box-shadow:0 0 0 1px var(--glow);animation:blink 2s infinite}
 .toast{animation:toastIn .35s var(--ease)}
