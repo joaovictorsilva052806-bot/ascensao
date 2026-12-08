@@ -288,6 +288,10 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
+<script>/* reduce-motion também na rolagem (igual ao tools/rolagem.js do Ascension): com "reduzir movimento" ligado, rolagem "smooth" vira salto direto. Sem a preferência, nada muda. */
+{const rm=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}},fix=o=>(o&&typeof o==="object"&&o.behavior==="smooth"&&rm())?Object.assign({},o,{behavior:"auto"}):o,
+wrap=(b,k)=>{const f=b&&b[k];if(typeof f!=="function"||f.__rmFix)return;const g=function(a,...r){return f.call(this,fix(a),...r)};g.__rmFix=1;b[k]=g};
+try{for(const k of["scrollIntoView","scrollTo","scrollBy","scroll"])wrap(Element.prototype,k);for(const k of["scrollTo","scrollBy","scroll"])wrap(window,k)}catch(e){}}</script>
 </head>
 <body>
 <div class="wrap">
