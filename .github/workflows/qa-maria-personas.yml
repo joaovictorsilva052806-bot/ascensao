@@ -2,6 +2,8 @@
 # testando a PÁGINA PUBLICADA (github.io). 12 personas em rodízio: qa/maria-personas/runner.js.
 # Nunca envia pedido: o roteiro bloqueia todo link wa.me/WhatsApp antes de sair (o número no app é o real da padaria).
 # Só abre issue quando há falha real (achado alto/médio ou roteiro quebrado), e não repete o mesmo achado.
+# Toda hora também roda a FUMAÇA (qa/maria-personas/fumaca.js, ~20 s): pedido, entrega R$ 8, Pix copiar e comanda com café coado.
+# A fumaça só abre issue em FALHA DUPLA (falhou, espera 2 min, falhou de novo), para não alarmar por oscilação do Pages.
 # Repositório público: minutos do Actions gratuitos. Não usa segredo nenhum além do GITHUB_TOKEN padrão.
 name: "QA: personas Maria Maria"
 on:
@@ -45,6 +47,28 @@ jobs:
             P=$(( ( D * 17 + H - 7 ) % 12 + 1 ))
           fi
           echo "persona=$P" >> "$GITHUB_OUTPUT"
+      - name: Fumaça (4 fluxos principais, falha dupla)
+        id: fumaca
+        continue-on-error: true
+        run: |
+          U="https://${{ github.repository_owner }}.github.io/ascensao/cardapio/maria-maria/"
+          if node qa/maria-personas/fumaca.js "$U" > fumaca1.txt 2>&1; then cat fumaca1.txt; exit 0; fi
+          cat fumaca1.txt; echo "1ª falha: tento de novo em 2 min"; sleep 120
+          node qa/maria-personas/fumaca.js "$U" > fumaca2.txt 2>&1; R=$?; cat fumaca2.txt; exit $R
+      - name: Issue da fumaça (só em falha dupla, sem repetir)
+        if: steps.fumaca.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          F=$(grep '^FALHA' fumaca2.txt | sed 's/^FALHA /- /')
+          A=$(printf '%s' "$F" | sed 's/ · .*//' | sha1sum | cut -c1-10)
+          printf 'A fumaça do app Maria Maria falhou 2 vezes seguidas (2 min de intervalo):\n\n%s\n\nLog: %s\n\n<!-- assinatura:%s -->\n' "$F" "$RUN_URL" "$A" > corpo-f.md
+          T="QA Maria Maria: fumaça falhou"
+          N=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq ".[] | select(.title==\"$T\") | .number" | head -1)
+          if [ -z "$N" ]; then gh api "repos/${{ github.repository }}/issues" -f title="$T" -F body=@corpo-f.md --jq .html_url
+          elif gh api "repos/${{ github.repository }}/issues/$N/comments?per_page=100" --jq '.[].body' | grep -q "assinatura:$A" || gh api "repos/${{ github.repository }}/issues/$N" --jq .body | grep -q "assinatura:$A"; then echo "Já registrado na issue #$N"
+          else gh api "repos/${{ github.repository }}/issues/$N/comments" -F body=@corpo-f.md --jq .html_url; fi
       - name: Rodar a persona ${{ steps.p.outputs.persona }}
         id: run
         continue-on-error: true
