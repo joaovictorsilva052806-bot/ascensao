@@ -8,13 +8,23 @@
 <meta name="theme-color" content="#5A2E22">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
+<link rel="canonical" href="https://joaovictorsilva052806-bot.github.io/ascensao/cardapio/forno-da-hele/">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta property="og:title" content="Forno da Helê · Bolo caseiro por encomenda">
-<meta property="og:description" content="O bolo da sua ceia de Natal, feito em casa, um a um. Encomendas até 20/12.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Forno da Helê">
+<meta property="og:title" content="Forno da Helê 🎂 Bolo caseiro de Natal">
+<meta property="og:description" content="O bolo da sua ceia, feito em casa, um de cada vez. Escolha o sabor e encomende pelo WhatsApp.">
+<meta property="og:url" content="https://joaovictorsilva052806-bot.github.io/ascensao/cardapio/forno-da-hele/">
+<meta property="og:image" content="https://joaovictorsilva052806-bot.github.io/ascensao/cardapio/forno-da-hele/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ilustração de um bolo caseiro com cobertura de chocolate e azevinho, com o nome Forno da Helê">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="arte/capa.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#FBF4EA;--card:#fff;--txt:#3B2219;--sub:#6E5146;--cacau:#5A2E22;--rosa:#B5452F;--rosa2:#F6DCD3;--verde:#3F6A3B;--linha:#EADBC9;--ouro:#9A6A12}
+:root{--bg:#FAF2DF;--card:#fff;--txt:#3B2219;--sub:#6E5146;--cacau:#5A2E22;--rosa:#B5452F;--rosa2:#F6DCD3;--verde:#3F6A3B;--linha:#EADBC9;--ouro:#9A6A12}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -27,7 +37,7 @@ header.hero{text-align:center;padding:26px 0 8px}
 .marca{font-size:40px;letter-spacing:-.5px}
 .marca small{display:block;font:700 13px/1.4 Nunito,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--rosa);margin-bottom:6px}
 .lema{color:var(--sub);margin:8px auto 0;max-width:380px}
-.ilus{display:block;width:min(300px,82%);margin:14px auto 4px;animation:flutua 5s ease-in-out infinite}
+.ilus{display:block;width:min(440px,100%);height:auto;margin:6px auto 0;animation:flutua 6s ease-in-out infinite}
 @keyframes flutua{50%{transform:translateY(-6px)}}
 .prazo{display:inline-flex;align-items:center;gap:8px;background:var(--rosa2);color:#7A2A1B;font-weight:800;font-size:15px;border-radius:999px;padding:8px 16px;margin-top:6px}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--rosa);color:#fff;font:800 18px Nunito,sans-serif;text-decoration:none;margin-top:18px;box-shadow:0 6px 18px rgba(181,69,47,.28);cursor:pointer}
@@ -44,7 +54,7 @@ section{margin-top:28px}
 .sabor:first-of-type{border-top:0}
 .sabor b{display:block;font-size:17px}
 .sabor span{font-size:14px;color:var(--sub)}
-.qtd{display:flex;align-items:center;gap:6px}
+.qtd{display:flex;align-items:center;gap:4px;flex:0 0 auto}
 .qtd button{width:44px;height:44px;border-radius:50%;border:2px solid var(--linha);background:#fff;color:var(--cacau);font:800 22px/1 Nunito,sans-serif;cursor:pointer}
 .qtd button.mais{background:var(--cacau);border-color:var(--cacau);color:#fff}
 .qtd output{min-width:26px;text-align:center;font-weight:800;font-size:18px}
@@ -63,7 +73,13 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 .msgprev{white-space:pre-wrap;background:#EAF4E4;border:1px solid #C9DFC0;border-radius:14px;padding:14px;font-size:15px;margin-top:14px}
 .como{counter-reset:p;list-style:none;padding:0;margin:14px 0 0}
 .como li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;padding:10px 0}
-.como li::before{content:counter(p);flex:0 0 36px;height:36px;border-radius:50%;background:var(--rosa2);color:#7A2A1B;font:800 17px/36px Nunito,sans-serif;text-align:center}
+.como li::before{content:counter(p);flex:0 0 28px;height:28px;border-radius:50%;background:var(--rosa2);color:#7A2A1B;font:800 14px/28px Nunito,sans-serif;text-align:center;margin-top:14px}
+.como img{flex:0 0 56px;width:56px;height:56px}
+.sabor img{flex:0 0 46px;width:46px;height:46px}
+.sabor .info{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.sabor .info>div{flex:1;min-width:0}
+.sabor b{font-size:16px;line-height:1.25}
+.passo img{width:26px;height:26px;vertical-align:-7px;margin-right:6px}
 .como b{display:block}
 .sobre p{color:var(--sub);margin:10px 0 0}
 .assin{font:italic 600 20px Fraunces,Georgia,serif;color:var(--cacau);margin-top:12px}
@@ -109,7 +125,7 @@ body.modo-painel .barra,body.modo-painel .previa{display:none!important}
 <header class="hero">
   <h1 class="marca"><small id="cidade">Bolo caseiro · Oliveira-MG</small><span id="nomeMarca">Forno da Helê</span></h1>
   <p class="lema" id="lema">Bolo de mãe, feito em casa, um de cada vez. Do jeito que a família inteira pede de novo.</p>
-  <img class="ilus" src="bolo.svg" width="300" height="244" alt="Ilustração de um bolo caseiro com cobertura de chocolate e um raminho de Natal">
+  <img class="ilus" src="arte/capa.webp" width="720" height="555" alt="Ilustração em gravura de um bolo caseiro com cobertura de chocolate e azevinho, num prato de bolo antigo, com rolo de massa e colher de pau">
   <div class="prazo" id="prazo">🎄 Encomendas de Natal até dom 20/12</div>
   <a class="cta" href="#pedido" id="ctaTopo">Encomendar o bolo da ceia</a>
 </header>
@@ -124,9 +140,9 @@ body.modo-painel .barra,body.modo-painel .previa{display:none!important}
   <h3 class="passo">1. Escolha o sabor</h3>
   <div id="sabores"></div>
 
-  <h3 class="passo">2. Dia de buscar</h3>
+  <h3 class="passo"><img src="arte/calendario.webp" alt="">2. Dia de buscar</h3>
   <div class="chips" id="dias" role="group" aria-label="Dia de buscar"></div>
-  <h3 class="passo">3. Horário</h3>
+  <h3 class="passo"><img src="arte/relogio.webp" alt="">3. Horário</h3>
   <div class="chips" id="horas" role="group" aria-label="Horário de buscar"></div>
 
   <label class="campo" for="nome">Seu nome</label>
@@ -174,10 +190,10 @@ body.modo-painel .barra,body.modo-painel .previa{display:none!important}
 <section aria-labelledby="tComo">
   <h2 id="tComo" style="font-size:24px">Como funciona</h2>
   <ol class="como">
-    <li><div><b>Escolha aqui</b>Sabor, quantos bolos e o dia de buscar.</div></li>
-    <li><div><b>Mande no WhatsApp</b>O pedido chega pronto, com a conta feita.</div></li>
-    <li><div><b>Pague no Pix</b>Com o Pix, o seu bolo fica garantido.</div></li>
-    <li><div><b>Busque fresquinho</b>No dia e no horário que você escolheu.</div></li>
+    <li><img src="arte/bolo.webp" alt="" width="56" height="56" loading="lazy"><div><b>Escolha aqui</b>Sabor, quantos bolos e o dia de buscar.</div></li>
+    <li><img src="arte/balao.webp" alt="" width="56" height="56" loading="lazy"><div><b>Mande no WhatsApp</b>O pedido chega pronto, com a conta feita.</div></li>
+    <li><img src="arte/moeda.webp" alt="" width="56" height="56" loading="lazy"><div><b>Pague no Pix</b>Com o Pix, o seu bolo fica garantido.</div></li>
+    <li><img src="arte/sacola.webp" alt="" width="56" height="56" loading="lazy"><div><b>Busque fresquinho</b>No dia e no horário que você escolheu.</div></li>
   </ol>
 </section>
 
@@ -207,9 +223,9 @@ const CONFIG={
   whatsapp:"5537991941270",              // JV 08/12. Só números com DDI+DDD. Vazio = modo prévia
   produto:{nome:"Bolo da Ceia",tamanho:"Redondo de 20 cm · serve umas 15 fatias",preco:110},
   sabores:[                              // A CONFERIR com ela (os 3 que ela faz melhor)
-    {nome:"Chocolate com brigadeiro",desc:"massa fofinha de chocolate e brigadeiro de colher"},
-    {nome:"Ninho com morango",desc:"massa branca, creme de leite Ninho e morango"},
-    {nome:"Cenoura com chocolate",desc:"o clássico de casa, com calda de chocolate"}
+    {nome:"Chocolate com brigadeiro",ico:"f-chocolate",desc:"massa fofinha de chocolate e brigadeiro de colher"},
+    {nome:"Ninho com morango",ico:"f-morango",desc:"massa branca, creme de leite Ninho e morango"},
+    {nome:"Cenoura com chocolate",ico:"f-cenoura",desc:"o clássico de casa, com calda de chocolate"}
   ],
   dias:[{id:"2026-12-23",rot:"qua 23/12"},{id:"2026-12-24",rot:"qui 24/12"}],
   horas:["Manhã · 9h às 12h","Tarde · 14h às 18h"],   // A CONFERIR
@@ -248,13 +264,14 @@ const box=$("#sabores");
 CONFIG.sabores.forEach((s,i)=>{
   const row=document.createElement("div");row.className="sabor";
   const t=document.createElement("div");const b=document.createElement("b");b.textContent=s.nome;const d=document.createElement("span");d.textContent=s.desc;t.append(b,d);
+  const info=document.createElement("div");info.className="info";if(s.ico){const im=document.createElement("img");im.src="arte/"+s.ico+".webp";im.alt="";im.width=52;im.height=52;info.append(im)}info.append(t);
   const q=document.createElement("div");q.className="qtd";
   const m=document.createElement("button");m.type="button";m.textContent="−";m.setAttribute("aria-label","Tirar um bolo de "+s.nome);
   const o=document.createElement("output");o.id="q"+i;o.textContent="0";o.setAttribute("aria-live","polite");o.setAttribute("aria-label","Bolos de "+s.nome);
   const p=document.createElement("button");p.type="button";p.className="mais";p.textContent="+";p.setAttribute("aria-label","Pôr um bolo de "+s.nome);
   m.onclick=()=>{st.q[i]=Math.max(0,st.q[i]-1);upd()};
   p.onclick=()=>{const tot=st.q.reduce((a,b)=>a+b,0);if(tot>=CONFIG.maxPorPedido){dica("Para mais de "+CONFIG.maxPorPedido+" bolos, combine direto no WhatsApp.");return}st.q[i]++;if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}upd()};
-  q.append(m,o,p);row.append(t,q);box.append(row);
+  q.append(m,o,p);row.append(info,q);box.append(row);
 });
 function chips(el,lista,campo){lista.forEach(x=>{const id=typeof x==="string"?x:x.id,rot=typeof x==="string"?x:x.rot;
   const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=rot;c.setAttribute("aria-pressed","false");c.dataset.v=id;
