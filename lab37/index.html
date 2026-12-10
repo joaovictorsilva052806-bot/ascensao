@@ -73,6 +73,14 @@ nav button.on{color:var(--gold)}
 .done{text-align:center;padding:24px 16px}
 .done .big{font-size:56px}
 .hide{display:none!important}
+.hint{color:var(--mu);font-size:14px;margin:10px 0 0}
+.miclb{text-align:center;font-size:13px;color:var(--mu);margin:0 0 4px}
+.qbtn{background:var(--card2);border:1px solid var(--line);color:var(--gold);border-radius:50%;width:32px;height:32px;font:700 16px system-ui,sans-serif;cursor:pointer;padding:0}
+.ob{position:fixed;inset:0;background:rgba(5,8,18,.88);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+.ob .card{max-width:420px;width:100%;margin:0}
+.ob .big{font-size:44px;text-align:center}
+.ob p{font-size:17px;margin:8px 0 16px}
+.ob .skip{display:block;text-align:center;color:var(--mu);background:none;border:0;font:14px system-ui,sans-serif;margin:12px auto 0;text-decoration:underline;cursor:pointer;padding:8px}
 .stepn{font-size:13px;color:var(--mu);margin-bottom:8px}
 .demo{font-size:12px;color:var(--mu);text-align:center;margin-top:6px}
 .two{display:flex;gap:10px}.two .btn{margin:0}
@@ -86,7 +94,7 @@ input[type=time]{width:auto}
 <body>
 <div class="wrap" id="app"></div>
 <nav id="nav" class="hide">
-  <button data-t="hoje" class="on"><b>⚔️</b>Hoje</button>
+  <button data-t="hoje" class="on" aria-label="Treinar hoje"><b>⚔️</b>Treinar hoje</button>
   <button data-t="guilda"><b>🛡️</b>Guilda</button>
   <button data-t="prof"><b>🎓</b>Professor</button>
   <button data-t="perfil"><b>👤</b>Perfil</button>
@@ -149,15 +157,29 @@ function onboarding(){
   };
 }
 
+// ---------- ajuda inicial (flag lab37_onboard_v1 no localStorage; "?" reabre) ----------
+var OB_K="lab37_onboard_v1";
+var OB=[["⚔️","Esta é a tela Hoje. Toque em “Começar missão” para treinar 5 minutos."],["🎤","Nos passos de fala, toque no microfone e repita a frase em inglês."],["👇","Use as abas lá embaixo: Treinar hoje, Guilda, Professor e Perfil. O “?” no topo abre esta ajuda."]];
+function ajuda(i){
+  var el=$("#ob");if(!el){el=document.createElement("div");el.id="ob";el.className="ob";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Como usar o app");document.body.appendChild(el)}
+  var fim=function(){try{localStorage.setItem(OB_K,"1")}catch(e){}el.remove()};
+  el.innerHTML='<div class="card"><div class="stepn">Passo '+(i+1)+' de '+OB.length+'</div><div class="big">'+OB[i][0]+'</div><p>'+OB[i][1]+'</p><button class="btn" id="obn">'+(i<OB.length-1?"Próximo":"Começar")+'</button><button class="skip" id="obs">Pular</button></div>';
+  $("#obn").onclick=function(){if(i<OB.length-1)ajuda(i+1);else fim()};$("#obs").onclick=fim;$("#obn").focus();
+}
+function obVisto(){try{return localStorage.getItem(OB_K)}catch(e){return "1"}}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#qb"))ajuda(0)});
+
 // ---------- telas ----------
 var aba="hoje";
 function go(t){aba=t;$("#nav").classList.remove("hide");
   [].forEach.call(document.querySelectorAll("nav button"),function(b){b.classList.toggle("on",b.dataset.t===t)});
-  ({hoje:hoje,guilda:guilda,prof:prof,perfil:perfil})[t]();window.scrollTo(0,0)}
+  ({hoje:hoje,guilda:guilda,prof:prof,perfil:perfil})[t]();window.scrollTo(0,0);if(!obVisto()&&!$("#ob"))ajuda(0)}
 [].forEach.call(document.querySelectorAll("nav button"),function(b){b.onclick=function(){go(b.dataset.t)}});
 
+var DICAS={hoje:"Toque em “Começar missão” e siga os passos, 5 minutos por dia.",guilda:"Veja o ranking da turma. Toque em “Chamar alguém” para convidar um amigo.",prof:"Toque em “Treinar conversa agora” para treinar, ou fale com o professor.",perfil:"Veja seu progresso e toque nos botões para enviar o relatório ou salvar.",};
 function topo(){var lv=nivel(S.xp);
-  return '<div class="top"><div><div class="mu sm">Olá,</div><h2 style="margin:0">'+esc(S.nome)+'</h2></div><div class="pills"><span class="pill fire">🔥 '+streak()+'</span><span class="pill xp">⭐ Nv '+lv.n+'</span></div></div>'+
+  return '<div class="top"><div><div class="mu sm">Olá,</div><h2 style="margin:0">'+esc(S.nome)+'</h2></div><div class="pills"><span class="pill fire">🔥 '+streak()+'</span><span class="pill xp">⭐ Nv '+lv.n+'</span><button class="qbtn" id="qb" aria-label="Ajuda: como usar o app" title="Como usar">?</button></div></div>'+
+  '<p class="hint">'+DICAS[aba]+'</p>'+
   '<div style="margin-top:10px" class="bar"><i style="width:'+Math.round(lv.de/lv.para*100)+'%"></i></div><div class="mu sm" style="margin-top:4px">'+lv.de+' / '+lv.para+' XP para o nível '+(lv.n+1)+'</div>';
 }
 
@@ -192,7 +214,7 @@ function pontePergunta(tema,i){
     app.innerHTML='<div class="card done"><div class="big">🗣️</div><h1>Você falou inglês hoje</h1><p>'+(nova?'+20 XP':'Já contou hoje')+'</p><p class="mu">Mande o melhor áudio para o '+esc(C.professor)+' corrigir.</p></div><button class="btn" id="vt">Voltar</button>';$("#vt").onclick=function(){go("hoje")};return}
   app.innerHTML='<div class="stepn">'+esc(tema)+' · pergunta '+(i+1)+' de '+qs.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div>'+
   '<div class="card"><div class="say">'+esc(qs[i][0])+'</div><p class="mu sm">Dica para começar: <i>'+esc(qs[i][1])+'</i></p><button class="btn sec" id="ouv">🔊 Ouvir a pergunta</button></div>'+
-  '<div class="card"><button class="mic" id="gr" aria-label="Gravar">🎙️</button><div class="score" id="sc" style="text-align:center"><span class="mu">Responda em voz alta, 2 ou 3 frases</span></div><div id="au"></div></div>'+
+  '<div class="card"><button class="mic" id="gr" aria-label="Gravar">🎙️</button><div class="miclb">Toque no microfone para gravar e de novo para parar</div><div class="score" id="sc" style="text-align:center"><span class="mu">Responda em voz alta, 2 ou 3 frases</span></div><div id="au"></div></div>'+
   '<button class="btn" id="nx">'+(i<qs.length-1?'Próxima pergunta':'Terminar')+'</button>';
   falar(qs[i][0]);$("#ouv").onclick=function(){falar(qs[i][0])};
   gravador($("#gr"),$("#sc"),$("#au"),{dia:"ponte",titulo:tema});$("#nx").onclick=function(){pontePergunta(tema,i+1)};
@@ -202,7 +224,7 @@ function expandir(m){var ps=[];m.passos.forEach(function(p){ps.push(p);if(p.tipo
 function revisar(lista,i,ok){
   if(i>=lista.length){S.xp+=ok*2;save();app.innerHTML='<div class="card done"><div class="big">🧠</div><h1>Revisão feita</h1><p>'+ok+' de '+lista.length+' lembradas · +'+ok*2+' XP</p></div><button class="btn" id="vt">Voltar</button>';$("#vt").onclick=function(){go("hoje")};return}
   var w=lista[i],c=S.deck[w];
-  app.innerHTML='<div class="stepn">Revisão '+(i+1)+' de '+lista.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round(i/lista.length*100)+'%"></i></div><h2>Lembra o que significa?</h2><div class="flip" id="fc"><div><div class="f">'+esc(w)+'</div><div class="b">'+esc(c.pt)+'</div></div></div><button class="btn sec" id="vr">Mostrar resposta</button><div class="two hide" id="ab" style="margin-top:10px"><button class="btn sec" id="er">Errei</button><button class="btn ok" id="ac">Lembrei</button></div>';
+  app.innerHTML='<div class="stepn">Revisão '+(i+1)+' de '+lista.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round(i/lista.length*100)+'%"></i></div><h2>Lembra o que significa?</h2><p class="hint" style="margin:0 0 6px">Toque em “Mostrar resposta” e diga se você lembrou.</p><div class="flip" id="fc"><div><div class="f">'+esc(w)+'</div><div class="b">'+esc(c.pt)+'</div></div></div><button class="btn sec" id="vr">Mostrar resposta</button><div class="two hide" id="ab" style="margin-top:10px"><button class="btn sec" id="er">Errei</button><button class="btn ok" id="ac">Lembrei</button></div>';
   falar(w);
   $("#vr").onclick=function(){$("#fc").classList.add("on");$("#vr").classList.add("hide");$("#ab").classList.remove("hide")};
   $("#er").onclick=function(){c.cx=0;c.due=addDays(today(),1);save();revisar(lista,i+1,ok)};
@@ -236,7 +258,7 @@ function missao(m,i,st){
     var render=function(){
       app.innerHTML=html+'<h2>Sua vez de falar</h2><p class="mu sm">Frase '+(j+1)+' de '+p.frases.length+'. Ouça, depois toque no microfone e fale.</p>'+
       '<div class="card"><div class="say">'+esc(p.frases[j])+'</div><button class="btn sec" id="ouv">🔊 Ouvir a frase</button></div>'+
-      '<button class="mic" id="mic" aria-label="Falar">🎤</button><div class="score" id="sc"></div>'+
+      '<button class="mic" id="mic" aria-label="Falar">🎤</button><div class="miclb">Toque no microfone e fale a frase</div><div class="score" id="sc"></div>'+
       '<button class="btn" id="nx">'+(j<p.frases.length-1?'Próxima frase':'Continuar')+'</button>';
       $("#ouv").onclick=function(){falar(p.frases[j])};
       $("#mic").onclick=function(){ouvir(p.frases[j],$("#mic"),$("#sc"))};
@@ -259,7 +281,7 @@ function missao(m,i,st){
   }else if(p.tipo==="desafio"){
     html+='<span class="tag">Desafio da Guilda</span><h2>'+esc(p.pergunta)+'</h2><p class="mu sm">Grave um áudio no grupo da Guilda. O '+esc(C.professor)+' escuta e responde.</p>'+
     (C.whatsappGrupo?'<a class="btn" href="'+esc(C.whatsappGrupo)+'" target="_blank" rel="noopener">Abrir o grupo da Guilda</a>':'')+
-    '<div class="card"><button class="mic" id="gr" aria-label="Gravar">🎙️</button><div class="score" id="sc" style="text-align:center"><span class="mu">Toque para gravar sua resposta</span></div><div id="au"></div></div>'+
+    '<div class="card"><button class="mic" id="gr" aria-label="Gravar">🎙️</button><div class="miclb">Toque no microfone para gravar e de novo para parar</div><div class="score" id="sc" style="text-align:center"><span class="mu">Toque para gravar sua resposta</span></div><div id="au"></div></div>'+
     '<button class="btn sec" id="ia">🤖 Treinar antes com a IA do '+esc(C.professor)+'</button>'+
     '<button class="btn ok" id="nx" style="margin-top:10px">Mandei no grupo ✓</button>';
     app.innerHTML=html;$("#ia").onclick=abrirIA;$("#nx").onclick=next;gravador($("#gr"),$("#sc"),$("#au"),m);
