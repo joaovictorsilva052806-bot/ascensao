@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Levar o progresso em arquivo (11/12/2026)
+
+### Adicionado
+- Configurações > Backup: "Salvar em arquivo" baixa o progresso e as tarefas num .json; "Abrir arquivo" restaura em outro aparelho ou endereço, com a mesma confirmação e cópia de segurança do backup por texto. Caches `ascensao-v826` / `ascensao-u-v838`.
+
 ## Tarefas do Duet por planilha (11/12/2026)
 
 ### Adicionado

@@ -373,6 +373,8 @@ input,select,textarea{font-size:16px!important}
       <p>O iPhone pode apagar dados de sites. Copie o backup de vez em quando e cole numa nota.</p>
       <div class="row"><button type="button" id="bkCopy">Copiar backup</button></div>
       <textarea id="bkText" aria-label="Texto do backup" rows="2" placeholder="Para restaurar, cole o backup aqui" style="font:inherit;width:100%;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:7px;padding:9px 10px"></textarea>
+      <div class="row"><button type="button" id="bkFile">Salvar em arquivo</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;cursor:pointer">Abrir arquivo<input type="file" id="bkOpen" accept=".json,application/json,text/plain" hidden></label></div>
+      <p class="sm muted">Vai trocar de endereço ou de aparelho? Salve o arquivo aqui e abra no novo. O progresso inteiro vem junto.</p>
       <div class="row"><button type="button" id="bkRestore">Restaurar backup</button><button type="button" id="bkAdjust">Aplicar ajustes</button></div>
       <div class="row"><button type="button" id="bkAdjModel">Copiar modelo para IA</button><button type="button" id="bkAdjUndo">Desfazer ajustes</button></div>
       <p class="sm muted">Tarefas do Duet: cole o link CSV da aba "Tarefas" (Google Planilhas &gt; Arquivo &gt; Compartilhar &gt; Publicar na Web &gt; aba Tarefas &gt; CSV). O app busca as tarefas de hoje ao abrir. O link fica só neste aparelho.</p>
@@ -766,6 +768,12 @@ $("dtSave").addEventListener("click",()=>{const v=$("dtUrl").value.trim();try{co
 $("dtOff").addEventListener("click",()=>{try{localStorage.removeItem(DT_KEY);}catch(e){}$("dtUrl").value="";toast("Tarefas do Duet desligadas.");});
 try{$("dtUrl").value=localStorage.getItem(DT_KEY)||"";}catch(e){}
 setTimeout(()=>dtFetch(false),1500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)dtFetch(false);});
+
+// ---------- Levar o progresso em arquivo (trocar de endereço ou de aparelho) ----------
+$("bkFile").addEventListener("click",()=>{try{const txt=JSON.stringify({ascensao:2,cfg:(cfg&&!cfg.blank)?cfg:null,prog}),a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="ascension-progresso-"+todayKey()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);toast("Arquivo salvo. Abra no novo endereço com \"Abrir arquivo\".");}catch(e){toast("Não consegui salvar o arquivo.");}});
+$("bkOpen").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>5e6){toast("Arquivo grande demais para ser um backup.");e.target.value="";return;}
+  const r=new FileReader();r.onload=()=>{try{const w=restoreBackup(r.result);if(w!==null)toast(w?"Progresso restaurado, com suas tarefas.":"Progresso restaurado.");}catch(x){toast("Esse arquivo não é um backup do Ascension.");}e.target.value="";};r.onerror=()=>toast("Não consegui ler o arquivo.");r.readAsText(f);});
 
 // ---------- Placar de dinheiro (Pix até a meta) ----------
 function brl(v){return "R$ "+Math.round(v).toLocaleString("pt-BR");}
