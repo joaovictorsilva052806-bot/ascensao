@@ -335,6 +335,9 @@ if ROOT:
     # Missão Criador, fase 1 (tools/cm.*): só no painel Criador; só adiciona prog.cm (foto fica fora do prog, em ascensao-cm-foto)
     rep('</style></head>',R('cm.css')+'</style></head>')
     rep('\nlet saveTimer=null, SYNC="";','\n'+R('cm.js').replace('"asc-u-','"ascensao-')+'\nlet saveTimer=null, SYNC="";')
+    # Pix e caixinha pela ponte (tools/caixinha.js): valores só no aparelho; para a planilha vai só a % da meta
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('caixinha.js')+'\nlet saveTimer=null, SYNC="";')
+    rep('body:JSON.stringify({progress:data})','body:JSON.stringify({progress:pxSemValores(data)})')
     # com planilha ligada, as tarefas vêm dela: nunca abrir o cadastro de pessoa nova
     rep('if(!cfg||cfg.blank||!cfg.quests||!cfg.quests.length)openOnb();','if((!cfg||cfg.blank||!cfg.quests||!cfg.quests.length)&&!(()=>{try{return localStorage.getItem("ascensao-sync");}catch(e){return "";}})())openOnb();')
     open(SP+'../index.html','w').write(s)
