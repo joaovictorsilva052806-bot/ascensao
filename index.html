@@ -12545,9 +12545,12 @@ function pxAplicar(d){if(!d)return [];const ok=[];let soma=0,n=0;prog.money=prog
 // o que sobe para a planilha: sem valores em reais, só a % da meta
 function pxSemValores(data){const tot=(data.money||[]).reduce((a,x)=>a+(Number(x.v)||0),0),g=cfg&&cfg.money&&+cfg.money.goal;
   delete data.money;delete data.caixinha;if(g>0)data.moneyPct=Math.min(999,Math.round(tot/g*100));return data;}
-// Todo caminho que monta o progresso a partir da planilha passa por sanProg (1ª ligação, planilha mais nova, "trazer dias"):
-// se o que chegou não tem valores (a planilha nunca tem), os do aparelho ficam. moneyPct é só para a planilha.
-{const _sp=sanProg;sanProg=function(p){const r=_sp.apply(this,arguments);try{if(r&&r!==prog&&prog){
+// Os caminhos que montam o progresso a partir da planilha rodam dentro de pull() (1ª ligação, planilha mais nova, "trazer dias")
+// e passam por sanProg: só nesses casos, se o que chegou não tem os valores (a planilha nunca tem), os do aparelho ficam.
+// Fora do pull (desfazer ajustes, restaurar backup) nada muda: o aparelho volta exatamente ao que era. moneyPct é só da planilha.
+let pxPlan=0;
+{const _pl=pull;pull=async function(){pxPlan++;try{return await _pl.apply(this,arguments);}finally{pxPlan--;}};}
+{const _sp=sanProg;sanProg=function(p){const r=_sp.apply(this,arguments);try{if(pxPlan>0&&r&&r!==prog&&prog){
     if(Array.isArray(prog.money)&&prog.money.length){const k=x=>[x&&x.v,x&&x.date,x&&x.id].join("|"),veio=Array.isArray(r.money)?r.money:[];
       r.money=veio.concat(prog.money.filter(x=>!veio.some(y=>k(y)===k(x))));} // planilha antiga pode ter [] ou parte dos valores: junta sem repetir
     if(prog.caixinha&&(!r.caixinha||String(r.caixinha.d||"")<String(prog.caixinha.d||"")))r.caixinha=prog.caixinha;}if(r)delete r.moneyPct;}catch(e){}return r;};}
