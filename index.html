@@ -12004,7 +12004,8 @@ function spLink(v){try{const u=new URL(String(v||"").trim());if(u.protocol!=="ht
   return m?"https://open.spotify.com/"+m[1]+"/"+m[2]:"";}catch(e){return "";}}
 function spCfg(){try{const o=JSON.parse(localStorage.getItem(SP_KEY)||"null");if(o&&spLink(o.u))return {u:spLink(o.u),auto:o.auto!==false};}catch(e){}return null;}
 function spAbrir(){const c=spCfg();if(!c)return false;try{window.open(c.u,"_blank","noopener");}catch(e){return false;}return true;} // se o navegador bloquear, o botão 🎵 da sala de foco abre
-{const _sf=startFocus;startFocus=function(){const r=_sf.apply(this,arguments);try{const c=spCfg();if(c&&c.auto)spAbrir();}catch(e){}return r;};}
+// com o atalho de silêncio do iPhone ligado (dev.sc), não abre sozinho: 2 apps no mesmo toque falham; o botão 🎵 da sala resolve
+{const _sf=startFocus;startFocus=function(){const r=_sf.apply(this,arguments);try{const c=spCfg();if(c&&c.auto&&!(typeof dev!=="undefined"&&dev&&dev.sc))spAbrir();}catch(e){}return r;};}
 {const _ro=roomOpen;roomOpen=function(){const r=_ro.apply(this,arguments);try{const row=document.querySelector("#froom .froom-row");let b=$("froomSpot");
   if(!b&&row){b=document.createElement("button");b.type="button";b.className="ghost";b.id="froomSpot";b.textContent="🎵 Spotify";b.addEventListener("click",spAbrir);row.insertBefore(b,$("froomOut"));}
   if(b)b.hidden=!spCfg();}catch(e){}return r;};}
