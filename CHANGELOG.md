@@ -3,6 +3,14 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Aplicar ajustes e acessibilidade (11/12/2026)
+
+### Adicionado
+- Configurações > Backup: "Aplicar ajustes" muda só tarefas, metas, prioridades, meta de dinheiro e Pix a partir de um texto curto, com pré-visualização, "Desfazer ajustes" e "Copiar modelo para IA". Não toca em XP nem progresso; Pix repetido não duplica.
+
+### Corrigido
+- Barra do Corpo anuncia no máximo 100; Esc fecha a janela do foco em dupla; barra da configuração rápida vira progressbar. Caches `ascensao-v818` / `ascensao-u-v830`.
+
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
 ### Adicionado
