@@ -313,6 +313,8 @@ if ROOT:
     rep('Mais</button>\n</nav>','Mais</button>\n  <button type="button" data-go="criador" hidden><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>Criador</button>\n</nav>')
     rep('let t0="hoje";try{t0=sessionStorage.getItem("asc-tab")||"hoje";}catch(e){}','let t0="hoje";try{t0=sessionStorage.getItem("asc-tab")||"hoje";}catch(e){}if(t0==="criador"&&!crOn())t0="hoje";')
     rep('</style></head>',R('retencao.css')+'</style></head>')
+    # Spotify no Foco (tools/spotify.js): link da playlist só no aparelho; abre ao começar o foco e na sala de foco
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('spotify.js')+'\nlet saveTimer=null, SYNC="";')
     rep('\nlet saveTimer=null, SYNC="";','\n'+R('creator.js')+R('retencao.js')+R('painel.js')+'\n// planilha ligada e tarefas chegaram: fecha o cadastro de pessoa nova se estiver aberto\n{const _rr=render;render=function(){_rr.apply(this,arguments);try{if(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length&&document.body.classList.contains("onboarding")&&localStorage.getItem("ascensao-sync")){for(const id of ["onb","quick","intro"]){const e=$(id);if(e)e.hidden=true;}document.body.classList.remove("onboarding");}}catch(e){}};}\nlet saveTimer=null, SYNC="";')
     rep('setTimeout(dailyCheckin,600);','setTimeout(dailyCheckin,600);crApply();crRender();')
     # Modo Criador: metas com prazo, plano de hoje e prioridade da semana (dados de cfg.goals/cfg.focus, vindos da planilha)
