@@ -1,5 +1,6 @@
 // Google Agenda (tools/agenda.js + tools/ponte.js): compromissos de hoje da agenda "Ascension" viram tarefas em Hoje.
 // ANTES: não existia. Treino vira Corpo 30 XP; sem duplicar; resposta de outro dia é ignorada.
+// Também corrige o dtImport (tools/base.html): com o dia já tendo tarefa, as do Duet não eram salvas.
 // Rode com: python3 -m http.server 8000 & node qa/agenda.test.js
 const {chromium}=require('playwright');require('./hoje-aberto');const U=process.env.QA_URL||'http://localhost:8000/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
@@ -26,6 +27,10 @@ ok('outro compromisso é Foco 20 XP',E.some(x=>x.title==='10:00 · Dentista'&&x.
 ok('aparecem na tela',/Dentista/.test(await p.evaluate(()=>document.body.textContent)));
 await p.evaluate(()=>{sessionStorage.removeItem('pt-last');document.getElementById('ptSave').click();});await p.waitForTimeout(800);
 ok('buscar de novo não duplica',((await prog(p)).extra[TK]||[]).filter(x=>/^ag:/.test(x.id)).length===2);
+// Duet (CSV) depois da Agenda: antes, com o dia já tendo tarefa, as do Duet ficavam só na memória (dtImport usava o mesmo array)
+await p.route('https://docs.google.com/spreadsheets/**',r=>r.fulfill({status:200,contentType:'text/csv',body:'data,tarefa,prioridade,tempo,passo\n'+TK+',Fechar proposta,1,40 min,Abrir\n'}));
+await p.evaluate(()=>{document.getElementById('dtUrl').value='https://docs.google.com/spreadsheets/d/e/TESTE/pub?output=csv';document.getElementById('dtSave').click();});await p.waitForTimeout(800);
+ok('Duet entra e fica salvo mesmo com compromisso da Agenda no dia',((await prog(p)).extra[TK]||[]).some(x=>/^dt:/.test(x.id)));
 dia='2026-12-08';await p.evaluate(()=>{sessionStorage.removeItem('pt-last');document.getElementById('ptSave').click();});await p.waitForTimeout(800);
 ok('resposta de outro dia é ignorada',((await prog(p)).extra['2026-12-08']||[]).length===0);
 ok('sem erro no console',errs.length===0,errs.join('|'));
