@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Planilha Ascension Tarefas ida e volta (11/12/2026)
+
+### Adicionado
+- Planilha ida e volta: marcar no app uma tarefa que veio da aba "Tarefas" (Duet) grava "feito" e a hora nas colunas F e G da planilha, pela Ponte Google. Desmarcar limpa. Sem internet, fica na fila e vai depois. Cache `ascensao-v838`.
+
 ## Levar o progresso em arquivo (11/12/2026)
 
 ### Adicionado

@@ -298,6 +298,8 @@ if ROOT:
     s=s.replace('"asc-u-','"ascensao-').replace("'asc-u-","'ascensao-")
     # app do criador: sem cartão "Conectar ao sistema" para visitante (liga por link #s=) e sem pedir para liberar o painel para ele mesmo
     rep('$("syncCard").hidden=!!SYNC;','$("syncCard").hidden=true;')
+    # Ponte Google (tools/ponte.js): endereço e chave do Apps Script do JV (server/ponte*.gs) só no aparelho; base de Saúde, Agenda, planilha e Pix
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('ponte.js')+'\nlet saveTimer=null, SYNC="";')
     rep('setTimeout(tlBoot,1200);','')
     # o aparelho do criador nunca pede o aceite para ele mesmo nem entra nas métricas anônimas
     rep('let tlTry=0;const tlIv=setInterval(','let tlTry=0;const tlIv=0&&setInterval(')
@@ -310,6 +312,8 @@ if ROOT:
     rep('    </details>\n  </section>\n</div>','    </details>\n  </section>\n'+R('creator.html')+'</div>')
     # resumo do beta no Criador (tools/painel.*): só lê o que o painel já recebe
     rep('</style></head>',R('painel.css')+'</style></head>')
+    # Planilha ida e volta (tools/tarefas-volta.js): tarefa do Duet marcada no app vira "feito" na aba Tarefas pela ponte
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('tarefas-volta.js')+'\nlet saveTimer=null, SYNC="";')
     rep('Mais</button>\n</nav>','Mais</button>\n  <button type="button" data-go="criador" hidden><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>Criador</button>\n</nav>')
     rep('let t0="hoje";try{t0=sessionStorage.getItem("asc-tab")||"hoje";}catch(e){}','let t0="hoje";try{t0=sessionStorage.getItem("asc-tab")||"hoje";}catch(e){}if(t0==="criador"&&!crOn())t0="hoje";')
     rep('</style></head>',R('retencao.css')+'</style></head>')
