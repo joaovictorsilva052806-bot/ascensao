@@ -11994,6 +11994,33 @@ function v15Open(){v15Sync();try{save();}catch(e){}if(v15Box)v15Box.remove();con
 let v15Last=[];
 window.v15QA={last:()=>v15Last,list:V15_PT,open:v15Open,sync:v15Sync,has:v15Has,pick:v15Pick};
 
+// ---------- Ponte Google (só no app do JV): Saúde, Agenda, planilha e Pix por um Apps Script grátis na conta dele ----------
+// Endereço da ponte e chave ficam SÓ neste aparelho (ascensao-ponte). Nada no código, nada em planilha pública.
+// Cada integração registra uma função em PT_PULL; a ponte chama todas ao abrir o app (no máximo a cada 10 min) e no "Buscar agora".
+var PT_PULL=PT_PULL||[];
+const PT_KEY="ascensao-ponte",PT_RE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/;
+function ptGet(){try{const o=JSON.parse(localStorage.getItem(PT_KEY)||"null");if(o&&PT_RE.test(o.u)&&o.k)return o;}catch(e){}return null;}
+async function ptCall(acao,dados){const o=ptGet();if(!o)return null;
+  const r=await fetch(o.u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},dados||{},{k:o.k,acao}))});
+  if(!r.ok)throw new Error("rede");const d=await r.json();if(!d||d.ok===false)throw new Error((d&&d.erro)||"ponte");return d;}
+async function ptPull(manual){if(!ptGet())return;let last=0;try{last=+(sessionStorage.getItem("pt-last")||0);}catch(e){}
+  if(!manual&&Date.now()-last<6e5)return;try{sessionStorage.setItem("pt-last",String(Date.now()));}catch(e){}
+  let falhou=0;for(const f of PT_PULL){try{await f(manual);}catch(e){falhou++;}}
+  if(manual)toast(falhou?"A ponte não respondeu em "+falhou+" item"+(falhou>1?"s":"")+". Confira o endereço e a chave.":"Ponte em dia.");}
+function ptUI(){const sec=$("syncUrl")&&$("syncUrl").closest("section");if(!sec||$("ptBox"))return;
+  const d=document.createElement("details");d.id="ptBox";
+  d.innerHTML='<summary>Ponte Google (Saúde, Agenda, planilha, Pix)</summary><p class="sm muted">Cole o endereço da sua ponte (Apps Script, termina em /exec) e a chave. Os dois ficam só neste aparelho.</p>'+
+    '<input id="ptUrl" aria-label="Endereço da ponte" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" style="font:inherit;width:100%;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:7px;padding:9px 10px">'+
+    '<input id="ptKey" aria-label="Chave da ponte" autocomplete="off" placeholder="Chave (ASC_CHAVE)" style="font:inherit;width:100%;margin-top:6px;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:7px;padding:9px 10px">'+
+    '<div class="row"><button type="button" id="ptSave">Salvar e buscar</button><button type="button" id="ptOff">Desligar</button></div>';
+  sec.append(d);const o=ptGet();if(o){$("ptUrl").value=o.u;$("ptKey").value=o.k;}
+  $("ptSave").addEventListener("click",()=>{const u=$("ptUrl").value.trim(),k=$("ptKey").value.trim();
+    if(!PT_RE.test(u)){toast("O endereço começa com https://script.google.com/macros/s/ e termina em /exec.");return;}
+    if(k.length<16){toast("Cole a chave inteira (a que o criarChave mostrou).");return;}
+    try{localStorage.setItem(PT_KEY,JSON.stringify({u,k}));}catch(e){}ptPull(true);});
+  $("ptOff").addEventListener("click",()=>{try{localStorage.removeItem(PT_KEY);}catch(e){}$("ptUrl").value="";$("ptKey").value="";toast("Ponte desligada neste aparelho.");});}
+ptUI();setTimeout(()=>ptPull(false),2000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)ptPull(false);});
+
 // ---------- Modo Criador (só no app do JV): jogadores, XP manual, esconder módulos, atalhos ----------
 const CR_HIDE="ascensao-hide",CR_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTyr0ZbAqlFWbOWEZXpjcRPXPE04u9EfktPhrq5Mf_vnQ2YjeVEARfhqGrrpqVXxkIVsvnE_x8DMdpr/pub?gid=1002&single=true&output=csv";
 const crLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
@@ -12504,6 +12531,27 @@ let cmLast="";
 {const _r=render;render=function(){_r.apply(this,arguments);try{if(prog.cm)cmPay();const g=cmSig();if(g!==cmLast||!$("cmBox"))cmRender();}catch(e){}};}
 setTimeout(()=>{try{cmHook();if(prog.cm)cmPay();cmRender();}catch(e){}},90);
 
+// ---------- Pix e caixinha no placar de metas (pela ponte): atalho do iPhone registra, o app soma no placar ----------
+// Valores em reais ficam SÓ no aparelho (prog.money, prog.caixinha). Para a planilha de progresso vai só a % da meta
+// (pxSemValores, ligado no envio do save() pelo gen.py) e, se a planilha trouxer progresso sem valores, os do aparelho ficam.
+var PT_PULL=PT_PULL||[];
+function pxAplicar(d){if(!d)return [];const ok=[];let soma=0,n=0;prog.money=prog.money||[];
+  for(const it of (d.pix||[])){if(!it||!it.id||!(+it.v>0))continue;ok.push(it.id);if(prog.money.some(x=>x.id===it.id))continue;
+    const v=Math.round(+it.v*100)/100,dia=/^\d{4}-\d{2}-\d{2}$/.test(it.dia||"")?it.dia:todayKey();prog.money.push({v,date:dia,id:it.id});soma+=v;n++;
+    prog.log[todayKey()]=(prog.log[todayKey()]||[]).concat([{q:"pix:"+it.id,kind:"full",xp:50,stat:"vendas",bonus:0,t:new Date().toISOString()}]);}
+  let mud=soma>0;const c=d.caixinha;if(c&&+c.v>=0&&(!prog.caixinha||prog.caixinha.v!==+c.v||prog.caixinha.d!==c.dia)){prog.caixinha={v:+c.v,d:c.dia||todayKey()};mud=true;}
+  if(mud){save();render();if(soma>0)toast("Pix registrado: "+brl(soma)+" no placar. +"+50*n+" XP");}
+  return ok;}
+// o que sobe para a planilha: sem valores em reais, só a % da meta
+function pxSemValores(data){const tot=(data.money||[]).reduce((a,x)=>a+(Number(x.v)||0),0),g=cfg&&cfg.money&&+cfg.money.goal;
+  delete data.money;delete data.caixinha;if(g>0)data.moneyPct=Math.min(999,Math.round(tot/g*100));return data;}
+{const _as=adoptSheet;adoptSheet=function(p){const m=prog&&prog.money,c=prog&&prog.caixinha;const r=_as.apply(this,arguments);
+  try{if(m&&m.length&&!(prog.money&&prog.money.length))prog.money=m;if(c&&!prog.caixinha)prog.caixinha=c;delete prog.moneyPct;localStorage.setItem("ascensao-prog",JSON.stringify(prog));}catch(e){}return r;};}
+{const _rm=renderMoney;renderMoney=function(){const r=_rm.apply(this,arguments);try{const c=prog.caixinha;let el=$("moneyCx");
+  if(!el&&$("moneyText")){el=document.createElement("div");el.id="moneyCx";el.className="sm muted";$("moneyText").after(el);}
+  if(el){el.hidden=!c;if(c)el.textContent="Na caixinha: "+brl(c.v)+" (atualizado "+String(c.d||"").split("-").reverse().join("/")+")";}}catch(e){}return r;};}
+PT_PULL.push(async()=>{const d=await ptCall("pixLer");const ids=pxAplicar(d);if(ids.length)await ptCall("pixOk",{ids});});
+
 let saveTimer=null, SYNC="";
 try{SYNC=localStorage.getItem("ascensao-sync")||"";}catch(e){}
 // memória do aparelho cheia (fotos, listas): o save() falhava calado e o progresso sumia ao fechar o app.
@@ -12524,7 +12572,7 @@ function save(){
   if(!syncPulled)return; // nada sobe antes do 1º pull desta sessão (aparelho velho não sobrescreve a planilha); o pull decide e sobe depois
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{const data=JSON.parse(JSON.stringify(prog));data.totalXP=totalXP();data.level=levelOf(data.totalXP);
-    writing=writing.then(()=>fetch(SYNC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({progress:data})}))
+    writing=writing.then(()=>fetch(SYNC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({progress:pxSemValores(data)})}))
       .then(r=>{if(!r.ok)throw 0;$("sync").textContent="Salvo na planilha · placar atualizado.";})
       .catch(()=>{$("sync").textContent="Sem internet ou planilha fora do ar. Salvo no aparelho; envio no próximo toque.";});},800);
 }

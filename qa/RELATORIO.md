@@ -554,3 +554,4 @@ O resumo do beta (#64) e a métrica dos desafios (#69) já estavam na main pelo 
 - 11/12/2026 · Aplicar ajustes (tools/base.html) + 3 ajustes de acessibilidade (corpo, foco-duo, quick). Teste novo ajustes 12/12 (antes: botão inexistente), corpo 43/43, essenciais 12/12. Caches ascensao-v818 / ascensao-u-v830.
 - 11/12/2026 · Tarefas do Duet (ponte por planilha CSV, tools/base.html). Teste novo duet 10/12 (antes: recurso inexistente), essenciais conferidos. Caches ascensao-v822 / ascensao-u-v834.
 - 11/12/2026 · Levar o progresso em arquivo (tools/base.html). Teste novo levar-progresso 6/6 (antes: botões inexistentes), essenciais 12/12. Caches ascensao-v826 / ascensao-u-v838.
+- 11/12/2026 · Pix e caixinha pela Ponte Google (tools/caixinha.js, tools/ponte.js, server/ponte.gs, server/ponte-pix.gs, Code.gs). Testes novos ponte-pix-gs 7/7 (node) e pix-caixinha (Playwright, antes: valores em reais subiam para a planilha). Cache ascensao-v846.

@@ -298,6 +298,8 @@ if ROOT:
     s=s.replace('"asc-u-','"ascensao-').replace("'asc-u-","'ascensao-")
     # app do criador: sem cartão "Conectar ao sistema" para visitante (liga por link #s=) e sem pedir para liberar o painel para ele mesmo
     rep('$("syncCard").hidden=!!SYNC;','$("syncCard").hidden=true;')
+    # Ponte Google (tools/ponte.js): endereço e chave do Apps Script do JV (server/ponte*.gs) só no aparelho; base de Saúde, Agenda, planilha e Pix
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('ponte.js')+'\nlet saveTimer=null, SYNC="";')
     rep('setTimeout(tlBoot,1200);','')
     # o aparelho do criador nunca pede o aceite para ele mesmo nem entra nas métricas anônimas
     rep('let tlTry=0;const tlIv=setInterval(','let tlTry=0;const tlIv=0&&setInterval(')
@@ -325,6 +327,9 @@ if ROOT:
     # Missão Criador, fase 1 (tools/cm.*): só no painel Criador; só adiciona prog.cm (foto fica fora do prog, em ascensao-cm-foto)
     rep('</style></head>',R('cm.css')+'</style></head>')
     rep('\nlet saveTimer=null, SYNC="";','\n'+R('cm.js').replace('"asc-u-','"ascensao-')+'\nlet saveTimer=null, SYNC="";')
+    # Pix e caixinha pela ponte (tools/caixinha.js): valores só no aparelho; para a planilha vai só a % da meta
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('caixinha.js')+'\nlet saveTimer=null, SYNC="";')
+    rep('body:JSON.stringify({progress:data})','body:JSON.stringify({progress:pxSemValores(data)})')
     # com planilha ligada, as tarefas vêm dela: nunca abrir o cadastro de pessoa nova
     rep('if(!cfg||cfg.blank||!cfg.quests||!cfg.quests.length)openOnb();','if((!cfg||cfg.blank||!cfg.quests||!cfg.quests.length)&&!(()=>{try{return localStorage.getItem("ascensao-sync");}catch(e){return "";}})())openOnb();')
     open(SP+'../index.html','w').write(s)
