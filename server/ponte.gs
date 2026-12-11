@@ -10,7 +10,7 @@ function doPost(e) {
   try { b = JSON.parse((e && e.postData && e.postData.contents) || "{}"); } catch (x) { return pt_({ ok: false, erro: "json" }); }
   var k = PropertiesService.getScriptProperties().getProperty("ASC_CHAVE");
   if (!k || String(b.k || "") !== k) return pt_({ ok: false, erro: "chave" });
-  var f = PONTE[b.acao];
+  var f = Object.prototype.hasOwnProperty.call(PONTE, String(b.acao)) ? PONTE[b.acao] : null;
   if (typeof f !== "function") return pt_({ ok: false, erro: "acao" });
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try { var r = f(b) || {}; r.ok = true; return pt_(r); }

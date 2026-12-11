@@ -9,8 +9,8 @@ function tf_dia_(v, tz) {
 }
 PONTE.feito = function (b) {
   var id = PropertiesService.getScriptProperties().getProperty("TAREFAS_ID"); if (!id) throw new Error("falta TAREFAS_ID");
-  var sh = SpreadsheetApp.openById(id).getSheetByName("Tarefas"); if (!sh) throw new Error("sem aba Tarefas");
-  var tz = Session.getScriptTimeZone() || "America/Sao_Paulo", dia = String(b.data || ""), alvo = String(b.tarefa || "").trim();
+  var ss = SpreadsheetApp.openById(id), sh = ss.getSheetByName("Tarefas"); if (!sh) throw new Error("sem aba Tarefas");
+  var tz = ss.getSpreadsheetTimeZone() || Session.getScriptTimeZone() || "America/Sao_Paulo", dia = String(b.data || ""), alvo = String(b.tarefa || "").trim();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dia) || !alvo) throw new Error("dados");
   if (!String(sh.getRange(1, 6).getValue() || "").trim()) sh.getRange(1, 6, 1, 2).setValues([["feito", "feito em"]]);
   var n = sh.getLastRow(); if (n < 2) return { linha: 0 };
