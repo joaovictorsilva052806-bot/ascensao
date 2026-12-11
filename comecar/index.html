@@ -3701,7 +3701,7 @@ function dtCsv(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++
   else if(ch==='"')q=true;else if(ch===","){r.push(c);c="";}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";if(r.some(x=>x.trim()))rows.push(r);r=[];}else c+=ch;}
   r.push(c);if(r.some(x=>x.trim()))rows.push(r);return rows;}
 function dtDay(v){v=String(v||"").trim();let m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[1]+"-"+m[2]+"-"+m[3];m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2):"";}
-function dtImport(text){const rows=dtCsv(text);if(rows.length<2)return 0;const tk=todayKey();let n=0;prog.extra=prog.extra||{};const cur=prog.extra[tk]||[];
+function dtImport(text){const rows=dtCsv(text);if(rows.length<2)return 0;const tk=todayKey();let n=0;prog.extra=prog.extra||{};const cur=(prog.extra[tk]||[]).slice();
   for(const r of rows.slice(1)){if(dtDay(r[0])!==tk||!String(r[1]||"").trim())continue;if(n>=3)break;n++;const id="dt:"+tk+":"+n;if(cur.some(x=>x.id===id))continue;
     const pr=+r[2]||n,t=String(r[3]||"").trim(),step=String(r[4]||"").trim();
     cur.push({id,title:String(r[1]).trim().slice(0,120)+(t?" · "+t:""),xp:pr<=1?40:pr===2?30:20,stat:"vendas",minTitle:step?step.slice(0,40):undefined,ifThen:step?"1º passo: "+step.slice(0,120):undefined});}

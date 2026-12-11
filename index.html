@@ -3805,7 +3805,7 @@ function dtCsv(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++
   else if(ch==='"')q=true;else if(ch===","){r.push(c);c="";}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";if(r.some(x=>x.trim()))rows.push(r);r=[];}else c+=ch;}
   r.push(c);if(r.some(x=>x.trim()))rows.push(r);return rows;}
 function dtDay(v){v=String(v||"").trim();let m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[1]+"-"+m[2]+"-"+m[3];m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2):"";}
-function dtImport(text){const rows=dtCsv(text);if(rows.length<2)return 0;const tk=todayKey();let n=0;prog.extra=prog.extra||{};const cur=prog.extra[tk]||[];
+function dtImport(text){const rows=dtCsv(text);if(rows.length<2)return 0;const tk=todayKey();let n=0;prog.extra=prog.extra||{};const cur=(prog.extra[tk]||[]).slice();
   for(const r of rows.slice(1)){if(dtDay(r[0])!==tk||!String(r[1]||"").trim())continue;if(n>=3)break;n++;const id="dt:"+tk+":"+n;if(cur.some(x=>x.id===id))continue;
     const pr=+r[2]||n,t=String(r[3]||"").trim(),step=String(r[4]||"").trim();
     cur.push({id,title:String(r[1]).trim().slice(0,120)+(t?" · "+t:""),xp:pr<=1?40:pr===2?30:20,stat:"vendas",minTitle:step?step.slice(0,40):undefined,ifThen:step?"1º passo: "+step.slice(0,120):undefined});}
@@ -12049,6 +12049,17 @@ var PT_PULL=PT_PULL||[];PT_PULL.push(async()=>{const d=await ptCall("saudeLer");
   sec.append(d);$("sdPassos").value=m.passos;$("sdSono").value=m.sono;$("sdTreino").value=m.treino;
   $("sdSave").addEventListener("click",()=>{const o={passos:+$("sdPassos").value,sono:+$("sdSono").value,treino:+$("sdTreino").value};
     try{localStorage.setItem(SD_KEY,JSON.stringify(o));}catch(e){}toast("Metas de saúde salvas.");});})();
+
+// ---------- Google Agenda → tarefas de hoje (pela ponte): só a agenda "Ascension", até 8 por dia, sem duplicar ----------
+// Treino, academia, corrida, musculação: atributo Corpo e 30 XP. O resto: Foco e 20 XP. Id estável: "ag:<dia>:<hash do evento>".
+var PT_PULL=PT_PULL||[];
+function agHash(s){let h=5381;s=String(s);for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36);}
+function agItens(evs,tk){return (evs||[]).filter(e=>e&&String(e.t||"").trim()).slice(0,8).map(e=>{const corpo=/treino|academia|muscula|corrida|caminhada|funcional|pilates|nata[cç][aã]o/i.test(e.t);
+  return {id:"ag:"+tk+":"+agHash(e.id||e.t),title:(e.h?e.h+" · ":"")+String(e.t).trim().slice(0,80),xp:corpo?30:20,stat:corpo?"corpo":"foco"};});}
+function agAplicar(d){const tk=todayKey();if(!d||(d.dia&&d.dia!==tk))return 0;prog.extra=prog.extra||{};const cur=prog.extra[tk]||[];
+  const novos=agItens(d.eventos,tk).filter(i=>!cur.some(x=>x.id===i.id));if(!novos.length)return 0;
+  prog.extra[tk]=cur.concat(novos);save();render();toast(novos.length+" compromisso"+(novos.length>1?"s":"")+" da Agenda em Hoje.");return novos.length;}
+PT_PULL.push(async()=>{const d=await ptCall("agenda");if(d)agAplicar(d);});
 
 // ---------- Modo Criador (só no app do JV): jogadores, XP manual, esconder módulos, atalhos ----------
 const CR_HIDE="ascensao-hide",CR_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTyr0ZbAqlFWbOWEZXpjcRPXPE04u9EfktPhrq5Mf_vnQ2YjeVEARfhqGrrpqVXxkIVsvnE_x8DMdpr/pub?gid=1002&single=true&output=csv";
