@@ -37,6 +37,19 @@ await p.evaluate(S=>{localStorage.setItem('ascensao-sync',S);},S);await p.reload
 await p.evaluate(()=>{document.getElementById('addInput').value='algo';document.getElementById('addForm').requestSubmit();});await p.waitForTimeout(2500);
 const last=posts[posts.length-1];
 ok('subiu para a planilha sem valores em reais (só %)',!!last&&!('money' in last.progress)&&!('caixinha' in last.progress)&&last.progress.moneyPct===35,last&&JSON.stringify(last.progress).slice(0,200));
-P=await prog(p);ok('dinheiro do aparelho continua depois de baixar a planilha',P.money.length===2&&P.caixinha&&P.caixinha.v===1200);
+P=await prog(p);ok('dinheiro do aparelho continua com a planilha ligada',P.money.length===2&&P.caixinha&&P.caixinha.v===1200);
+// planilha mais nova que o aparelho (outro aparelho subiu depois): os reais do aparelho não podem sumir
+const {p:p2,errs:e2}=await (async()=>{const P1=JSON.parse(JSON.stringify(P0));P1.money=[{v:400,date:'2026-12-01'}];P1.caixinha={v:900,d:'2026-12-01'};
+  const ctx=await b.newContext({viewport:{width:390,height:844}});const q=await ctx.newPage();const er=[];q.on('pageerror',e=>er.push(e.message));q.on('dialog',d=>d.accept());
+  await ctx.route('https://fonts.googleapis.com/**',r=>r.fulfill({status:200,contentType:'text/css',body:''}));
+  await ctx.route(S+'**',r=>r.request().method()==='POST'?r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}):
+    r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({config:CFG,progress:Object.assign({},PROG,{log:{'2026-12-01':P1.log['2026-12-01'],'2026-12-02':[{q:'q1',kind:'full',xp:10,stat:'mente',bonus:0,t:'x'}]},moneyPct:40,updatedAt:'2026-12-07T09:30:00Z'})})}));
+  await ctx.addInitScript(ls=>{if(sessionStorage.getItem('seed'))return;sessionStorage.setItem('seed','1');for(const k in ls)localStorage.setItem(k,ls[k]);},{'ascensao-cfg':JSON.stringify(CFG),'ascensao-prog':JSON.stringify(P1),'ascensao-season':'2','ascensao-sync':S});
+  await q.clock.install({time:new Date(TK+'T10:00:00')});await q.goto(U);await q.waitForTimeout(3500);return {p:q,errs:er};})();
+const P2=await prog(p2);
+ok('planilha mais nova: o dia novo chegou',!!(P2.log['2026-12-02']||[]).length,JSON.stringify(Object.keys(P2.log)));
+ok('planilha mais nova: Pix e caixinha do aparelho continuam',P2.money.length===1&&P2.money[0].v===400&&P2.caixinha&&P2.caixinha.v===900,JSON.stringify(P2.money));
+ok('planilha mais nova: moneyPct não fica no aparelho',!('moneyPct' in P2));
+errs.push(...e2);
 ok('sem erro no console',errs.length===0,errs.join('|'));
 await fim(b);})();
