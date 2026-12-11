@@ -298,6 +298,8 @@ if ROOT:
     s=s.replace('"asc-u-','"ascensao-').replace("'asc-u-","'ascensao-")
     # app do criador: sem cartão "Conectar ao sistema" para visitante (liga por link #s=) e sem pedir para liberar o painel para ele mesmo
     rep('$("syncCard").hidden=!!SYNC;','$("syncCard").hidden=true;')
+    # Ponte Google (tools/ponte.js): endereço e chave do Apps Script do JV (server/ponte*.gs) só no aparelho; base de Saúde, Agenda, planilha e Pix
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('ponte.js')+'\nlet saveTimer=null, SYNC="";')
     rep('setTimeout(tlBoot,1200);','')
     # o aparelho do criador nunca pede o aceite para ele mesmo nem entra nas métricas anônimas
     rep('let tlTry=0;const tlIv=setInterval(','let tlTry=0;const tlIv=0&&setInterval(')
@@ -305,6 +307,8 @@ if ROOT:
     # app do criador (adulto): perfil vindo da planilha pode não ter faixa de idade
     rep('const AGE_UNK_MINOR=true;','const AGE_UNK_MINOR=false;')
     rep('const SYSTIP_KEY=document.getElementById("o_go")?"asc-"+"u-systip":"ascensao-systip";','const SYSTIP_KEY="ascensao-systip";')
+    # Google Agenda pela ponte (tools/agenda.js): compromissos de hoje da agenda "Ascension" viram tarefas
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('agenda.js')+'\nlet saveTimer=null, SYNC="";')
     # raiz: service worker como era antes da unificação (offline também em teste local)
     s=s.replace('"serviceWorker" in navigator&&location.protocol==="https:"','"serviceWorker" in navigator')
     rep('    </details>\n  </section>\n</div>','    </details>\n  </section>\n'+R('creator.html')+'</div>')
