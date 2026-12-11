@@ -2914,7 +2914,7 @@ button.go:active:not(:disabled),.tabbar button:active{transform:scale(.97)}
   </section>
 
   <section class="quick" id="quick" hidden>
-    <div class="qbar"><i id="qBar"></i></div><div class="qsync" id="qSync" aria-hidden="true"></div>
+    <div class="qbar" role="progressbar" aria-label="Progresso da configuração" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qBarBox"><i id="qBar"></i></div><div class="qsync" id="qSync" aria-hidden="true"></div>
     <div class="qstep qperm" id="qPerm" hidden>
       <div class="qorb" aria-hidden="true"><i></i></div>
       <div class="qtype" id="qType" aria-live="polite"></div>
@@ -3304,7 +3304,9 @@ button.go:active:not(:disabled),.tabbar button:active{transform:scale(.97)}
       <p>O iPhone pode apagar dados de sites. Copie o backup de vez em quando e cole numa nota.</p>
       <div class="row"><button type="button" id="bkCopy">Copiar backup</button></div>
       <textarea id="bkText" aria-label="Texto do backup" rows="2" placeholder="Para restaurar, cole o backup aqui" style="font:inherit;width:100%;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:7px;padding:9px 10px"></textarea>
-      <div class="row"><button type="button" id="bkRestore">Restaurar backup</button></div>
+      <div class="row"><button type="button" id="bkRestore">Restaurar backup</button><button type="button" id="bkAdjust">Aplicar ajustes</button></div>
+      <div class="row"><button type="button" id="bkAdjModel">Copiar modelo para IA</button><button type="button" id="bkAdjUndo">Desfazer ajustes</button></div>
+      <p class="sm muted">Ajustes: um texto curto (tarefas, metas, Pix) que só muda isso. Não mexe no seu progresso.</p>
     </details>
     <details>
       <summary>Como o jogo funciona</summary>
@@ -3743,6 +3745,53 @@ function restoreBackup(raw){let d=JSON.parse(String(raw||"").trim());let c=null;
 const CFG_KEY="ascensao-cfg";
 $("bkRestore").addEventListener("click",()=>{try{const withCfg=restoreBackup($("bkText").value);if(withCfg===null)return;toast(withCfg?"Backup restaurado, com suas tarefas.":"Backup restaurado.");$("bkText").value="";}catch(e){toast("Esse texto não é um backup válido.");}});
 
+
+// ---------- Aplicar ajustes: texto curto que só muda tarefas, metas e Pix (nunca XP nem progresso) ----------
+const ADJ_MODELO='{"ajustes":1,"quests":{"remove":["id_antigo"],"add":[{"id":"u_exemplo","title":"Ligar para o cliente","xp":30,"stat":"vendas","once":true,"minTitle":"1 ligação"}]},"goals":{"remove":[],"add":[]},"pix":[{"id":"pix1","v":260,"date":"2026-12-10"}],"focus":["Prioridade 1"],"money":{"goal":2000,"deadline":"2026-12-23","label":"Pix até 23/dez"}}';
+const ADJ_PROMPT='Gere um JSON válido, só o JSON, no formato abaixo, com as minhas mudanças de tarefas. Cada tarefa tem id único (sem espaços), title, xp (5 a 60) e stat (foco, mente, corpo ou vendas); once:true para tarefa de uma vez só. Todas as chaves são opcionais. Formato:\n'+ADJ_MODELO+'\nMinhas mudanças: ';
+function adjParse(raw){let p;const t=String(raw||"").trim();if(!t)throw new Error("Cole o texto de ajustes primeiro.");
+  try{p=JSON.parse(t);}catch(e){throw new Error("Isso não é um JSON válido. Cole o texto inteiro, de { até }.");}
+  if(!p||p.ajustes!==1)throw new Error('Falta "ajustes":1 no começo. Use o modelo de ajustes.');
+  if(!cfg||cfg.blank||!Array.isArray(cfg.quests))throw new Error("Monte suas tarefas primeiro: ainda não há um plano neste aparelho.");
+  const ST=["foco","mente","corpo","vendas"],id=/^[A-Za-z0-9_:-]{1,40}$/,q=p.quests||{},g=p.goals||{};
+  for(const x of (q.add||[])){if(!x||!id.test(String(x.id)))throw new Error("Tarefa sem id válido (use letras, números e _, até 40).");
+    if(!x.title||String(x.title).length>120)throw new Error("A tarefa "+x.id+" precisa de title (até 120 letras).");
+    if(!(+x.xp>=1&&+x.xp<=100))throw new Error("A tarefa "+x.id+" precisa de xp entre 1 e 100.");
+    if(ST.indexOf(x.stat)<0)throw new Error("A tarefa "+x.id+" precisa de stat: foco, mente, corpo ou vendas.");}
+  for(const x of (g.add||[])){if(!x||!id.test(String(x.id))||!x.t)throw new Error("Meta sem id válido ou sem t (título).");}
+  for(const x of (p.pix||[])){if(!(+x.v>0))throw new Error("Pix com valor inválido: use v maior que 0.");}
+  if(p.focus!=null&&!Array.isArray(p.focus))throw new Error("focus deve ser uma lista de textos.");
+  if(p.money!=null&&!(+p.money.goal>0))throw new Error("money precisa de goal maior que 0.");
+  return p;}
+function adjPlan(p){const q=p.quests||{},g=p.goals||{},have=new Set(cfg.quests.map(x=>String(x.id))),out=[];
+  const rm=(q.remove||[]).filter(x=>have.has(String(x)));if(rm.length)out.push("Sai: "+rm.map(x=>(cfg.quests.find(y=>String(y.id)===String(x))||{}).title||x).join("; "));
+  const ad=(q.add||[]).filter(x=>{const o=cfg.quests.find(y=>String(y.id)===String(x.id));return !o||JSON.stringify(Object.assign({},o))!==JSON.stringify(Object.assign({},o,x,{xp:+x.xp}));});if(ad.length)out.push("Entra/atualiza: "+ad.map(x=>x.title).join("; "));
+  const gr=(g.remove||[]).length,ga=(g.add||[]).length;if(gr||ga)out.push("Metas: -"+gr+" +"+ga);
+  const nPix=(p.pix||[]).filter(x=>!((prog.pixIds||{})[String(x.id||(x.date+":"+x.v))])).length;if(nPix)out.push("Pix a lançar: "+nPix);
+  if(Array.isArray(p.focus))out.push("Prioridades trocadas");if(p.money)out.push("Meta de dinheiro: R$ "+(+p.money.goal));
+  return out;}
+function adjApply(p){try{localStorage.setItem(CFG_KEY+"-preajustes",JSON.stringify(cfg));localStorage.setItem("ascensao-prog-preajustes",JSON.stringify(prog));}catch(e){}
+  const q=p.quests||{},rm=new Set((q.remove||[]).map(String)),ids=new Set((q.add||[]).map(x=>String(x.id)));
+  cfg.quests=cfg.quests.filter(x=>!rm.has(String(x.id))&&!ids.has(String(x.id))).concat((q.add||[]).map(x=>Object.assign({},x,{xp:+x.xp})));
+  const g=p.goals||{};if(Array.isArray(cfg.goals)||(g.add||[]).length){const grm=new Set((g.remove||[]).map(String)),gids=new Set((g.add||[]).map(x=>String(x.id)));
+    cfg.goals=(cfg.goals||[]).filter(x=>!grm.has(String(x.id))&&!gids.has(String(x.id))).concat(g.add||[]);}
+  if(Array.isArray(p.focus))cfg.focus=p.focus.map(String).slice(0,3);
+  if(p.money)cfg.money={goal:+p.money.goal,deadline:p.money.deadline||undefined,label:String(p.money.label||"Meta de dinheiro").slice(0,60)};
+  let pix=0;for(const x of (p.pix||[])){const v=+x.v,key=String(x.id||(x.date+":"+v));prog.pixIds=prog.pixIds||{};if(prog.pixIds[key])continue;prog.pixIds[key]=1;
+    prog.money=(prog.money||[]).concat([{v,date:String(x.date||todayKey())}]);pix++;
+    if(x.xp!==false)pushEntry({q:"pix:"+key,kind:"full",xp:50,stat:"vendas",bonus:0,t:new Date().toISOString()});}
+  cfg=sanCfg(cfg);try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));}catch(e){}save();render();return pix;}
+$("bkAdjust").addEventListener("click",()=>{try{const p=adjParse($("bkText").value),plan=adjPlan(p);
+  if(!plan.length){toast("Nada a mudar: esse ajuste já está aplicado.");return;}
+  if(!confirm("Aplicar estes ajustes?\n\n"+plan.join("\n")+"\n\nSeu XP e progresso não mudam. Dá para desfazer."))return;
+  const n=adjApply(p);$("bkText").value="";toast("Ajustes aplicados"+(n?" e "+n+" Pix lançado"+(n>1?"s":""):"")+". Toque em Desfazer se errou.");}catch(e){toast(e&&e.message?e.message:"Esse texto não é um ajuste válido.");}});
+$("bkAdjUndo").addEventListener("click",()=>{try{const c=JSON.parse(localStorage.getItem(CFG_KEY+"-preajustes")||"null"),pr=JSON.parse(localStorage.getItem("ascensao-prog-preajustes")||"null");
+  if(!c||!pr){toast("Não há ajuste para desfazer.");return;}
+  if(!confirm("Desfazer o último ajuste? Tarefas, metas e Pix voltam ao que eram antes."))return;
+  cfg=c;prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{}},sanProg(pr)||{});
+  try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));localStorage.removeItem(CFG_KEY+"-preajustes");localStorage.removeItem("ascensao-prog-preajustes");}catch(e){}save();render();toast("Ajuste desfeito.");}catch(e){toast("Não consegui desfazer.");}});
+$("bkAdjModel").addEventListener("click",()=>{const done=()=>toast("Modelo copiado. Cole numa IA e diga o que quer mudar.");
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ADJ_PROMPT).then(done,()=>{$("bkText").value=ADJ_PROMPT;$("bkText").select();});else{$("bkText").value=ADJ_PROMPT;$("bkText").select();}});
 
 // ---------- Placar de dinheiro (Pix até a meta) ----------
 function brl(v){return "R$ "+Math.round(v).toLocaleString("pt-BR");}
@@ -5097,7 +5146,7 @@ function dailyCheckin(){if(document.body.classList.contains("insm")){clearTimeou
 const Q_ICON={kid:"🧒",teen:"🎮",young:"⚡",adult:"💼",senior:"🌳",escola:"🎒",estudante:"🎓",clt:"🏢",autonomo:"🚀",casa:"🏠",motorista:"🚚",aposentado:"☕",outro:"✨"};
 const Q_FOC_ICON={estudos:"📚",sono:"😴",corpo:"💪",carreira:"📈",dinheiro:"💰",relac:"❤️",casa:"🧹",remedio:"💊",agua:"💧",tela:"📵",leitura:"📖"};
 let qStep=0,qData={};
-function qGo(n){qStep=n;for(const s of document.querySelectorAll("#quick .qstep"))s.hidden=+s.dataset.s!==n;$("qBar").style.width=(n/4*100)+"%";$("qSync").textContent=n<4?"SINCRONIA "+Math.round(n/4*100)+"%":"SINCRONIA 100%";qHead();$("q_full").hidden=n>=4;
+function qGo(n){qStep=n;for(const s of document.querySelectorAll("#quick .qstep"))s.hidden=+s.dataset.s!==n;$("qBar").style.width=(n/4*100)+"%";$("qBarBox").setAttribute("aria-valuenow",String(Math.round(n/4*100)));$("qSync").textContent=n<4?"SINCRONIA "+Math.round(n/4*100)+"%":"SINCRONIA 100%";qHead();$("q_full").hidden=n>=4;
   if(n===0)setTimeout(()=>$("q_name").focus(),120);if(n===3)qFocus();
   // 06/12 (testador "Caio", teclado/leitor): nas etapas 1-3 o foco caía no body; agora vai para a pergunta da etapa
   if(n>=1&&n<=3)setTimeout(()=>{const h=$("q_h"+n);if(h&&!$("quick").hidden){if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true});}catch(e){}}},120);try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
@@ -8385,7 +8434,7 @@ function fdHM(ms){const d=new Date(ms);return String(d.getHours()).padStart(2,"0
 const fdShow=hm=>hm.slice(0,2)+":"+hm.slice(2);
 function fdSheet(){let m=$("fdSheet");if(!m){m=fdEl("div","smsheet");m.id="fdSheet";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Foco em dupla");document.body.append(m);}
   m.textContent="";m.hidden=false;const c=fdEl("div","smcard");m.append(c);c.append(fdEl("div","smtag","[ SISTEMA ] FOCO EM DUPLA"));
-  const x=fdEl("button","smx","✕");x.type="button";x.setAttribute("aria-label","Fechar");x.onclick=()=>{m.hidden=true;};m.append(x);return c;}
+  const x=fdEl("button","smx","✕");x.type="button";x.setAttribute("aria-label","Fechar");x.setAttribute("data-esc","");x.onclick=()=>{m.hidden=true;};m.append(x);return c;}
 // escolher o amigo
 function fdStart(){if(!fdOn()){toast("Entre no ranking e adicione um amigo em Amigos para focar em dupla.");return;}const o=fdSt();
   if(o.w){fdStatus();return;}const pals=duoPals();const c=fdSheet();
@@ -11558,7 +11607,7 @@ function cpHide(h){cp=cpLoad();cp.oculto=!!h;cpSave();cpRender();if(h)toast("Car
 // ---------- tela ----------
 const cpUI={ed:false,cola:false,meta:""};
 function cpBar(pct,ok,lab,txt){const b=cpEl("div","cpbar"+(ok?" ok":""));b.setAttribute("role","progressbar");b.setAttribute("aria-label",lab);
-  b.setAttribute("aria-valuemin","0");b.setAttribute("aria-valuemax","100");b.setAttribute("aria-valuenow",String(Math.round(pct)));b.setAttribute("aria-valuetext",txt);
+  b.setAttribute("aria-valuemin","0");b.setAttribute("aria-valuemax","100");b.setAttribute("aria-valuenow",String(Math.min(100,Math.round(pct))));b.setAttribute("aria-valuetext",txt);
   const i=cpEl("i");i.style.width=Math.min(100,pct)+"%";b.append(i);return b;}
 function cpPanel(){let p=$("cpPanel");if(p)return p;const q=$("quests"),ref=q&&q.closest("section");if(!ref)return null;
   p=cpEl("section","panel cpp");p.id="cpPanel";p.dataset.tab="hoje";// fora do "dobrar" do Hoje: card fixo, zero toque para abrir
