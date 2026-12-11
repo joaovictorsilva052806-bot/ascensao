@@ -12637,8 +12637,9 @@ function pxSemValores(data){const tot=(data.money||[]).reduce((a,x)=>a+(Number(x
 // Todo caminho que monta o progresso a partir da planilha passa por sanProg (1ª ligação, planilha mais nova, "trazer dias"):
 // se o que chegou não tem valores (a planilha nunca tem), os do aparelho ficam. moneyPct é só para a planilha.
 {const _sp=sanProg;sanProg=function(p){const r=_sp.apply(this,arguments);try{if(r&&r!==prog&&prog){
-    if(r.money===undefined&&Array.isArray(prog.money)&&prog.money.length)r.money=prog.money;
-    if(r.caixinha===undefined&&prog.caixinha)r.caixinha=prog.caixinha;}if(r)delete r.moneyPct;}catch(e){}return r;};}
+    if(Array.isArray(prog.money)&&prog.money.length){const k=x=>[x&&x.v,x&&x.date,x&&x.id].join("|"),veio=Array.isArray(r.money)?r.money:[];
+      r.money=veio.concat(prog.money.filter(x=>!veio.some(y=>k(y)===k(x))));} // planilha antiga pode ter [] ou parte dos valores: junta sem repetir
+    if(prog.caixinha&&(!r.caixinha||String(r.caixinha.d||"")<String(prog.caixinha.d||"")))r.caixinha=prog.caixinha;}if(r)delete r.moneyPct;}catch(e){}return r;};}
 {const _rm=renderMoney;renderMoney=function(){const r=_rm.apply(this,arguments);try{const c=prog.caixinha;let el=$("moneyCx");
   if(!el&&$("moneyText")){el=document.createElement("div");el.id="moneyCx";el.className="sm muted";$("moneyText").after(el);}
   if(el){el.hidden=!c;if(c)el.textContent="Na caixinha: "+brl(c.v)+" (atualizado "+String(c.d||"").split("-").reverse().join("/")+")";}}catch(e){}return r;};}
