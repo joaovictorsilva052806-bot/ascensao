@@ -375,6 +375,9 @@ input,select,textarea{font-size:16px!important}
       <textarea id="bkText" aria-label="Texto do backup" rows="2" placeholder="Para restaurar, cole o backup aqui" style="font:inherit;width:100%;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:7px;padding:9px 10px"></textarea>
       <div class="row"><button type="button" id="bkRestore">Restaurar backup</button><button type="button" id="bkAdjust">Aplicar ajustes</button></div>
       <div class="row"><button type="button" id="bkAdjModel">Copiar modelo para IA</button><button type="button" id="bkAdjUndo">Desfazer ajustes</button></div>
+      <p class="sm muted">Tarefas do Duet: cole o link CSV da aba "Tarefas" (Google Planilhas &gt; Arquivo &gt; Compartilhar &gt; Publicar na Web &gt; aba Tarefas &gt; CSV). O app busca as tarefas de hoje ao abrir. O link fica só neste aparelho.</p>
+      <input id="dtUrl" aria-label="Link CSV da aba Tarefas" inputmode="url" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" style="font:inherit;width:100%;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:7px;padding:9px 10px">
+      <div class="row"><button type="button" id="dtSave">Salvar e buscar</button><button type="button" id="dtOff">Desligar</button></div>
       <p class="sm muted">Ajustes: um texto curto (tarefas, metas, Pix) que só muda isso. Não mexe no seu progresso.</p>
     </details>
     <details>
@@ -740,6 +743,29 @@ $("bkAdjUndo").addEventListener("click",()=>{try{const c=JSON.parse(localStorage
   try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));localStorage.removeItem(CFG_KEY+"-preajustes");localStorage.removeItem("ascensao-prog-preajustes");}catch(e){}save();render();toast("Ajuste desfeito.");}catch(e){toast("Não consegui desfazer.");}});
 $("bkAdjModel").addEventListener("click",()=>{const done=()=>toast("Modelo copiado. Cole numa IA e diga o que quer mudar.");
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ADJ_PROMPT).then(done,()=>{$("bkText").value=ADJ_PROMPT;$("bkText").select();});else{$("bkText").value=ADJ_PROMPT;$("bkText").select();}});
+
+// ---------- Tarefas do Duet: lê a aba "Tarefas" de uma planilha publicada (CSV) e põe as de hoje em "extras" ----------
+const DT_KEY="ascensao-duet-url";
+function dtCsv(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}
+  else if(ch==='"')q=true;else if(ch===","){r.push(c);c="";}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";if(r.some(x=>x.trim()))rows.push(r);r=[];}else c+=ch;}
+  r.push(c);if(r.some(x=>x.trim()))rows.push(r);return rows;}
+function dtDay(v){v=String(v||"").trim();let m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[1]+"-"+m[2]+"-"+m[3];m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2):"";}
+function dtImport(text){const rows=dtCsv(text);if(rows.length<2)return 0;const tk=todayKey();let n=0;prog.extra=prog.extra||{};const cur=prog.extra[tk]||[];
+  for(const r of rows.slice(1)){if(dtDay(r[0])!==tk||!String(r[1]||"").trim())continue;if(n>=3)break;n++;const id="dt:"+tk+":"+n;if(cur.some(x=>x.id===id))continue;
+    const pr=+r[2]||n,t=String(r[3]||"").trim(),step=String(r[4]||"").trim();
+    cur.push({id,title:String(r[1]).trim().slice(0,120)+(t?" · "+t:""),xp:pr<=1?40:pr===2?30:20,stat:"vendas",minTitle:step?step.slice(0,40):undefined,ifThen:step?"1º passo: "+step.slice(0,120):undefined});}
+  const added=cur.length-(prog.extra[tk]||[]).length;if(added>0){prog.extra[tk]=cur;save();render();}return Math.max(0,added);}
+async function dtFetch(manual){let u="";try{u=localStorage.getItem(DT_KEY)||"";}catch(e){}if(!u)return;
+  try{const h=new URL(u);if(h.protocol!=="https:"||h.hostname!=="docs.google.com")throw 0;
+    const last=+(sessionStorage.getItem("dt-last")||0);if(!manual&&Date.now()-last<6e5)return;sessionStorage.setItem("dt-last",String(Date.now()));
+    const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw 0;const n=dtImport(await r.text());if(manual||n)toast(n?n+" tarefa"+(n>1?"s":"")+" do Duet entrou"+(n>1?"ram":"")+" em Hoje.":"Sem tarefas novas do Duet para hoje.");}
+  catch(e){if(manual)toast("Não consegui ler a planilha. Confira se a aba Tarefas está publicada em CSV.");}}
+$("dtSave").addEventListener("click",()=>{const v=$("dtUrl").value.trim();try{const h=new URL(v);if(h.protocol!=="https:"||h.hostname!=="docs.google.com")throw 0;}catch(e){toast("Cole o link CSV do Google Planilhas (docs.google.com).");return;}
+  try{localStorage.setItem(DT_KEY,v);}catch(e){}dtFetch(true);});
+$("dtOff").addEventListener("click",()=>{try{localStorage.removeItem(DT_KEY);}catch(e){}$("dtUrl").value="";toast("Tarefas do Duet desligadas.");});
+try{$("dtUrl").value=localStorage.getItem(DT_KEY)||"";}catch(e){}
+setTimeout(()=>dtFetch(false),1500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)dtFetch(false);});
 
 // ---------- Placar de dinheiro (Pix até a meta) ----------
 function brl(v){return "R$ "+Math.round(v).toLocaleString("pt-BR");}

@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Tarefas do Duet por planilha (11/12/2026)
+
+### Adicionado
+- Configurações > Backup > "Tarefas do Duet": o app lê a aba "Tarefas" de uma planilha publicada em CSV (só docs.google.com, sem servidor nem chave) e põe até 3 tarefas de hoje em Hoje, sem duplicar. O link fica só no aparelho; "Desligar" apaga. Caches `ascensao-v822` / `ascensao-u-v834`.
+
 ## Aplicar ajustes e acessibilidade (11/12/2026)
 
 ### Adicionado
