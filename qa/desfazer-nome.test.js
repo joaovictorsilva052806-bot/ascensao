@@ -29,7 +29,7 @@ async function abre(b,route,pre,w,rm){
   await p.waitForTimeout(1500);await drain(p);
   return [ctx,p];}
 const linha=p=>p.evaluate(()=>{const t=document.getElementById('toast');const u=t&&!t.hidden?t.querySelector('.ntundo'):null;if(!u)return null;
-  const row=u.closest('.ntrow');const txt=[...row.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();
+  const row=u.closest('.ntrow');const txt=[...row.childNodes].filter(n=>n.nodeType===3||n.classList&&n.classList.contains('ntnm')).map(n=>n.textContent).join('').trim();/* 12/12: nome pode vir num <span class=ntnm> (aviso-largura-fonte) */
   const r=t.getBoundingClientRect(),ru=u.getBoundingClientRect();
   return {txt,label:u.getAttribute('aria-label')||'',nome:u.textContent.trim(),dentro:r.left>=0&&r.right<=innerWidth+0.5,alto:ru.height};});
 const conclui=async(p,id)=>{await p.locator('.quest[data-q="'+id+'"] button.go').first().dispatchEvent('click');await p.waitForTimeout(700);await drain(p);await p.waitForTimeout(300);await drain(p);

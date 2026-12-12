@@ -17,6 +17,10 @@ body:has(.sysmodal:not([hidden]),#levelup:not([hidden])) #toast{visibility:hidde
 /* aviso (toast) com left:50% só podia ocupar metade da tela (195px no celular): quebrava em 3-4 linhas e o "Desfazer" ficava espremido */
 .toast{width:max-content}
 .toast .ntrow{display:block;margin-top:2px;font-size:.92em;opacity:.95}
+/* 12/12: nome + Desfazer sempre numa linha só (fonte larga em 320 px fazia o aviso ter 3 linhas e cobrir a lista); o nome encolhe com "…" */
+.toast .ntrow{display:flex;align-items:center;gap:4px;max-width:100%}
+.toast .ntnm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast .ntrow .ntundo{flex:none}
 .toast .ntundo{min-height:44px;padding:0 6px;margin-left:4px;color:var(--glow,#6fb1ff);font:inherit;text-decoration:underline}
 .ntvolta{border-color:var(--glow,#6fb1ff)}
 .ntvolta h2{margin:0 0 4px}

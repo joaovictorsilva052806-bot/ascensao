@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Aviso do Feito em 2 linhas em celular estreito (12/12/2026)
+
+### Corrigido
+- Em celular de 320-360 px com fonte larga, o aviso "✓ tarefa · Desfazer" ocupava 3 linhas e cobria a lista; agora nome e Desfazer ficam numa linha só e o nome encolhe com "…".
+
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado

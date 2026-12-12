@@ -33,7 +33,8 @@ let ntPend=null,ntTgAt=0;
 function ntCut(t,n){if(t.length<=n)return t;const c=t.slice(0,n-1),w=c.replace(/[\s,.;:·-]+\S*$/,"");return (w.length>=n/2?w:c).replace(/[\s,.;:·-]+$/,"")+"…";}
 function ntAttach(){const t=$("toast");if(!t||!ntPend||Date.now()>ntPend.until||t.querySelector(".ntundo"))return;const {q,kind}=ntPend;
   // linha própria com o nome da tarefa: junto de "Check-in feito" o "Desfazer" parecia desfazer o check-in
-  const row=document.createElement("span");row.className="ntrow";const full=(((typeof qtShort==="function"&&qtShort(q))||q.title)+"").trim();row.textContent="✓ "+ntCut(full,32);
+  const row=document.createElement("span");row.className="ntrow";const full=(((typeof qtShort==="function"&&qtShort(q))||q.title)+"").trim();const nm=document.createElement("span");nm.className="ntnm";nm.textContent="✓ "+ntCut(full,32);row.append(nm);
+  // 12/12: nome em <span> próprio: em 320 px com fonte larga (DejaVu/Android) o nome + "Desfazer" quebravam em 3 linhas; agora a linha é 1 só e o nome encolhe com "…"
   // nome cortado no meio da palavra ("trabalhos da s") virava enigma: corta na palavra e põe "…"; o leitor de tela ouve o nome inteiro
   const u=document.createElement("button");u.type="button";u.className="link ntundo";u.textContent="Desfazer";u.setAttribute("aria-label","Desfazer: "+full);row.append(" ",u);
   u.addEventListener("click",()=>{ntPend=null;const on=(prog.log[todayKey()]||[]).find(e=>e.q===q.id&&e.kind===kind);if(on)toggle(q,kind);const c=$("muChip");if(c)c.remove();toast("Desfeito.");});
