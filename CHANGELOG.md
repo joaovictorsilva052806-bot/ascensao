@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Mais: Ponte, Saúde e Spotify fáceis de tocar (12/12/2026)
+
+### Corrigido
+- "Abrir sozinho quando o foco começar" (Spotify) agora marca tocando a linha inteira (antes, caixa de 13 px), e os campos da Ponte, das metas de Saúde e do link do Spotify têm 44 px de altura. Cache `ascensao-v928` / `ascensao-u-v940`.
+
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado
