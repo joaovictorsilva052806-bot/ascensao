@@ -10,13 +10,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        alvo: [trem]
+        alvo: [antes]
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.alvo == 'main' && 'main' || github.sha }}
+          ref: ${{ matrix.alvo == 'antes' && 'ce71850d41dc2a8628fd70c10815d0cb8e8f89fa' || github.sha }}
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
