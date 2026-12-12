@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Desfazer restauração do backup (12/12/2026)
+
+### Corrigido
+- Mais > Backup do progresso: depois de "Restaurar backup" ou "Abrir arquivo", aparece "Desfazer restauração", que devolve o progresso e as tarefas de antes (antes só o progresso tinha cópia, sem botão). No /comecar/ a cópia do "Aplicar ajustes" agora fica na chave do próprio app. Cache `ascensao-v948` / `ascensao-u-v960`.
+
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado

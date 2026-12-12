@@ -375,7 +375,7 @@ input,select,textarea{font-size:16px!important}
       <textarea id="bkText" aria-label="Texto do backup" rows="2" placeholder="Para restaurar, cole o backup aqui" style="font:inherit;width:100%;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:7px;padding:9px 10px"></textarea>
       <div class="row"><button type="button" id="bkFile">Salvar em arquivo</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;cursor:pointer">Abrir arquivo<input type="file" id="bkOpen" accept=".json,application/json,text/plain" hidden></label></div>
       <p class="sm muted">Vai trocar de endereço ou de aparelho? Salve o arquivo aqui e abra no novo. O progresso inteiro vem junto.</p>
-      <div class="row"><button type="button" id="bkRestore">Restaurar backup</button><button type="button" id="bkAdjust">Aplicar ajustes</button></div>
+      <div class="row"><button type="button" id="bkRestore">Restaurar backup</button><button type="button" id="bkAdjust">Aplicar ajustes</button><button type="button" id="bkRestUndo" class="ghost" hidden>Desfazer restauração</button></div>
       <div class="row"><button type="button" id="bkAdjModel">Copiar modelo para IA</button><button type="button" id="bkAdjUndo">Desfazer ajustes</button></div>
       <p class="sm muted">Tarefas do Duet: cole o link CSV da aba "Tarefas" (Google Planilhas &gt; Arquivo &gt; Compartilhar &gt; Publicar na Web &gt; aba Tarefas &gt; CSV). O app busca as tarefas de hoje ao abrir. O link fica só neste aparelho.</p>
       <input id="dtUrl" aria-label="Link CSV da aba Tarefas" inputmode="url" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" style="font:inherit;width:100%;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:7px;padding:9px 10px">
@@ -691,11 +691,20 @@ function restoreBackup(raw){let d=JSON.parse(String(raw||"").trim());let c=null;
   const nb=Object.keys(d.log).filter(k=>Array.isArray(d.log[k])&&d.log[k].length).length,na=Object.keys((prog&&prog.log)||{}).filter(k=>(prog.log[k]||[]).length).length;
   if(!nb)throw 0;
   if(!confirm("Restaurar este backup ("+nb+" dia"+(nb>1?"s":"")+" de progresso)? Ele substitui o progresso atual ("+na+" dia"+(na!==1?"s":"")+"). Uma cópia do atual fica guardada neste aparelho."))return null;
-  try{localStorage.setItem("ascensao-prog"+"-prebackup",JSON.stringify(prog));}catch(e){}
+  try{localStorage.setItem("ascensao-prog"+"-prebackup",JSON.stringify(prog));localStorage.setItem(CFG_KEY+"-prebackup",JSON.stringify((cfg&&!cfg.blank)?cfg:null));}catch(e){}
   prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{}},sanProg(d)||{});
   c=sanCfg(c);if(c&&c.quests&&c.quests.length){cfg=c;try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));}catch(e){}if(cfg.name)$("titleName").textContent=cfg.name;}
-  save();render();return !!c;}
+  save();render();bkUndoShow();return !!c;}
 const CFG_KEY="ascensao-cfg";
+// caminho de volta da restauração: o progresso e as tarefas de antes ficam guardados; 1 toque volta ao que era
+function bkUndoShow(){try{$("bkRestUndo").hidden=!localStorage.getItem("ascensao-prog"+"-prebackup");}catch(e){}}
+$("bkRestUndo").addEventListener("click",()=>{try{const pr=JSON.parse(localStorage.getItem("ascensao-prog"+"-prebackup")||"null"),c=JSON.parse(localStorage.getItem(CFG_KEY+"-prebackup")||"null");
+  if(!pr||!pr.log){toast("Não há restauração para desfazer.");bkUndoShow();return;}
+  if(!confirm("Desfazer a última restauração? O progresso"+(c?" e as tarefas":"")+" voltam ao que eram antes dela."))return;
+  prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{}},sanProg(pr)||{});
+  const sc=c&&sanCfg(c);if(sc&&sc.quests&&sc.quests.length){cfg=sc;try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));}catch(e){}if(cfg.name)$("titleName").textContent=cfg.name;}
+  save();try{localStorage.removeItem("ascensao-prog"+"-prebackup");localStorage.removeItem(CFG_KEY+"-prebackup");}catch(e){}render();bkUndoShow();toast("Restauração desfeita. Tudo voltou ao que era.");}catch(e){toast("Não consegui desfazer.");}});
+bkUndoShow();
 $("bkRestore").addEventListener("click",()=>{try{const withCfg=restoreBackup($("bkText").value);if(withCfg===null)return;toast(withCfg?"Backup restaurado, com suas tarefas.":"Backup restaurado.");$("bkText").value="";}catch(e){toast("Esse texto não é um backup válido.");}});
 
 
@@ -723,7 +732,7 @@ function adjPlan(p){const q=p.quests||{},g=p.goals||{},have=new Set(cfg.quests.m
   const nPix=(p.pix||[]).filter(x=>!((prog.pixIds||{})[String(x.id||(x.date+":"+x.v))])).length;if(nPix)out.push("Pix a lançar: "+nPix);
   if(Array.isArray(p.focus))out.push("Prioridades trocadas");if(p.money)out.push("Meta de dinheiro: R$ "+(+p.money.goal));
   return out;}
-function adjApply(p){try{localStorage.setItem(CFG_KEY+"-preajustes",JSON.stringify(cfg));localStorage.setItem("ascensao-prog-preajustes",JSON.stringify(prog));}catch(e){}
+function adjApply(p){try{localStorage.setItem(CFG_KEY+"-preajustes",JSON.stringify(cfg));localStorage.setItem("ascensao-prog"+"-preajustes",JSON.stringify(prog));}catch(e){}
   const q=p.quests||{},rm=new Set((q.remove||[]).map(String)),ids=new Set((q.add||[]).map(x=>String(x.id)));
   cfg.quests=cfg.quests.filter(x=>!rm.has(String(x.id))&&!ids.has(String(x.id))).concat((q.add||[]).map(x=>Object.assign({},x,{xp:+x.xp})));
   const g=p.goals||{};if(Array.isArray(cfg.goals)||(g.add||[]).length){const grm=new Set((g.remove||[]).map(String)),gids=new Set((g.add||[]).map(x=>String(x.id)));
@@ -738,11 +747,11 @@ $("bkAdjust").addEventListener("click",()=>{try{const p=adjParse($("bkText").val
   if(!plan.length){toast("Nada a mudar: esse ajuste já está aplicado.");return;}
   if(!confirm("Aplicar estes ajustes?\n\n"+plan.join("\n")+"\n\nSeu XP e progresso não mudam. Dá para desfazer."))return;
   const n=adjApply(p);$("bkText").value="";toast("Ajustes aplicados"+(n?" e "+n+" Pix lançado"+(n>1?"s":""):"")+". Toque em Desfazer se errou.");}catch(e){toast(e&&e.message?e.message:"Esse texto não é um ajuste válido.");}});
-$("bkAdjUndo").addEventListener("click",()=>{try{const c=JSON.parse(localStorage.getItem(CFG_KEY+"-preajustes")||"null"),pr=JSON.parse(localStorage.getItem("ascensao-prog-preajustes")||"null");
+$("bkAdjUndo").addEventListener("click",()=>{try{const c=JSON.parse(localStorage.getItem(CFG_KEY+"-preajustes")||"null"),pr=JSON.parse(localStorage.getItem("ascensao-prog"+"-preajustes")||"null");
   if(!c||!pr){toast("Não há ajuste para desfazer.");return;}
   if(!confirm("Desfazer o último ajuste? Tarefas, metas e Pix voltam ao que eram antes."))return;
   cfg=c;prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{}},sanProg(pr)||{});
-  try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));localStorage.removeItem(CFG_KEY+"-preajustes");localStorage.removeItem("ascensao-prog-preajustes");}catch(e){}save();render();toast("Ajuste desfeito.");}catch(e){toast("Não consegui desfazer.");}});
+  try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));localStorage.removeItem(CFG_KEY+"-preajustes");localStorage.removeItem("ascensao-prog"+"-preajustes");}catch(e){}save();render();toast("Ajuste desfeito.");}catch(e){toast("Não consegui desfazer.");}});
 $("bkAdjModel").addEventListener("click",()=>{const done=()=>toast("Modelo copiado. Cole numa IA e diga o que quer mudar.");
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ADJ_PROMPT).then(done,()=>{$("bkText").value=ADJ_PROMPT;$("bkText").select();});else{$("bkText").value=ADJ_PROMPT;$("bkText").select();}});
 
