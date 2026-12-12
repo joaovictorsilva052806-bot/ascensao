@@ -3,6 +3,10 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Google Agenda vira tarefas de hoje (11/12/2026)
+
+### Adicionado
+- Google Agenda: os compromissos de hoje da agenda "Ascension" chegam em Hoje pela Ponte Google (até 8, sem duplicar; treino vira Corpo 30 XP). `criarTreino()` na ponte cria o Treino seg/qua/sex às 19h. A agenda principal (com clientes) nunca é lida. Cache `ascensao-v834`.
 ## Saúde do iPhone pelo app Atalhos (11/12/2026)
 
 ### Adicionado

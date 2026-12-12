@@ -309,6 +309,8 @@ if ROOT:
     # app do criador (adulto): perfil vindo da planilha pode não ter faixa de idade
     rep('const AGE_UNK_MINOR=true;','const AGE_UNK_MINOR=false;')
     rep('const SYSTIP_KEY=document.getElementById("o_go")?"asc-"+"u-systip":"ascensao-systip";','const SYSTIP_KEY="ascensao-systip";')
+    # Google Agenda pela ponte (tools/agenda.js): compromissos de hoje da agenda "Ascension" viram tarefas
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('agenda.js')+'\nlet saveTimer=null, SYNC="";')
     # raiz: service worker como era antes da unificação (offline também em teste local)
     s=s.replace('"serviceWorker" in navigator&&location.protocol==="https:"','"serviceWorker" in navigator')
     rep('    </details>\n  </section>\n</div>','    </details>\n  </section>\n'+R('creator.html')+'</div>')
