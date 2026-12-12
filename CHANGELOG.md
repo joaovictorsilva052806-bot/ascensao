@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Aviso do Feito em 2 linhas com fonte larga (12/12/2026)
+
+### Corrigido
+- Em celular de 320 px com fonte larga, o "Desfazer" do aviso caía numa 3ª linha. Agora o texto e o botão ficam lado a lado. Cache `ascensao-v928` / `ascensao-u-v940`.
+
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado
