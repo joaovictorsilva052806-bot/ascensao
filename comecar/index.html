@@ -6013,6 +6013,12 @@ setTimeout(()=>{if(typeof openCls==="function"){const _oc=openCls;openCls=functi
     auto=!openCls.force&&!(rpgState().cls);if(auto&&ntClsRest())return;had=!!document.getElementById("clsModal");}catch(e){}
     const r=_oc.apply(this,arguments);if(auto&&!had&&document.getElementById("clsModal"))ntGalAuto=true;return r;};}
   if(typeof avAskNow==="function"){const _aa=avAskNow;avAskNow=function(){try{if(ntGalAuto&&!avSt().ok&&!prog.avAsk)return;}catch(e){}return _aa.apply(this,arguments);};}},0);
+// Placar de dinheiro: prazo em dias de calendário. Antes, no último dia dizia "faltam 1 dias" e nos outros contava 1 a mais.
+function ntPrazo(s){const [y,mo,d]=String(s).split("-").map(Number);if(!y||!mo||!d)return "";const t=new Date();
+  const dd=Math.round((new Date(y,mo-1,d)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+  return dd<0?"prazo encerrado":dd===0?"último dia: é hoje":dd===1?"falta 1 dia":"faltam "+dd+" dias";}
+{const _rmP=renderMoney;renderMoney=function(){const r=_rmP.apply(this,arguments);try{const m=cfg&&cfg.money,el=$("moneyDays");
+  if(m&&m.deadline&&el)el.textContent=ntPrazo(m.deadline);}catch(e){}return r;};}
 
 // ---------- Convite de Esquadrão: tocar no nome chama o amigo; o aviso aparece no app dele ----------
 // Usa o mesmo formulário do ranking: I|de|para|esquadrão|data (convite) e J|quem|de|esquadrão|data (aceite).
