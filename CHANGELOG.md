@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Valor do Pix digitado certo (12/12/2026)
+
+### Corrigido
+- Placar de dinheiro e meta do onboarding: "350.50" (teclado do iPhone em inglês) entrava como R$ 35.050; agora vira R$ 350,50. "R$ 350" também é aceito, e Enter no campo registra. Cache `ascensao-v952` / `ascensao-u-v964`.
+
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado
