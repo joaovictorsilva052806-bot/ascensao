@@ -7,6 +7,14 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Adicionado
 - Planilha ida e volta: marcar no app uma tarefa que veio da aba "Tarefas" (Duet) grava "feito" e a hora nas colunas F e G da planilha, pela Ponte Google. Desmarcar limpa. Sem internet, fica na fila e vai depois. Cache `ascensao-v838`.
+## Google Agenda vira tarefas de hoje (11/12/2026)
+
+### Adicionado
+- Google Agenda: os compromissos de hoje da agenda "Ascension" chegam em Hoje pela Ponte Google (até 8, sem duplicar; treino vira Corpo 30 XP). `criarTreino()` na ponte cria o Treino seg/qua/sex às 19h. A agenda principal (com clientes) nunca é lida. Cache `ascensao-v834`.
+## Saúde do iPhone pelo app Atalhos (11/12/2026)
+
+### Adicionado
+- Saúde do iPhone: um atalho do app Atalhos lê passos, sono e treino do Apple Saúde e manda para a Ponte Google (Apps Script grátis na conta do JV). O app vira isso em missões de Corpo (passos 20 XP, sono 20 XP, treino 30 XP; metade da meta = meia missão) e não guarda os números. Metas em Mais > Saúde do iPhone. Cache `ascensao-v830`.
 
 ## Levar o progresso em arquivo (11/12/2026)
 
