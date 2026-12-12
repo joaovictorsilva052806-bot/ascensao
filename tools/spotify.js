@@ -17,7 +17,7 @@ function spAbrir(){const c=spCfg();if(!c)return false;try{window.open(c.u,"_blan
   const d=document.createElement("details");d.id="spBox";
   d.innerHTML='<summary>Spotify no Foco</summary><p class="sm muted">No Spotify: abra a playlist, toque em ··· > Compartilhar > Copiar link. Cole aqui. O link fica só neste aparelho.</p>'+
     '<input id="spUrl" aria-label="Link da playlist do Spotify" inputmode="url" autocomplete="off" placeholder="https://open.spotify.com/playlist/..." style="font:inherit;width:100%;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:7px;padding:9px 10px">'+
-    '<label class="sm"><input type="checkbox" id="spAuto" checked> Abrir sozinho quando o foco começar</label>'+
+    '<label class="sm" style="display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0"><input type="checkbox" id="spAuto" checked style="width:22px;height:22px;margin:0;flex:none"> Abrir sozinho quando o foco começar</label>'+
     '<div class="row"><button type="button" id="spSave">Salvar</button><button type="button" id="spTest">Testar</button><button type="button" id="spOff">Desligar</button></div>';
   sec.append(d);const c=spCfg();if(c){$("spUrl").value=c.u;$("spAuto").checked=c.auto;}
   $("spSave").addEventListener("click",()=>{const u=spLink($("spUrl").value);if(!u){toast("Cole o link do Spotify (open.spotify.com/playlist/...).");return;}
