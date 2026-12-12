@@ -2668,6 +2668,13 @@ body:has(#arPanel.tbrk-S) #arModal,#arModal.tbrk-S{background:radial-gradient(el
 /* 06/12: no computador a .wrap voltou a ser a coluna de 720 px (tools/avatar.css); a sobra de cada lado cabe a inclinação,
    então ali não corta (cortar na borda da coluna apagaria a ponta do painel na entrada). */
 @media (min-width:761px){:root:root .wrap{overflow-x:visible}}
+/* 12/12: Ajustes e backup (Tarefas do Duet, Ponte, Saúde do iPhone, Spotify): campos com 44 px de altura e a caixa
+   "Abrir sozinho" do Spotify com linha inteira tocável (antes: campos de 43 px, metas de Saúde com 24 px, caixa de 13 px). */
+:root:root #dtUrl,:root:root #ptUrl,:root:root #ptKey,:root:root #spUrl{min-height:44px;box-sizing:border-box}
+:root:root #sdBox input[type=number]{min-height:44px;box-sizing:border-box;font:inherit;padding:8px 10px;background:#0a1222;border:1px solid var(--line);color:var(--fg);border-radius:7px}
+:root:root #sdBox .row>label{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px}
+:root:root #spBox label.sm{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+:root:root #spAuto{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
 /* ==== Acabamento 1.3 (tools/acabamento.css) ====
    Só aparência, entra por último. Painéis de vidro fino (o céu vivo aparece de leve), molduras e brilhos mais finos,
    títulos limpos (sem o "fantasma" RGB), texto mais legível, botões refinados com foco visível,
