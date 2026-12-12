@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Prazo do placar de dinheiro certo (12/12/2026)
+
+### Corrigido
+- Placar de dinheiro: no último dia aparecia "faltam 1 dias" e nos outros dias contava 1 a mais; depois do prazo dizia "faltam 0 dias". Agora: "último dia: é hoje", "falta 1 dia", "faltam N dias" e "prazo encerrado".
+
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado
