@@ -45,6 +45,11 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Corrigido
 - Durante a cena de entrada do Guardião, Enter, Espaço ou Esc só pulam a cena. Antes, a tecla atacava por baixo, sem o jogador ver o dado. Caches `ascensao-v904` / `ascensao-u-v916`. Teste: `node qa/guardiao-teclado.test.js`.
+## Valor do Pix digitado certo (12/12/2026)
+
+### Corrigido
+- Placar de dinheiro e meta do onboarding: "350.50" (teclado do iPhone em inglês) entrava como R$ 35.050; agora vira R$ 350,50. "R$ 350" também é aceito, e Enter no campo registra. Cache `ascensao-v952` / `ascensao-u-v964`.
+
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado
