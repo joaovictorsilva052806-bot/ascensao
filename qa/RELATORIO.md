@@ -555,3 +555,6 @@ O resumo do beta (#64) e a métrica dos desafios (#69) já estavam na main pelo 
 - 11/12/2026 · Tarefas do Duet (ponte por planilha CSV, tools/base.html). Teste novo duet 10/12 (antes: recurso inexistente), essenciais conferidos. Caches ascensao-v822 / ascensao-u-v834.
 - 11/12/2026 · Levar o progresso em arquivo (tools/base.html). Teste novo levar-progresso 6/6 (antes: botões inexistentes), essenciais 12/12. Caches ascensao-v826 / ascensao-u-v838.
 - 11/12/2026 · Spotify no Foco (tools/spotify.js). Teste novo spotify (Playwright, antes: recurso inexistente). Cache ascensao-v842.
+- 11/12/2026 · Planilha ida e volta pela Ponte Google (tools/tarefas-volta.js, tools/ponte.js, server/ponte.gs, server/ponte-tarefas.gs). Testes novos ponte-tarefas-gs 8/8 (node) e planilha-volta (Playwright, antes: nada voltava). Cache ascensao-v838.
+- 11/12/2026 · Google Agenda pela Ponte Google (tools/agenda.js, tools/ponte.js, server/ponte.gs, server/ponte-agenda.gs). Testes novos ponte-agenda-gs 8/8 (node) e agenda (Playwright, antes: recurso inexistente). Cache ascensao-v834.
+- 11/12/2026 · Saúde do iPhone pela Ponte Google (tools/saude.js, tools/ponte.js, server/ponte.gs, server/ponte-saude.gs). Testes novos ponte-saude-gs 11/11 (node) e saude (Playwright, antes: recurso inexistente). Cache ascensao-v830.
