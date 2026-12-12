@@ -92,6 +92,10 @@ textarea{min-height:64px;resize:vertical}
 .seg button{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font-weight:700}
 .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.erow{grid-template-columns:1fr} /* 12/12 QA: dia com "Véspera de Natal" não cabe em meia largura */
+#eAnt:empty{display:none}
+.sum>div>span:last-child{white-space:nowrap}
+#ePixBox{margin:4px 0 12px}
 .btn{min-height:50px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-fg);font-weight:800;padding:0 16px;width:100%;font-size:1em}
 .btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
 .btn.butter{background:var(--butter);color:var(--butter-fg)}
@@ -403,13 +407,14 @@ details.cfg>.in{padding:0 12px 14px}details.cfg h2{font-size:1.05em}
   <h2>Sua encomenda</h2>
   <div class="box">
     <div class="sum" id="encSum"></div>
-    <div class="row2">
+    <div class="row2 erow">
       <label class="f">Dia de buscar<select id="eDia"></select></label>
       <label class="f">Horário<select id="eHora"><option>7h às 9h</option><option>9h às 11h</option><option>11h às 13h</option><option>15h às 17h</option></select></label>
     </div>
     <p class="note" id="eAnt" aria-live="polite"></p>
     <label class="f">Seu nome<input id="eNome" autocomplete="name" placeholder="Ex.: Ana"></label>
-    <p class="note">Sinal de 50% no Pix para confirmar. O restante na retirada. Chave Pix (CNPJ): <b class="pixK2">26.969.109/0001-25</b></p>
+    <p class="note">Sinal de 50% no Pix para confirmar. O restante na retirada.</p>
+    <div class="pixk" id="ePixBox"><span>Chave Pix (CNPJ) <b class="pixK2" id="ePixK">26.969.109/0001-25</b></span><button type="button" class="btn ghost" id="ePixCp">Copiar</button></div>
     <p class="err" id="eErr" hidden></p>
     <button class="btn" id="eSend">Enviar encomenda no WhatsApp</button>
   </div>
@@ -931,6 +936,7 @@ $("cBairro").onchange=upd;$("cHora").addEventListener("change",eta);
 $("cPag").addEventListener("change",()=>{$("lTroco").hidden=$("cPag").value!=="Dinheiro";pixVis()});
 function pixVis(){$("pixK").textContent=CFG.pix;$("pixBox").hidden=$("cPag").value!=="Pix"}pixVis();
 $("pixCp").onclick=()=>copiar(CFG.pix.replace(/\D/g,""),"Chave Pix copiada: "+CFG.pix);
+$("ePixK").textContent=CFG.pix;$("ePixCp").onclick=()=>copiar(CFG.pix.replace(/\D/g,""),"Chave Pix copiada: "+CFG.pix); /* 12/12 QA: sinal da encomenda com o mesmo Copiar do pedido */
 horas();setInterval(()=>{if(tab==="cardapio"){head();horas()}},60000);
 $("bagBtn").onclick=()=>$("finalizar").scrollIntoView({behavior:"smooth"});
 
