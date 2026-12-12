@@ -3,6 +3,10 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
+
+### Adicionado
+- Pix e caixinha: um atalho do iPhone registra "entrou um Pix" ou "a caixinha tem X" na Ponte Google; o app soma no placar de metas (+50 XP por Pix) e mostra a caixinha. Corrigido: o progresso subia para a planilha com os valores em reais; agora sobe só a % da meta (`moneyPct`), e os valores ficam no aparelho. Code.gs também descarta valores, por garantia. Cache `ascensao-v846`.
 ## Spotify no modo Foco (11/12/2026)
 
 ### Adicionado
