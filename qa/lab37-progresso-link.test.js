@@ -17,6 +17,8 @@ async function caso(nome,{antes,doLink,aceita}){
   p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
   const dialogos=[];p.on('dialog',d=>{dialogos.push(d.message());aceita?d.accept():d.dismiss()});
   await p.goto(BASE+'/lab37/icon.svg');
+  // o tour de 3 passos do LAB 37 (lab37_onboard_v1) é outro assunto: marcado como visto para não cobrir o Perfil
+  await p.evaluate(()=>localStorage.setItem('lab37_onboard_v1','1'));
   if(antes)await p.evaluate(s=>localStorage.setItem('ge-v1',s),JSON.stringify(antes));
   await p.goto(BASE+'/lab37/?t=perfil'+link(doLink));await p.waitForTimeout(700);
   const ls=await p.evaluate(()=>({s:JSON.parse(localStorage.getItem('ge-v1')||'null'),g:JSON.parse(localStorage.getItem('ge-v1-pre-link')||'null'),h:location.hash}));
