@@ -2,6 +2,8 @@
 // Caso real em 390x844: ao concluir uma tarefa, o aviso "✓ Bloco de estudo de 50 min · Desfazer" saía num quadro de 195px
 // (left:50% deixava só metade da tela para o texto), quebrava em 3-4 linhas e o "Desfazer" ficava espremido no meio.
 // Agora o aviso cresce até a largura do texto, com margem de 16px de cada lado. Só CSS: XP, textos e dados iguais.
+// 12/12: no Actions (Ubuntu, fonte DejaVu Sans, mais larga que a daqui) o /comecar/ em 320px dava 104px: com "Check-in feito: +10 XP" em cima,
+// o nome quebrava e empurrava o Desfazer (44px) para uma 3ª linha. Agora o nome quebra AO LADO do Desfazer. Variante "dj" força a DejaVu.
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/aviso-largura.test.js
 const {chromium}=require('playwright');const U=process.env.QA_URL||'http://localhost:8000/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
@@ -11,7 +13,8 @@ const AGUA={id:'s_agua',title:'Água',xp:10,stat:'corpo',main:true};
 const CFG={version:3,name:'Teste',startDate:'2026-11-01',profile:{name:'Ana',age:'18 a 29',wake:'07:00',sleep:'23:00'},quests:[BLOCO,AGUA]};
 const PROG=()=>({log:{'2026-11-20':[{q:'s_agua',kind:'full',xp:10,stat:'corpo',bonus:0,t:'2026-11-20T10:00:00'}]},ach:{a_first:'2026-11-20'},rpg:{cls:{id:'mago',style:'fant',name:'Mago',stat:'mente'},cg:1},simple:{off:'2026-11-01'},age:'18',velho:'fica'});
 async function abre(b,vp,rm,route,pre){
-  const ctx=await b.newContext({viewport:vp,reducedMotion:rm?'reduce':'no-preference',timezoneId:'America/Sao_Paulo',serviceWorkers:'block'});const p=await ctx.newPage();const errs=[];
+  const ctx=await b.newContext({viewport:{width:vp.width,height:vp.height},reducedMotion:rm?'reduce':'no-preference',timezoneId:'America/Sao_Paulo',serviceWorkers:'block'});const p=await ctx.newPage();const errs=[];
+  if(vp.dj)await p.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent="*{font-family:'DejaVu Sans'!important}";document.head.appendChild(s);}));
   p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|navigator.vibrate/.test(m.text()))errs.push(m.text())});
   await p.clock.install({time:new Date('2026-11-28T15:00:00-03:00')});await p.goto(U+route+'__seed__');
   await p.evaluate(([c,o,pre])=>{localStorage.setItem(pre+'-cfg',JSON.stringify(c));localStorage.setItem(pre+'-prog',JSON.stringify(o));localStorage.setItem(pre+'-season','2');localStorage.setItem(pre+'-tele',JSON.stringify({asked:1}));
@@ -24,8 +27,8 @@ const fecha=async p=>{for(let i=0;i<8;i++){await p.clock.runFor(1200);const c=aw
 const mede=p=>p.evaluate(()=>{const t=document.getElementById('toast');if(!t||t.hidden||!t.getClientRects().length)return null;const r=t.getBoundingClientRect();const u=t.querySelector('.ntundo');const ur=u&&u.getBoundingClientRect();
   return {txt:t.textContent.trim(),w:r.width,h:r.height,l:r.left,r:r.right,vw:innerWidth,u:ur?{l:ur.left,r:ur.right,h:ur.height,t:ur.top,b:ur.bottom}:null};});
 (async()=>{const b=await chromium.launch();
-for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']])for(const vp of [{width:390,height:844},{width:320,height:640},{width:1280,height:800}])for(const rm of [false,true]){
-  const N=(route?'/comecar/':'/')+' '+vp.width+(rm?' rm':'');
+for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']])for(const vp of [{width:390,height:844},{width:320,height:640},{width:320,height:640,dj:1},{width:360,height:740,dj:1},{width:1280,height:800}])for(const rm of [false,true]){
+  const N=(route?'/comecar/':'/')+' '+vp.width+(vp.dj?' DejaVu':'')+(rm?' rm':'');
   const {ctx,p,errs}=await abre(b,vp,rm,route,pre);
   await p.evaluate(()=>{const q=document.querySelector('#quests .quest[data-q="s_bloco"] .btns button.go');q&&q.click();});await p.clock.runFor(400);
   let m=await mede(p);
