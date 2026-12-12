@@ -3,6 +3,10 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Spotify no modo Foco (11/12/2026)
+
+### Adicionado
+- Spotify no Foco: cole o link de uma playlist em Mais > Spotify no Foco; ela abre no app do Spotify quando o foco começa e pelo botão 🎵 da sala de foco. Sem conta de desenvolvedor e sem chave. Cache `ascensao-v842`.
 ## Planilha Ascension Tarefas ida e volta (11/12/2026)
 
 ### Adicionado
