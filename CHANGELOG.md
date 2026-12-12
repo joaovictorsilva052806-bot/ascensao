@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Placar de dinheiro com centavos (12/12/2026)
+
+### Corrigido
+- Placar de dinheiro, aviso "Entrou R$ ..." e caixinha mostram os centavos: antes R$ 350,50 aparecia como "R$ 351". Valor inteiro segue sem ",00". Cache `ascensao-v964`.
+
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado
