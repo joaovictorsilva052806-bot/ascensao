@@ -11,7 +11,7 @@ function fdHM(ms){const d=new Date(ms);return String(d.getHours()).padStart(2,"0
 const fdShow=hm=>hm.slice(0,2)+":"+hm.slice(2);
 function fdSheet(){let m=$("fdSheet");if(!m){m=fdEl("div","smsheet");m.id="fdSheet";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","Foco em dupla");document.body.append(m);}
   m.textContent="";m.hidden=false;const c=fdEl("div","smcard");m.append(c);c.append(fdEl("div","smtag","[ SISTEMA ] FOCO EM DUPLA"));
-  const x=fdEl("button","smx","✕");x.type="button";x.setAttribute("aria-label","Fechar");x.onclick=()=>{m.hidden=true;};m.append(x);return c;}
+  const x=fdEl("button","smx","✕");x.type="button";x.setAttribute("aria-label","Fechar");x.setAttribute("data-esc","");x.onclick=()=>{m.hidden=true;};m.append(x);return c;}
 // escolher o amigo
 function fdStart(){if(!fdOn()){toast("Entre no ranking e adicione um amigo em Amigos para focar em dupla.");return;}const o=fdSt();
   if(o.w){fdStatus();return;}const pals=duoPals();const c=fdSheet();

@@ -45,6 +45,44 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Corrigido
 - Durante a cena de entrada do Guardião, Enter, Espaço ou Esc só pulam a cena. Antes, a tecla atacava por baixo, sem o jogador ver o dado. Caches `ascensao-v904` / `ascensao-u-v916`. Teste: `node qa/guardiao-teclado.test.js`.
+## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
+
+### Adicionado
+- Pix e caixinha: um atalho do iPhone registra "entrou um Pix" ou "a caixinha tem X" na Ponte Google; o app soma no placar de metas (+50 XP por Pix) e mostra a caixinha. Corrigido: o progresso subia para a planilha com os valores em reais; agora sobe só a % da meta (`moneyPct`), e os valores ficam no aparelho. Code.gs também descarta valores, por garantia. Cache `ascensao-v846`.
+## Spotify no modo Foco (11/12/2026)
+
+### Adicionado
+- Spotify no Foco: cole o link de uma playlist em Mais > Spotify no Foco; ela abre no app do Spotify quando o foco começa e pelo botão 🎵 da sala de foco. Sem conta de desenvolvedor e sem chave. Cache `ascensao-v842`.
+## Planilha Ascension Tarefas ida e volta (11/12/2026)
+
+### Adicionado
+- Planilha ida e volta: marcar no app uma tarefa que veio da aba "Tarefas" (Duet) grava "feito" e a hora nas colunas F e G da planilha, pela Ponte Google. Desmarcar limpa. Sem internet, fica na fila e vai depois. Cache `ascensao-v838`.
+## Google Agenda vira tarefas de hoje (11/12/2026)
+
+### Adicionado
+- Google Agenda: os compromissos de hoje da agenda "Ascension" chegam em Hoje pela Ponte Google (até 8, sem duplicar; treino vira Corpo 30 XP). `criarTreino()` na ponte cria o Treino seg/qua/sex às 19h. A agenda principal (com clientes) nunca é lida. Cache `ascensao-v834`.
+## Saúde do iPhone pelo app Atalhos (11/12/2026)
+
+### Adicionado
+- Saúde do iPhone: um atalho do app Atalhos lê passos, sono e treino do Apple Saúde e manda para a Ponte Google (Apps Script grátis na conta do JV). O app vira isso em missões de Corpo (passos 20 XP, sono 20 XP, treino 30 XP; metade da meta = meia missão) e não guarda os números. Metas em Mais > Saúde do iPhone. Cache `ascensao-v830`.
+
+## Levar o progresso em arquivo (11/12/2026)
+
+### Adicionado
+- Configurações > Backup: "Salvar em arquivo" baixa o progresso e as tarefas num .json; "Abrir arquivo" restaura em outro aparelho ou endereço, com a mesma confirmação e cópia de segurança do backup por texto. Caches `ascensao-v826` / `ascensao-u-v838`.
+
+## Tarefas do Duet por planilha (11/12/2026)
+
+### Adicionado
+- Configurações > Backup > "Tarefas do Duet": o app lê a aba "Tarefas" de uma planilha publicada em CSV (só docs.google.com, sem servidor nem chave) e põe até 3 tarefas de hoje em Hoje, sem duplicar. O link fica só no aparelho; "Desligar" apaga. Caches `ascensao-v822` / `ascensao-u-v834`.
+
+## Aplicar ajustes e acessibilidade (11/12/2026)
+
+### Adicionado
+- Configurações > Backup: "Aplicar ajustes" muda só tarefas, metas, prioridades, meta de dinheiro e Pix a partir de um texto curto, com pré-visualização, "Desfazer ajustes" e "Copiar modelo para IA". Não toca em XP nem progresso; Pix repetido não duplica.
+
+### Corrigido
+- Barra do Corpo anuncia no máximo 100; Esc fecha a janela do foco em dupla; barra da configuração rápida vira progressbar. Caches `ascensao-v818` / `ascensao-u-v830`.
 
 ## Forja: semanas seguidas com coringa e bônus "Voltou" (07/12/2026)
 
