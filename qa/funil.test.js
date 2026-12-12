@@ -41,6 +41,13 @@ for(const r of ['convite/','x/']){const {ctx,p,posts,errs}=await ctxNew();await 
   await p.evaluate(([c,o])=>{localStorage.setItem('asc-u-cfg',JSON.stringify(c));localStorage.setItem('asc-u-prog',JSON.stringify(o));localStorage.setItem('asc-u-season','2');localStorage.setItem('asc-u-perm','1');localStorage.setItem('asc-u-intro','1');localStorage.setItem('asc-u-beta','{"on":true,"id":"abc"}');localStorage.setItem('asc-u-tele','{"asked":true}');},[CFG,PROG]);
   await p.goto(U+'comecar/');await p.waitForTimeout(2500);
   ok('beta anônimo ligado: etapas vão',A(posts).some(x=>/\|4-perfil\|/.test(x)),A(posts).join(' / '));await ctx.close();}
+// 4b) 1ª vitória em 2 min (#383): só "sm:<id>" no dia 0 manda "14-1a-vitoria" (e não finge "10-ativou")
+{const {ctx,p,posts}=await ctxNew();await p.goto(U+'comecar/'+'__seed__');const c0=Object.assign({},CFG,{startDate:'2026-11-26'});
+  const p0={log:{'2026-11-26':[{q:'sm:q1',kind:'full',xp:3,stat:'mente',t:'x'}]},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{},rpg:{cls:{id:'mago',style:'fant',name:'Mago'}}};
+  await p.evaluate(([c,o])=>{localStorage.setItem('asc-u-cfg',JSON.stringify(c));localStorage.setItem('asc-u-prog',JSON.stringify(o));localStorage.setItem('asc-u-season','2');localStorage.setItem('asc-u-perm','1');localStorage.setItem('asc-u-intro','1');localStorage.setItem('asc-u-beta','{"on":true,"id":"abc"}');localStorage.setItem('asc-u-tele','{"asked":true}');},[c0,p0]);
+  await p.goto(U+'comecar/');await p.waitForTimeout(2500);
+  ok('1ª vitória: etapa "14-1a-vitoria" enviada',A(posts).some(x=>/\|14-1a-vitoria\|/.test(x)),A(posts).join(' / '));
+  ok('1ª vitória: não conta como "10-ativou"',!A(posts).some(x=>/\|10-ativou\|/.test(x)),A(posts).join(' / '));await ctx.close();}
 // 5) até 13 anos: nada, nem com beta ligado
 {const {ctx,p,posts}=await ctxNew();await p.goto(U+'comecar/'+'__seed__');const kid=Object.assign({},CFG,{profile:{age:'kid'}});
   await p.evaluate(([c,o])=>{localStorage.setItem('asc-u-cfg',JSON.stringify(c));localStorage.setItem('asc-u-prog',JSON.stringify(o));localStorage.setItem('asc-u-season','2');localStorage.setItem('asc-u-perm','1');localStorage.setItem('asc-u-intro','1');localStorage.setItem('asc-u-beta','{"on":true,"id":"abc"}');},[kid,PROG]);

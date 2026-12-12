@@ -69,7 +69,9 @@ function tlCohort(){try{if(!anonOk()||!cfg||cfg.blank||!cfg.quests||!cfg.quests.
   if(d===0)tlOnce("9-novo","n0");if(d===1)tlOnce("11-voltou-d1","r1");if(d===7)tlOnce("12-voltou-d7","r7");}catch(e){}}
 function tlInvited(){try{anon("13-convidou");}catch(e){}}
 function tlFunnel(){try{if(!anonOk()||!cfg||cfg.blank||!cfg.quests||!cfg.quests.length)return;const L=prog.log[todayKey()]||[];const ids=new Set(cfg.quests.map(q=>q.id));
-  if(L.some(e=>ids.has(e.q))){anon("7-quest");const d=tlDays();if(d!=null&&d<=7)tlOnce("10-ativou","a1");}tlCohort();if(typeof bxReady==="function"&&bxReady())anon("8-fechou-dia");}catch(e){}}
+  if(L.some(e=>ids.has(e.q))){anon("7-quest");const d=tlDays();if(d!=null&&d<=7)tlOnce("10-ativou","a1");}
+  // 12/12: a "1ª vitória em 2 min" (#383) grava "sm:<id>" e não a tarefa, então não acendia o 10-ativou. Etapa própria, sem mudar a antiga.
+  if(L.some(e=>String(e.q).startsWith("sm:"))){const d=tlDays();if(d!=null&&d<=7)tlOnce("14-1a-vitoria","v1");}tlCohort();if(typeof bxReady==="function"&&bxReady())anon("8-fechou-dia");}catch(e){}}
 // 06/12: o painel "Seus dados e o criador" era montado só ao abrir o app, antes do perfil existir: no dia 1 quem tem até 13
 //    via "Liberar meu painel" (botão que não fazia nada). Agora se refaz toda vez que a aba Mais abre.
 document.addEventListener("click",e=>{try{if(e.target&&e.target.closest&&e.target.closest('#tabbar button[data-go="mais"]'))tlUI();}catch(err){}});
