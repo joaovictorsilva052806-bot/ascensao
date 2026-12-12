@@ -1,17 +1,54 @@
-/* Corpo de hoje: água e passos (tools/corpo.js) */
+/* Corpo de hoje: água e passos (tools/corpo.js) · v2: anel azul de água, barra dourada de passos, faixa da semana */
 .cpp .qhead{display:flex;justify-content:space-between;align-items:center}
+.cpp .qhead h2{font-family:"Chakra Petch",var(--f-mono),sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 .cpp .cpx{min-height:44px}
+.cpp.cpall{border-color:var(--gold)}
 .cprow{display:flex;align-items:center;gap:10px}
-.cpnum{background:none;border:0;padding:0 2px;min-height:44px;color:var(--fg);font-family:var(--f-mono);font-size:.95rem;white-space:nowrap;flex:0 0 auto;cursor:pointer}
+.cpnum{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0 2px;min-height:44px;color:var(--fg);font-family:var(--f-mono);font-size:.95rem;white-space:nowrap;flex:0 0 auto;cursor:pointer}
 .cpnum:disabled{cursor:default;opacity:1}
+.cpic{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cpagua{align-items:flex-start;gap:14px}
+.cpring{padding:0;position:relative}
+.cpanel{position:relative;width:116px;height:116px}
+.cpanel svg{width:116px;height:116px;transform:rotate(-90deg)}
+.cpabg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:10}
+.cpafg{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.cpanel.ok .cpafg{stroke:var(--gold)}
+.cpacen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cpacen b{font-family:var(--f-mono);font-size:1.45rem}
+.cpacen small{font-size:.72rem;color:var(--muted)}
+.cplado{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto}
+.cppill{align-self:flex-start;border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;border:1px solid var(--accent);color:var(--accent)}
+.cppill.late{border-color:var(--gold);color:var(--gold)}
+.cpchip{min-height:44px;border-radius:999px;font-size:.78rem;padding:6px 12px;text-align:left}
+.cpchip.fixo{display:flex;align-items:center;border:1px solid var(--gold);color:var(--gold);min-height:auto}
+.cpchip.on{border-color:var(--gold);color:var(--gold)}
 .cpbar{flex:1 1 auto;min-width:60px;height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
-.cpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--glow));transition:width .4s ease}
-.cpbar.ok>i{background:var(--gold)}
+.cpbar>i{display:block;height:100%;background:var(--gold);transition:width .4s ease}
+.cpnum .cpic{color:var(--gold)}
 .cpbtns,.cpchips{display:flex;flex-wrap:wrap;gap:8px}
-.cpbtns>button,.cpchips>button{min-height:44px;min-width:44px;flex:1 1 auto}
+.cpbtns>button,.cpchips>button{min-height:44px;min-width:44px;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.cpbtns>.cpadd,.cpbtns>.cpundo{min-height:52px}
+.cpbtns>.cpundo{flex:0 0 52px;width:52px}
+.cpbtns>.cpsaude{min-height:48px}
+.cpadd .cpic{color:var(--accent)}
+.cpgarrafa{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .cpchips>button.on{border-color:var(--gold);color:var(--gold)}
+.cpmin{color:var(--fg)}
+button.cpmin{text-align:left;min-height:44px}
 .cpp .add input{min-height:44px}
+.cpsem{display:flex;flex-direction:column;gap:4px}
+.cpdias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;list-style:none;margin:0;padding:0}
+.cpdias li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;border-radius:6px;font-size:.7rem;color:var(--muted)}
+.cpdias li.hj{background:rgba(255,255,255,.06);color:var(--fg);font-weight:700}
+.cpdias i{width:8px;height:8px;border-radius:50%;border:1px solid var(--line);display:block}
+.cpdias i.cpda.on{background:var(--accent);border-color:var(--accent)}
+.cpdias i.cpdp.on{background:var(--gold);border-color:var(--gold)}
 .cpnote:empty{display:none}
+.cpdes{min-height:44px;padding:0 6px}
 .cppulse{animation:cpPulse 1s ease 1}
 @keyframes cpPulse{50%{box-shadow:0 0 0 6px rgba(111,177,255,.45)}}
-@media (prefers-reduced-motion:reduce){.cpbar>i{transition:none}.cppulse{animation:none;outline:2px solid var(--glow)}}
+@media (hover:hover){.cpadd:active{transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.cpbar>i,.cpafg{transition:none}.cppulse{animation:none;outline:2px solid var(--glow)}.cpadd:active{transform:none}}
+.cpbtns.cpag{flex-wrap:nowrap}
+.cpbtns.cpag>.cpadd{flex:1 1 0;min-width:0;padding:6px;white-space:normal;line-height:1.15}

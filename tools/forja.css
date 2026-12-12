@@ -61,3 +61,7 @@
 .fjwalk{min-height:44px;width:100%;text-align:left}
 .fjwt{font-size:2.2rem}
 .fjhome .fjwk{color:var(--gold);margin:2px 0 6px}
+/* temporada da Forja: 1 tela, 1 botão (sem animação, nada a desligar no reduce-motion) */
+.fjtemp{border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-top:6px;display:grid;gap:8px}
+.fjtemp h3{margin:0;font-size:1rem;color:var(--gold)}
+.fjtemp .fjbig{width:100%;min-height:46px}

@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,7 +72,31 @@ jobs:
         with:
           path: ${{ runner.temp }}/site
           name: github-pages-${{ github.run_attempt }}
+      # A API de artefatos demora a listar o que acabou de subir (artefato de ~50 MB): em 08/12 17h58 e 18h58 o deploy-pages
+      # perguntou menos de 1 s depois do upload e falhou com 'No artifacts named "github-pages-1"'; o site ficou sem minificar
+      # até alguém rodar de novo à mão. Agora espera o artefato aparecer (até 2 min) e, se o deploy falhar, tenta 1x de novo.
+      - name: Esperar o artefato aparecer na API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOME: github-pages-${{ github.run_attempt }}
+        run: |
+          for i in $(seq 1 24); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=$NOME" --jq '.total_count' || echo 0)
+            echo "artefato $NOME: $n (tentativa $i)"
+            if [ "${n:-0}" -ge 1 ]; then exit 0; fi
+            sleep 5
+          done
+          echo "artefato ainda não listado em 2 min: segue para o deploy assim mesmo"
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Esperar antes da 2ª tentativa
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}

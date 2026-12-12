@@ -199,6 +199,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!
 #quests details>summary::-webkit-details-marker{display:none}
 #quests details>summary::after{content:"+";font-size:1rem;color:var(--accent);transition:transform .25s var(--ease)}
 #quests details[open]>summary::after{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){#quests details>summary::after{transition:none}} /* o "+" vira "×" sem girar */
 .day{border-radius:2px!important}
 .day.today{outline:none;box-shadow:0 0 0 1px var(--glow);animation:blink 2s infinite}
 .toast{animation:toastIn .35s var(--ease)}
@@ -206,7 +207,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)!
 .toast{pointer-events:none}
 .srlive{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.toast button,.toast a{pointer-events:auto}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
-.xpfloat{position:fixed;z-index:70;pointer-events:none;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-hud);font-weight:700;font-size:1rem;color:#eaffff;text-shadow:0 0 10px var(--accent),0 0 20px var(--accent);animation:xpUp 1.1s var(--ease) forwards}
+.xpfloat{position:fixed;z-index:59;pointer-events:none;transform:translateX(-50%);white-space:nowrap;font-family:var(--f-hud);font-weight:700;font-size:1rem;color:#eaffff;text-shadow:0 0 10px var(--accent),0 0 20px var(--accent);animation:xpUp 1.1s var(--ease) forwards}
 .xpfloat.gold{color:#fff3cf;text-shadow:0 0 10px var(--gold),0 0 22px var(--gold)}
 @keyframes xpUp{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1;transform:translate(-50%,-10px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-70px) scale(1)}}
 .levelup .card{animation:holo .5s var(--ease)}
@@ -777,17 +778,25 @@ $("bkOpen").addEventListener("change",e=>{const f=e.target.files&&e.target.files
 
 // ---------- Placar de dinheiro (Pix até a meta) ----------
 function brl(v){return "R$ "+Math.round(v).toLocaleString("pt-BR");}
+// valor digitado em reais: aceita "R$ 350", "1.250,00", "350,50" e também "350.50" (teclado do iPhone em inglês).
+// Antes o ponto sempre virava milhar: "350.50" entrava como R$ 35.050 no placar.
+function brNum(s){s=String(s==null?"":s).replace(/[^\d,.]/g,"");const c=s.lastIndexOf(","),d=s.lastIndexOf(".");
+  if(c>=0&&d>c)return parseFloat(s.replace(/,/g,""));
+  if(c>=0)return parseFloat(s.replace(/\./g,"").replace(",","."));
+  const p=s.split(".");if(p.length===2&&p[1].length>=1&&p[1].length<=2)return parseFloat(s);
+  return parseFloat(s.replace(/\./g,""));}
 function renderMoney(){const m=cfg&&cfg.money;if(!m){$("moneyPanel").hidden=true;return;}$("moneyPanel").hidden=false;
   const tot=(prog.money||[]).reduce((a,x)=>a+(Number(x.v)||0),0);
   $("moneyTitle").textContent=m.label||"Pix do mês";
   $("moneyBar").style.width=Math.min(100,tot/m.goal*100)+"%";
   $("moneyText").textContent=brl(tot)+" de "+brl(m.goal)+(tot>=m.goal?" · META BATIDA!":"");
   if(m.deadline){const [y,mo,d]=m.deadline.split("-").map(Number);const days=Math.ceil((new Date(y,mo-1,d,23,59)-new Date())/864e5);$("moneyDays").textContent=days>=0?("faltam "+days+" dias"):"prazo encerrado";}}
-$("moneyAdd").addEventListener("click",()=>{const v=parseFloat(String($("moneyIn").value).replace(/\./g,"").replace(",","."));
+$("moneyAdd").addEventListener("click",()=>{const v=brNum($("moneyIn").value);
   if(!(v>0)){toast("Digite o valor que entrou, ex.: 350");return;}
   prog.money=(prog.money||[]).concat([{v,date:todayKey()}]);$("moneyIn").value="";
   addXP({q:"pix:"+Date.now(),kind:"full",xp:50,stat:"vendas",bonus:0,t:new Date().toISOString()},"Entrou "+brl(v)+"! +50 XP");});
 
+$("moneyIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("moneyAdd").click();}});
 
 // ---------- Dia de descanso: 1 por semana, sem dívida ----------
 function restUsedThisWeek(){const ws=weekStart(todayKey());return Object.keys(prog.rest||{}).find(k=>weekStart(k)===ws);}
@@ -881,7 +890,7 @@ function syncResolve(p,n){const loc=prog;
     const L=loc.log||{};for(const k of Object.keys(L))if(Array.isArray(L[k])&&L[k].length&&!(Array.isArray(prog.log[k])&&prog.log[k].length))prog.log[k]=L[k];
     if(!prog.rpg&&loc.rpg)prog.rpg=loc.rpg;save();}
   else{try{localStorage.setItem("ascensao-prog"+"-planilha",JSON.stringify(p));}catch(e){}save();}}
-// 1ª ligação da planilha num aparelho: a planilha vence e o local vira backup, SALVO se o local for mais novo (ex.: restaurou backup e jogou dias sem link) — aí o local sobe.
+// 1ª ligação da planilha num aparelho: a planilha vence e o local vira backup, SALVO se o local for mais novo E já tiver todos os dias da planilha (ex.: restaurou backup e jogou dias sem link) — aí o local sobe. Aparelho reinstalado que só fez check-in tem data mais nova mas não tem os dias: a planilha vence.
 const SYNC_FIRST="ascensao-sync"+"-first";
 function syncFirst(){try{return localStorage.getItem(SYNC_FIRST)==="1";}catch(e){return false;}}
 function markSyncFirst(){try{localStorage.setItem(SYNC_FIRST,"1");}catch(e){}}
@@ -898,7 +907,7 @@ async function pull(force){
     if(d.config&&d.config.painel){try{localStorage.setItem("ascensao-painel",JSON.stringify(d.config.painel));}catch(e){}}
     if(sanCfg(d.config)&&d.config.quests.length&&(d.config.version||1)>=DEFAULT_CFG.version){cfg=d.config;try{localStorage.setItem("ascensao-cfg",JSON.stringify(cfg));}catch(e){}}
     const p=d.progress;const first=!syncPulled;syncPulled=true;
-    if(syncFirst()){const locNew=prog&&prog.log&&Object.keys(prog.log).length&&prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt);if(locNew){try{if(p&&p.log)localStorage.setItem("ascensao-prog"+"-planilha",JSON.stringify(p));}catch(e){}try{localStorage.removeItem(SYNC_FIRST);}catch(e){}save();}else{if(p&&p.log&&Object.keys(p.log).length)adoptSheet(p);try{localStorage.removeItem(SYNC_FIRST);}catch(e){}if(!(p&&p.log&&Object.keys(p.log).length))save();}}
+    if(syncFirst()){const locNew=prog&&prog.log&&Object.keys(prog.log).length&&prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt)&&(!p||!p.log||Object.keys(p.log).every(d=>prog.log[d]));if(locNew){try{if(p&&p.log)localStorage.setItem("ascensao-prog"+"-planilha",JSON.stringify(p));}catch(e){}try{localStorage.removeItem(SYNC_FIRST);}catch(e){}save();}else{if(p&&p.log&&Object.keys(p.log).length)adoptSheet(p);try{localStorage.removeItem(SYNC_FIRST);}catch(e){}if(!(p&&p.log&&Object.keys(p.log).length))save();}}
     else if(first&&syncStale(p))syncResolve(p,syncStale(p));
     else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt))){prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},sanProg(p)||{});delete prog.totalXP;delete prog.level;try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));}catch(e){}}
     else if(prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt))save();
