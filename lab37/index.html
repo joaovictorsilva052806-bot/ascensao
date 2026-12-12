@@ -89,12 +89,19 @@ audio{width:100%;margin:10px 0}
 input[type=time]{width:auto}
 /* Menos movimento (prefers-reduced-motion): o cartão vira e as barras mudam na hora, sem giro 3D nem pulso; gravando = anel parado */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.mic.rec{animation:none;box-shadow:0 0 0 6px rgba(255,107,107,.45)}}
+.node{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;width:100%;text-align:left;color:var(--tx);font:inherit;cursor:pointer}
+.node .dot{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--card2);border:2px solid var(--line)}
+.node.done .dot{background:var(--ok);color:#06210f;border-color:var(--ok)}
+.node.cur{border-color:var(--gold)}.node.cur .dot{border-color:var(--gold);color:var(--gold)}
+.node.lock{opacity:.55;cursor:default}
+.badge{display:inline-block;background:var(--gold);color:#1a1300;font-weight:800;border-radius:8px;padding:2px 8px;font-size:13px}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <nav id="nav" class="hide">
   <button data-t="hoje" class="on" aria-label="Treinar hoje"><b>⚔️</b>Treinar hoje</button>
+  <button data-t="trilha"><b>🗺️</b>Trilha</button>
   <button data-t="guilda"><b>🛡️</b>Guilda</button>
   <button data-t="prof"><b>🎓</b>Professor</button>
   <button data-t="perfil"><b>👤</b>Perfil</button>
@@ -159,7 +166,7 @@ function onboarding(){
 
 // ---------- ajuda inicial (flag lab37_onboard_v1 no localStorage; "?" reabre) ----------
 var OB_K="lab37_onboard_v1";
-var OB=[["⚔️","Esta é a tela Hoje. Toque em “Começar missão” para treinar 5 minutos."],["🎤","Nos passos de fala, toque no microfone e repita a frase em inglês."],["👇","Use as abas lá embaixo: Treinar hoje, Guilda, Professor e Perfil. O “?” no topo abre esta ajuda."]];
+var OB=[["⚔️","Esta é a tela Hoje. Toque em “Começar missão” para treinar 5 minutos."],["🎤","Nos passos de fala, toque no microfone e repita a frase em inglês."],["👇","Use as abas lá embaixo: Treinar hoje, Trilha, Guilda, Professor e Perfil. O “?” no topo abre esta ajuda."]];
 function ajuda(i){
   var el=$("#ob");if(!el){el=document.createElement("div");el.id="ob";el.className="ob";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Como usar o app");document.body.appendChild(el)}
   var fim=function(){try{localStorage.setItem(OB_K,"1")}catch(e){}el.remove()};
@@ -173,10 +180,10 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 var aba="hoje";
 function go(t){aba=t;$("#nav").classList.remove("hide");
   [].forEach.call(document.querySelectorAll("nav button"),function(b){b.classList.toggle("on",b.dataset.t===t)});
-  ({hoje:hoje,guilda:guilda,prof:prof,perfil:perfil})[t]();window.scrollTo(0,0);if(!obVisto()&&!$("#ob"))ajuda(0)}
+  ({hoje:hoje,trilha:trilha,guilda:guilda,prof:prof,perfil:perfil})[t]();window.scrollTo(0,0);if(!obVisto()&&!$("#ob"))ajuda(0)}
 [].forEach.call(document.querySelectorAll("nav button"),function(b){b.onclick=function(){go(b.dataset.t)}});
 
-var DICAS={hoje:"Toque em “Começar missão” e siga os passos, 5 minutos por dia.",guilda:"Veja o ranking da turma. Toque em “Chamar alguém” para convidar um amigo.",prof:"Toque em “Treinar conversa agora” para treinar, ou fale com o professor.",perfil:"Veja seu progresso e toque nos botões para enviar o relatório ou salvar.",};
+var DICAS={trilha:"Cada bolinha é uma missão curta. Siga o caminho: uma por dia.",hoje:"Toque em “Começar missão” e siga os passos, 5 minutos por dia.",guilda:"Veja o ranking da turma. Toque em “Chamar alguém” para convidar um amigo.",prof:"Toque em “Treinar conversa agora” para treinar, ou fale com o professor.",perfil:"Veja seu progresso e toque nos botões para enviar o relatório ou salvar.",};
 function topo(){var lv=nivel(S.xp);
   return '<div class="top"><div><div class="mu sm">Olá,</div><h2 style="margin:0">'+esc(S.nome)+'</h2></div><div class="pills"><span class="pill fire">🔥 '+streak()+'</span><span class="pill xp">⭐ Nv '+lv.n+'</span><button class="qbtn" id="qb" aria-label="Ajuda: como usar o app" title="Como usar">?</button></div></div>'+
   '<p class="hint">'+DICAS[aba]+'</p>'+
@@ -193,11 +200,15 @@ function hoje(){
   '<div class="card"><span class="tag">Ponte Duolingo · +20 XP</span><h3>'+(S.duo===0?'Escolha um tema e fale.':'Estudou no Duolingo hoje? Agora fale.')+'</h3><p class="mu sm">O Duolingo te dá as palavras. Aqui você usa elas em voz alta: escolha o tema da sua lição e responda 3 perguntas gravando.</p><button class="btn sec" id="pd">'+(S.ponte===today()?'✓ Feita hoje · fazer de novo':'Transformar minha lição em conversa')+'</button></div>'+
   '<div class="card"><h3>🧠 Revisão inteligente</h3>'+(rv.length?'<p class="mu sm">'+rv.length+' palavra'+(rv.length>1?'s':'')+' para revisar hoje. Cada uma volta no dia certo para não esquecer.</p><button class="btn sec" id="rv">Revisar agora (1 min)</button>':'<p class="mu sm">Nada para revisar hoje. As palavras das missões voltam aqui em 1, 3, 7, 14 e 30 dias.</p>')+'</div>'+
   '<div class="card"><h3>🛡️ Escudos de ofensiva: '+(S.escudos||0)+' de 2</h3><p class="mu sm">Ganhe 1 a cada 7 dias seguidos. Se você perder um dia, o escudo segura sua ofensiva.</p></div>'+
+  (S.cefr?'':'<div class="card"><span class="tag">2 minutos</span><h3>Descubra seu nível (A1 a C2)</h3><p class="mu sm">10 perguntas rápidas mostram onde você está na escala mundial de inglês. O professor usa isso para montar seu treino.</p><button class="btn sec" id="nv">Fazer o teste de nível</button></div>')+
+  '<div class="card"><span class="tag">Sem compromisso</span><h3>Aula experimental de 20 a 30 min</h3><p class="mu sm">Uma aula curta e agendada com o '+esc(C.professor)+' para ver o método funcionando com você.</p><button class="btn" id="exp">Marcar minha aula experimental</button></div>'+
   '<div class="card"><h3>Recado do '+esc(C.professor)+'</h3><p class="quote">"'+esc(C.fraseProfessor)+'"</p></div>';
   if(S._usouEscudo){toast("🛡️ Escudo usado: sua ofensiva foi salva!");S._usouEscudo=0}
   var b=$("#start")||$("#rever");b.onclick=function(){missao(expandir(m),0,{acertos:0})};
   if($("#rv"))$("#rv").onclick=function(){revisar(rv,0,0)};
   $("#pd").onclick=ponteTemas;
+  if($("#nv"))$("#nv").onclick=function(){nivelamento(0,0)};
+  $("#exp").onclick=aulaExp;
 }
 
 // ---------- Ponte Duolingo ----------
@@ -350,7 +361,7 @@ function ouvir(alvo,btn,out){
 
 // ---------- IA do professor ----------
 function promptIA(){var nv=["iniciante, que trava para falar","intermediário, que entende mas fala pouco","que já conversa e quer soltar"][S.nivel-1];
-  return "Você é a versão de IA do professor "+C.professor+", professor de inglês brasileiro. Converse comigo SÓ em inglês, frases curtas, sobre o tema: "+missaoHoje().titulo+". Sou "+nv+" e quero inglês para "+S.obj.toLowerCase()+". Faça uma pergunta por vez. Quando eu errar, corrija em 1 linha em português e peça para eu repetir certo. Depois de 8 trocas, me dê 3 pontos para treinar.";}
+  return "Você é a versão de IA do professor "+C.professor+", professor de inglês brasileiro. Converse comigo SÓ em inglês, frases curtas, sobre o tema: "+missaoHoje().titulo+". Sou "+nv+(S.cefr?" (nível estimado "+S.cefr+")":"")+" e quero inglês para "+S.obj.toLowerCase()+". Faça uma pergunta por vez. Quando eu errar, corrija em 1 linha em português e peça para eu repetir certo. Depois de 8 trocas, me dê 3 pontos para treinar.";}
 function abrirIA(){var t=promptIA();
   var ok=function(){toast("Instrução copiada! Cole no ChatGPT.");setTimeout(function(){window.open("https://chatgpt.com/","_blank","noopener")},700)};
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt("Copie e cole no ChatGPT:",t)});else prompt("Copie e cole no ChatGPT:",t);}
@@ -386,9 +397,10 @@ function prof(){
   '<div class="card"><h3>🤖 IA do '+esc(C.professor)+'</h3><p class="mu sm">Conversa de treino no jeito do professor, sobre o tema de hoje. Grátis: abre o ChatGPT com a instrução pronta.</p><button class="btn" id="ia">Treinar conversa agora</button></div>'+
   (C.whatsappGrupo?'<a class="btn sec" href="'+esc(C.whatsappGrupo)+'" target="_blank" rel="noopener">Grupo da Guilda</a>':'')+
   (C.planos||[]).map(function(pl){return '<div class="card"><span class="tag">'+esc(pl.preco)+'</span><h3>Plano '+esc(pl.nome)+'</h3><p class="mu sm">'+esc(pl.inclui)+'</p><button class="btn" data-pl="'+esc(pl.nome)+'">Quero este plano</button></div>'}).join('')+
-  '<div class="card"><h3>Aula com o '+esc(C.professor)+'</h3><p class="mu sm">O app é o treino entre as aulas. A aula é onde você destrava de vez.</p><button class="btn sec" id="aula">Quero marcar uma aula</button></div>';
+  '<div class="card"><h3>Aula com o '+esc(C.professor)+'</h3><p class="mu sm">O app é o treino entre as aulas. A aula é onde você destrava de vez. Comece pela experimental de 20 a 30 min.</p><button class="btn" id="aulaexp">Marcar aula experimental</button><button class="btn sec" id="aula" style="margin-top:10px">Quero marcar uma aula</button></div>';
   $("#ia").onclick=abrirIA;
   [].forEach.call(document.querySelectorAll("[data-pl]"),function(x){x.onclick=function(){falarProf("Oi, "+C.professor+"! Sou "+S.nome+", da Guilda. Quero o plano "+x.dataset.pl+". Como faço?")}});
+  $("#aulaexp").onclick=aulaExp;
   $("#aula").onclick=function(){falarProf("Oi, "+C.professor+"! Sou "+S.nome+", da Guilda. Quero marcar uma aula. Quais horários você tem?")};
 }
 
@@ -403,7 +415,7 @@ function relatorio(){
     "Palavras que mais travam: "+(dif.length?dif.join(", "):"nenhuma ainda"),
     "Palavras já fixadas: "+fortes+" de "+Object.keys(deck).length,
     "Missões no mundo real: "+(S.mundo||0)+" · Ponte Duolingo: "+(S.ponte===t?"feita hoje":"não hoje"),
-    "Objetivo: "+S.obj+(S.duo?" · usa Duolingo":""),
+    "Nível estimado: "+(S.cefr||"teste ainda não feito")+" · Objetivo: "+S.obj+(S.duo?" · usa Duolingo":""),
     C.professor+", o que eu treino nesta semana?"].join("\n");
 }
 // ---------- perfil ----------
@@ -412,13 +424,14 @@ function perfil(){
   var dias="",ini=addDays(today(),-13);
   for(var i=0;i<14;i++){var d=addDays(ini,i);var cg=(S.congelados||[]).indexOf(d)>=0;dias+='<span class="'+(set[d]?"d":"")+(d===today()?" t":"")+'">'+(cg?'🛡️':(+d.slice(8)))+'</span>'}
   app.innerHTML=topo()+
-  '<div class="card"><h3>Seus números</h3><div class="row"><div class="grow">Nível</div><b>'+lv.n+'</b></div><div class="row"><div class="grow">XP total</div><b>'+S.xp+'</b></div><div class="row"><div class="grow">Missões feitas</div><b>'+S.feitos.length+'</b></div><div class="row"><div class="grow">Ofensiva atual</div><b>🔥 '+streak()+'</b></div><div class="row"><div class="grow">Acertos no quiz</div><b>'+S.acertos+'</b></div></div>'+
+  '<div class="card"><h3>Seus números</h3><div class="row"><div class="grow">Nível de inglês</div><b>'+(S.cefr?'<span class="badge">'+S.cefr+'</span>':'<a href="#" id="nv2" style="color:var(--gold)">fazer teste</a>')+'</b></div><div class="row"><div class="grow">Nível no app</div><b>'+lv.n+'</b></div><div class="row"><div class="grow">XP total</div><b>'+S.xp+'</b></div><div class="row"><div class="grow">Missões feitas</div><b>'+S.feitos.length+'</b></div><div class="row"><div class="grow">Ofensiva atual</div><b>🔥 '+streak()+'</b></div><div class="row"><div class="grow">Acertos no quiz</div><b>'+S.acertos+'</b></div></div>'+
   '<div class="card"><h3>Últimos 14 dias</h3><div class="days">'+dias+'</div></div>'+
   '<div class="card"><h3>⏰ Lembrete diário</h3><p class="mu sm">Coloca a missão na agenda do celular, todo dia no mesmo horário. Mesmo horário todo dia vira hábito mais rápido.</p><label>Horário</label><br><input type="time" id="hr" value="'+(S.lembrete||"19:00")+'"><button class="btn sec" id="ics">Adicionar à agenda</button></div>'+
   '<div class="card"><h3>Instalar no celular</h3><p class="mu sm">iPhone: Safari → Compartilhar → Adicionar à Tela de Início.<br>Android: Chrome → ⋮ → Instalar app.</p></div>'+
   '<div class="card"><h3>📋 Relatório para o '+esc(C.professor)+'</h3><p class="mu sm">Manda seu resumo da semana para o professor saber onde você trava e preparar a correção.</p><button class="btn" id="rel">Enviar relatório da semana</button></div>'+
   '<div class="card"><h3>💾 Levar meu progresso</h3><p class="mu sm">Trocou de celular ou de navegador? Gere seu link pessoal e abra no aparelho novo: ofensiva, XP e palavras vão junto.</p><button class="btn sec" id="bk">Gerar meu link de progresso</button></div>'+
   '<button class="btn sec" id="rs">Apagar meus dados deste celular</button>';
+  if($("#nv2"))$("#nv2").onclick=function(e){e.preventDefault();nivelamento(0,0)};
   $("#rel").onclick=function(){compartilhar(relatorio())};
   $("#bk").onclick=function(){var d=JSON.stringify(S),b=btoa(unescape(encodeURIComponent(d))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
     compartilhar("Meu progresso no "+C.appNome+" (abra no celular novo): "+location.href.split(/[?#]/)[0]+"#p="+b)};
@@ -427,6 +440,49 @@ function perfil(){
     var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Guilda//PT","BEGIN:VEVENT","UID:guilda-"+Date.now()+"@guilda","DTSTAMP:"+d+"T000000","DTSTART:"+d+"T"+hm,"DURATION:PT5M","RRULE:FREQ=DAILY","SUMMARY:⚔️ Missão de inglês da Guilda (5 min)","DESCRIPTION:"+location.href.split("?")[0],"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Missão da Guilda","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
     var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="lembrete-guilda.ics";document.body.appendChild(a);a.click();a.remove();toast("Abra o arquivo para salvar na agenda")};
   $("#rs").onclick=function(){if(confirm("Apagar seu progresso deste celular?")){localStorage.removeItem(K);S=null;onboarding()}};
+}
+
+// ---------- aula experimental (20 a 30 min) ----------
+function aulaExp(){falarProf("Oi, "+C.professor+"! Sou "+S.nome+", da Guilda"+(S.cefr?" (teste de nível: "+S.cefr+")":"")+". Quero marcar a aula experimental de 20 a 30 min. Quais horários você tem?")}
+
+// ---------- trilha (árvore de missões) ----------
+var RAMO={palavras:"📚",falar:"🎤",ouvir:"👂",quiz:"✅",mundo:"🌍",desafio:"🏁"};
+function trilha(){
+  var n=S.feitos.length,h=topo()+'<div class="card"><h3>🗺️ Sua trilha'+(S.cefr?' · <span class="badge">'+S.cefr+'</span>':'')+'</h3><p class="mu sm">Missões curtas, de 5 minutos, em ordem. '+Math.min(n,M.length)+' de '+M.length+' concluídas.</p><div class="bar"><i style="width:'+Math.min(100,Math.round(n/M.length*100))+'%"></i></div></div>';
+  M.forEach(function(m,i){
+    var st=i<n?"done":(i===n?"cur":"lock"),ramos={};m.passos.forEach(function(p){ramos[p.tipo]=1});
+    h+='<button class="node '+st+'" data-i="'+i+'"'+(st==="lock"?' disabled':'')+'><span class="dot">'+(st==="done"?'✓':(i+1))+'</span><span class="grow"><b>'+esc(m.titulo)+'</b><br><span class="mu sm">'+Object.keys(ramos).map(function(t){return RAMO[t]||""}).join(" ")+' · '+m.passos.length+' passos</span></span></button>';
+  });
+  if(n>=M.length)h+='<p class="mu sm" style="text-align:center">Trilha completa! Novas missões chegam em breve.</p>';
+  if(!S.cefr)h+='<button class="btn sec" id="nv">Descobrir meu nível (A1 a C2)</button>';
+  app.innerHTML=h;
+  [].forEach.call(document.querySelectorAll(".node:not(.lock)"),function(b){b.onclick=function(){missao(expandir(M[+b.dataset.i]),0,{acertos:0})}});
+  if($("#nv"))$("#nv").onclick=function(){nivelamento(0,0)};
+}
+
+// ---------- teste de nível (escala A1 a C2, estimativa) ----------
+var NIVQ=[
+ ["She ___ a teacher.",["am","is","are"],1],
+ ["Qual é a resposta certa para \"What's your name?\"",["I'm fine.","My name is Ana.","I have 20 years."],1],
+ ["I ___ to the gym yesterday.",["went","go","gone"],0],
+ ["There ___ two apples on the table.",["is","are","be"],1],
+ ["If it rains tomorrow, we ___ at home.",["stay","would stay","will stay"],2],
+ ["I've lived here ___ 2020.",["for","since","from"],1],
+ ["I wish I ___ more time.",["have","had","will have"],1],
+ ["She suggested ___ a taxi.",["to take","taking","take"],1],
+ ["Hardly ___ the office when the phone rang.",["I had left","had I left","I left"],1],
+ ["It's high time we ___ the problem.",["address","will address","addressed"],2]];
+var NIVL=["A1","A2","A2","B1","B1","B2","B2","C1","C1","C1","C1"];
+function nivelamento(i,ok){
+  if(i>=NIVQ.length){S.cefr=NIVL[ok];S.cefrData=today();save();
+    app.innerHTML='<div class="card done"><div class="big">🎯</div><h1>Seu nível estimado: '+S.cefr+'</h1><p>'+ok+' de '+NIVQ.length+' certas</p><p class="mu sm">É uma estimativa rápida de leitura e gramática. Na aula, o professor confirma ouvindo você falar.</p></div><button class="btn" id="exp">Marcar aula experimental</button><button class="btn sec" id="vt" style="margin-top:10px">Voltar</button>';
+    $("#exp").onclick=aulaExp;$("#vt").onclick=function(){go("hoje")};return}
+  var q=NIVQ[i],h='<div class="stepn">Teste de nível · '+(i+1)+' de '+NIVQ.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round(i/NIVQ.length*100)+'%"></i></div><h2>'+esc(q[0])+'</h2>';
+  q[1].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'});
+  h+='<button class="btn sec" id="nx" style="margin-top:10px">Não sei, pular</button>';app.innerHTML=h;
+  var feito=false;
+  [].forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){if(feito)return;feito=true;nivelamento(i+1,ok+(+b.dataset.k===q[2]?1:0))}});
+  $("#nx").onclick=function(){if(!feito){feito=true;nivelamento(i+1,ok)}};
 }
 
 // ---------- prévia (só para prints) ----------

@@ -304,17 +304,25 @@ if ROOT:
     # o aparelho do criador nunca pede o aceite para ele mesmo nem entra nas métricas anônimas
     rep('let tlTry=0;const tlIv=setInterval(','let tlTry=0;const tlIv=0&&setInterval(')
     rep('function tlAsk(){','function tlAsk(){return;')
+    # Saúde do iPhone pela ponte (tools/saude.js): passos, sono e treino viram missões; o app não guarda os números
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('saude.js')+'\nlet saveTimer=null, SYNC="";')
     # app do criador (adulto): perfil vindo da planilha pode não ter faixa de idade
     rep('const AGE_UNK_MINOR=true;','const AGE_UNK_MINOR=false;')
     rep('const SYSTIP_KEY=document.getElementById("o_go")?"asc-"+"u-systip":"ascensao-systip";','const SYSTIP_KEY="ascensao-systip";')
+    # Google Agenda pela ponte (tools/agenda.js): compromissos de hoje da agenda "Ascension" viram tarefas
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('agenda.js')+'\nlet saveTimer=null, SYNC="";')
     # raiz: service worker como era antes da unificação (offline também em teste local)
     s=s.replace('"serviceWorker" in navigator&&location.protocol==="https:"','"serviceWorker" in navigator')
     rep('    </details>\n  </section>\n</div>','    </details>\n  </section>\n'+R('creator.html')+'</div>')
     # resumo do beta no Criador (tools/painel.*): só lê o que o painel já recebe
     rep('</style></head>',R('painel.css')+'</style></head>')
+    # Planilha ida e volta (tools/tarefas-volta.js): tarefa do Duet marcada no app vira "feito" na aba Tarefas pela ponte
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('tarefas-volta.js')+'\nlet saveTimer=null, SYNC="";')
     rep('Mais</button>\n</nav>','Mais</button>\n  <button type="button" data-go="criador" hidden><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>Criador</button>\n</nav>')
     rep('let t0="hoje";try{t0=sessionStorage.getItem("asc-tab")||"hoje";}catch(e){}','let t0="hoje";try{t0=sessionStorage.getItem("asc-tab")||"hoje";}catch(e){}if(t0==="criador"&&!crOn())t0="hoje";')
     rep('</style></head>',R('retencao.css')+'</style></head>')
+    # Spotify no Foco (tools/spotify.js): link da playlist só no aparelho; abre ao começar o foco e na sala de foco
+    rep('\nlet saveTimer=null, SYNC="";','\n'+R('spotify.js')+'\nlet saveTimer=null, SYNC="";')
     rep('\nlet saveTimer=null, SYNC="";','\n'+R('creator.js')+R('retencao.js')+R('painel.js')+'\n// planilha ligada e tarefas chegaram: fecha o cadastro de pessoa nova se estiver aberto\n{const _rr=render;render=function(){_rr.apply(this,arguments);try{if(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length&&document.body.classList.contains("onboarding")&&localStorage.getItem("ascensao-sync")){for(const id of ["onb","quick","intro"]){const e=$(id);if(e)e.hidden=true;}document.body.classList.remove("onboarding");}}catch(e){}};}\nlet saveTimer=null, SYNC="";')
     rep('setTimeout(dailyCheckin,600);','setTimeout(dailyCheckin,600);crApply();crRender();')
     # Modo Criador: metas com prazo, plano de hoje e prioridade da semana (dados de cfg.goals/cfg.focus, vindos da planilha)
