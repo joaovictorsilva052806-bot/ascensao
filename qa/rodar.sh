@@ -7,7 +7,7 @@
 # Nunca rode duas suítes ao mesmo tempo: os testes usam a porta 8000 fixa.
 set -u
 cd "$(dirname "$0")/.."
-ESSENCIAIS="sem-marcas-conflito modulos-vivos seguranca rotas migracao sw-instala-leve primeira-vitoria portao-dia dialogo reduce-entrada ids-unicos modelo-app"
+ESSENCIAIS="sem-marcas-conflito modulos-vivos seguranca rotas migracao sw-instala-leve primeira-vitoria portao-dia dialogo reduce-entrada ids-unicos modelo-app csp-vizinhos religar"
 P="${P:-3}"
 if [ "${1:-}" = "--essenciais" ]; then LISTA="$ESSENCIAIS"
 elif [ $# -gt 0 ]; then LISTA="$*"

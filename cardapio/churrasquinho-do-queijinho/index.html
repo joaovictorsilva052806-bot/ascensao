@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cardápio · Churrasquinho do Queijinho</title>
 <meta name="robots" content="noindex,nofollow">
@@ -121,6 +121,10 @@ header.hero .info:empty{display:none}
 .aviso span{flex:1}.aviso b{flex:none;background:#fff;color:#14532d;border-radius:10px;padding:8px 10px;font-size:14px;white-space:nowrap}
 #f-data{margin-top:8px}
 </style>
+<script>/* reduce-motion também na rolagem (igual ao tools/rolagem.js do Ascension): com "reduzir movimento" ligado, rolagem "smooth" vira salto direto. Sem a preferência, nada muda. */
+{const rm=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}},fix=o=>(o&&typeof o==="object"&&o.behavior==="smooth"&&rm())?Object.assign({},o,{behavior:"auto"}):o,
+wrap=(b,k)=>{const f=b&&b[k];if(typeof f!=="function"||f.__rmFix)return;const g=function(a,...r){return f.call(this,fix(a),...r)};g.__rmFix=1;b[k]=g};
+try{for(const k of["scrollIntoView","scrollTo","scrollBy","scroll"])wrap(Element.prototype,k);for(const k of["scrollTo","scrollBy","scroll"])wrap(window,k)}catch(e){}}</script>
 </head>
 <body>
 <div class="wrap">
