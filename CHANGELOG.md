@@ -3,6 +3,22 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
+
+### Adicionado
+- Pix e caixinha: um atalho do iPhone registra "entrou um Pix" ou "a caixinha tem X" na Ponte Google; o app soma no placar de metas (+50 XP por Pix) e mostra a caixinha. Corrigido: o progresso subia para a planilha com os valores em reais; agora sobe só a % da meta (`moneyPct`), e os valores ficam no aparelho. Code.gs também descarta valores, por garantia. Cache `ascensao-v846`.
+## Spotify no modo Foco (11/12/2026)
+
+### Adicionado
+- Spotify no Foco: cole o link de uma playlist em Mais > Spotify no Foco; ela abre no app do Spotify quando o foco começa e pelo botão 🎵 da sala de foco. Sem conta de desenvolvedor e sem chave. Cache `ascensao-v842`.
+## Planilha Ascension Tarefas ida e volta (11/12/2026)
+
+### Adicionado
+- Planilha ida e volta: marcar no app uma tarefa que veio da aba "Tarefas" (Duet) grava "feito" e a hora nas colunas F e G da planilha, pela Ponte Google. Desmarcar limpa. Sem internet, fica na fila e vai depois. Cache `ascensao-v838`.
+## Google Agenda vira tarefas de hoje (11/12/2026)
+
+### Adicionado
+- Google Agenda: os compromissos de hoje da agenda "Ascension" chegam em Hoje pela Ponte Google (até 8, sem duplicar; treino vira Corpo 30 XP). `criarTreino()` na ponte cria o Treino seg/qua/sex às 19h. A agenda principal (com clientes) nunca é lida. Cache `ascensao-v834`.
 ## Saúde do iPhone pelo app Atalhos (11/12/2026)
 
 ### Adicionado
