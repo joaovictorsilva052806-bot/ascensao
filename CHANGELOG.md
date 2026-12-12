@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Saúde do iPhone pelo app Atalhos (11/12/2026)
+
+### Adicionado
+- Saúde do iPhone: um atalho do app Atalhos lê passos, sono e treino do Apple Saúde e manda para a Ponte Google (Apps Script grátis na conta do JV). O app vira isso em missões de Corpo (passos 20 XP, sono 20 XP, treino 30 XP; metade da meta = meia missão) e não guarda os números. Metas em Mais > Saúde do iPhone. Cache `ascensao-v830`.
+
 ## Levar o progresso em arquivo (11/12/2026)
 
 ### Adicionado
