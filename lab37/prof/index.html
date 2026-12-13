@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LAB 37 · Professor</title>
+<!-- App do PROFESSOR e do ADMIN do LAB 37 (separado do app do aluno em 13/12/2026). Login próprio: e-mail + código de 6 dígitos. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{--bg:#0b1020;--card:#151c33;--card2:#1c2545;--line:#2a3560;--tx:#eef1fb;--mu:#a6afd0;--gold:#f5c451;--ok:#3ddc97;--bad:#ff8a8a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h1,h2,h3{margin:0 0 8px;line-height:1.2}h1{font-size:22px}h2{font-size:19px}h3{font-size:16px}
+.mu{color:var(--mu)}.sm{font-size:13px}.hide{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.btn{display:block;width:100%;min-height:48px;border:0;border-radius:14px;padding:13px 16px;font:600 16px system-ui,sans-serif;cursor:pointer;background:var(--gold);color:#1a1300;text-align:center}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.btn.bad{background:none;color:var(--bad);border:1px solid var(--bad)}
+.btn:disabled{opacity:.6}.btn+.btn{margin-top:10px}
+input,select{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:16px;margin:6px 0 14px}
+input[type=checkbox]{width:24px;min-height:24px;height:24px;margin:0;flex:none}
+label{font-size:14px;color:var(--mu)}
+.chk{display:flex;gap:12px;align-items:flex-start;color:var(--tx);font-size:15px;margin:4px 0 16px;min-height:44px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.badge{display:inline-block;background:var(--gold);color:#1a1300;font-weight:800;border-radius:8px;padding:2px 8px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.num b{display:block;font-size:24px;color:var(--gold)}.num span{font-size:12px;color:var(--mu)}
+.al{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;text-align:left;color:var(--tx);font:inherit;cursor:pointer}
+.al.off{opacity:.55}
+.av{width:40px;height:40px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);flex:none;border:1px solid var(--line)}
+.grow{flex:1;min-width:0}
+.at{color:var(--bad);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.chip{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;margin:2px}
+.cod{font:800 30px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;color:var(--gold);padding:14px 0;user-select:all;-webkit-user-select:all}
+.msg{min-height:22px;font-size:15px;margin:0 0 10px;color:var(--bad)}
+.demo{font-size:13px;color:var(--mu);text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0e1428;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{min-height:48px;min-width:88px;background:none;border:0;color:var(--mu);font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;cursor:pointer}
+nav button b{font-size:22px;line-height:1}nav button.on{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#24305b;border:1px solid var(--gold);padding:12px 18px;border-radius:12px;z-index:9;font-weight:600;max-width:90vw;text-align:center}
+:focus-visible{outline:3px solid #5aa9ff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<nav id="nav" class="hide" aria-label="Seções">
+  <button data-t="turma" class="on"><b aria-hidden="true">👥</b>Turma</button>
+  <button data-t="novo"><b aria-hidden="true">➕</b>Novo aluno</button>
+  <button data-t="ajustes"><b aria-hidden="true">⚙️</b>Ajustes</button>
+</nav>
+<div class="toast hide" id="toast" role="status"></div>
+<script src="../missoes.js"></script>
+<script src="../api.js"></script>
+<script src="prof.js"></script>
+</body>
+</html>
