@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Luta da Torre pelo teclado sem sair da janela (13/12/2026)
+
+### Corrigido
+- Arena/Torre: com teclado ou leitor de tela, o Tab saía da luta depois do 2º botão e andava pela página escondida atrás (barra de abas, Foco, o próprio "Lutar"). Agora Tab e Shift+Tab ficam presos na luta até ela fechar, como nas outras janelas. Nada muda no save. Cache `ascensao-v1004` / `ascensao-u-v1008`.
+
 ## Acabamento de Hoje e Torre (13/12/2026)
 
 ### Alterado
