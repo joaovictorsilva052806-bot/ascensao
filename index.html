@@ -9151,7 +9151,7 @@ setTimeout(fjUI,0);
 const APP_VERSION="1.7.0";
 const VS_KEY=location.pathname.includes("/comecar/")?"ascensao-ver":"ascensao-ver";
 const VS_BASE=location.pathname.includes("/comecar/")?"../":"./";
-const VS_NEWS=[["⚔","Luta em 3D no Véu","o Guardião em pé no chão de runas, você em cena e a câmera que segue o seu dedo"],["💥","Golpes com corpo","avançar, lançar orbe, erguer escudo, dano voando e crítico que treme a tela"],["🐉","Vitória que estilhaça","o Guardião derrotado se parte em pedaços"]];
+const VS_NEWS=[["💠","Ícones próprios","as figurinhas deram lugar a ícones pintados para o Ascension, em todo o app"],["⚔","Luta em 3D no Véu","o Guardião em pé no chão de runas, você em cena e a câmera que segue o seu dedo"],["💥","Golpes com corpo","avançar, lançar orbe, erguer escudo, dano voando e crítico que treme a tela"],["🐉","Vitória que estilhaça","o Guardião derrotado se parte em pedaços"]];
 function vsGet(){try{return localStorage.getItem(VS_KEY)||"";}catch(e){return "";}}
 function vsSet(){try{localStorage.setItem(VS_KEY,APP_VERSION);}catch(e){}}
 function vsPlaying(){return !!(typeof cfg!=="undefined"&&cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length);}
