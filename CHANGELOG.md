@@ -3,6 +3,10 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Fé sobre o medo não perde o texto (13/12/2026)
+
+### Corrigido
+- Fé sobre o medo (aba Foco): o que você escreve fica guardado no aparelho enquanto digita e ao trocar de app, e volta ao abrir o app de novo no mesmo dia; o Enter no medo do dia leva aos agradecimentos. O +10 XP continua só no "Salvar o dia". Cache `ascensao-v1028`.
 ## Acabamento de Hoje e Torre (13/12/2026)
 
 ### Alterado
