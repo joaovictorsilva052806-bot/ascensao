@@ -8,6 +8,8 @@ const {chromium}=require('playwright');const R=[];const ok=(n,c,x)=>R.push((c?'P
 const U='http://localhost:'+(process.env.QA_PORT||8000)+'/cardapio/maria-maria/';
 (async()=>{const b=await chromium.launch();
 const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+await ctx.addInitScript(()=>{if(!localStorage.getItem('pad_perfil'))localStorage.setItem('pad_perfil','"dono"')}); /* 08/12: celular novo entra como Balcão; este teste usa a equipe inteira (perfil Dono) */
+
 await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_/.test(m.text()))errs.push(m.text())});
 let msg=null;await p.exposeFunction('__wa',u=>{msg=u});

@@ -1,0 +1,17 @@
+/* 1.8 acabamento: topo da aba Hoje (só aparência, grade de 4/8 px, sem JS) */
+/* Herói: texto sempre sobre véu escuro (a arte de fundo não briga com o nome), pílulas alinhadas na grade */
+:root:root .status .who{position:relative;z-index:1;text-shadow:0 1px 8px rgba(2,7,13,.85)}
+:root:root .status .who h1{letter-spacing:.06em;margin-bottom:4px}
+:root:root .status .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+:root:root .status .pill{min-height:32px;padding:4px 10px;background:rgba(5,14,24,.72);border-color:rgba(140,242,255,.3)}
+:root:root .status .pill.fire{border-color:rgba(255,120,90,.7)}
+:root:root .status .sysline{margin-top:12px;padding:8px 12px;border-left:2px solid rgba(140,242,255,.5);background:rgba(5,14,24,.6);border-radius:0 8px 8px 0;line-height:1.45}
+/* Tarefas de hoje: aviso de dívida com mais respiro e filete vermelho coerente; campo rápido alinhado */
+:root:root .debt{padding:12px 16px;border-radius:8px;line-height:1.45;box-shadow:inset 3px 0 0 rgba(255,95,110,.7)}
+:root:root #quests .quest.next{border-radius:8px;padding:16px}
+:root:root #quests .quest.next .nextlbl{margin-bottom:4px;letter-spacing:.16em}
+:root:root .add{display:flex;gap:8px;align-items:stretch}
+:root:root .add input{min-height:44px;flex:1 1 auto;min-width:0;border-radius:8px}
+:root:root .add button{min-height:44px;border-radius:8px;flex:0 0 auto}
+:root:root .swipehint{opacity:.8}
+@media (max-width:360px){:root:root .status .pill{padding:4px 8px}}

@@ -12,6 +12,8 @@ const LISTA=['Panetone 750 g | frutas ou gotas de chocolate | 42 | 3 | Natal','C
  'Cesta de café | pães, bolo e frios | 120,00 | 5 | Cestas','Chester assado | inteiro | A CONFERIR | 4 | Natal','Espumante sem álcool | 750 ml | 35 | 1 | Reveillon'].join('\n');
 async function run(b,dataFake,tag){
   const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+await ctx.addInitScript(()=>{if(!localStorage.getItem('pad_perfil'))localStorage.setItem('pad_perfil','"dono"')}); /* 08/12: celular novo entra como Balcão; este teste usa a equipe inteira (perfil Dono) */
+
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_/.test(m.text()))errs.push(m.text())});
   if(dataFake)await p.addInitScript(t=>{const D=Date;const off=t-D.now();class F extends D{constructor(...a){super(...(a.length?a:[D.now()+off]))}static now(){return D.now()+off}};window.Date=F},dataFake);

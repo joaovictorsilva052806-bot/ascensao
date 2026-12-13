@@ -9,6 +9,8 @@ const U='http://localhost:'+(process.env.QA_PORT||8000)+'/cardapio/maria-maria/'
 (async()=>{const b=await chromium.launch();
 for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:true,hasTouch:true});
+await ctx.addInitScript(()=>{if(!localStorage.getItem('pad_perfil'))localStorage.setItem('pad_perfil','"dono"')}); /* 08/12: celular novo entra como Balcão; este teste usa a equipe inteira (perfil Dono) */
+
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_/.test(m.text()))errs.push(m.text())});
   await p.goto(U+'#dono');await p.waitForTimeout(500);await p.evaluate(()=>document.querySelectorAll('details.cfg').forEach(d=>d.open=true));
