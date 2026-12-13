@@ -57,7 +57,7 @@ for(const [nome,dev] of [['iPhone',devices['iPhone 13']],['Android',devices['Pix
   await openCard(p,'t_cal');const cb=await p.$('#quests .quest[data-q="t_cal"] .qapp .apc');const ct=cb?await cb.textContent():'';
   ok(nome+': botão 📅 com a hora certa',ct.includes('19:30'),ct);
   if(nome==='iPhone'){const [dl]=await Promise.all([p.waitForEvent('download',{timeout:3000}).catch(()=>null),cb.evaluate(b=>b.click())]);
-    let txt='';if(dl)txt=require('fs').readFileSync(await dl.path(),'utf8');
+    let txt='';if(dl)txt=require('fs').readFileSync(await dl.path(),'utf8').replace(/\r\n[ \t]/g,'');
     ok(nome+': .ics baixado',!!dl);ok(nome+': .ics repete seg/qua/qui/sex',/RRULE:FREQ=WEEKLY;BYDAY=MO,WE,TH,FR/.test(txt),txt.slice(0,300));ok(nome+': .ics às 19:30 (hoje)',/DTSTART:20261126T193000/.test(txt),txt.slice(0,400));ok(nome+': .ics com alarme',/BEGIN:VALARM/.test(txt));}
   else{const [pop]=await Promise.all([c.waitForEvent('page',{timeout:3000}).catch(()=>null),cb.evaluate(b=>b.click())]);const u=pop?pop.url():'';if(pop)await pop.close();
     ok(nome+': abre o Google Agenda com repetição, fuso e hora',/calendar\.google\.com/.test(u)&&/recur=RRULE/.test(u)&&/ctz=America/.test(u)&&/20261126T193000/.test(u),u);}

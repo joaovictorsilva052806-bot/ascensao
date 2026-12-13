@@ -27,7 +27,7 @@ function apTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"Am
 function apGcal(q,hm){const s=apFirst(q,hm),e=new Date(s.getTime()+apMins(q)*60000),r=apRule(q);
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Ascension: "+q.title)+"&dates="+icsDT(s)+"/"+icsDT(e)+"&ctz="+encodeURIComponent(apTZ())+(r?"&recur="+encodeURIComponent(r):"")+"&details="+encodeURIComponent(apNote(q));}
 function apCal(q){const hm=apTime(q);if(!hm)return;try{prog.apCal=(prog.apCal||0)+1;save();}catch(e){}
-  if(AP_IOS){const u=URL.createObjectURL(new Blob([apICS(q,hm)],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="tarefa-ascension.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  if(AP_IOS){const u=URL.createObjectURL(new Blob([icsFold(apICS(q,hm))],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="tarefa-ascension.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
     toast("Abriu o Calendário? Toque em Adicionar. O aviso vem na hora da tarefa.");}
   else{window.open(apGcal(q,hm),"_blank","noopener");toast("No Google Agenda, toque em Salvar. O aviso vem na hora da tarefa.");}}
 // abrir o app: Android usa intent com o pacote (sem o app, cai na web); iPhone abre o link https, que o iOS entrega ao app instalado (sem o app, abre o site). Nada de esquema duolingo:// no iPhone: sem o app ele mostra "endereço inválido".

@@ -38,7 +38,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const r0=route|
     ok(tag+'reduce-motion: a janela não anima',await p.evaluate(()=>getComputedStyle(document.querySelector('#lembOffer .card')).animationName==='none'));
     await p.locator('#lembOffer .lembchip',{hasText:'21h'}).click();
     const dl=p.waitForEvent('download',{timeout:5000});await p.locator('#lembAdd').click();const d=await dl;
-    const ics=fs.readFileSync(await d.path(),'utf8');
+    const ics=fs.readFileSync(await d.path(),'utf8').replace(/\r\n[ \t]/g,''); // desdobra (RFC 5545 3.1), como a agenda faz
     ok(tag+'arquivo aviso-diario-ascension.ics',d.suggestedFilename()==='aviso-diario-ascension.ics',d.suggestedFilename());
     ok(tag+'.ics com 1 evento só',(ics.match(/BEGIN:VEVENT/g)||[]).length===1,ics.slice(0,200));
     ok(tag+'.ics repete todo dia (DAILY)',/\r\nRRULE:FREQ=DAILY\r\n/.test(ics));
@@ -57,7 +57,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const r0=route|
     await p.locator('#lembOffer .lembchip',{hasText:'outro'}).click();
     ok(tag+'"outro" mostra campo de hora',await p.locator('#lembOutro').isVisible());
     await p.locator('#lembOutro').fill('06:45');
-    const dl2=p.waitForEvent('download',{timeout:5000});await p.locator('#lembAdd').click();const d2=await dl2;const ics2=fs.readFileSync(await d2.path(),'utf8');
+    const dl2=p.waitForEvent('download',{timeout:5000});await p.locator('#lembAdd').click();const d2=await dl2;const ics2=fs.readFileSync(await d2.path(),'utf8').replace(/\r\n[ \t]/g,'');
     ok(tag+'"outro" 06:45 vai para o .ics com o mesmo UID',/DTSTART:\d{8}T064500/.test(ics2)&&/UID:asc-diario@ascensao/.test(ics2));
     ok(tag+'console sem erro',!p.errs.length,p.errs.join(' | '));await ctx.close();}
   // 2) Android, sem hora de acordar → 19h; Google Agenda DAILY, sem .ics
