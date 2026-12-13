@@ -155,6 +155,8 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+open(SP+'guide.js').read()+'\nlet save
 # revisão noturna 26/11: madrugada sem toque morto e campos de 44px (tools/noite.*)
 rep('</style></head>',R('noite.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('noite.js')+'\nlet saveTimer=null, SYNC="";')
+# Missão nº 1: grava enquanto digita/ao sair do app; Enter anota e avisa (tools/mit.js)
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('mit.js')+'\nlet saveTimer=null, SYNC="";')
 # esquadrão por convite + quebrar correntes (tools/sqinv.js, tools/chain.*)
 rep('</style></head>',open(SP+'chain.css').read()+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+open(SP+'sqinv.js').read()+open(SP+'chain.js').read()+'\nlet saveTimer=null, SYNC="";')
