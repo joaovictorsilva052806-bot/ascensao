@@ -3872,7 +3872,10 @@ $("bkAdjModel").addEventListener("click",()=>{const done=()=>toast("Modelo copia
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ADJ_PROMPT).then(done,()=>{$("bkText").value=ADJ_PROMPT;$("bkText").select();});else{$("bkText").value=ADJ_PROMPT;$("bkText").select();}});
 
 // ---------- Tarefas do Duet: lê a aba "Tarefas" de uma planilha publicada (CSV) e põe as de hoje em "extras" ----------
-const DT_KEY="ascensao-duet-url";
+// chave por app (raiz: ascensao-duet-url; /comecar/: asc-u-duet-url). Antes as duas leiam a mesma chave da raiz.
+const DT_KEY=CFG_KEY.replace(/cfg$/,"duet-url");
+// /comecar/ que já tinha salvo na chave velha: copia 1 vez, só se a raiz nunca foi usada neste aparelho (a chave velha não é apagada)
+try{const OLD="ascensao-"+"duet-url";if(DT_KEY!==OLD&&!localStorage.getItem(DT_KEY+"-mig")){localStorage.setItem(DT_KEY+"-mig","1");const v=localStorage.getItem(OLD);if(v&&!localStorage.getItem(DT_KEY)&&!localStorage.getItem("ascensao-"+"cfg"))localStorage.setItem(DT_KEY,v);}}catch(e){}
 function dtCsv(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
   if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}
   else if(ch==='"')q=true;else if(ch===","){r.push(c);c="";}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";if(r.some(x=>x.trim()))rows.push(r);r=[];}else c+=ch;}
