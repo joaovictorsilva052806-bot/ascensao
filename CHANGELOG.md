@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Agenda do celular aceita qualquer título (13/12/2026)
+
+### Corrigido
+- Arquivos de agenda (.ics) do iPhone/PC: "Adicionar todos à agenda", o 📅 da tarefa e o Aviso diário. A barra "\" num título passava crua (ex.: "C:\notas" virava quebra de linha na agenda) e as linhas longas (descrição com o link do app) passavam do limite de 75 bytes da norma, que uma agenda mais rígida pode recusar ou cortar. Agora a barra é escapada e as linhas são dobradas sem partir acento nem emoji. Nada muda no save. Cache `ascensao-v1000` / `ascensao-u-v1004`.
+
 ## Acabamento de Hoje e Torre (13/12/2026)
 
 ### Alterado
