@@ -2894,6 +2894,13 @@ button.go:active:not(:disabled),.tabbar button:active{transform:scale(.97)}
 :root:root #arPanel .twlvl small{font-size:.74rem;line-height:1.35}
 :root:root #arPanel .arGo{min-height:58px;font-size:1.1rem;border-radius:14px;margin-top:2px}
 @media (max-width:359px){:root:root #arPanel .arhd>.mono{font-size:.68rem;white-space:normal}:root:root #arPanel .arnext .arico{width:150px}:root:root #arPanel .arnext .artx b{font-size:.98rem}}
+/* Alto contraste do sistema (Windows "Temas de contraste", forced-colors): o navegador troca todo fundo pela cor de fundo do tema,
+   e o preenchimento das barras (XP, metas, Forja, Lendárias, coleção, configuração) sumia: barra a 60% parecia vazia. Agora o
+   preenchimento usa a cor de destaque do tema e a barra ganha contorno. Só vale com o modo ligado; nada muda no visual normal. */
+@media (forced-colors:active){
+  .bar,.cpbar,.colmeter,.cqbar,.f30bar,.tpbar,.qbar,[role=progressbar]{outline:1px solid CanvasText;outline-offset:0}
+  .bar>i,.cpbar>i,.colmeter>i,.cqbar>i,.f30bar>i,.tpbar>i,.qbar>i,[role=progressbar]>i{forced-color-adjust:none;background:Highlight!important;box-shadow:none}
+}
 </style></head><body><div id="v13Splash" aria-hidden="true"><i class="v13bg"></i><i class="v13vig"></i><i class="v13logo"></i><i class="v13glow"></i><div class="v13mark"><span class="v13t">ASCENSION</span><i class="v13line"></i><span class="v13s">O VÉU ESPERA</span></div></div><script>/* 1.5: a abertura nasce no 1º quadro, idêntica à tela de início do iPhone (sem piscar o app por baixo) */(function(){var s=document.getElementById("v13Splash");try{if(navigator.webdriver||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("asc-splash")){s.remove();return;}sessionStorage.setItem("asc-splash","1");var d=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/";s.querySelector(".v13bg").style.backgroundImage="url('"+d+"torre.webp')";s.querySelector(".v13logo").style.backgroundImage="url('"+d+"abertura-logo.webp')";s.className="v13go";}catch(e){if(s)s.remove();}})();</script>
 
 <div class="hudtop"><span>ASCENSION<i>//</i>SISTEMA ONLINE</span><span class="mono" id="clock">--:--</span></div>
