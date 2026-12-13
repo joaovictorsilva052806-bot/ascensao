@@ -171,7 +171,7 @@ function onboarding(){
 
 // ---------- conta do aluno: entra com o código pessoal que o professor manda (sem senha) ----------
 var ERROS={codigo:"Código não confere. Confira com o professor.",travado:"Muitas tentativas. Espere 15 minutos e tente de novo.",rede:"Sem internet agora. Tente de novo."};
-function aplicarConfig(c){if(!c)return;["professor","fraseProfessor","whatsappProfessor","whatsappGrupo","metaGuildaSemana"].forEach(function(k){if(c[k]!==undefined&&c[k]!=="")C[k]=c[k]})}
+function aplicarConfig(c){if(!c)return;["professor","fraseProfessor","whatsappProfessor","whatsappGrupo","metaGuildaSemana"].forEach(function(k){if(c[k]!==undefined&&c[k]!=="")C[k]=c[k]});if(Array.isArray(c.planos))C.planos=c.planos}
 function entrar(){
   $("#nav").classList.add("hide");
   app.innerHTML='<div style="text-align:center;padding:28px 0 8px"><img src="icon.svg" alt="" width="88" height="88" style="border-radius:20px"><h1>'+esc(C.appNome)+'</h1><p class="mu">Teu inglês, em modo falado. 5 minutos por dia com a turma do professor '+esc(C.professor)+'.</p></div>'+

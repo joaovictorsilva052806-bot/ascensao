@@ -73,6 +73,9 @@ X('equipe.aluno.ativo',{token:prof.token,id:ana.aluno.id,ativo:false});
 ok('aluno desativado sai e não entra, mas o progresso fica guardado',X('aluno.sync',{token:sa2.token}).erro==='sessao'&&X('aluno.entrar',{codigo:nc.codigo}).ok===false&&db.progresso.length===1);
 ok('admin salva ajustes e o app do aluno lê',X('admin.config',{token:dono.token,config:{professor:'Dudu',whatsappProfessor:'+55 (37) 99999-0000',whatsappGrupo:'http://site-falso.com',metaGuildaSemana:'40'}}).ok&&
   (c=>c.professor==='Dudu'&&c.whatsappProfessor==='5537999990000'&&c.whatsappGrupo===undefined&&c.metaGuildaSemana===40)(X('config',{}).config),X('config',{}).config);
+const pl=X('equipe.planos',{token:prof.token,planos:[{nome:'Guilda',preco:'R$ 149/mês',inclui:'=tudo<b>'},{nome:'',preco:'x'}]});
+ok('professor muda planos e preços (JV: "Dudu pode") e o app do aluno lê limpo',pl.ok&&(p=>p.length===1&&p[0].preco==='R$ 149/mês'&&!/[=<>]/.test(p[0].inclui))(X('config',{}).config.planos),X('config',{}).config.planos);
+ok('aluno NÃO muda preço; lista gigante é recusada',X('equipe.planos',{token:sa2.token,planos:[]}).erro==='sessao'&&X('equipe.planos',{token:prof.token,planos:new Array(7).fill({nome:'a'})}).erro==='dados');
 X('admin.equipe',{token:dono.token,email:'dudu@exemplo.com',nome:'Dudu',papel:'professor',ativo:false});
 ok('professor sem acesso: a sessão dele cai e não recebe mais código',X('equipe.painel',{token:prof.token}).erro==='sessao'&&(caixa=[],X('equipe.pedir',{email:'dudu@exemplo.com'}),caixa.length===0));
 agora+=31*864e5;ok('sessão da equipe vence em 30 dias',X('equipe.painel',{token:dono.token}).erro==='sessao');

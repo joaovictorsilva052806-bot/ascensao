@@ -33,7 +33,7 @@ Ninguém cria senha. Isso segue a regra 3 do repositório (coleta mínima, nada 
 ## Papéis
 
 - **Aluno:** lê e grava só o próprio progresso. Do resto da turma recebe só primeiro nome, missões e ofensiva (ranking).
-- **Professor:** vê a turma inteira, cria aluno, gera código novo, desativa e reativa.
+- **Professor:** vê a turma inteira, cria aluno, gera código novo, desativa e reativa, e edita os planos e preços (decisão do JV em 13/12).
 - **Administrador:** tudo do professor, mais os ajustes que o aluno vê (nome e recado do professor, WhatsApp, grupo, meta da Guilda) e quem é da equipe. Ninguém tira o próprio acesso de admin.
 
 ## Regras que o servidor garante (testadas em `qa/lab37-contas.test.js`)
@@ -66,5 +66,6 @@ Recomendado: dois subdomínios, um por app, por exemplo `lab37.DOMINIO` para o a
 - **Apps Script + Planilha em vez de um serviço de login pronto (Firebase, Supabase):** custo zero, sem conta nova, mesma pilha do Ascension. Em troca: resposta de 1 a 3 segundos, cerca de 20 mil chamadas e 100 e-mails por dia, e a planilha fica lenta acima de alguns milhares de linhas. Serve bem para dezenas de alunos. Passando de umas centenas de alunos ativos, migrar o servidor; os apps só trocam o endereço em `api`.
 - **Código pessoal em vez de e-mail para o aluno:** não coleta e-mail de aluno e funciona para quem tem 14 a 17. Em troca, quem tem o código entra; por isso o professor pode gerar outro a qualquer hora, o que derruba o antigo.
 - **Mesma origem por enquanto:** mais simples de publicar hoje. O painel tem CSP própria e não carrega nada de fora. A separação por subdomínio fecha o resto.
+- **Planos e preços** nascem do `missoes.js` e passam a valer os do painel assim que alguém salva lá.
 - **Banco de missões continua em `missoes.js`.** Editar missão pelo painel fica para uma próxima versão.
 - **Sem cache offline no painel:** ele precisa de internet de qualquer jeito.

@@ -53,6 +53,8 @@ ok('código não fica guardado em claro no banco',!(await pr.evaluate(c=>localSt
 await pr.click('nav button[data-t="ajustes"]');await pr.waitForSelector('#sc');
 await pr.fill('#c2','Fala primeiro, corrige depois.');await pr.click('#sc');await pr.waitForFunction(()=>!document.querySelector('#toast').classList.contains('hide'));
 ok('admin vê e salva os ajustes do app',/Equipe/.test(await pr.locator('#app').innerText()));
+await pr.fill('#pp0','R$ 49/mês');await pr.click('#sp');await pr.waitForFunction(()=>/Planos salvos/.test(document.querySelector('#toast').textContent));
+ok('painel salva planos e preços',(await pr.inputValue('#pp0'))==='R$ 49/mês');
 const alvos=await pr.evaluate(()=>[...document.querySelectorAll('button,input:not([type=checkbox]),select')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<44).map(e=>e.id||e.textContent.slice(0,12)));
 ok('painel: todo toque tem 44 px ou mais',alvos.length===0,alvos.join(','));
 
@@ -62,6 +64,7 @@ await al.goto(BASE+'/lab37/');await al.waitForSelector('#cod');await al.fill('#c
 ok('código do professor entra no app do aluno com o nome dele',(await al.inputValue('#nome'))==='Zeca');
 await al.click('#go');await al.waitForSelector('#nav:not(.hide)');await al.click('nav button[data-t="prof"]');
 ok('ajuste do admin chega no app do aluno (recado do professor)',/Fala primeiro, corrige depois\./.test(await al.locator('#app').innerText()));
+ok('preço mudado no painel aparece para o aluno',/R\$ 49\/mês/.test(await al.locator('#app').innerText()));
 
 // ---------- quem já usava sem conta não perde nada nem fica trancado ----------
 await al.evaluate(()=>{localStorage.removeItem('lab37-sessao');localStorage.setItem('ge-v1',JSON.stringify({nome:'Antiga',nivel:2,obj:'Viagem',duo:0,inicio:'2026-12-01',xp:777,feitos:['2026-12-01','2026-12-02'],acertos:5}))});

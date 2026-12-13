@@ -29,7 +29,8 @@ function Nucleo(store,env){
   function derrubar(uid){store.rows("sessoes").filter(function(s){return String(s.uid)===String(uid)}).forEach(function(s){store.del("sessoes","th",s.th)})}
 
   // ---- configuração pública (o que o app do aluno pode ler) ----
-  function config(){var o={};CFG.forEach(function(k){var c=achar("config","k",k);if(c&&String(c.v)!=="")o[k]=k==="metaGuildaSemana"?+c.v:String(c.v)});return o}
+  function config(){var o={};CFG.forEach(function(k){var c=achar("config","k",k);if(c&&String(c.v)!=="")o[k]=k==="metaGuildaSemana"?+c.v:String(c.v)});
+    var p=achar("config","k","planos");if(p){try{var l=JSON.parse(p.v);if(Array.isArray(l))o.planos=l}catch(e){}}return o}
 
   // ---- progresso do aluno (o mesmo objeto que o app guarda no aparelho) ----
   function progresso(id){var p=achar("progresso","id",id);if(!p)return null;try{return JSON.parse(p.json)}catch(e){return null}}
@@ -123,6 +124,12 @@ function Nucleo(store,env){
     "equipe.aluno.ativo":function(d){ // desativar não apaga o progresso (dado salvo é sagrado); só fecha a porta
       var s=quem(d.token,["professor","admin"]),a=s&&membro(String(s.uid))&&achar("alunos","id",d.id);if(!a)return erro(s?"aluno":"sessao");
       a.ativo=d.ativo?1:0;store.put("alunos","id",a);if(!a.ativo)derrubar(a.id);return{ok:true}},
+
+    "equipe.planos":function(d){ // planos e preços que o aluno vê: professor também edita (decisão do JV em 13/12: "Dudu pode")
+      var s=quem(d.token,["professor","admin"]);if(!s||!membro(String(s.uid)))return erro("sessao");
+      if(!Array.isArray(d.planos)||d.planos.length>6)return erro("dados");
+      var l=d.planos.map(function(p){p=p||{};return{nome:txt(p.nome,30),preco:txt(p.preco,30),inclui:txt(p.inclui,200)}}).filter(function(p){return p.nome});
+      store.put("config","k",{k:"planos",v:JSON.stringify(l)});return{ok:true,config:config()}},
 
     // ---------- só ADMIN ----------
     "admin.config":function(d){

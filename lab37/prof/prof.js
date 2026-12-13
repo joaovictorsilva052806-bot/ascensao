@@ -118,6 +118,11 @@ function novo(){
 function ajustes(){
   var adm=D.eu.papel==="admin",c=D.config||{},v=function(k){return esc(c[k]!==undefined?c[k]:(C[k]!==undefined?C[k]:""))};
   var h='<h1>Ajustes</h1><div class="card"><h3>Sua conta</h3><p class="mu sm">'+esc(D.eu.nome)+' · '+esc(D.eu.email)+' · '+(adm?"administrador":"professor")+'</p><button class="btn sec" id="sai">Sair deste aparelho</button></div>';
+  var planos=(c.planos||C.planos||[]).concat([{nome:"",preco:"",inclui:""}]);
+  h+='<div class="card"><h3>Planos e preços</h3><p class="mu sm">É o que o aluno vê na aba Professor. Para tirar um plano, apague o nome dele. A última ficha, em branco, cria um plano novo.</p>'+
+  planos.map(function(p,i){return '<div class="pl" style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"><label for="pn'+i+'">Nome do plano'+(p.nome?'':' (novo)')+'</label><input id="pn'+i+'" maxlength="30" value="'+esc(p.nome)+'">'+
+    '<label for="pp'+i+'">Preço</label><input id="pp'+i+'" maxlength="30" value="'+esc(p.preco)+'"><label for="pi'+i+'">O que inclui</label><input id="pi'+i+'" maxlength="200" value="'+esc(p.inclui)+'"></div>'}).join("")+
+  '<button class="btn" id="sp">Salvar planos e preços</button></div>';
   if(adm){
     h+='<div class="card"><span class="tag">Só admin</span><h3>O que o aluno vê no app</h3>'+
     '<label for="c1">Nome do professor</label><input id="c1" maxlength="30" value="'+v("professor")+'">'+
@@ -135,6 +140,8 @@ function ajustes(){
   }
   app.innerHTML=h;
   $("#sai").onclick=function(){var t=SES&&SES.token;SES=null;D=null;A.ls(SK,null);if(t)A.chamar("equipe.sair",{token:t}).catch(function(){});login()};
+  $("#sp").onclick=function(){var l=[].map.call(app.querySelectorAll(".pl"),function(x,i){return{nome:$("#pn"+i).value,preco:$("#pp"+i).value,inclui:$("#pi"+i).value}});
+    api("equipe.planos",{planos:l}).then(function(r){if(r.ok){D.config=r.config;ajustes();toast("Planos salvos. O aluno vê na próxima vez que abrir o app.")}else if(r.erro!=="sessao"&&r.erro!=="rede")toast("Não deu para salvar os planos.")})};
   if(!adm)return;
   $("#sc").onclick=function(){api("admin.config",{config:{professor:$("#c1").value,fraseProfessor:$("#c2").value,whatsappProfessor:$("#c3").value,whatsappGrupo:$("#c4").value,metaGuildaSemana:$("#c5").value}}).then(function(r){if(r.ok){D.config=r.config;toast("Salvo. Os alunos veem na próxima vez que abrirem o app.");ajustes()}})};
   var eq=function(d){return api("admin.equipe",d).then(function(r){if(r.ok)return carregar().then(function(){go("ajustes");toast("Equipe atualizada")});if($("#er"))$("#er").textContent=r.erro==="email"?"Confira o e-mail.":"Não deu para salvar. Tente de novo."})};
