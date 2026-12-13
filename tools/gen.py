@@ -290,6 +290,8 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('v15.js')+'\nlet saveTimer=null, SYN
 rep('</style></head>',R('visual.css')+'</style></head>')
 rep('</style></head>',R('acabamento.css')+'</style></head>')  # 1.3: acabamento fino (por último, vence no empate)
 rep('</style></head>',R('v14fx.css')+'</style></head>')  # 1.4: microinterações (depois do acabamento)
+# Ascension 1.8: acabamento das telas Hoje e Torre (só CSS; cada arquivo cuida de uma área, por último para vencer no empate)
+rep('</style></head>',R('v18-hoje.css')+R('v18-linhas.css')+R('v18-torre.css')+'</style></head>')
 if not ROOT: open('comecar/index.html','w').write(s)
 pass
 

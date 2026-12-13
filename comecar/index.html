@@ -2821,6 +2821,79 @@ button.go:active:not(:disabled),.tabbar button:active{transform:scale(.97)}
   .tabbar button,.tabbar button svg,.tabbar button::after{transition:none}
   button.go:active:not(:disabled),.tabbar button:active,.tabbar button:active svg{transform:none}
 }
+/* 1.8 acabamento: topo da aba Hoje (só aparência, grade de 4/8 px, sem JS) */
+/* Herói: texto sempre sobre véu escuro (a arte de fundo não briga com o nome), pílulas alinhadas na grade */
+:root:root .status .who{position:relative;z-index:1;text-shadow:0 1px 8px rgba(2,7,13,.85)}
+:root:root .status .who h1{letter-spacing:.06em;margin-bottom:4px}
+:root:root .status .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+:root:root .status .pill{min-height:32px;padding:4px 10px;background:rgba(5,14,24,.72);border-color:rgba(140,242,255,.3)}
+:root:root .status .pill.fire{border-color:rgba(255,120,90,.7)}
+:root:root .status .sysline{margin-top:12px;padding:8px 12px;border-left:2px solid rgba(140,242,255,.5);background:rgba(5,14,24,.6);border-radius:0 8px 8px 0;line-height:1.45}
+/* Tarefas de hoje: aviso de dívida com mais respiro e filete vermelho coerente; campo rápido alinhado */
+:root:root .debt{padding:12px 16px;border-radius:8px;line-height:1.45;box-shadow:inset 3px 0 0 rgba(255,95,110,.7)}
+:root:root #quests .quest.next{border-radius:8px;padding:16px}
+:root:root #quests .quest.next .nextlbl{margin-bottom:4px;letter-spacing:.16em}
+:root:root .add{display:flex;gap:8px;align-items:stretch}
+:root:root .add input{min-height:44px;flex:1 1 auto;min-width:0;border-radius:8px}
+:root:root .add button{min-height:44px;border-radius:8px;flex:0 0 auto}
+:root:root .swipehint{opacity:.8}
+@media (max-width:360px){:root:root .status .pill{padding:4px 8px}}
+/* 1.8 acabamento: linhas da aba Hoje (Desafios, Comece por aqui, Chefão, Corpo, Quadro, Forja, Correntes, Treino, Como você está, Raízes)
+   Só aparência: mesma altura (44 px de toque), ícone + título numa linha só (reticências se faltar espaço), meta à direita, mesmo recuo, seta alinhada. */
+:root{--ln-h:44px;--ln-px:16px}
+
+/* cabeçalho de linha: [ícone + título | meta | seta] */
+:root:root:root .panel.fold>.fhd,:root:root:root .panel.gd>.qhead{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:8px;min-height:var(--ln-h);margin-block:0}
+:root:root:root .panel.fold>.fhd>h2,:root:root:root .panel.gd>.qhead>h2{display:flex;align-items:center;flex:1 1 auto;min-width:0;margin:0;line-height:1.2}
+/* marcador ▸ vira "casa do ícone": mesma largura com ou sem emoji; quem tem ícone neon não precisa dele */
+:root:root:root .panel.fold>.fhd>h2::before,:root:root:root .panel.gd>.qhead>h2::before{flex:none;width:20px;margin-right:7px;text-align:center;content:"▸"}
+:root:root:root .panel.fold>.fhd>h2:has(.v14ic)::before,:root:root:root .panel.gd>.qhead>h2:has(.v14ic)::before{content:none}
+:root:root:root .panel.fold>.fhd .fhdb,:root:root:root .panel.gd>.qhead .fhdb{display:block;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:root:root:root .panel.fold>.fhd .v14ic,:root:root:root .panel.gd>.qhead .v14ic{width:20px;height:20px;margin:0 3px 0 0;vertical-align:-5px}
+/* títulos de linha com espaçamento um pouco menor: cabem mais letras antes das reticências */
+:root:root:root .panel.fold>.fhd>h2,:root:root:root .panel.gd>.qhead>h2{letter-spacing:.06em}
+/* meta (0/3 · +10 XP cada, seg · qua · sex, selo da semana, Ocultar...) */
+:root:root:root .panel.fold>.fhd>:not(h2),:root:root:root .panel.gd>.qhead>:not(h2){flex:0 0 auto;max-width:58%;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;text-align:right;line-height:1.2}
+:root:root:root .panel.fold>.fhd>button,:root:root:root .panel.gd>.qhead>button{min-height:var(--ln-h);display:inline-flex;align-items:center;justify-content:flex-end}
+:root:root:root .panel.fold>.fhd>.pill{padding:4px 10px}
+/* seta no fim, sempre no mesmo eixo */
+:root:root:root .panel.fold>.fhd::after{margin:0 2px 3px 4px}
+:root:root:root .panel.fold.open>.fhd::after{margin:3px 2px 0 4px}
+
+/* mesmo recuo e mesma altura de linha fechada */
+:root:root:root .panel.fold:not(.open){padding:6px var(--ln-px);gap:0}
+:root:root:root .panel.fold.open{padding:10px var(--ln-px) 18px}
+:root:root:root .panel.fold.open>.fhd{margin-bottom:0}
+:root:root:root .panel.gd{padding:8px var(--ln-px) 14px}
+
+/* Chefão e Raízes: mesmo recuo, mesmos cantos e filete dos painéis */
+:root:root:root .tbstrip{margin:0;padding:8px var(--ln-px);min-height:56px;border-radius:4px}
+:root:root:root .rzhoje{padding:12px var(--ln-px);border:1px solid rgba(53,212,154,.4);border-left-width:3px;border-radius:4px}
+
+@media (max-width:360px){:root{--ln-px:14px}
+  :root:root:root .panel.fold>.fhd>:not(h2),:root:root:root .panel.gd>.qhead>:not(h2){max-width:42%;font-size:.66rem}
+  :root:root:root .panel.fold>.fhd>h2,:root:root:root .panel.gd>.qhead>h2{letter-spacing:.02em;font-size:.68rem}
+  :root:root:root .panel.fold>.fhd .v14ic,:root:root:root .panel.gd>.qhead .v14ic{width:18px;height:18px}
+  :root:root:root .panel.fold>.fhd>h2::before{width:16px;margin-right:4px}}
+/* 1.8 acabamento: painel fechado da Torre (cabeçalho, Guardião protagonista, Lutar como ação principal). Só CSS. */
+:root:root #arPanel .arhd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:8px}
+:root:root #arPanel .arhd h2{flex:1 0 100%;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase}
+:root:root #arPanel .arhd>.mono{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;font-size:.74rem;letter-spacing:0;color:#c9d6ea}
+/* Guardião: retrato grande com moldura na cor do rank */
+:root:root #arPanel .arnext{--fr:var(--rk,#8cf2ff);flex-direction:column;align-items:center;gap:10px;padding:16px 12px 14px;text-align:center;border-radius:16px;
+  background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--fr) 22%,transparent),transparent 75%),linear-gradient(180deg,rgba(7,10,22,.7),rgba(5,8,16,.92))}
+:root:root #arPanel .arnext .arico{width:min(44vw,160px);height:auto;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#050912;
+  border:2px solid var(--fr);box-shadow:0 0 0 4px rgba(5,8,16,.8),0 0 0 5px color-mix(in srgb,var(--fr) 45%,transparent),0 10px 30px -8px color-mix(in srgb,var(--fr) 70%,transparent)}
+:root:root #arPanel .arnext .arico svg{width:100%;height:100%;transform:scale(1.14)}
+:root:root #arPanel .arnext .artx{align-items:center;width:100%;gap:3px}
+:root:root #arPanel .arnext .artx b{display:block;max-width:100%;font-size:1.12rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root:root #arPanel .arnext .artx small{font-size:.8rem;color:#c9d6ea;white-space:normal}
+/* Fôlego e aviso: apoio discreto, Lutar domina */
+:root:root #arPanel .arfol{justify-content:center;margin:12px 0 4px}
+:root:root #arPanel .twlvl{margin:8px 0 10px;padding:8px 12px;font-size:.8rem}
+:root:root #arPanel .twlvl small{font-size:.74rem;line-height:1.35}
+:root:root #arPanel .arGo{min-height:58px;font-size:1.1rem;border-radius:14px;margin-top:2px}
+@media (max-width:359px){:root:root #arPanel .arhd>.mono{font-size:.68rem;white-space:normal}:root:root #arPanel .arnext .arico{width:150px}:root:root #arPanel .arnext .artx b{font-size:.98rem}}
 </style></head><body><div id="v13Splash" aria-hidden="true"><i class="v13bg"></i><i class="v13vig"></i><i class="v13logo"></i><i class="v13glow"></i><div class="v13mark"><span class="v13t">ASCENSION</span><i class="v13line"></i><span class="v13s">O VÉU ESPERA</span></div></div><script>/* 1.5: a abertura nasce no 1º quadro, idêntica à tela de início do iPhone (sem piscar o app por baixo) */(function(){var s=document.getElementById("v13Splash");try{if(navigator.webdriver||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("asc-splash")){s.remove();return;}sessionStorage.setItem("asc-splash","1");var d=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/";s.querySelector(".v13bg").style.backgroundImage="url('"+d+"torre.webp')";s.querySelector(".v13logo").style.backgroundImage="url('"+d+"abertura-logo.webp')";s.className="v13go";}catch(e){if(s)s.remove();}})();</script>
 
 <div class="hudtop"><span>ASCENSION<i>//</i>SISTEMA ONLINE</span><span class="mono" id="clock">--:--</span></div>

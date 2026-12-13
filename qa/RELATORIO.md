@@ -1,5 +1,9 @@
 # Relatório de QA (ATENA)
 
+## 13/12/2026 · 1.8 acabamento Hoje + Torre (só CSS, tools/v18-*.css) · PR rascunho
+
+- qa/v18-acabamento.test.js 18/18 (8 falhavam antes) · essenciais 12/12 · área (visual-polido, v13, v14, v14fx, v15, imersao, arte, arena, torre-lendaria, torre-luta, abas-legiveis) 11/11 · cache v850/u-v846.
+
 ## 29/11/2026 · Versão 1.2: 15 Provas Lendárias (desenho, estudo, corpo) · PR rascunho
 
 - Pedido da EVA (#22, 7257764084 e 7257768104): 15 tasks dos agentes, 14+, custo zero, prova sem rosto nem documento. Entraram como "Provas Lendárias" (tools/provas.*), em 3 trilhas, dentro da aba Lendárias.
