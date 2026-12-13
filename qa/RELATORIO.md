@@ -1,5 +1,11 @@
 # Relatório de QA (ATENA)
 
+## 13/12/2026 · Teste noturno (3h07)
+
+- Main 3ab29c2 → 893b152 (1.8, #537, publicada às 3h12). Essenciais 12/12 antes e depois da 1.8. Cobertura da EVA: (a) convite e /x/ (convite, convite-e2e, -foco, -leitor, -pronto, -colar, rotas) PASSOU; (b) idade em /comecar/ (guia-idade, ia-menor14) PASSOU; (c) amigos e avatar (amigos-avatar, amigos-alvos, avatar-padrao, -miniaturas, -abas-teclado) PASSOU. Migração (migracao, save de 25/11) PASSOU. Onboarding, 1ª vitória, check-in, masmorra, virada do dia, volta no dia 2, backup ida e volta, começar do zero, reduce-entrada, sw-instala-leve: PASSOU. Pages: "pages build and deployment" e "publicar minificado" verdes na 893b152.
+- Varredura da 1.8: axe 0 violações (Hoje e Torre, 320/390, claro/escuro, raiz e /comecar/), sem rolagem lateral, sem erro de console. FALHOU 1: na Torre o nome do Guardião cortava com "…" a 320 px ("GUARDIÃO · Vaelgor, o Adi…") e, com fonte larga, o status cortava a 390 px.
+- Corrigido (PR desta noite): nome e status quebram em 2 linhas só quando não cabem (tools/v18-torre.css). qa/torre-nome-inteiro.test.js 42/42 (6 falhavam antes); v18-acabamento 18/18; essenciais 12/12. Cache v980/u-v984.
+
 ## 13/12/2026 · 1.8 acabamento Hoje + Torre (só CSS, tools/v18-*.css) · PR rascunho
 
 - qa/v18-acabamento.test.js 18/18 (8 falhavam antes) · essenciais 12/12 · área (visual-polido, v13, v14, v14fx, v15, imersao, arte, arena, torre-lendaria, torre-luta, abas-legiveis) 11/11 · cache v850/u-v846.
