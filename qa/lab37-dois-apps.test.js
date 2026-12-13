@@ -7,6 +7,7 @@
 const {chromium}=require('playwright');const BASE=process.env.QA_URL||'http://localhost:8000';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x!==undefined&&!c?' · '+x:''));
 (async()=>{const b=await chromium.launch();
+try{
 const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
 const errs=[];const nova=async()=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});return p};
 
@@ -41,7 +42,7 @@ await pr.click('#vt');await pr.fill('#em','prof@teste.lab');await pr.click('#pe'
 await pr.fill('#cd',await pr.locator('#tc').innerText());await pr.click('#en');await pr.waitForSelector('.al');
 ok('professor entra com e-mail + código e vê a turma',await pr.locator('.al').count()>=4&&/Ana/.test(await pr.locator('#app').innerText()));
 ok('o aluno que acabou de treinar aparece na turma',/Você \(teste\)/.test(await pr.locator('#app').innerText()));
-await pr.locator('.al',{hasText:'Ana'}).click();await pr.waitForSelector('#nc');
+await pr.click('.al[data-id="ANA"]');await pr.waitForSelector('#nc');
 ok('ficha do aluno mostra treino e fala',/Missões na semana/.test(await pr.locator('#app').innerText())&&/Palavras que mais travam/.test(await pr.locator('#app').innerText()));
 await pr.click('nav button[data-t="novo"]');await pr.fill('#nm','Zeca');await pr.click('#cr');
 ok('sem confirmar a idade não cria a conta',/confirmação de idade/.test(await pr.locator('#er').innerText()));
@@ -72,5 +73,6 @@ ok('...e o Perfil oferece conectar o código',await al.locator('#con').count()==
 const sw=await (await ctx.request.get(BASE+'/lab37/sw.js')).text();
 ok('cache do app do aluno não engole o app do professor',sw.includes('/lab37/prof/')&&sw.includes('"api.js"'));
 ok('sem erro de JS nem de CSP nos dois apps',!errs.length,errs.join(' | '));
+}catch(e){ok('o teste chegou até o fim (parou depois de '+R.length+' checagens)',false,String(e.message).split('\n')[0])} // erro de roteiro vira FAIL com o motivo no placar
 await b.close();
 console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`\n${R.length-f}/${R.length} PASS`);process.exit(f?1:0);})();
