@@ -23,4 +23,6 @@ function spAbrir(){const c=spCfg();if(!c)return false;try{window.open(c.u,"_blan
   $("spSave").addEventListener("click",()=>{const u=spLink($("spUrl").value);if(!u){toast("Cole o link do Spotify (open.spotify.com/playlist/...).");return;}
     try{localStorage.setItem(SP_KEY,JSON.stringify({u,auto:$("spAuto").checked}));}catch(e){}$("spUrl").value=u;toast("Spotify ligado ao Foco.");});
   $("spTest").addEventListener("click",()=>{if(!spAbrir())toast("Salve um link do Spotify primeiro.");});
+  // Enter no link liga o Spotify (antes não fazia nada: o campo fica fora de <form>)
+  $("spUrl").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("spSave").click();}});
   $("spOff").addEventListener("click",()=>{try{localStorage.removeItem(SP_KEY);}catch(e){}$("spUrl").value="";toast("Spotify desligado do Foco.");});})();
