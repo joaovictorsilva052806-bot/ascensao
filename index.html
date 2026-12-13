@@ -9416,7 +9416,13 @@ function lrUI(){let p=$("lrPanel");const anchor=$("atPanel")||$("avPanel"); // a
   const bar=lrEl("div","lrbar"+(n>=r.goal?" hit":""));const i=lrEl("i");i.style.width=Math.min(100,n/r.goal*100).toFixed(1)+"%";bar.append(i);p.append(bar);
   const add=lrEl("div","lradd");for(const k of [2,5,10]){const b=lrEl("button","go","+"+k);b.type="button";b.setAttribute("aria-label","Somar "+k+" páginas");b.onclick=()=>lrAdd(k);add.append(b);}
   const inp=lrEl("input");inp.type="number";inp.inputMode="numeric";inp.min="1";inp.max="500";inp.placeholder="nº";inp.setAttribute("aria-label","Outro número de páginas");
-  const ok=lrEl("button","ghost","Somar");ok.type="button";ok.onclick=()=>{const v=Math.round(+inp.value||0);if(v>0&&v<=500)lrAdd(v);};add.append(inp,ok);p.append(add);
+  const ok=lrEl("button","ghost","Somar");ok.type="button";
+  // Enter no campo soma; número fora de 1-500 avisa e devolve o foco (antes sumia calado)
+  ok.onclick=()=>{const raw=String(inp.value||"").trim(),v=Math.round(+raw||0);
+    if(!(v>0&&v<=500)){inp.setAttribute("aria-invalid","true");toast(raw?"📖 Use um número de 1 a 500 páginas.":"📖 Digite quantas páginas leu.");inp.focus();return;}
+    inp.removeAttribute("aria-invalid");lrAdd(v);const n2=document.querySelector("#lrPanel .lradd input");if(n2)n2.focus();};
+  inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();ok.click();}};inp.oninput=()=>inp.removeAttribute("aria-invalid");
+  add.append(inp,ok);p.append(add);
   if(r.last&&r.last[0]===todayKey()){const u=lrEl("button","link","Desfazer +"+r.last[1]);u.type="button";u.onclick=lrUndo;p.append(u);}
   const mo=lrMonth();p.append(lrEl("div","sm muted",mo.p+" páginas este mês em "+mo.d+(mo.d===1?" dia":" dias")+(r.books.length?" · "+r.books.length+(r.books.length===1?" livro lido":" livros lidos"):"")));
   const bk=lrEl("div","lrbook");
