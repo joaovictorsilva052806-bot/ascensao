@@ -12096,7 +12096,7 @@ const V16_IC={"✓":"check","✔":"check","✅":"check","☑":"check","🔒":"ca
 const V16_POS={};V16_KEYS.forEach((k,i)=>V16_POS[k]=i);
 const V16_ART=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/";
 const V16_RE=/(?:\p{Extended_Pictographic}|[☀-➿✓✔])️?(?:‍\p{Extended_Pictographic}️?)*/gu;
-const V16_SKIP="script,style,textarea,input,select,option,svg,noscript,[contenteditable],.v14ic,.v16ic,#v13Splash,[data-noic],title";
+const V16_SKIP="script,style,textarea,input,select,option,svg,noscript,[contenteditable],.v14ic,.v16ic,#v13Splash,.ntrow,.dun,#fzHeat,[data-noic],title";
 let v16Bad=0;
 // devolve [classe, posição] do ícone de um emoji, ou null (sem ícone: o emoji fica como está)
 function v16Find(em){const e=em.replace(/️/g,"");let k=V16_IC[e];
