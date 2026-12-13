@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Lembrete na hora certa em qualquer fuso (13/12/2026)
+
+### Corrigido
+- Mais > Lembretes na agenda e o Aviso diário do Sistema (Android): o link do Google Agenda usava o fuso de São Paulo fixo. Em Manaus, Rio Branco, Noronha ou fora do Brasil o aviso caía 1 a 2 h fora da hora escolhida. Agora vai o fuso do aparelho. Nada muda no save. Cache `ascensao-v996` / `ascensao-u-v1000`.
+
 ## Acabamento de Hoje e Torre (13/12/2026)
 
 ### Alterado
