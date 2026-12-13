@@ -1,1 +1,19 @@
-/* 1.8 acabamento: torre (preenchido na rodada de 13/12) */
+/* 1.8 acabamento: painel fechado da Torre (cabeçalho, Guardião protagonista, Lutar como ação principal). Só CSS. */
+:root:root #arPanel .arhd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:8px}
+:root:root #arPanel .arhd h2{flex:1 0 100%;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase}
+:root:root #arPanel .arhd>.mono{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;font-size:.74rem;letter-spacing:0;color:#c9d6ea}
+/* Guardião: retrato grande com moldura na cor do rank */
+:root:root #arPanel .arnext{--fr:var(--rk,#8cf2ff);flex-direction:column;align-items:center;gap:10px;padding:16px 12px 14px;text-align:center;border-radius:16px;
+  background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--fr) 22%,transparent),transparent 75%),linear-gradient(180deg,rgba(7,10,22,.7),rgba(5,8,16,.92))}
+:root:root #arPanel .arnext .arico{width:min(44vw,160px);height:auto;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#050912;
+  border:2px solid var(--fr);box-shadow:0 0 0 4px rgba(5,8,16,.8),0 0 0 5px color-mix(in srgb,var(--fr) 45%,transparent),0 10px 30px -8px color-mix(in srgb,var(--fr) 70%,transparent)}
+:root:root #arPanel .arnext .arico svg{width:100%;height:100%;transform:scale(1.14)}
+:root:root #arPanel .arnext .artx{align-items:center;width:100%;gap:3px}
+:root:root #arPanel .arnext .artx b{display:block;max-width:100%;font-size:1.12rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root:root #arPanel .arnext .artx small{font-size:.8rem;color:#c9d6ea;white-space:normal}
+/* Fôlego e aviso: apoio discreto, Lutar domina */
+:root:root #arPanel .arfol{justify-content:center;margin:12px 0 4px}
+:root:root #arPanel .twlvl{margin:8px 0 10px;padding:8px 12px;font-size:.8rem}
+:root:root #arPanel .twlvl small{font-size:.74rem;line-height:1.35}
+:root:root #arPanel .arGo{min-height:58px;font-size:1.1rem;border-radius:14px;margin-top:2px}
+@media (max-width:359px){:root:root #arPanel .arhd>.mono{font-size:.68rem;white-space:normal}:root:root #arPanel .arnext .arico{width:150px}:root:root #arPanel .arnext .artx b{font-size:.98rem}}

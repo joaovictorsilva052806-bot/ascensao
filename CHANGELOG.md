@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Acabamento de Hoje e Torre (13/12/2026)
+
+### Alterado
+- Hoje: as linhas dobráveis (Desafios relâmpago, Quadro de missões, Forja, Quebrar correntes...) agora têm ícone e título na mesma linha, a mesma altura e o mesmo recuo; topo da Hoje com pílulas, aviso e campo rápido alinhados.
+- Torre do Véu: o Guardião virou o destaque (retrato grande com moldura na cor do rank), cabeçalho numa linha e "Lutar" como ação principal. Só CSS (`tools/v18-*.css`), nada muda no save. Cache `ascensao-v850`.
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado

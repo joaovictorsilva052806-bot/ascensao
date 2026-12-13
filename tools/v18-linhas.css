@@ -1,1 +1,37 @@
-/* 1.8 acabamento: linhas (preenchido na rodada de 13/12) */
+/* 1.8 acabamento: linhas da aba Hoje (Desafios, Comece por aqui, Chefão, Corpo, Quadro, Forja, Correntes, Treino, Como você está, Raízes)
+   Só aparência: mesma altura (44 px de toque), ícone + título numa linha só (reticências se faltar espaço), meta à direita, mesmo recuo, seta alinhada. */
+:root{--ln-h:44px;--ln-px:16px}
+
+/* cabeçalho de linha: [ícone + título | meta | seta] */
+:root:root:root .panel.fold>.fhd,:root:root:root .panel.gd>.qhead{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:8px;min-height:var(--ln-h);margin-block:0}
+:root:root:root .panel.fold>.fhd>h2,:root:root:root .panel.gd>.qhead>h2{display:flex;align-items:center;flex:1 1 auto;min-width:0;margin:0;line-height:1.2}
+/* marcador ▸ vira "casa do ícone": mesma largura com ou sem emoji; quem tem ícone neon não precisa dele */
+:root:root:root .panel.fold>.fhd>h2::before,:root:root:root .panel.gd>.qhead>h2::before{flex:none;width:20px;margin-right:7px;text-align:center;content:"▸"}
+:root:root:root .panel.fold>.fhd>h2:has(.v14ic)::before,:root:root:root .panel.gd>.qhead>h2:has(.v14ic)::before{content:none}
+:root:root:root .panel.fold>.fhd .fhdb,:root:root:root .panel.gd>.qhead .fhdb{display:block;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:root:root:root .panel.fold>.fhd .v14ic,:root:root:root .panel.gd>.qhead .v14ic{width:20px;height:20px;margin:0 3px 0 0;vertical-align:-5px}
+/* títulos de linha com espaçamento um pouco menor: cabem mais letras antes das reticências */
+:root:root:root .panel.fold>.fhd>h2,:root:root:root .panel.gd>.qhead>h2{letter-spacing:.06em}
+/* meta (0/3 · +10 XP cada, seg · qua · sex, selo da semana, Ocultar...) */
+:root:root:root .panel.fold>.fhd>:not(h2),:root:root:root .panel.gd>.qhead>:not(h2){flex:0 0 auto;max-width:58%;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;text-align:right;line-height:1.2}
+:root:root:root .panel.fold>.fhd>button,:root:root:root .panel.gd>.qhead>button{min-height:var(--ln-h);display:inline-flex;align-items:center;justify-content:flex-end}
+:root:root:root .panel.fold>.fhd>.pill{padding:4px 10px}
+/* seta no fim, sempre no mesmo eixo */
+:root:root:root .panel.fold>.fhd::after{margin:0 2px 3px 4px}
+:root:root:root .panel.fold.open>.fhd::after{margin:3px 2px 0 4px}
+
+/* mesmo recuo e mesma altura de linha fechada */
+:root:root:root .panel.fold:not(.open){padding:6px var(--ln-px);gap:0}
+:root:root:root .panel.fold.open{padding:10px var(--ln-px) 18px}
+:root:root:root .panel.fold.open>.fhd{margin-bottom:0}
+:root:root:root .panel.gd{padding:8px var(--ln-px) 14px}
+
+/* Chefão e Raízes: mesmo recuo, mesmos cantos e filete dos painéis */
+:root:root:root .tbstrip{margin:0;padding:8px var(--ln-px);min-height:56px;border-radius:4px}
+:root:root:root .rzhoje{padding:12px var(--ln-px);border:1px solid rgba(53,212,154,.4);border-left-width:3px;border-radius:4px}
+
+@media (max-width:360px){:root{--ln-px:14px}
+  :root:root:root .panel.fold>.fhd>:not(h2),:root:root:root .panel.gd>.qhead>:not(h2){max-width:42%;font-size:.66rem}
+  :root:root:root .panel.fold>.fhd>h2,:root:root:root .panel.gd>.qhead>h2{letter-spacing:.02em;font-size:.68rem}
+  :root:root:root .panel.fold>.fhd .v14ic,:root:root:root .panel.gd>.qhead .v14ic{width:18px;height:18px}
+  :root:root:root .panel.fold>.fhd>h2::before{width:16px;margin-right:4px}}
