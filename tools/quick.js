@@ -2,7 +2,7 @@
 const Q_ICON={kid:"🧒",teen:"🎮",young:"⚡",adult:"💼",senior:"🌳",escola:"🎒",estudante:"🎓",clt:"🏢",autonomo:"🚀",casa:"🏠",motorista:"🚚",aposentado:"☕",outro:"✨"};
 const Q_FOC_ICON={estudos:"📚",sono:"😴",corpo:"💪",carreira:"📈",dinheiro:"💰",relac:"❤️",casa:"🧹",remedio:"💊",agua:"💧",tela:"📵",leitura:"📖"};
 let qStep=0,qData={};
-function qGo(n){qStep=n;for(const s of document.querySelectorAll("#quick .qstep"))s.hidden=+s.dataset.s!==n;$("qBar").style.width=(n/4*100)+"%";$("qSync").textContent=n<4?"SINCRONIA "+Math.round(n/4*100)+"%":"SINCRONIA 100%";qHead();$("q_full").hidden=n>=4;
+function qGo(n){qStep=n;for(const s of document.querySelectorAll("#quick .qstep"))s.hidden=+s.dataset.s!==n;$("qBar").style.width=(n/4*100)+"%";$("qBarBox").setAttribute("aria-valuenow",String(Math.round(n/4*100)));$("qSync").textContent=n<4?"SINCRONIA "+Math.round(n/4*100)+"%":"SINCRONIA 100%";qHead();$("q_full").hidden=n>=4;
   if(n===0)setTimeout(()=>$("q_name").focus(),120);if(n===3)qFocus();
   // 06/12 (testador "Caio", teclado/leitor): nas etapas 1-3 o foco caía no body; agora vai para a pergunta da etapa
   if(n>=1&&n<=3)setTimeout(()=>{const h=$("q_h"+n);if(h&&!$("quick").hidden){if(!h.hasAttribute("tabindex"))h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true});}catch(e){}}},120);try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}

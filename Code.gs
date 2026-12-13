@@ -12,6 +12,7 @@ function doGet(){
 function doPost(e){
   const body=JSON.parse(e.postData.contents||"{}");
   const p=body.progress; if(!p||!p.log) return json_({ok:false});
+  delete p.money; delete p.caixinha; // valores em reais ficam só no aparelho (o app já manda só a % da meta)
   const lock=LockService.getScriptLock(); lock.waitLock(10000);
   try{
     sheet_("dados").getRange("A2").setValue(JSON.stringify(p));

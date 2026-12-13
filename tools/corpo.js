@@ -70,7 +70,7 @@ function cpHide(h){cp=cpLoad();cp.oculto=!!h;cpSave();cpRender();if(h)toast("Car
 // ---------- tela ----------
 const cpUI={ed:false,cola:false,meta:""};
 function cpBar(pct,ok,lab,txt){const b=cpEl("div","cpbar"+(ok?" ok":""));b.setAttribute("role","progressbar");b.setAttribute("aria-label",lab);
-  b.setAttribute("aria-valuemin","0");b.setAttribute("aria-valuemax","100");b.setAttribute("aria-valuenow",String(Math.round(pct)));b.setAttribute("aria-valuetext",txt);
+  b.setAttribute("aria-valuemin","0");b.setAttribute("aria-valuemax","100");b.setAttribute("aria-valuenow",String(Math.min(100,Math.round(pct))));b.setAttribute("aria-valuetext",txt);
   const i=cpEl("i");i.style.width=Math.min(100,pct)+"%";b.append(i);return b;}
 function cpPanel(){let p=$("cpPanel");if(p)return p;const q=$("quests"),ref=q&&q.closest("section");if(!ref)return null;
   p=cpEl("section","panel cpp");p.id="cpPanel";p.dataset.tab="hoje";// fora do "dobrar" do Hoje: card fixo, zero toque para abrir
