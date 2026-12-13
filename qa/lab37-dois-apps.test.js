@@ -64,7 +64,7 @@ await al.goto(BASE+'/lab37/');await al.waitForSelector('#cod');await al.fill('#c
 ok('código do professor entra no app do aluno com o nome dele',(await al.inputValue('#nome'))==='Zeca');
 await al.click('#go');await al.waitForSelector('#nav:not(.hide)');await al.click('nav button[data-t="prof"]');
 ok('ajuste do admin chega no app do aluno (recado do professor)',/Fala primeiro, corrige depois\./.test(await al.locator('#app').innerText()));
-ok('preço mudado no painel aparece para o aluno',/R\$ 49\/mês/.test(await al.locator('#app').innerText()));
+ok('preço mudado no painel aparece para o aluno',/R\$ 49\/mês/.test(await al.locator('#app').textContent())); // textContent: a etiqueta do preço é exibida em MAIÚSCULAS pelo CSS
 
 // ---------- quem já usava sem conta não perde nada nem fica trancado ----------
 await al.evaluate(()=>{localStorage.removeItem('lab37-sessao');localStorage.setItem('ge-v1',JSON.stringify({nome:'Antiga',nivel:2,obj:'Viagem',duo:0,inicio:'2026-12-01',xp:777,feitos:['2026-12-01','2026-12-02'],acertos:5}))});
