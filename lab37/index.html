@@ -112,10 +112,13 @@ input[type=time]{width:auto}
 <script>
 (function(){
 "use strict";
-var K="ge-v1", C=window.CONFIG, M=window.MISSOES;
+var A=window.LAB37, C=window.CONFIG, M=window.MISSOES;
+// A.separado = alguém abriu o MODO TESTE no endereço publicado (?teste=1): o teste usa chaves próprias e não encosta no progresso de verdade
+var K=A.separado?"ge-v1-teste":"ge-v1";
 // conta do aluno (app dividido em dois, 13/12): a sessão fica em chave própria; o progresso continua em ge-v1, como sempre
-var A=window.LAB37, SK="lab37-sessao", SES=null, GUILDA=null, syncT=0;
-try{SES=JSON.parse(A.ls(SK))||null}catch(e){SES=null}
+// A.ligado = contas ligadas (servidor configurado, ou modo teste). Desligado, o app abre como sempre abriu: sem tela de código e sem conta.
+var SK=A.separado?"lab37-sessao-teste":"lab37-sessao", SES=null, GUILDA=null, syncT=0;
+if(A.ligado){try{SES=JSON.parse(A.ls(SK))||null}catch(e){SES=null}}
 var $=function(s){return document.querySelector(s)};
 var app=$("#app");
 var Q=new URLSearchParams(location.search);
@@ -475,7 +478,7 @@ function perfil(){
   '<div class="card"><h3>Instalar no celular</h3><p class="mu sm">iPhone: Safari → Compartilhar → Adicionar à Tela de Início.<br>Android: Chrome → ⋮ → Instalar app.</p></div>'+
   '<div class="card"><h3>📋 Relatório para o '+esc(C.professor)+'</h3><p class="mu sm">Manda seu resumo da semana para o professor saber onde você trava e preparar a correção.</p><button class="btn" id="rel">Enviar relatório da semana</button></div>'+
   '<div class="card"><h3>💾 Levar meu progresso</h3><p class="mu sm">Trocou de celular ou de navegador? Gere seu link pessoal e abra no aparelho novo: ofensiva, XP e palavras vão junto.</p><button class="btn sec" id="bk">Gerar meu link de progresso</button></div>'+
-  '<div class="card"><h3>🔑 Minha conta</h3>'+(SES?'<p class="mu sm">Conectado como <b>'+esc(SES.nome)+'</b> · '+esc(SES.turma)+'. Seu progresso fica salvo na conta e entra no ranking da turma.</p><button class="btn sec" id="sai">Sair da conta neste celular</button>':'<p class="mu sm">Você está sem conta: o progresso existe só neste celular. Com o código do professor ele fica salvo e entra no ranking da turma.</p><button class="btn" id="con">Conectar meu código</button>')+'</div>'+
+  (!A.ligado?'':'<div class="card"><h3>🔑 Minha conta</h3>'+(SES?'<p class="mu sm">Conectado como <b>'+esc(SES.nome)+'</b> · '+esc(SES.turma)+'. Seu progresso fica salvo na conta e entra no ranking da turma.</p><button class="btn sec" id="sai">Sair da conta neste celular</button>':'<p class="mu sm">Você está sem conta: o progresso existe só neste celular. Com o código do professor ele fica salvo e entra no ranking da turma.</p><button class="btn" id="con">Conectar meu código</button>')+'</div>')+
   '<button class="btn sec" id="rs">Apagar meus dados deste celular</button>';
   velLigar();
   if($("#sai"))$("#sai").onclick=function(){if(confirm("Sair da conta neste celular? Seu progresso continua salvo na conta.")){sair();perfil();toast("Você saiu da conta")}};
@@ -488,7 +491,7 @@ function perfil(){
     var d=today().replace(/-/g,""),hm=h.replace(":","")+"00";
     var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Guilda//PT","BEGIN:VEVENT","UID:guilda-"+Date.now()+"@guilda","DTSTAMP:"+d+"T000000","DTSTART:"+d+"T"+hm,"DURATION:PT5M","RRULE:FREQ=DAILY","SUMMARY:⚔️ Missão de inglês da Guilda (5 min)","DESCRIPTION:"+location.href.split("?")[0],"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Missão da Guilda","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
     var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="lembrete-guilda.ics";document.body.appendChild(a);a.click();a.remove();toast("Abra o arquivo para salvar na agenda")};
-  $("#rs").onclick=function(){if(confirm("Apagar seu progresso deste celular?")){sair();localStorage.removeItem(K);S=null;entrar()}};
+  $("#rs").onclick=function(){if(confirm("Apagar seu progresso deste celular?")){sair();localStorage.removeItem(K);S=null;if(A.ligado)entrar();else onboarding()}};
 }
 
 // ---------- aula experimental (20 a 30 min) ----------
@@ -549,8 +552,9 @@ var abrir=function(){aplicarEscudos();go(Q.get("t")||"hoje")};
 if(S&&SES){app.innerHTML='<p class="mu" style="text-align:center;padding:40px 0">Abrindo sua conta...</p>';
   var foi=false,ok=function(p){if(foi)return;foi=true;if(p&&p.xp>S.xp){p.conta=SES.id;S=p;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}if(SES||!C.exigirLogin)abrir();else entrar()};
   sync().then(ok);setTimeout(ok,4000)}
-else if(S&&!C.exigirLogin)abrir(); // quem já usava sem conta continua entrando direto (nada se perde)
-else entrar();
+else if(S&&(!C.exigirLogin||!A.ligado))abrir(); // quem já usava sem conta continua entrando direto (nada se perde)
+else if(A.ligado)entrar();
+else onboarding(); // contas ainda desligadas: aluno novo começa como sempre começou
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
 })();
 </script>

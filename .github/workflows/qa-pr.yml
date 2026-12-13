@@ -1,7 +1,7 @@
 # Portão de qualidade: roda em todo PR para a main (e em push na main) antes de alguém apertar "Merge".
 # 1) Confere que index.html e comecar/index.html estão em dia com tools/* (são GERADOS: nunca à mão).
 # 2) Roda os testes essenciais (~2 min): segurança/CSP, rotas, migração de save antigo, offline/SW,
-#    1ª vitória, portão do dia, janelas acessíveis, reduce-motion, ids únicos, sem marcas de conflito, o modelo de app (docs/modelo-app/) e as contas do LAB 37 (aluno e professor).
+#    1ª vitória, portão do dia, janelas acessíveis, reduce-motion, ids únicos, sem marcas de conflito, o modelo de app (docs/modelo-app/) e as contas do LAB 37 (aluno, professor e o servidor com planilha simulada).
 # A suíte inteira (~230 arquivos, ~60 min) continua na rotina da ATENA: `bash qa/rodar.sh`.
 # Repositório público: minutos do Actions gratuitos. Não usa segredo nenhum e não publica nada.
 name: "QA: testes essenciais"

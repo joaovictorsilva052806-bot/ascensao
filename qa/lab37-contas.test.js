@@ -54,12 +54,38 @@ ok('ranking só leva nome, missões e ofensiva',Object.keys(s1.guilda[0]).sort()
 const s2=X('aluno.sync',{token:sa.token,progresso:Object.assign({},P,{xp:10,feitos:[]})});
 ok('progresso menor NÃO apaga o maior: servidor devolve o que tinha',s2.ok&&s2.progresso&&s2.progresso.xp===120,s2);
 ok('progresso inválido é recusado',X('aluno.sync',{token:sa.token,progresso:{xp:'muito'}}).erro==='dados');
-ok('progresso gigante é recusado',X('aluno.sync',{token:sa.token,progresso:Object.assign({},P,{xp:999,lixo:'x'.repeat(50000)})}).erro==='grande');
+ok('progresso gigante é recusado',X('aluno.sync',{token:sa.token,progresso:Object.assign({},P,{xp:999,lixo:'x'.repeat(140000)})}).erro==='grande');
+// progresso grande (aluno de muitos meses): vai em até 3 pedaços, cada um cabendo numa célula da planilha (limite de 50 mil caracteres)
+const sb=X('aluno.entrar',{codigo:bia.codigo}),G=Object.assign({},P,{nome:'Bia',xp:50,deck:{}});for(let i=0;i<1500;i++)G.deck['=palavra '+i]={pt:"-tradução '"+i,cx:i%4,due:hoje};
+const sg=X('aluno.sync',{token:sb.token,progresso:G}),lb=db.progresso.find(x=>x.id===bia.aluno.id)||{};
+ok('progresso grande é guardado em pedaços que cabem na célula',sg.ok&&JSON.stringify(G).length>90000&&[lb.json,lb.json2,lb.json3].every(x=>typeof x==='string'&&x.length>0&&x.length<=45000),[JSON.stringify(G).length,(lb.json||'').length,(lb.json2||'').length,(lb.json3||'').length]);
+ok('nenhum pedaço começa com sinal que a planilha leria como fórmula',[lb.json,lb.json2,lb.json3].every(x=>!/^[=+\-@']/.test(x)));
+ok('...e volta inteiro em outro celular',JSON.stringify(X('aluno.entrar',{codigo:bia.codigo}).progresso)===JSON.stringify(G));
+// dado torto de um aluno (formato errado em cada campo) não derruba o painel da turma
+const torto={nome:'Bia',xp:60,feitos:[{},null,5,'ontem',hoje],congelados:7,falas:[null,3,{d:hoje,p:'<b>'}],dificeis:['a'],deck:'x',cefr:'<script>alert(1)</script>',obj:{},mundo:'n'};
+ok('progresso com campos tortos é aceito sem erro',X('aluno.sync',{token:sb.token,progresso:torto}).ok===true);
+let pt=null;try{pt=X('equipe.painel',{token:prof.token})}catch(e){pt={erro:String(e)}}
+const rb=pt.alunos&&pt.alunos.find(a=>a.id===bia.aluno.id),ra=pt.alunos&&pt.alunos.find(a=>a.nome==='Ana');
+ok('painel abre mesmo com o dado torto, e os outros alunos seguem certos',pt.ok===true&&!!rb&&rb.r.missoes===5&&rb.r.ofensiva===1&&!/[<>]/.test(JSON.stringify(rb.r))&&ra.r.pronuncia===70,pt.erro||rb);
+const muitos=Object.assign({},P,{nome:'Bia',xp:70,feitos:Array.from({length:3000},(_,i)=>new Date(Date.parse(hoje)-i*864e5).toISOString().slice(0,10))}),t0=Date.now();
+X('aluno.sync',{token:sb.token,progresso:muitos});const rm=X('equipe.painel',{token:prof.token}).alunos.find(a=>a.id===bia.aluno.id).r;
+ok('3 mil dias seguidos: ofensiva certa e conta rápida',rm.ofensiva===3000&&rm.semana===7&&Date.now()-t0<1500,[rm.ofensiva,rm.semana,Date.now()-t0]);
 const painel=X('equipe.painel',{token:prof.token}),pa=painel.alunos.find(a=>a.nome==='Ana');
 ok('painel do professor mostra o treino do aluno',pa&&pa.r.semana===1&&pa.r.ofensiva===1&&pa.r.pronuncia===70&&pa.r.travam[0]==='through'&&pa.r.cefr==='B1',pa);
 ok('painel do professor não lista a equipe (só admin vê)',painel.equipe===undefined&&Array.isArray(X('equipe.painel',{token:dono.token}).equipe));
 const outro=X('aluno.entrar',{codigo:ana.codigo});
 ok('outro celular com o mesmo código recebe o progresso salvo',outro.ok&&outro.progresso&&outro.progresso.xp===120);
+
+// --- freio do painel: chutar o código de 6 dígitos não rende; pedir código novo não zera as tentativas ---
+agora+=16*6e4;caixa=[];X('equipe.pedir',{email:'dudu@exemplo.com'});const bom=caixa[0][1],ruim=String((+bom+1)%1000000).padStart(6,'0');
+for(let i=0;i<4;i++)X('equipe.entrar',{email:'dudu@exemplo.com',codigo:ruim});
+caixa=[];X('equipe.pedir',{email:'dudu@exemplo.com'});
+ok('1 pedido + 4 chutes travam o e-mail: nem código novo sai, nem o código certo entra',caixa.length===0&&X('equipe.entrar',{email:'dudu@exemplo.com',codigo:bom}).ok===false);
+ok('...e a sessão que o professor já tinha continua valendo',X('equipe.painel',{token:prof.token}).ok===true);
+const nf=db.falhas.length;for(let i=0;i<30;i++)X('equipe.pedir',{email:'curioso'+i+'@exemplo.com'});
+ok('pedidos de e-mails de fora não gravam nada (não enchem a planilha)',db.falhas.length===nf&&(db.codigos||[]).every(c=>c.email==='dudu@exemplo.com'),[nf,db.falhas.length]);
+agora+=16*6e4;ok('depois de 15 min o professor pede código e entra de novo',entrarEquipe('dudu@exemplo.com').ok===true);
+ok('travas vencidas saem da lista',db.falhas.every(f=>+f.ate>agora-1),db.falhas);
 
 // --- freio de tentativas, código novo, desativar, sair ---
 for(let i=0;i<5;i++)X('aluno.entrar',{codigo:ana.codigo.slice(0,4)+'AAAAA'+i});
@@ -70,7 +96,7 @@ const nc=X('equipe.aluno.codigo',{token:prof.token,id:ana.aluno.id});
 ok('código novo: o antigo para de valer e os celulares conectados saem',nc.ok&&X('aluno.entrar',{codigo:ana.codigo}).ok===false&&X('aluno.sync',{token:sa.token}).erro==='sessao');
 const sa2=X('aluno.entrar',{codigo:nc.codigo});ok('...e o novo entra com o progresso guardado',sa2.ok&&sa2.progresso.xp===120);
 X('equipe.aluno.ativo',{token:prof.token,id:ana.aluno.id,ativo:false});
-ok('aluno desativado sai e não entra, mas o progresso fica guardado',X('aluno.sync',{token:sa2.token}).erro==='sessao'&&X('aluno.entrar',{codigo:nc.codigo}).ok===false&&db.progresso.length===1);
+ok('aluno desativado sai e não entra, mas o progresso fica guardado',X('aluno.sync',{token:sa2.token}).erro==='sessao'&&X('aluno.entrar',{codigo:nc.codigo}).ok===false&&db.progresso.some(x=>x.id===ana.aluno.id));
 ok('admin salva ajustes e o app do aluno lê',X('admin.config',{token:dono.token,config:{professor:'Dudu',whatsappProfessor:'+55 (37) 99999-0000',whatsappGrupo:'http://site-falso.com',metaGuildaSemana:'40'}}).ok&&
   (c=>c.professor==='Dudu'&&c.whatsappProfessor==='5537999990000'&&c.whatsappGrupo===undefined&&c.metaGuildaSemana===40)(X('config',{}).config),X('config',{}).config);
 const pl=X('equipe.planos',{token:prof.token,planos:[{nome:'Guilda',preco:'R$ 149/mês',inclui:'=tudo<b>'},{nome:'',preco:'x'}]});

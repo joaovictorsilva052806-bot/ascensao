@@ -7,17 +7,21 @@
 // Nada aqui guarda código ou token em claro: só o hash.
 (function(g){
 "use strict";
-var DIA=864e5,MIN=6e4,ABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789",CFG=["professor","fraseProfessor","whatsappProfessor","whatsappGrupo","metaGuildaSemana"];
+var DIA=864e5,MIN=6e4,PEDACO=45000,ABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789",CFG=["professor","fraseProfessor","whatsappProfessor","whatsappGrupo","metaGuildaSemana"];
 function Nucleo(store,env){
   function achar(t,k,v){var r=store.rows(t);for(var i=0;i<r.length;i++)if(String(r[i][k])===String(v))return r[i];return null}
   function erro(c){return{ok:false,erro:c}}
-  // texto que vai para a planilha: sem controle, sem < >, e sem começar com = + - @ (não vira fórmula)
-  function txt(s,n){return String(s==null?"":s).replace(/[\u0000-\u001f<>]/g," ").trim().replace(/^[=+\-@\s]+/,"").slice(0,n)}
+  // texto que vai para a planilha: sem controle, sem < >, e sem começar com = + - @ ' (não vira fórmula nem perde o 1º sinal)
+  function txt(s,n){return String(s==null?"":s).replace(/[\u0000-\u001f<>]/g," ").trim().replace(/^[=+\-@'\s]+/,"").slice(0,n)}
+  function lista(x){return Array.isArray(x)?x:[]}
+  function mapa(x){return x&&typeof x==="object"&&!Array.isArray(x)?x:{}}
   function mail(s){s=String(s||"").trim().toLowerCase();return s.length<=254&&/^[a-z0-9][a-z0-9._%+-]{0,63}@[a-z0-9][a-z0-9.-]{0,180}\.[a-z]{2,}$/.test(s)?s:""}
 
   // ---- freio de tentativas (por aluno ou por e-mail): 5 erros em 15 min travam só aquela chave ----
   function travado(k){var f=achar("falhas","k",k);return !!f&&+f.n>=5&&+f.ate>env.now()}
-  function falhou(k){var f=achar("falhas","k",k);if(!f||+f.ate<env.now())f={k:k,n:0};f.n=+f.n+1;f.ate=env.now()+15*MIN;store.put("falhas","k",f)}
+  function falhou(k){
+    store.rows("falhas").filter(function(x){return +x.ate<env.now()}).forEach(function(x){store.del("falhas","k",x.k)}); // travas vencidas saem: a aba não cresce para sempre
+    var f=achar("falhas","k",k)||{k:k,n:0};f.n=+f.n+1;f.ate=env.now()+15*MIN;store.put("falhas","k",f)}
   function limpou(k){store.del("falhas","k",k)}
 
   // ---- sessões: o aparelho guarda o token; o servidor só o hash ----
@@ -33,22 +37,30 @@ function Nucleo(store,env){
     var p=achar("config","k","planos");if(p){try{var l=JSON.parse(p.v);if(Array.isArray(l))o.planos=l}catch(e){}}return o}
 
   // ---- progresso do aluno (o mesmo objeto que o app guarda no aparelho) ----
-  function progresso(id){var p=achar("progresso","id",id);if(!p)return null;try{return JSON.parse(p.json)}catch(e){return null}}
+  // a célula da planilha guarda no máximo 50 mil caracteres: o progresso vai em até 3 pedaços (json, json2, json3)
+  function progresso(id){var p=achar("progresso","id",id);if(!p)return null;try{return JSON.parse(String(p.json||"")+String(p.json2||"")+String(p.json3||""))}catch(e){return null}}
+  function fatiar(j){var o=[],i=0;while(o.length<3){var f=o.length===2?j.length:Math.min(j.length,i+PEDACO);
+      while(f<j.length&&f>i+1&&"=+-@'".indexOf(j.charAt(f))>=0)f--; // nenhum pedaço começa com sinal que a planilha leria como fórmula
+      o.push(j.slice(i,f));i=f}return o}
   function valido(p){return !!p&&typeof p==="object"&&typeof p.nome==="string"&&Array.isArray(p.feitos)&&typeof p.xp==="number"}
   function dif(a,b){var pa=String(a).split("-"),pb=String(b).split("-");return Math.round((Date.UTC(+pb[0],+pb[1]-1,+pb[2])-Date.UTC(+pa[0],+pa[1]-1,+pa[2]))/DIA)}
+  // resumo do aluno para o painel. O progresso vem do aparelho do aluno, então nada aqui confia no formato:
+  // dado torto de UM aluno vira resumo zerado, nunca derruba o painel da turma inteira.
   function resumo(p){
-    if(!valido(p))return{missoes:0,semana:0,ofensiva:0,xp:0};
-    var h=env.hoje(),set={},sem=0,ult="";
-    p.feitos.forEach(function(d){set[d]=1;var x=dif(d,h);if(x>=0&&x<7)sem++;if(String(d)>ult)ult=String(d)});
-    (p.congelados||[]).forEach(function(d){set[d]=1});
-    var of=0,x=0;if(!Object.keys(set).some(function(d){return dif(d,h)===0}))x=1;
-    for(;;x++){if(Object.keys(set).some(function(d){return dif(d,h)===x}))of++;else break}
-    var f7=(p.falas||[]).filter(function(f){var z=dif(f.d,h);return z>=0&&z<7}),med=f7.length?Math.round(f7.reduce(function(a,f){return a+(+f.p||0)},0)/f7.length):null;
-    var dc=p.dificeis||{},deck=p.deck||{};
-    return{missoes:p.feitos.length,semana:sem,ofensiva:of,xp:p.xp,ultimo:ult,pronuncia:med,frases:f7.length,
-      travam:Object.keys(dc).sort(function(a,b){return dc[b]-dc[a]}).slice(0,5),
-      fixadas:Object.keys(deck).filter(function(k){return deck[k]&&deck[k].cx>=2}).length,palavras:Object.keys(deck).length,
-      cefr:p.cefr||"",objetivo:txt(p.obj,30),mundo:+p.mundo||0};
+    var zero={missoes:0,semana:0,ofensiva:0,xp:0};
+    if(!valido(p))return zero;
+    try{
+      var h=env.hoje(),ds={},sem=0,ult="";
+      p.feitos.forEach(function(d){var x=dif(d,h);ds[x]=1;if(x>=0&&x<7)sem++;if(/^\d{4}-\d\d-\d\d$/.test(d)&&d>ult)ult=d});
+      lista(p.congelados).forEach(function(d){ds[dif(d,h)]=1});
+      var of=0,x=ds[0]?0:1;while(ds[x]){of++;x++}
+      var f7=lista(p.falas).filter(function(f){var z=f?dif(f.d,h):-1;return z>=0&&z<7}),med=f7.length?Math.round(f7.reduce(function(a,f){return a+(+f.p||0)},0)/f7.length):null;
+      var dc=mapa(p.dificeis),deck=mapa(p.deck);
+      return{missoes:p.feitos.length,semana:Math.min(sem,7),ofensiva:of,xp:p.xp,ultimo:ult,pronuncia:med===null?null:Math.max(0,Math.min(100,med)),frases:f7.length,
+        travam:Object.keys(dc).sort(function(a,b){return (+dc[b]||0)-(+dc[a]||0)}).slice(0,5).map(function(w){return txt(w,40)}).filter(String),
+        fixadas:Object.keys(deck).filter(function(k){return deck[k]&&deck[k].cx>=2}).length,palavras:Object.keys(deck).length,
+        cefr:txt(p.cefr,4),objetivo:txt(p.obj,30),mundo:+p.mundo||0};
+    }catch(e){return zero}
   }
   // ranking da turma: só primeiro nome, missões e ofensiva (nada além disso sai para os colegas)
   function guilda(turma,eu){
@@ -81,10 +93,10 @@ function Nucleo(store,env){
       var atual=progresso(a.id),volta=null;
       if(d.progresso!==undefined){
         if(!valido(d.progresso))return erro("dados");
-        var j=JSON.stringify(d.progresso);if(j.length>45000)return erro("grande");
+        var j=JSON.stringify(d.progresso);if(j.length>3*PEDACO-8)return erro("grande");
         // dado salvo é sagrado: o servidor nunca troca um progresso maior por um menor; devolve o maior para o aparelho
         if(atual&&valido(atual)&&atual.xp>d.progresso.xp)volta=atual;
-        else store.put("progresso","id",{id:a.id,json:j,atualizado:env.now()});
+        else{var f=fatiar(j);store.put("progresso","id",{id:a.id,json:f[0],json2:f[1],json3:f[2],atualizado:env.now()})}
       }
       if(String(a.visto)!==env.hoje()){a.visto=env.hoje();store.put("alunos","id",a)}
       return{ok:true,progresso:volta,guilda:guilda(a.turma,a.id),config:config()}},
@@ -93,14 +105,17 @@ function Nucleo(store,env){
     // ---------- app do PROFESSOR (professor e admin) ----------
     "equipe.pedir":function(d){
       var e=mail(d.email),k="eq:"+e,out={ok:true}; // resposta igual para e-mail da equipe ou não (não revela quem é da equipe)
-      if(!e||travado(k))return out;
-      falhou(k);var m=membro(e);if(!m)return out;
+      var m=e&&membro(e);
+      if(!m||travado(k))return out; // e-mail de fora não dispara nem grava nada (ninguém enche a planilha pedindo código)
+      falhou(k); // cada pedido conta no freio: no máximo 5 e-mails de código a cada 15 min por pessoa
+      store.rows("codigos").filter(function(x){return +x.exp<env.now()}).forEach(function(x){store.del("codigos","email",x.email)});
       var c=env.rand(6,"0123456789");store.put("codigos","email",{email:e,ch:env.hash("c|"+e+c),exp:env.now()+10*MIN,n:0});
       env.mail(e,c);if(env.teste)out.teste=c;return out},
     "equipe.entrar":function(d){
-      var e=mail(d.email),c=achar("codigos","email",e),m=e&&membro(e);
-      if(!c||!m||+c.exp<env.now()||+c.n>=5)return erro("codigo");
-      if(String(c.ch)!==env.hash("c|"+e+String(d.codigo||"").replace(/\D/g,""))){c.n=+c.n+1;store.put("codigos","email",c);return erro("codigo")}
+      var e=mail(d.email),k="eq:"+e,c=achar("codigos","email",e),m=e&&membro(e);
+      if(!c||!m||+c.exp<env.now()||+c.n>=5||travado(k))return erro("codigo");
+      // código errado conta no mesmo freio dos pedidos: pedir código novo não zera as tentativas de quem está chutando
+      if(String(c.ch)!==env.hash("c|"+e+String(d.codigo||"").replace(/\D/g,""))){c.n=+c.n+1;store.put("codigos","email",c);falhou(k);return erro("codigo")}
       store.del("codigos","email",e);limpou("eq:"+e);
       return{ok:true,token:sessao(e,String(m.papel),30),eu:eu(m)}},
     "equipe.sair":function(d){var s=quem(d.token,["professor","admin"]);if(s)store.del("sessoes","th",s.th);return{ok:true}},

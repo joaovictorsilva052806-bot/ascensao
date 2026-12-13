@@ -33,10 +33,18 @@ function local(){
 }
 function carregarNucleo(){return window.LAB37_NUCLEO?Promise.resolve():new Promise(function(ok,no){var s=document.createElement("script");s.src=aqui+"nucleo.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 
+// MODO TESTE só liga sozinho no computador de quem desenvolve (localhost). No endereço publicado, com CONFIG.api vazio,
+// as contas ficam DESLIGADAS e o app do aluno abre como sempre abriu; quem quiser ver o teste no celular abre com ?teste=1
+// (vale só para aquela aba e usa chaves próprias, sem encostar no progresso de verdade).
+var emCasa=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),pediu=false;
+try{if(/[?&]teste=1(&|#|$)/.test(location.search))sessionStorage.setItem("lab37-teste","1");pediu=sessionStorage.getItem("lab37-teste")==="1"}catch(e){}
+var teste=!C.api&&(emCasa||pediu);
+
 window.LAB37={
-  teste:!C.api,ls:ls,
+  ligado:!!C.api||teste,teste:teste,separado:teste&&!emCasa,ls:ls,
   // chama uma ação do servidor e devolve a resposta ({ok:true,...} ou {ok:false,erro:"..."}). Rede fora = rejeita.
   chamar:function(acao,d){d=d||{};d.acao=acao;
+    if(!C.api&&!teste)return Promise.reject(new Error("contas desligadas"));
     if(!C.api)return carregarNucleo().then(function(){return JSON.parse(JSON.stringify(local().exec(acao,JSON.parse(JSON.stringify(d)))))});
     // text/plain de propósito: o Apps Script não responde ao "preflight" de CORS que o application/json dispara
     return fetch(C.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d),redirect:"follow"}).then(function(r){return r.json()})}

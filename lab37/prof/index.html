@@ -40,6 +40,7 @@ label{font-size:14px;color:var(--mu)}
 .grow{flex:1;min-width:0}
 .at{color:var(--bad);font-size:13px}
 .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.card,.al{overflow-wrap:anywhere}.row>span:first-child{min-width:0} /* e-mail ou nome comprido quebra a linha em vez de empurrar a tela para o lado (celular de 320 px) */
 .chip{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;margin:2px}
 .cod{font:800 30px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;color:var(--gold);padding:14px 0;user-select:all;-webkit-user-select:all}
 .msg{min-height:22px;font-size:15px;margin:0 0 10px;color:var(--bad)}

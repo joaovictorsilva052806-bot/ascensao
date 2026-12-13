@@ -3,7 +3,7 @@
 // ajustes do app e a equipe. Não guarda nada de aluno no aparelho: só a sessão do professor (lab37-prof-sessao).
 (function(){
 "use strict";
-var A=window.LAB37,C=window.CONFIG||{},M=window.MISSOES||[],SK="lab37-prof-sessao",SES=null,D=null,aba="turma",filtro="";
+var A=window.LAB37,C=window.CONFIG||{},M=window.MISSOES||[],SK=A.separado?"lab37-prof-sessao-teste":"lab37-prof-sessao",SES=null,D=null,aba="turma",filtro="";
 var app=document.getElementById("app"),nav=document.getElementById("nav");
 try{SES=JSON.parse(A.ls(SK))||null}catch(e){SES=null}
 function $(s){return document.querySelector(s)}
@@ -149,5 +149,7 @@ function ajustes(){
   [].forEach.call(app.querySelectorAll(".eq"),function(b){b.onclick=function(){var tirar=b.dataset.a==="0";if(tirar&&!confirm("Tirar o acesso de "+b.dataset.n+"?"))return;eq({email:b.dataset.e,nome:b.dataset.n,papel:b.dataset.p,ativo:!tirar})}});
 }
 
-if(SES)carregar();else login();
+// servidor ainda não configurado (e fora do modo teste): o painel avisa e não oferece login nenhum
+if(!A.ligado)app.innerHTML=cab()+'<div class="card"><h2>Painel ainda não ligado</h2><p class="mu sm">O painel do professor abre aqui assim que o servidor do LAB 37 for ligado. Enquanto isso, o app do aluno segue funcionando como sempre.</p></div>';
+else if(SES)carregar();else login();
 })();
