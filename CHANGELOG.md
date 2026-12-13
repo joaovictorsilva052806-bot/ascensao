@@ -3,6 +3,10 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Backup: "Abrir arquivo" pelo teclado (13/12/2026)
+
+### Corrigido
+- Mais > Backup do progresso: "Abrir arquivo" agora é alcançado pelo Tab e lido pelo leitor de tela (antes o campo ficava escondido e só abria com dedo ou mouse). Enter/Espaço abrem o seletor; anel de foco no botão. Cache `ascensao-v976` / `ascensao-u-v980`.
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado
