@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Metas de Saúde no jeito brasileiro (13/12/2026)
+
+### Corrigido
+- Mais > Saúde do iPhone: "10.000" passos virava meta de 10 passos (XP de passos sem andar) e "7,5" h de sono virava 75 h (missão impossível). Agora aceita "10.000" e "7,5", recusa valor fora da faixa sem mudar nada e diz qual campo corrigir. Meta absurda já salva volta ao padrão na tela.
+
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado
