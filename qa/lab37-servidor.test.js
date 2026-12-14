@@ -140,5 +140,14 @@ function roteiro(modo){
   ok(T('toda célula gravada é texto, em formato texto, sem fórmula'),cel.length>100&&ruins.length===0,ruins.slice(0,3));
   ok(T('as 7 abas existem com o cabeçalho certo'),['alunos','progresso','sessoes','equipe','codigos','falhas','config'].every(n=>sheets[n]&&sheets[n].linha(1).join()===M.g.ABAS[n].join()),Object.keys(sheets));
 }
+// autorização mínima: o servidor só pede ESTA planilha e o envio de e-mail (antes: o Google pedia acesso a todas as planilhas da conta)
+(function(){
+  const casca=fs.readFileSync(path.join(raiz,'server','Code.gs'),'utf8'),nuc=fs.readFileSync(path.join(raiz,'nucleo.js'),'utf8');
+  const largos=/openById|openByUrl|DriveApp|UrlFetchApp|GmailApp|DocumentApp|ScriptApp|SpreadsheetApp\.(create|open)/;
+  ok('Code.gs abre com @OnlyCurrentDoc e nada no servidor pede acesso além da planilha atual e do e-mail',casca.startsWith('/** @OnlyCurrentDoc */\n')&&!largos.test(casca)&&!largos.test(nuc));
+  const junto=require(path.join(raiz,'server','juntar.js'))(),g2={console};vm.createContext(g2);
+  let sobe=false;try{vm.runInContext(junto,g2,{filename:'colado.gs'});sobe=typeof g2.doPost==='function'&&typeof g2.doGet==='function'&&typeof g2.ABAS==='object'}catch(e){sobe=String(e)}
+  ok('arquivo único de colar (server/juntar.js): abre com @OnlyCurrentDoc, traz núcleo e casca e carrega sem erro',junto.startsWith('/** @OnlyCurrentDoc */\n')&&junto.includes(nuc)&&sobe===true,sobe);
+})();
 try{roteiro('texto-protege');roteiro('pessimista')}catch(e){ok('o teste chegou até o fim (parou depois de '+R.length+' checagens)',false,String(e&&e.stack||e).split('\n').slice(0,3).join(' | '))}
 console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`\n${R.length-f}/${R.length} PASS`);process.exit(f?1:0);

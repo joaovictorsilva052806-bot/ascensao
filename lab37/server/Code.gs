@@ -1,3 +1,5 @@
+/** @OnlyCurrentDoc */
+// @OnlyCurrentDoc (tem de ser a 1ª linha do projeto) limita a autorização pedida pelo Google a ESTA planilha, em vez de todas as planilhas da conta.
 // SERVIDOR DO LAB 37 (Google Apps Script + Planilha Google). Custo zero, na conta Google do dono.
 // Este arquivo é só a "casca": recebe o pedido, abre a planilha e chama o núcleo. As regras (login, papéis, o que cada
 // um pode ver) ficam em lab37/nucleo.js, que é colado neste mesmo projeto como nucleo.gs. Passo a passo: lab37/DIVISAO.md.

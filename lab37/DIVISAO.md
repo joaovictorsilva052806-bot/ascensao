@@ -64,14 +64,14 @@ Com `api` vazio em `missoes.js`, no endereço publicado as contas ficam desligad
 
 Para ver os dois apps no celular antes de ligar o servidor, abra com `?teste=1` no fim do endereço (`.../lab37/?teste=1` e `.../lab37/prof/?teste=1`). Vale só para aquela aba, os dados ficam só no aparelho e o teste usa chaves próprias (`ge-v1-teste`), sem encostar no progresso de verdade. Aluno: código `TST-ALUNO1`. Professor: `prof@teste.lab`, e o código aparece na tela.
 
-## Para ligar de verdade (nada disto foi feito)
+## Para ligar de verdade (em 13/12 só a planilha existe; o resto ainda não foi feito)
 
 Quem faz cada passo: os passos 1 a 4 são do dono da conta Google (criam arquivo e pedem autorização na conta dele). O passo 5 é uma linha de código. O passo 6 é a ordem de publicar.
 
-1. **Planilha e servidor.** Criar uma Planilha Google vazia (nome sugerido: "LAB 37 - contas"). Nela, abrir Extensões > Apps Script. Colar o conteúdo de `lab37/server/Code.gs` no arquivo `Código.gs` e criar um segundo arquivo de script, `nucleo`, com o conteúdo de `lab37/nucleo.js`.
+1. **Planilha e servidor.** A planilha já existe na conta do JV desde 13/12: "LAB 37 Contas e logins", com as 7 abas e os cabeçalhos, vazia e sem compartilhamento (se um dia precisar refazer, basta uma planilha vazia: o servidor cria as abas sozinho). Nela, abrir Extensões > Apps Script e colar, no lugar do que estiver em `Código.gs`, a saída de `node lab37/server/juntar.js` (núcleo e casca num arquivo só, com `@OnlyCurrentDoc` na primeira linha).
 2. **Donos.** No Apps Script, em Configurações do projeto > Propriedades do script, criar a propriedade `ADMINS` com os e-mails do JV e do Dudu separados por vírgula. Esses e-mails ficam só ali, nunca no repositório. O sal (`SAL`) nasce sozinho no primeiro uso.
-3. **Implantar.** Implantar > Nova implantação > tipo "App da Web", executar como "Eu", acesso "Qualquer pessoa". O Google pede duas autorizações na conta do dono: ler e alterar essa planilha, e enviar e-mail em nome dele (é o e-mail do código de 6 dígitos). Copiar o endereço que termina em `/exec`.
-4. **Primeiro teste real, 5 minutos, sem aluno de verdade.** Abrir o endereço `/exec` no navegador: tem de aparecer `{"ok":true,"app":"LAB 37"}`. Depois, com o passo 5 feito numa cópia local ou no rascunho, entrar no painel com um e-mail de dono, criar um aluno chamado "Teste", entrar no app do aluno com o código dele, fazer uma missão e conferir no painel. Na planilha têm de aparecer as abas `alunos`, `progresso`, `sessoes`, `equipe`, `codigos`, `falhas` e `config`, sem nenhum código legível. No fim, desativar o aluno "Teste".
+3. **Implantar.** Implantar > Nova implantação > tipo "App da Web", executar como "Eu", acesso "Qualquer pessoa". O Google pede duas autorizações na conta do dono: ver e alterar a planilha em que o script está (só ela, por causa do `@OnlyCurrentDoc`), e enviar e-mail em nome dele (é o e-mail do código de 6 dígitos). Se a tela pedir qualquer coisa além dessas duas, parar e não autorizar. Copiar o endereço que termina em `/exec`.
+4. **Primeiro teste real, 5 minutos, sem aluno de verdade.** Abrir o endereço `/exec` no navegador: tem de aparecer `{"ok":true,"app":"LAB 37"}`. O `@OnlyCurrentDoc` só foi testado em simulação: se o primeiro pedido de verdade voltar com erro de permissão na planilha, tirar essa primeira linha, salvar, implantar uma nova versão e autorizar de novo (aí o Google pede acesso às planilhas da conta). Depois, com o passo 5 feito numa cópia local ou no rascunho, entrar no painel com um e-mail de dono, criar um aluno chamado "Teste", entrar no app do aluno com o código dele, fazer uma missão e conferir no painel. Na planilha têm de aparecer as abas `alunos`, `progresso`, `sessoes`, `equipe`, `codigos`, `falhas` e `config`, sem nenhum código legível. No fim, desativar o aluno "Teste".
 5. **Apontar os apps.** Colar o endereço `/exec` em `api:` no `lab37/missoes.js`. Esse endereço não é segredo (qualquer app publicado mostra o dele).
 6. **Publicar.** Merge do PR (o GitHub Pages serve a `main`). Pode vir antes ou depois dos passos 1 a 5, pelo motivo da seção acima.
 
@@ -79,9 +79,17 @@ Quem faz cada passo: os passos 1 a 4 são do dono da conta Google (criam arquivo
 
 **Cuidados com a planilha:** não compartilhar a planilha (ela guarda primeiro nome, turma e progresso de aluno). Dá para olhar à vontade; para tirar um aluno, usar "Desativar" no painel em vez de apagar a linha.
 
-## Endereços com domínio próprio (depois que o JV confirmar qual é)
+## Endereço com domínio próprio: bellardi.com.br (confirmado pelo JV em 13/12; nada de DNS foi mexido)
 
-Recomendado: dois subdomínios, um por app, por exemplo `lab37.DOMINIO` para o aluno e `prof.lab37.DOMINIO` para o professor. Origens separadas isolam de vez o painel (sessão, cache e armazenamento não se enxergam). Isso pede o LAB 37 em repositório próprio (o GitHub Pages aceita um domínio por repositório) e um registro CNAME por subdomínio na zona atual. Não troca nameserver e não mexe em e-mail. Enquanto isso, os dois apps funcionam como estão, em pastas do mesmo endereço.
+Ordem que não perde o progresso de ninguém:
+
+1. **Ligar as contas primeiro.** O progresso de quem não tem conta mora só no celular, preso ao endereço atual. Trocar de endereço antes disso zera esses celulares. Com a conta ligada, o aluno entra com o código no endereço novo e o progresso volta do servidor.
+2. **LAB 37 em repositório próprio.** O GitHub Pages aceita um domínio por repositório, e este repositório também serve o Ascension: pôr o domínio aqui mudaria o endereço do Ascension e apagaria o progresso dele nos celulares. Criar o repositório é decisão do JV.
+3. **Um registro no DNS, feito pelo JV:** `CNAME lab37` apontando para `joaovictorsilva052806-bot.github.io`. Só acrescenta um registro: não troca nameserver e não encosta nos registros de e-mail.
+4. **Domínio e HTTPS** nas configurações do Pages do repositório novo. Endereços finais: `lab37.bellardi.com.br` (aluno) e `lab37.bellardi.com.br/prof/` (professor e admin).
+5. **Aviso no endereço antigo** por algumas semanas, mandando para o novo.
+
+Um subdomínio só para o painel (`prof.lab37...`) isolaria de vez sessão, cache e armazenamento, mas pede um segundo repositório. Fica para quando houver motivo: o painel já tem CSP própria e sessão separada.
 
 ## Trocas que eu fiz, e o que rever quando crescer
 
