@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## App abre na hora (14/12/2026)
+
+### Alterado
+- Abrir o app (raiz e `/comecar/`) não espera mais a internet: a página já guardada abre na hora e a versão nova baixa por trás, valendo na próxima abertura. Antes, toda abertura ia primeiro à rede e, com internet fraca, levava até 3,5 s para aparecer. Páginas sem cópia guardada (1ª visita, `/privacidade/`) seguem vindo da rede. Só o service worker muda, nada no save. Cache `ascensao-v854` / `ascensao-u-v850`.
+
 ## Acabamento de Hoje e Torre (13/12/2026)
 
 ### Alterado
