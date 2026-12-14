@@ -1,14 +1,14 @@
-# Teste do Ascension de hora em hora, das 7h às 23h (Brasília).
+# Teste do Ascension 4 vezes por dia: 7h, 12h, 17h e 22h (Brasília). Antes rodava de hora em hora (17x/dia).
 # Cada rodada: confere que o site no ar é byte a byte o main minificado (receita do pages-min.yml)
-# + 6 testes da qa/hora/lista.txt (rodízio, ~1 volta por dia) contra essa mesma cópia em localhost.
+# + 6 testes da qa/hora/lista.txt (rodízio, 1 volta a cada 4 dias) contra essa mesma cópia em localhost.
 # Nunca toca em dado real: qa/hora/bloqueio.js impede o navegador de alcançar a planilha, o Form do ranking e o Apps Script.
 # Só abre issue em falha real (falhou 2 vezes seguidas), e não repete o mesmo achado.
 # Repositório público: minutos do Actions gratuitos. Sem segredo além do GITHUB_TOKEN padrão.
 name: "QA: Ascension de hora em hora"
 on:
   schedule:
-    - cron: "17 10-23 * * *"   # 7h17-20h17 em Brasília (UTC-3)
-    - cron: "17 0-2 * * *"     # 21h17-23h17 em Brasília
+    - cron: "17 10,15,20 * * *"   # 7h17, 12h17 e 17h17 em Brasília (UTC-3)
+    - cron: "17 1 * * *"          # 22h17 em Brasília
   workflow_dispatch:
     inputs:
       rodada:
@@ -48,7 +48,7 @@ jobs:
           OUT: ${{ runner.temp }}/qa
         run: |
           R="${{ github.event.inputs.rodada }}"
-          if [ -z "$R" ]; then H=$(TZ=America/Sao_Paulo date +%-H); D=$(TZ=America/Sao_Paulo date +%-j); R=$(( D * 17 + H - 7 )); fi
+          if [ -z "$R" ]; then H=$(TZ=America/Sao_Paulo date +%-H); D=$(TZ=America/Sao_Paulo date +%-j); R=$(( D * 4 + (H - 7) / 5 )); fi
           bash qa/hora/rodar.sh "https://${{ github.repository_owner }}.github.io/ascensao/" "$RUNNER_TEMP/site" "$R"
       - uses: actions/upload-artifact@v4
         if: always()

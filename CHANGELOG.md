@@ -8,6 +8,11 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 ### Alterado
 - Abrir o app (raiz e `/comecar/`) não espera mais a internet: a página já guardada abre na hora e a versão nova baixa por trás, valendo na próxima abertura. Antes, toda abertura ia primeiro à rede e, com internet fraca, levava até 3,5 s para aparecer. Páginas sem cópia guardada (1ª visita, `/privacidade/`) seguem vindo da rede. Só o service worker muda, nada no save. Cache `ascensao-v854` / `ascensao-u-v850`.
 
+## QA agendado 4 vezes por dia (14/12/2026)
+
+### Alterado
+- O teste agendado do Ascension roda às 7h17, 12h17, 17h17 e 22h17 (Brasília) em vez de 17 vezes por dia. O rodízio passa por toda a `qa/hora/lista.txt` a cada 4 dias. Menos issue para triar; o QA de todo PR continua igual. Nada muda no app.
+
 ## Cache com carimbo automático no deploy (14/12/2026)
 
 ### Adicionado
