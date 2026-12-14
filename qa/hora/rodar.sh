@@ -3,7 +3,7 @@
 #   bash qa/hora/rodar.sh <URL publicada com / no fim> <pasta do site montado igual ao Pages> [rodada]
 # 1) Site no ar: responde, e o index.html e o comecar/index.html publicados são BYTE A BYTE os do main
 #    minificado (mesma receita do pages-min.yml). Pega Pages fora do ar ou que não publicou.
-# 2) 6 testes da qa/hora/lista.txt (rodízio, ~1 volta por dia) contra ESSA MESMA cópia, servida em localhost
+# 2) 6 testes da qa/hora/lista.txt (rodízio, 1 volta a cada 4 dias) contra ESSA MESMA cópia, servida em localhost
 #    (os testes foram feitos para localhost; servido assim, o que se testa é exatamente o que está no ar).
 #    Cada teste que falha roda de novo 1x; só conta como falha real se falhar 2 vezes.
 # Nunca toca em dado real: qa/hora/bloqueio.js impede o navegador de alcançar planilha, Form e Apps Script.
