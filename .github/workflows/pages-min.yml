@@ -44,7 +44,9 @@ jobs:
       - name: Instalar minificadores (fora do repo)
         run: npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/min" terser@5.31.0 csso@5.0.5 && cp tools/minify.mjs "$RUNNER_TEMP/min/"
       - name: Minificar index.html e comecar/index.html
-        run: node "$RUNNER_TEMP/min/minify.mjs" "$RUNNER_TEMP/site"
+        run: |
+          node "$RUNNER_TEMP/min/minify.mjs" "$RUNNER_TEMP/site"
+          node tools/carimbo-cache.mjs "$RUNNER_TEMP/site"   # cache do SW com o hash da página: versão nova chega mesmo sem subir vNNN
       - name: Conferir que a cópia tem o essencial
         run: |
           cd "$RUNNER_TEMP/site"

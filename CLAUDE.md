@@ -31,7 +31,7 @@ Padrão de módulo: tudo roda dentro de um IIFE; o módulo **embrulha** a funç�
 ## Regras que não se negociam
 
 1. **Dados salvos são sagrados.** Só ADICIONE campos ao progresso (`prog.<novo>`). Nunca apague, renomeie ou mude o tipo de um campo que existe. Migração: backup antes (`<prefixo>-prog-pre<algo>`) e caminho de volta. Teste com save antigo (`qa/migracao.test.js`, `qa/fixtures/`).
-2. **Cache do service worker sobe a cada release que muda o app**: `sw.js` (`ascensao-vNNN`) e `comecar/sw.js` (`ascensao-u-vNNN`). Antes do merge, faça fetch da `main` e use o maior número visto +4 (outras branches pegam o mesmo número). Só-teste e só-doc não sobem cache.
+2. **Cache do service worker sobe a cada release que muda o app**: `sw.js` (`ascensao-vNNN`) e `comecar/sw.js` (`ascensao-u-vNNN`). Antes do merge, faça fetch da `main` e use o maior número visto +4 (outras branches pegam o mesmo número). Só-teste e só-doc não sobem cache. Rede de segurança: o deploy (`tools/carimbo-cache.mjs`, chamado no `pages-min.yml`) carimba o nome do cache publicado com o hash da página; se o número manual for esquecido, o celular recebe a versão nova mesmo assim.
 3. **Coleta mínima.** Nada de CPF, endereço, saúde detalhada ou senha. Envio anônimo só com opt-in. Menor de 14: nada sai do aparelho. 14 a 17: só com autorização do responsável.
 4. **Reduce-motion.** Toda animação tem a versão sem movimento (`@media (prefers-reduced-motion:reduce)`); rolagem `smooth` já vira salto em `tools/rolagem.js`.
 5. **Nenhum segredo no código.** Chaves ficam em GitHub Secrets ou no próprio aparelho (`#k=`). O repositório é público.

@@ -8,6 +8,11 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 ### Alterado
 - Abrir o app (raiz e `/comecar/`) não espera mais a internet: a página já guardada abre na hora e a versão nova baixa por trás, valendo na próxima abertura. Antes, toda abertura ia primeiro à rede e, com internet fraca, levava até 3,5 s para aparecer. Páginas sem cópia guardada (1ª visita, `/privacidade/`) seguem vindo da rede. Só o service worker muda, nada no save. Cache `ascensao-v854` / `ascensao-u-v850`.
 
+## Cache com carimbo automático no deploy (14/12/2026)
+
+### Adicionado
+- `tools/carimbo-cache.mjs`: o deploy minificado carimba o nome do cache dos service workers com o hash da página publicada (`ascensao-vNNN-<hash>`). Se uma release esquecer de subir o número manual, o celular recebe a versão nova mesmo assim; sem mudança na página, o carimbo fica igual e ninguém baixa nada à toa. O QA de hora em hora monta a cópia com a mesma receita. Nada muda no app nem no save.
+
 ## Acabamento de Hoje e Torre (13/12/2026)
 
 ### Alterado
