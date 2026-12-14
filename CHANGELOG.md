@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Backup checado (14/12/2026)
+
+### Adicionado
+- Com a planilha ligada, o app guarda quando a planilha confirmou que tem o progresso (`ascensao-sync-ok`, campo novo). Se passar de 3 dias sem confirmação, aparece um aviso discreto (toast, no máximo 1 por dia, sem janela) pedindo para abrir o app com internet. Quem já usava começa a contar a partir desta versão, sem alarme falso. Nada muda no progresso salvo. Cache `ascensao-v858` / `ascensao-u-v854`.
+
 ## App abre na hora (14/12/2026)
 
 ### Alterado
