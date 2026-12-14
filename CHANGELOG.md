@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Cache com carimbo automático no deploy (14/12/2026)
+
+### Adicionado
+- `tools/carimbo-cache.mjs`: o deploy minificado carimba o nome do cache dos service workers com o hash da página publicada (`ascensao-vNNN-<hash>`). Se uma release esquecer de subir o número manual, o celular recebe a versão nova mesmo assim; sem mudança na página, o carimbo fica igual e ninguém baixa nada à toa. O QA de hora em hora monta a cópia com a mesma receita. Nada muda no app nem no save.
+
 ## Acabamento de Hoje e Torre (13/12/2026)
 
 ### Alterado

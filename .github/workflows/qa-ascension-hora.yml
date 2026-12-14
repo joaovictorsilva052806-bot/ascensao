@@ -40,6 +40,7 @@ jobs:
         run: |
           npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/min" terser@5.31.0 csso@5.0.5 && cp tools/minify.mjs "$RUNNER_TEMP/min/"
           node "$RUNNER_TEMP/min/minify.mjs" "$RUNNER_TEMP/site"
+          node tools/carimbo-cache.mjs "$RUNNER_TEMP/site"
       - name: Rodar
         id: run
         continue-on-error: true
