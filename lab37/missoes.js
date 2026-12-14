@@ -16,7 +16,9 @@ window.CONFIG = {
   ],
   whatsappGrupo: "",                      // link de convite do grupo (opcional)
   planilhaCSV: "",                        // link CSV publicado do placar (opcional)
-  metaGuildaSemana: 30                    // missões somadas da turma para vencer o chefe
+  metaGuildaSemana: 30,                   // missões somadas da turma para vencer o chefe
+  api: "",                                // endereço do servidor (Apps Script publicado). Vazio = modo teste local
+  exigirLogin: false                      // true = só entra com código do professor (some o "continuar sem código")
 };
 
 window.MISSOES = [

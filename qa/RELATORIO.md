@@ -1,5 +1,14 @@
 # Relatório de QA (ATENA)
 
+## 13/12/2026 · LAB 37 dividido em dois apps com login próprio (aluno e professor/admin) · PR rascunho
+
+- Pedido do JV (voz, 13/12 19h19): app do professor e do admin (ele e o Dudu) separado do app dos alunos, cada um com login. Feito fora da rotina da ATENA, pelo chat coordenador.
+- Novo: `lab37/prof/` (painel), `lab37/api.js`, `lab37/nucleo.js` (regras de conta, o mesmo arquivo roda no servidor e no modo teste), `lab37/server/Code.gs` (Apps Script + Planilha), `lab37/DIVISAO.md` (desenho e passo a passo). `lab37/index.html` ganhou a tela de código e a conta; `ge-v1` não mudou de formato (só soma o campo `conta`).
+- Sem servidor ligado (`CONFIG.api` vazio) os dois apps rodam em modo teste local. Nada foi publicado nem implantado.
+- qa/lab37-contas.test.js 40/40 (Node, sem navegador; arquivo novo). qa/lab37-dois-apps.test.js (Playwright, arquivo novo, 29 checagens): não rodou na máquina onde foi escrito (sem navegador lá); 1º CI vermelho por erro do roteiro do teste (filtro por texto "Ana" casava com "semana"), 2º CI verde, essenciais 14/14. Os dois entraram nos essenciais. Cache do LAB 37: lab37-v6 → lab37-v10. Caches do Ascension não mudaram (app intocado).
+- 13/12 19h44, JV: "Dudu pode" mexer nos preços. Entrou o cartão "Planos e preços" no painel, para professor e admin (`equipe.planos`).
+- 13/12 20h13, JV liberou seguir sem ele. Revisão do rascunho, tudo no mesmo PR: (1) `qa/lab37-servidor.test.js` novo, 58/58: `Code.gs` roda contra uma planilha simulada; achou escrita fora das linhas da aba e linha nova sem formato de texto, corrigidas (cada registro lembra a própria linha, formato texto antes de gravar, aba cresce sozinha). É simulação: a planilha de verdade ainda não foi usada. (2) Núcleo: chute de código do painel conta no freio, e-mail de fora não grava nada, progresso em até 3 células, dado torto de um aluno não derruba o painel; lab37-contas 51/51. (3) Publicar com `api` vazio mostrava "Modo teste: use TST-ALUNO1" para aluno de verdade: agora, no endereço publicado, as contas ficam desligadas até o servidor ser ligado, e o teste abre só com `?teste=1`, em chaves próprias. (4) Painel a 320 px: e-mail comprido da equipe empurrava a tela para o lado; quebra a linha. lab37-dois-apps ganhou as checagens de 320/360 px e do endereço publicado (roda só no CI). Essenciais passam a 15 arquivos.
+
 ## 13/12/2026 · 1.8 acabamento Hoje + Torre (só CSS, tools/v18-*.css) · PR rascunho
 
 - qa/v18-acabamento.test.js 18/18 (8 falhavam antes) · essenciais 12/12 · área (visual-polido, v13, v14, v14fx, v15, imersao, arte, arena, torre-lendaria, torre-luta, abas-legiveis) 11/11 · cache v850/u-v846.
