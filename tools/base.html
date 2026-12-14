@@ -867,10 +867,18 @@ function save(){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{const data=JSON.parse(JSON.stringify(prog));data.totalXP=totalXP();data.level=levelOf(data.totalXP);
     writing=writing.then(()=>fetch(SYNC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({progress:data})}))
-      .then(r=>{if(!r.ok)throw 0;$("sync").textContent="Salvo na planilha · a Eva lê seu placar.";})
+      .then(r=>{if(!r.ok)throw 0;syncMarkOk();$("sync").textContent="Salvo na planilha · a Eva lê seu placar.";})
       .catch(()=>{$("sync").textContent="Sem internet ou planilha fora do ar. Salvo no aparelho; envio no próximo toque.";});},800);
 }
 let lastPull=0, syncPulled=false;
+// Backup checado: guarda quando a planilha confirmou que tem o progresso. Mais de 3 dias sem confirmar = aviso discreto (1 por dia, sem janela).
+const SYNC_OK="ascensao-sync"+"-ok";
+function syncMarkOk(){try{localStorage.setItem(SYNC_OK,String(Date.now()));}catch(e){}}
+function syncCheckOld(){if(!SYNC)return;let t=0;try{t=+localStorage.getItem(SYNC_OK)||0;}catch(e){}
+  if(!t){syncMarkOk();return;} // quem já usava antes desta versão começa a contar agora (sem alarme falso)
+  const dias=Math.floor((Date.now()-t)/864e5);if(dias<3)return;
+  try{if(localStorage.getItem(SYNC_OK+"-avisado")===todayKey())return;localStorage.setItem(SYNC_OK+"-avisado",todayKey());}catch(e){}
+  toast("Faz "+dias+" dias que seu progresso não chega na planilha. Abra o app com internet para guardar a cópia.");}
 // Planilha com dias que este aparelho não tem e aparelho "mais novo" só por ter mexido antes de baixar: pergunta antes de subir.
 function syncStale(p){if(!p||!p.log||!prog.updatedAt||(p.updatedAt&&p.updatedAt>=prog.updatedAt))return 0;
   const loc=prog.log||{};return Object.keys(p.log).filter(k=>Array.isArray(p.log[k])&&p.log[k].length&&!(Array.isArray(loc[k])&&loc[k].length)).length;}
@@ -902,9 +910,11 @@ async function pull(force){
     else if(first&&syncStale(p))syncResolve(p,syncStale(p));
     else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt))){prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},sanProg(p)||{});delete prog.totalXP;delete prog.level;try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));}catch(e){}}
     else if(prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt))save();
+    if(p&&p.updatedAt&&(!prog.updatedAt||p.updatedAt>=prog.updatedAt))syncMarkOk(); // planilha já tem tudo deste aparelho
     if(cfg&&cfg.name)$("titleName").textContent=cfg.name;
     $("sync").textContent="Sincronizado com a planilha às "+new Date().toTimeString().slice(0,5)+".";render();
   }catch(e){$("sync").textContent="Não consegui falar com a planilha. Confira o endereço; o app segue funcionando offline.";}
+  setTimeout(syncCheckOld,6000); // depois do envio que o pull pode ter disparado
 }
 const SYNC_RE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/;
 function syncUI(){$("syncUrl").value=SYNC;$("syncCard").hidden=!!SYNC;}
