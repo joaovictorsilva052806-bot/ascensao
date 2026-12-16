@@ -72,7 +72,10 @@ function Nucleo(store,env){
     var m=achar("equipe","email",email);
     if(!m&&(env.admins||[]).indexOf(email)>=0){m={email:email,nome:email.split("@")[0],papel:"admin",ativo:1};store.put("equipe","email",m)} // 1º acesso dos donos
     return m&&+m.ativo===1?m:null}
-  function eu(m){return{email:String(m.email),nome:String(m.nome),papel:String(m.papel)}}
+  function eu(m){return{email:String(m.email),nome:String(m.nome),papel:String(m.papel),temSenha:!!achar("senhas","email",String(m.email))}}
+  // ---- senha da equipe (opcional): a pessoa cria a própria senha depois de entrar com o código do e-mail ----
+  // guarda só o hash, com sal próprio de cada pessoa e o sal secreto do servidor, repetido muitas vezes (deixa o chute caro)
+  function hashSenha(e,sal,senha){var h="p|"+e+"|"+sal+"|"+senha,n=env.rodadas||2000;for(var i=0;i<n;i++)h=env.hash(i+"|"+h);return h}
 
   var acoes={
     // ---------- qualquer um ----------
@@ -118,6 +121,20 @@ function Nucleo(store,env){
       if(String(c.ch)!==env.hash("c|"+e+String(d.codigo||"").replace(/\D/g,""))){c.n=+c.n+1;store.put("codigos","email",c);falhou(k);return erro("codigo")}
       store.del("codigos","email",e);limpou("eq:"+e);
       return{ok:true,token:sessao(e,String(m.papel),30),eu:eu(m)}},
+    "equipe.entrarSenha":function(d){ // e-mail + senha; erro igual para e-mail de fora, sem senha ou senha errada (não revela quem é da equipe)
+      var e=mail(d.email),k="eqs:"+e,senha=String(d.senha||""); // freio próprio: errar a senha não trava o login por código, e vice-versa
+      if(!e||!senha)return erro("senha");
+      if(travado(k))return erro("travado");
+      var m=membro(e),p=m&&achar("senhas","email",e);
+      if(!p||String(p.sh)!==hashSenha(e,String(p.sal),senha)){falhou(k);return erro("senha")}
+      limpou(k);return{ok:true,token:sessao(e,String(m.papel),30),eu:eu(m)}},
+    "equipe.senha":function(d){ // cria ou troca a própria senha (só logado; "esqueci a senha" = entrar pelo código e criar outra)
+      var s=quem(d.token,["professor","admin"]),m=s&&membro(String(s.uid));if(!m)return erro("sessao");
+      var senha=String(d.senha||"");
+      if(senha.length<8)return erro("curta");if(senha.length>64)return erro("longa");
+      if(/^(.)\1*$/.test(senha)||senha.toLowerCase().indexOf(String(m.email).split("@")[0])>=0)return erro("fraca");
+      var e=String(m.email),sal=env.rand(16);store.put("senhas","email",{email:e,sal:sal,sh:hashSenha(e,sal,senha),em:env.now()});
+      limpou("eqs:"+e);return{ok:true,eu:eu(m)}},
     "equipe.sair":function(d){var s=quem(d.token,["professor","admin"]);if(s)store.del("sessoes","th",s.th);return{ok:true}},
     "equipe.painel":function(d){
       var s=quem(d.token,["professor","admin"]),m=s&&membro(String(s.uid));if(!m)return erro("sessao");

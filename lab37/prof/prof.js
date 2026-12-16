@@ -1,5 +1,5 @@
-// APP DO PROFESSOR E DO ADMIN DO LAB 37 (lab37/prof/). Separado do app do aluno: login próprio (e-mail + código de 6 dígitos,
-// sem senha), vê a turma e o progresso de cada aluno, cria aluno e gera o código de acesso dele. Admin também muda os
+// APP DO PROFESSOR E DO ADMIN DO LAB 37 (lab37/prof/). Separado do app do aluno: login próprio (e-mail + senha que a própria
+// pessoa cria; o código de 6 dígitos por e-mail serve para o 1º acesso e para "esqueci a senha"), vê a turma e o progresso de cada aluno, cria aluno e gera o código de acesso dele. Admin também muda os
 // ajustes do app e a equipe. Não guarda nada de aluno no aparelho: só a sessão do professor (lab37-prof-sessao).
 (function(){
 "use strict";
@@ -16,16 +16,25 @@ function api(acao,d){d=d||{};if(SES)d.token=SES.token;
   return A.chamar(acao,d).then(function(r){if(r&&r.erro==="sessao"){SES=null;A.ls(SK,null);login("Sua sessão acabou. Entre de novo.")}return r||{ok:false}})
     .catch(function(){toast("Sem internet agora. Tente de novo.");return{ok:false,erro:"rede"}})}
 
-// ---------- login: e-mail e depois o código de 6 dígitos ----------
+// ---------- login: e-mail + senha, ou e-mail e depois o código de 6 dígitos (1º acesso e "esqueci a senha") ----------
 function login(msg){
   nav.classList.add("hide");
-  app.innerHTML=cab()+'<div class="card"><h2>Entrar</h2><label for="em">Seu e-mail de professor</label><input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false">'+
-  '<div class="msg" id="er" role="alert">'+esc(msg||"")+'</div><button class="btn" id="pe">Receber código por e-mail</button></div>'+
+  app.innerHTML=cab()+'<div class="card"><h2>Entrar</h2><label for="em">Seu e-mail de professor</label><input id="em" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false">'+
+  '<label for="sn">Senha</label><input id="sn" type="password" autocomplete="current-password" maxlength="64">'+
+  '<div class="msg" id="er" role="alert">'+esc(msg||"")+'</div><button class="btn" id="es">Entrar com senha</button>'+
+  '<p class="mu sm" style="margin:14px 0 6px">1º acesso, ainda sem senha ou esqueceu a senha? Receba um código no e-mail.</p><button class="btn sec" id="pe">Receber código por e-mail</button></div>'+
   (A.teste?'<p class="demo">Modo teste: use <b>prof@teste.lab</b>. O código aparece na tela e nada sai deste aparelho.</p>':'');
   var vai=function(){var e=$("#em").value.trim().toLowerCase();if(!e){$("#em").focus();return}
     $("#pe").disabled=true;
     A.chamar("equipe.pedir",{email:e}).then(function(r){codigo(e,r&&r.teste)}).catch(function(){$("#pe").disabled=false;$("#er").textContent="Sem internet agora. Tente de novo."})};
-  $("#pe").onclick=vai;$("#em").onkeydown=function(e){if(e.key==="Enter")vai()};
+  var comSenha=function(){var e=$("#em").value.trim().toLowerCase(),s=$("#sn").value;if(!e){$("#em").focus();return}if(!s){$("#sn").focus();return}
+    $("#es").disabled=true;
+    A.chamar("equipe.entrarSenha",{email:e,senha:s}).then(function(r){
+      if(r&&r.ok){SES={token:r.token,eu:r.eu};A.ls(SK,JSON.stringify(SES));carregar();return}
+      $("#es").disabled=false;$("#sn").value="";
+      $("#er").textContent=r&&r.erro==="travado"?"Muitas tentativas. Espere 15 minutos ou entre pelo código do e-mail.":"E-mail ou senha não conferem. Se ainda não criou senha, entre pelo código."})
+    .catch(function(){$("#es").disabled=false;$("#er").textContent="Sem internet agora. Tente de novo."})};
+  $("#pe").onclick=vai;$("#es").onclick=comSenha;$("#em").onkeydown=function(e){if(e.key==="Enter")$("#sn").focus()};$("#sn").onkeydown=function(e){if(e.key==="Enter")comSenha()};
 }
 function codigo(e,teste){
   app.innerHTML=cab()+'<div class="card"><h2>Digite o código</h2><p class="mu sm">Se <b>'+esc(e)+'</b> é da equipe, um código de 6 dígitos chegou nesse e-mail. Ele vale 10 minutos.</p>'+
@@ -63,12 +72,14 @@ function turma(){
   var lista=D.alunos.filter(function(a){return !filtro||a.turma===filtro}).sort(function(a,b){return (b.ativo-a.ativo)||(b.r.semana-a.r.semana)||a.nome.localeCompare(b.nome)});
   var sem=ativos.reduce(function(n,a){return n+a.r.semana},0),parados=ativos.filter(function(a){var s=sumiu(a);return s===null||s>=3}).length;
   app.innerHTML='<h1>Olá, '+esc(D.eu.nome)+' <span class="badge">'+(D.eu.papel==="admin"?"admin":"professor")+'</span></h1><p class="mu sm">Quem treinou, quem sumiu e onde cada um trava.</p>'+
+  (D.eu.temSenha?'':'<div class="card" id="cs"><h3>Crie sua senha</h3><p class="mu sm">Assim da próxima vez você entra com e-mail e senha, sem esperar o código.</p><button class="btn" id="vcs">Criar minha senha</button></div>')+
   '<div class="grid"><div class="num"><b>'+ativos.length+'</b><span>alunos ativos</span></div><div class="num"><b>'+sem+'</b><span>missões em 7 dias</span></div><div class="num"><b>'+parados+'</b><span>parados há 3+ dias</span></div></div>'+
   (nomes.length>1?'<label for="ft" style="display:block;margin-top:14px">Turma</label><select id="ft"><option value="">Todas as turmas</option>'+nomes.map(function(n){return '<option'+(n===filtro?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select>':'<div style="height:14px"></div>')+
   (lista.length?lista.map(linhaAluno).join(""):'<div class="card"><h3>Nenhum aluno ainda</h3><p class="mu sm">Crie o primeiro aluno e mande o código para ele.</p><button class="btn" id="pn">Criar aluno</button></div>')+
   '<button class="btn sec" id="at">Atualizar</button>';
   if($("#ft"))$("#ft").onchange=function(){filtro=this.value;turma()};
   if($("#pn"))$("#pn").onclick=function(){go("novo")};
+  if($("#vcs"))$("#vcs").onclick=function(){go("ajustes");var x=$("#ns");if(x){x.scrollIntoView();x.focus()}};
   $("#at").onclick=function(){carregar().then(function(){toast("Turma atualizada")})};
   [].forEach.call(app.querySelectorAll(".al"),function(b){b.onclick=function(){aluno(b.dataset.id)}});
 }
@@ -117,7 +128,12 @@ function novo(){
 // ---------- ajustes (conta; admin também muda o app e a equipe) ----------
 function ajustes(){
   var adm=D.eu.papel==="admin",c=D.config||{},v=function(k){return esc(c[k]!==undefined?c[k]:(C[k]!==undefined?C[k]:""))};
-  var h='<h1>Ajustes</h1><div class="card"><h3>Sua conta</h3><p class="mu sm">'+esc(D.eu.nome)+' · '+esc(D.eu.email)+' · '+(adm?"administrador":"professor")+'</p><button class="btn sec" id="sai">Sair deste aparelho</button></div>';
+  var h='<h1>Ajustes</h1><div class="card"><h3>Sua conta</h3><p class="mu sm">'+esc(D.eu.nome)+' · '+esc(D.eu.email)+' · '+(adm?"administrador":"professor")+'</p>'+
+  '<h3 style="margin-top:14px">'+(D.eu.temSenha?"Trocar sua senha":"Criar sua senha")+'</h3><p class="mu sm">Só você escolhe e só você sabe. Mínimo de 8 caracteres. Se esquecer, entre pelo código do e-mail e crie outra.</p>'+
+  '<label for="ns">Senha nova</label><input id="ns" type="password" autocomplete="new-password" minlength="8" maxlength="64">'+
+  '<label for="ns2">Repita a senha nova</label><input id="ns2" type="password" autocomplete="new-password" minlength="8" maxlength="64">'+
+  '<div class="msg" id="sme" role="alert"></div><button class="btn" id="ss">'+(D.eu.temSenha?"Trocar senha":"Criar senha")+'</button>'+
+  '<button class="btn sec" id="sai">Sair deste aparelho</button></div>';
   var planos=(c.planos||C.planos||[]).concat([{nome:"",preco:"",inclui:""}]);
   h+='<div class="card"><h3>Planos e preços</h3><p class="mu sm">É o que o aluno vê na aba Professor. Para tirar um plano, apague o nome dele. A última ficha, em branco, cria um plano novo.</p>'+
   planos.map(function(p,i){return '<div class="pl" style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"><label for="pn'+i+'">Nome do plano'+(p.nome?'':' (novo)')+'</label><input id="pn'+i+'" maxlength="30" value="'+esc(p.nome)+'">'+
@@ -139,6 +155,13 @@ function ajustes(){
     '<div class="msg" id="er" role="alert"></div><button class="btn" id="se">Dar acesso</button></div>';
   }
   app.innerHTML=h;
+  $("#ss").onclick=function(){var a=$("#ns").value,b=$("#ns2").value,me=$("#sme");
+    if(a.length<8){me.textContent="A senha precisa de pelo menos 8 caracteres.";$("#ns").focus();return}
+    if(a!==b){me.textContent="As duas senhas não são iguais.";$("#ns2").focus();return}
+    $("#ss").disabled=true;
+    api("equipe.senha",{senha:a}).then(function(r){$("#ss").disabled=false;$("#ns").value=$("#ns2").value="";
+      if(r.ok){D.eu=r.eu;SES.eu=r.eu;A.ls(SK,JSON.stringify(SES));toast("Senha salva. Da próxima vez, entre com e-mail e senha.");ajustes();return}
+      me.textContent={curta:"A senha precisa de pelo menos 8 caracteres.",longa:"A senha pode ter no máximo 64 caracteres.",fraca:"Escolha uma senha mais difícil: sem o seu e-mail e sem repetir um caractere só."}[r.erro]||"Não deu para salvar agora. Tente de novo."})};
   $("#sai").onclick=function(){var t=SES&&SES.token;SES=null;D=null;A.ls(SK,null);if(t)A.chamar("equipe.sair",{token:t}).catch(function(){});login()};
   $("#sp").onclick=function(){var l=[].map.call(app.querySelectorAll(".pl"),function(x,i){return{nome:$("#pn"+i).value,preco:$("#pp"+i).value,inclui:$("#pi"+i).value}});
     api("equipe.planos",{planos:l}).then(function(r){if(r.ok){D.config=r.config;ajustes();toast("Planos salvos. O aluno vê na próxima vez que abrir o app.")}else if(r.erro!=="sessao"&&r.erro!=="rede")toast("Não deu para salvar os planos.")})};
