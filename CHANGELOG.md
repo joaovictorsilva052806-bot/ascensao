@@ -22,6 +22,9 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Adicionado
 - `tools/carimbo-cache.mjs`: o deploy minificado carimba o nome do cache dos service workers com o hash da página publicada (`ascensao-vNNN-<hash>`). Se uma release esquecer de subir o número manual, o celular recebe a versão nova mesmo assim; sem mudança na página, o carimbo fica igual e ninguém baixa nada à toa. O QA de hora em hora monta a cópia com a mesma receita. Nada muda no app nem no save.
+## Lembrete na hora certa em qualquer fuso (13/12/2026)
+### Corrigido
+- Mais > Lembretes na agenda e o Aviso diário do Sistema (Android): o link do Google Agenda usava o fuso de São Paulo fixo. Em Manaus, Rio Branco, Noronha ou fora do Brasil o aviso caía 1 a 2 h fora da hora escolhida. Agora vai o fuso do aparelho. Nada muda no save. Cache `ascensao-v996` / `ascensao-u-v1000`.
 
 ## Acabamento de Hoje e Torre (13/12/2026)
 

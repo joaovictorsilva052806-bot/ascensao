@@ -3948,13 +3948,15 @@ function remPlan(){const P=cfg&&cfg.profile;const W=[0,1,2,3,4];
 function nextDate(h,days){const d=new Date();const [hh,mm]=h.split(":").map(Number);for(let i=0;i<8;i++){const x=new Date(d);x.setDate(d.getDate()+i);x.setHours(hh,mm,0,0);if(days.includes((x.getDay()+6)%7)&&x>d)return x;}return d;}
 const icsDT=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0")+"T"+String(x.getHours()).padStart(2,"0")+String(x.getMinutes()).padStart(2,"0")+"00";
 const icsEsc=s=>String(s).replace(/[\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+// fuso do aparelho: o horário do link vem do relógio local; com São Paulo fixo, quem mora em Manaus/Acre/Noronha (ou fora do Brasil) recebia o lembrete 1-2 h fora da hora
+function calTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Sao_Paulo";}catch(e){return "America/Sao_Paulo";}}
 function buildICS(){const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ascensao//PT-BR","CALSCALE:GREGORIAN","METHOD:PUBLISH"];const st=icsDT(new Date());
   remPlan().forEach((r,i)=>{const s=nextDate(r.h,r.d),e=new Date(s.getTime()+10*60000);
     L.push("BEGIN:VEVENT","UID:asc-r-"+String(r.t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase().slice(0,40)+"@ascensao","DTSTAMP:"+st,"DTSTART:"+icsDT(s),"DTEND:"+icsDT(e),"RRULE:FREQ=WEEKLY;BYDAY="+r.d.map(x=>BYD[x]).join(","),"SUMMARY:"+icsEsc(r.t),"DESCRIPTION:"+icsEsc(r.n+"\n"+location.href.split("#")[0]),
       "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(r.t),"TRIGGER:PT0M","END:VALARM","END:VEVENT");});
   L.push("END:VCALENDAR");return L.join("\r\n");}
 function gcalLink(r){const s=nextDate(r.h,r.d),e=new Date(s.getTime()+10*60000);
-  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(r.t)+"&dates="+icsDT(s)+"/"+icsDT(e)+"&ctz=America/Sao_Paulo&recur="+encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY="+r.d.map(x=>BYD[x]).join(","))+"&details="+encodeURIComponent(r.n+"\n"+location.href.split("#")[0]);}
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(r.t)+"&dates="+icsDT(s)+"/"+icsDT(e)+"&ctz="+encodeURIComponent(calTZ())+"&recur="+encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY="+r.d.map(x=>BYD[x]).join(","))+"&details="+encodeURIComponent(r.n+"\n"+location.href.split("#")[0]);}
 function renderCal(){const box=$("calList");if(!box)return;box.textContent="";const DNs=["seg","ter","qua","qui","sex","sáb","dom"];
   for(const r of remPlan()){const a=document.createElement("a");a.className="calrow";a.href=gcalLink(r);a.target="_blank";a.rel="noopener";
     const b=document.createElement("b");b.textContent=r.h.replace(":","h");const s=document.createElement("span");s.textContent=r.t.replace("Ascension: ","")+" · "+(r.d.length===7?"todo dia":r.d.length===5&&r.d[4]===4&&r.d[0]===0?"seg a sex":r.d.map(x=>DNs[x]).join(", "));
@@ -9039,7 +9041,7 @@ setTimeout(fjUI,0);
       "DTSTART:"+dt(s),"DTEND:"+dt(e),"RRULE:FREQ=DAILY","SUMMARY:"+esc(TIT),"DESCRIPTION:"+esc(TXT+"\n"+link()),
       "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc(TIT),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");}
   function gcal(h){const s=nextAt(h),e=new Date(s.getTime()+10*60000);
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(TIT)+"&dates="+dt(s)+"/"+dt(e)+"&ctz=America/Sao_Paulo&recur="+encodeURIComponent("RRULE:FREQ=DAILY")+"&details="+encodeURIComponent(TXT+"\n"+link());}
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(TIT)+"&dates="+dt(s)+"/"+dt(e)+"&ctz="+encodeURIComponent(typeof calTZ==="function"?calTZ():"America/Sao_Paulo")+"&recur="+encodeURIComponent("RRULE:FREQ=DAILY")+"&details="+encodeURIComponent(TXT+"\n"+link());}
   const say=t=>{if(typeof toast==="function")toast(t);};
   function close(m,back){m.remove();document.removeEventListener("keydown",m._k,true);if(back&&back.isConnected)try{back.focus({preventScroll:true});}catch(e){}}
   function open(from){if(document.getElementById("lembOffer"))return;const back=document.activeElement;let pick=pre();
