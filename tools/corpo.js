@@ -69,7 +69,7 @@ function cpNoteUndo(n){if(!cpUndoAte||Date.now()>cpUndoAte)return;const b=cpBtn(
 function cpAdd(ml){cp=cpLoad();const d=cpDia(todayKey());d.agua.push([Date.now(),ml]);if(!cpSave())return;cpVib(10);
   cpMsg("+"+ml+" ml · "+cpL(cpMl(d))+" L hoje",1);cpRender();cpCheck();}
 function cpUndo(){cp=cpLoad();const d=cp.dias[todayKey()];if(!d||!Array.isArray(d.agua)||!d.agua.length)return;const x=d.agua.pop();cpSave();cpUndoAte=0;cpMsg("Desfeito: −"+(+x[1]||0)+" ml");cpRender();}
-function cpPassosMan(v){cp=cpLoad();const n=Math.round(+String(v).replace(/\D/g,""));if(!(n>=0&&n<=100000)){cpMsg("Passos entre 0 e 100.000.");return;}
+function cpPassosMan(v){cp=cpLoad();if(!String(v==null?"":v).trim()){cpMsg("Digite os passos de hoje (0 zera). Nada mudou.");const i=$("cpPas");if(i)i.focus();return;}const n=Math.round(+String(v).replace(/\D/g,""));if(!(n>=0&&n<=100000)){cpMsg("Passos entre 0 e 100.000.");return;}
   const d=cpDia(todayKey());d.passos=n;d.passosFonte="manual";cpSave();cpUI.ed=false;cpMsg("Passos de hoje: "+cpN(n)+".");cpRender();cpCheck();}
 // texto do Atalho → grava (ou recusa sem gravar nada)
 function cpImport(txt){cp=cpLoad();const m=CP_RE.exec(String(txt||"").trim());
