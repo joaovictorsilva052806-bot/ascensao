@@ -21,6 +21,7 @@ body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:16px}
 h1,h2,h3{margin:0 0 8px;line-height:1.2}
 h1{font-size:22px}h2{font-size:19px}h3{font-size:16px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}h2.h1{font-size:22px}
 .mu{color:var(--mu)}.sm{font-size:13px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font:600 16px system-ui,sans-serif;cursor:pointer;background:var(--gold);color:#1a1300;text-align:center;text-decoration:none}
@@ -230,9 +231,10 @@ function go(t){aba=t;$("#nav").classList.remove("hide");
   ({hoje:hoje,trilha:trilha,guilda:guilda,prof:prof,perfil:perfil})[t]();window.scrollTo(0,0);if(!obVisto()&&!$("#ob"))ajuda(0)}
 [].forEach.call(document.querySelectorAll("nav button"),function(b){b.onclick=function(){go(b.dataset.t)}});
 
+var ABA_NOME={hoje:"Treinar hoje",trilha:"Trilha",guilda:"Guilda",prof:"Professor",perfil:"Perfil"};
 var DICAS={trilha:"Cada bolinha é uma missão curta. Siga o caminho: uma por dia.",hoje:"Toque em “Começar missão” e siga os passos, 5 minutos por dia.",guilda:"Veja o ranking da turma. Toque em “Chamar alguém” para convidar um amigo.",prof:"Toque em “Treinar conversa agora” para treinar, ou fale com o professor.",perfil:"Veja seu progresso e toque nos botões para enviar o relatório ou salvar.",};
 function topo(){var lv=nivel(S.xp);
-  return '<div class="top"><div><div class="mu sm">Olá,</div><h2 style="margin:0">'+esc(S.nome)+'</h2></div><div class="pills"><span class="pill fire">🔥 '+streak()+'</span><span class="pill xp">⭐ Nv '+lv.n+'</span><button class="qbtn" id="qb" aria-label="Ajuda: como usar o app" title="Como usar">?</button></div></div>'+
+  return '<h1 class="sr">'+ABA_NOME[aba]+'</h1><div class="top"><div><div class="mu sm">Olá,</div><h2 style="margin:0">'+esc(S.nome)+'</h2></div><div class="pills"><span class="pill fire">🔥 '+streak()+'</span><span class="pill xp">⭐ Nv '+lv.n+'</span><button class="qbtn" id="qb" aria-label="Ajuda: como usar o app" title="Como usar">?</button></div></div>'+
   '<p class="hint">'+DICAS[aba]+'</p>'+
   '<div style="margin-top:10px" class="bar"><i style="width:'+Math.round(lv.de/lv.para*100)+'%"></i></div><div class="mu sm" style="margin-top:4px">'+lv.de+' / '+lv.para+' XP para o nível '+(lv.n+1)+'</div>';
 }
@@ -240,7 +242,7 @@ function topo(){var lv=nivel(S.xp);
 function hoje(){
   var m=missaoHoje(),f=feitaHoje(),sem=semana(),rv=revisaoHoje();
   app.innerHTML=topo()+
-  '<div class="card hero"><span class="tag">Missão do dia '+m.dia+' · 5 min</span><h1>'+esc(m.titulo)+'</h1>'+
+  '<div class="card hero"><span class="tag">Missão do dia '+m.dia+' · 5 min</span><h2 class="h1">'+esc(m.titulo)+'</h2>'+
   '<p class="mu sm">'+m.passos.length+' passos · +50 XP · mantém sua ofensiva</p>'+
   (f?'<button class="btn ok" id="rever">✓ Feita hoje · rever</button>':'<button class="btn" id="start">Começar missão</button>')+'</div>'+
   '<div class="card"><h3>Chefe da semana</h3><p class="mu sm">Faça 5 missões em 7 dias para derrotar o chefe e ganhar +100 XP.</p><div class="bar"><i style="width:'+Math.min(100,sem/5*100)+'%"></i></div><div class="mu sm" style="margin-top:6px">'+Math.min(sem,5)+' de 5'+(sem>=5?' · derrotado! 🏆':'')+'</div></div>'+
