@@ -38,7 +38,8 @@ function ambiente_(){
 // Planilha como banco: 1 aba por tabela, 1ª linha = nomes das colunas, tudo guardado como texto (o núcleo converte).
 // Cada registro lembra em que linha da aba ele mora: linha em branco no meio (apagada à mão) não bagunça as outras.
 function planilha_(){
-  var ss=SpreadsheetApp.getActiveSpreadsheet(),abas={},mem={},lin={},fim={};
+  // projeto dentro da planilha: a planilha "ativa"; projeto avulso (Chrome com 2 contas Google não abre o Apps Script pela planilha): propriedade PLANILHA
+  var ss=SpreadsheetApp.getActiveSpreadsheet()||SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty("PLANILHA")),abas={},mem={},lin={},fim={};
   function aba(t){if(abas[t])return abas[t];var n=ABAS[t].length,sh=ss.getSheetByName(t);
     if(!sh){sh=ss.insertSheet(t);sh.getRange(1,1,sh.getMaxRows(),n).setNumberFormat("@");sh.getRange(1,1,1,n).setValues([ABAS[t]]);sh.setFrozenRows(1)}
     return abas[t]=sh}
