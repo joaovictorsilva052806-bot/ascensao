@@ -73,7 +73,7 @@ jobs:
         id: run
         continue-on-error: true
         run: node qa/maria-personas/runner.js ${{ steps.p.outputs.persona }} "$RUNNER_TEMP/qa" "https://${{ github.repository_owner }}.github.io/ascensao/cardapio/maria-maria/"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: qa-maria-p${{ steps.p.outputs.persona }}-${{ github.run_id }}
