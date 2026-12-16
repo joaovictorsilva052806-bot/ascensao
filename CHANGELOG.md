@@ -118,6 +118,8 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 - Mais > Backup do progresso: depois de "Restaurar backup" ou "Abrir arquivo", aparece "Desfazer restauração", que devolve o progresso e as tarefas de antes (antes só o progresso tinha cópia, sem botão). No /comecar/ a cópia do "Aplicar ajustes" agora fica na chave do próprio app. Cache `ascensao-v948` / `ascensao-u-v960`.
 ## Placar de dinheiro com centavos (12/12/2026)
 - Placar de dinheiro, aviso "Entrou R$ ..." e caixinha mostram os centavos: antes R$ 350,50 aparecia como "R$ 351". Valor inteiro segue sem ",00". Cache `ascensao-v964`.
+## Metas de Saúde no jeito brasileiro (13/12/2026)
+- Mais > Saúde do iPhone: "10.000" passos virava meta de 10 passos (XP de passos sem andar) e "7,5" h de sono virava 75 h (missão impossível). Agora aceita "10.000" e "7,5", recusa valor fora da faixa sem mudar nada e diz qual campo corrigir. Meta absurda já salva volta ao padrão na tela.
 
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 

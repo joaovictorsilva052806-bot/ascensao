@@ -30,6 +30,6 @@ ok('números de saúde não ficam no aparelho',await p.evaluate(()=>!/9100|99999
 await p.evaluate(()=>{sessionStorage.removeItem('pt-last');document.getElementById('ptSave').click();});await p.waitForTimeout(800);
 P=await prog(p);ok('buscar de novo não duplica',(P.log[TK]||[]).filter(e=>e.q==='saude:passos').length===1);
 ok('progresso antigo intacto',P.log['2026-12-01'].length===1);
-ok('metas aparecem em Mais',await p.evaluate(()=>document.getElementById('sdPassos').value==='8000'));
+ok('metas aparecem em Mais',await p.evaluate(()=>document.getElementById('sdPassos').value==='8.000'));
 ok('sem erro no console',errs.length===0,errs.join('|'));
 await fim(b);})();
