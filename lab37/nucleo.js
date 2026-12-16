@@ -7,9 +7,9 @@
 // Nada aqui guarda código ou token em claro: só o hash.
 (function(g){
 "use strict";
-var DIA=864e5,MIN=6e4,PEDACO=45000,ABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789",CFG=["professor","fraseProfessor","whatsappProfessor","whatsappGrupo","metaGuildaSemana"];
+var DIA=864e5,MIN=6e4,PEDACO=45000,FATIAS=6,ABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789",CFG=["professor","fraseProfessor","whatsappProfessor","whatsappGrupo","metaGuildaSemana"];
 function Nucleo(store,env){
-  function achar(t,k,v){var r=store.rows(t);for(var i=0;i<r.length;i++)if(String(r[i][k])===String(v))return r[i];return null}
+  function achar(t,k,v){if(store.find){var f=store.find(t,k,v);if(f!==undefined)return f}var r=store.rows(t);for(var i=0;i<r.length;i++)if(String(r[i][k])===String(v))return r[i];return null}
   function erro(c){return{ok:false,erro:c}}
   // texto que vai para a planilha: sem controle, sem < >, e sem começar com = + - @ ' (não vira fórmula nem perde o 1º sinal)
   function txt(s,n){return String(s==null?"":s).replace(/[\u0000-\u001f<>]/g," ").trim().replace(/^[=+\-@'\s]+/,"").slice(0,n)}
@@ -38,8 +38,8 @@ function Nucleo(store,env){
 
   // ---- progresso do aluno (o mesmo objeto que o app guarda no aparelho) ----
   // a célula da planilha guarda no máximo 50 mil caracteres: o progresso vai em até 3 pedaços (json, json2, json3)
-  function progresso(id){var p=achar("progresso","id",id);if(!p)return null;try{return JSON.parse(String(p.json||"")+String(p.json2||"")+String(p.json3||""))}catch(e){return null}}
-  function fatiar(j){var o=[],i=0;while(o.length<3){var f=o.length===2?j.length:Math.min(j.length,i+PEDACO);
+  function progresso(id){var p=achar("progresso","id",id);if(!p)return null;try{return JSON.parse(["json","json2","json3","json4","json5","json6"].map(function(k){return String(p[k]||"")}).join(""))}catch(e){return null}}
+  function fatiar(j){var o=[],i=0;while(o.length<FATIAS){var f=o.length===FATIAS-1?j.length:Math.min(j.length,i+PEDACO);
       while(f<j.length&&f>i+1&&"=+-@'".indexOf(j.charAt(f))>=0)f--; // nenhum pedaço começa com sinal que a planilha leria como fórmula
       o.push(j.slice(i,f));i=f}return o}
   function valido(p){return !!p&&typeof p==="object"&&typeof p.nome==="string"&&Array.isArray(p.feitos)&&typeof p.xp==="number"}
@@ -51,28 +51,37 @@ function Nucleo(store,env){
     if(!valido(p))return zero;
     try{
       var h=env.hoje(),ds={},sem=0,ult="";
-      p.feitos.forEach(function(d){var x=dif(d,h);ds[x]=1;if(x>=0&&x<7)sem++;if(/^\d{4}-\d\d-\d\d$/.test(d)&&d>ult)ult=d});
+      // só datas de verdade, uma por dia, nunca no futuro: o ranking não conta missão inventada nem repetida
+      var dias={};p.feitos.forEach(function(d){d=String(d);if(/^\d{4}-\d\d-\d\d$/.test(d)&&dif(d,h)>=0)dias[d]=1});var feitos=Object.keys(dias);
+      feitos.forEach(function(d){var x=dif(d,h);ds[x]=1;if(x<7)sem++;if(d>ult)ult=d});
       lista(p.congelados).forEach(function(d){ds[dif(d,h)]=1});
       var of=0,x=ds[0]?0:1;while(ds[x]){of++;x++}
       var f7=lista(p.falas).filter(function(f){var z=f?dif(f.d,h):-1;return z>=0&&z<7}),med=f7.length?Math.round(f7.reduce(function(a,f){return a+(+f.p||0)},0)/f7.length):null;
       var dc=mapa(p.dificeis),deck=mapa(p.deck);
-      return{missoes:p.feitos.length,semana:Math.min(sem,7),ofensiva:of,xp:p.xp,ultimo:ult,pronuncia:med===null?null:Math.max(0,Math.min(100,med)),frases:f7.length,
+      return{missoes:feitos.length,semana:Math.min(sem,7),ofensiva:of,xp:p.xp,ultimo:ult,pronuncia:med===null?null:Math.max(0,Math.min(100,med)),frases:f7.length,
         travam:Object.keys(dc).sort(function(a,b){return (+dc[b]||0)-(+dc[a]||0)}).slice(0,5).map(function(w){return txt(w,40)}).filter(String),
         fixadas:Object.keys(deck).filter(function(k){return deck[k]&&deck[k].cx>=2}).length,palavras:Object.keys(deck).length,
         cefr:txt(p.cefr,4),objetivo:txt(p.obj,30),mundo:+p.mundo||0};
     }catch(e){return zero}
   }
   // ranking da turma: só primeiro nome, missões e ofensiva (nada além disso sai para os colegas)
-  function guilda(turma,eu){
-    return store.rows("alunos").filter(function(a){return +a.ativo===1&&String(a.turma)===String(turma)}).map(function(a){
-      var r=resumo(progresso(a.id));return{nome:String(a.nome),missoes:r.missoes,ofensiva:r.ofensiva,eu:String(a.id)===String(eu)?1:0}});
+  function guilda(turma,eu){ // calculado no máximo a cada 2 min por turma (com cache): sincronizar não relê a turma inteira
+    var ck="g|"+env.hoje()+"|"+turma,l=null,c=env.cache&&env.cache.get(ck);if(c){try{l=JSON.parse(c)}catch(e){l=null}}
+    if(!l){l=store.rows("alunos").filter(function(a){return +a.ativo===1&&String(a.turma)===String(turma)}).map(function(a){
+      var r=resumo(progresso(a.id));return{id:String(a.id),nome:String(a.nome),missoes:r.missoes,ofensiva:r.ofensiva}});
+      if(env.cache)try{env.cache.put(ck,JSON.stringify(l),120)}catch(e){}}
+    return l.map(function(x){return{nome:x.nome,missoes:x.missoes,ofensiva:x.ofensiva,eu:x.id===String(eu)?1:0}});
   }
+  function esquecerGuilda(turma){if(env.cache)try{env.cache.remove("g|"+env.hoje()+"|"+turma)}catch(e){}}
   function novoCodigo(a){var seg=env.rand(6,ABC);a.ch=env.hash("a|"+a.id+seg);return a.id+"-"+seg}
   function membro(email){
     var m=achar("equipe","email",email);
     if(!m&&(env.admins||[]).indexOf(email)>=0){m={email:email,nome:email.split("@")[0],papel:"admin",ativo:1};store.put("equipe","email",m)} // 1º acesso dos donos
     return m&&+m.ativo===1?m:null}
-  function eu(m){return{email:String(m.email),nome:String(m.nome),papel:String(m.papel)}}
+  function eu(m){return{email:String(m.email),nome:String(m.nome),papel:String(m.papel),temSenha:!!achar("senhas","email",String(m.email))}}
+  // ---- senha da equipe (opcional): a pessoa cria a própria senha depois de entrar com o código do e-mail ----
+  // guarda só o hash, com sal próprio de cada pessoa e o sal secreto do servidor, repetido muitas vezes (deixa o chute caro)
+  function hashSenha(e,sal,senha){var h="p|"+e+"|"+sal+"|"+senha,n=env.rodadas||2000;for(var i=0;i<n;i++)h=env.hash(i+"|"+h);return h}
 
   var acoes={
     // ---------- qualquer um ----------
@@ -93,10 +102,10 @@ function Nucleo(store,env){
       var atual=progresso(a.id),volta=null;
       if(d.progresso!==undefined){
         if(!valido(d.progresso))return erro("dados");
-        var j=JSON.stringify(d.progresso);if(j.length>3*PEDACO-8)return erro("grande");
+        var j=JSON.stringify(d.progresso);if(j.length>FATIAS*PEDACO-8)return erro("grande");
         // dado salvo é sagrado: o servidor nunca troca um progresso maior por um menor; devolve o maior para o aparelho
         if(atual&&valido(atual)&&atual.xp>d.progresso.xp)volta=atual;
-        else{var f=fatiar(j);store.put("progresso","id",{id:a.id,json:f[0],json2:f[1],json3:f[2],atualizado:env.now()})}
+        else{var f=fatiar(j);store.put("progresso","id",{id:a.id,json:f[0],json2:f[1],json3:f[2],json4:f[3],json5:f[4],json6:f[5],atualizado:env.now()})}
       }
       if(String(a.visto)!==env.hoje()){a.visto=env.hoje();store.put("alunos","id",a)}
       return{ok:true,progresso:volta,guilda:guilda(a.turma,a.id),config:config()}},
@@ -104,20 +113,35 @@ function Nucleo(store,env){
 
     // ---------- app do PROFESSOR (professor e admin) ----------
     "equipe.pedir":function(d){
-      var e=mail(d.email),k="eq:"+e,out={ok:true}; // resposta igual para e-mail da equipe ou não (não revela quem é da equipe)
+      var e=mail(d.email),k="eqp:"+e,out={ok:true}; // resposta igual para e-mail da equipe ou não (não revela quem é da equipe)
       var m=e&&membro(e);
-      if(!m||travado(k))return out; // e-mail de fora não dispara nem grava nada (ninguém enche a planilha pedindo código)
-      falhou(k); // cada pedido conta no freio: no máximo 5 e-mails de código a cada 15 min por pessoa
+      if(!m||travado(k)||travado("eq:"+e))return out; // e-mail de fora não dispara nem grava nada (ninguém enche a planilha pedindo código)
+      falhou(k); // freio dos PEDIDOS (eqp:): no máximo 5 e-mails de código a cada 15 min. Conta separado dos chutes (eq:),
+                 // então quem só sabe o e-mail do professor e fica pedindo código não tranca a entrada dele
       store.rows("codigos").filter(function(x){return +x.exp<env.now()}).forEach(function(x){store.del("codigos","email",x.email)});
       var c=env.rand(6,"0123456789");store.put("codigos","email",{email:e,ch:env.hash("c|"+e+c),exp:env.now()+10*MIN,n:0});
       env.mail(e,c);if(env.teste)out.teste=c;return out},
     "equipe.entrar":function(d){
       var e=mail(d.email),k="eq:"+e,c=achar("codigos","email",e),m=e&&membro(e);
       if(!c||!m||+c.exp<env.now()||+c.n>=5||travado(k))return erro("codigo");
-      // código errado conta no mesmo freio dos pedidos: pedir código novo não zera as tentativas de quem está chutando
+      // código errado conta no freio dos chutes (eq:), que pedir código novo não zera: no máximo 5 chutes a cada 15 min
       if(String(c.ch)!==env.hash("c|"+e+String(d.codigo||"").replace(/\D/g,""))){c.n=+c.n+1;store.put("codigos","email",c);falhou(k);return erro("codigo")}
-      store.del("codigos","email",e);limpou("eq:"+e);
+      store.del("codigos","email",e);limpou("eq:"+e);limpou("eqp:"+e);
       return{ok:true,token:sessao(e,String(m.papel),30),eu:eu(m)}},
+    "equipe.entrarSenha":function(d){ // e-mail + senha; erro igual para e-mail de fora, sem senha ou senha errada (não revela quem é da equipe)
+      var e=mail(d.email),k="eqs:"+e,senha=String(d.senha||""); // freio próprio: errar a senha não trava o login por código, e vice-versa
+      if(!e||!senha)return erro("senha");
+      if(travado(k))return erro("travado");
+      var m=membro(e),p=m&&achar("senhas","email",e);
+      if(!p||String(p.sh)!==hashSenha(e,String(p.sal),senha)){falhou(k);return erro("senha")}
+      limpou(k);return{ok:true,token:sessao(e,String(m.papel),30),eu:eu(m)}},
+    "equipe.senha":function(d){ // cria ou troca a própria senha (só logado; "esqueci a senha" = entrar pelo código e criar outra)
+      var s=quem(d.token,["professor","admin"]),m=s&&membro(String(s.uid));if(!m)return erro("sessao");
+      var senha=String(d.senha||"");
+      if(senha.length<8)return erro("curta");if(senha.length>64)return erro("longa");
+      if(/^(.)\1*$/.test(senha)||senha.toLowerCase().indexOf(String(m.email).split("@")[0])>=0)return erro("fraca");
+      var e=String(m.email),sal=env.rand(16);store.put("senhas","email",{email:e,sal:sal,sh:hashSenha(e,sal,senha),em:env.now()});
+      limpou("eqs:"+e);return{ok:true,eu:eu(m)}},
     "equipe.sair":function(d){var s=quem(d.token,["professor","admin"]);if(s)store.del("sessoes","th",s.th);return{ok:true}},
     "equipe.painel":function(d){
       var s=quem(d.token,["professor","admin"]),m=s&&membro(String(s.uid));if(!m)return erro("sessao");
@@ -133,13 +157,13 @@ function Nucleo(store,env){
       var id;do{id=env.rand(3,ABC)}while(achar("alunos","id",id));
       // quem confirmou a idade/autorização e quando fica registrado (prova para a LGPD, art. 14), sem guardar dado do responsável
       var a={id:id,nome:nome,turma:turma,ativo:1,autorizado:1,autorizadoPor:String(s.uid),autorizadoEm:env.hoje(),criado:env.hoje(),visto:""},cod=novoCodigo(a);
-      store.put("alunos","id",a);return{ok:true,codigo:cod,aluno:{id:id,nome:nome,turma:turma}}},
+      store.put("alunos","id",a);esquecerGuilda(turma);return{ok:true,codigo:cod,aluno:{id:id,nome:nome,turma:turma}}},
     "equipe.aluno.codigo":function(d){ // código novo: o antigo e os aparelhos já conectados deixam de valer
       var s=quem(d.token,["professor","admin"]),a=s&&membro(String(s.uid))&&achar("alunos","id",d.id);if(!a)return erro(s?"aluno":"sessao");
       var cod=novoCodigo(a);store.put("alunos","id",a);derrubar(a.id);limpou("al:"+a.id);return{ok:true,codigo:cod}},
     "equipe.aluno.ativo":function(d){ // desativar não apaga o progresso (dado salvo é sagrado); só fecha a porta
       var s=quem(d.token,["professor","admin"]),a=s&&membro(String(s.uid))&&achar("alunos","id",d.id);if(!a)return erro(s?"aluno":"sessao");
-      a.ativo=d.ativo?1:0;store.put("alunos","id",a);if(!a.ativo)derrubar(a.id);return{ok:true}},
+      a.ativo=d.ativo?1:0;store.put("alunos","id",a);esquecerGuilda(String(a.turma));if(!a.ativo)derrubar(a.id);return{ok:true}},
 
     "equipe.planos":function(d){ // planos e preços que o aluno vê: professor também edita (decisão do JV em 13/12: "Dudu pode")
       var s=quem(d.token,["professor","admin"]);if(!s||!membro(String(s.uid)))return erro("sessao");
