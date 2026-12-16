@@ -444,12 +444,23 @@ function prof(){
   '<div class="card"><h3>🤖 IA do '+esc(C.professor)+'</h3><p class="mu sm">Conversa de treino no jeito do professor, sobre o tema de hoje. Grátis: abre o ChatGPT com a instrução pronta.</p><button class="btn" id="ia">Treinar conversa agora</button></div>'+
   (C.whatsappGrupo?'<a class="btn sec" href="'+esc(C.whatsappGrupo)+'" target="_blank" rel="noopener">Grupo da Guilda</a>':'')+
   (C.planos||[]).map(function(pl){return '<div class="card"><span class="tag">'+esc(pl.preco)+'</span><h3>Plano '+esc(pl.nome)+'</h3><p class="mu sm">'+esc(pl.inclui)+'</p><button class="btn" data-pl="'+esc(pl.nome)+'">Quero este plano</button></div>'}).join('')+
-  '<div class="card"><h3>Aula com o '+esc(C.professor)+'</h3><p class="mu sm">O app é o treino entre as aulas. A aula é onde você destrava de vez. Comece pela experimental de 20 a 30 min.</p><button class="btn" id="aulaexp">Marcar aula experimental</button><button class="btn sec" id="aula" style="margin-top:10px">Quero marcar uma aula</button></div>';
+  '<div class="card"><h3>Aula com o '+esc(C.professor)+'</h3><p class="mu sm">O app é o treino entre as aulas. A aula é onde você destrava de vez. Comece pela experimental de 20 a 30 min.</p><button class="btn" id="aulaexp">Marcar aula experimental</button><button class="btn sec" id="aula" style="margin-top:10px">Quero marcar uma aula</button><div id="hor"></div></div>';
   $("#ia").onclick=abrirIA;
   [].forEach.call(document.querySelectorAll("[data-pl]"),function(x){x.onclick=function(){falarProf("Oi, "+C.professor+"! Sou "+S.nome+", da Guilda. Quero o plano "+x.dataset.pl+". Como faço?")}});
   $("#aulaexp").onclick=aulaExp;
   $("#aula").onclick=function(){falarProf("Oi, "+C.professor+"! Sou "+S.nome+", da Guilda. Quero marcar uma aula. Quais horários você tem?")};
+  if(A.ligado&&SES)carregarAulas();
 }
+// aulas agendadas (ideia do Dudu, 10/12): o professor abre horários no painel e o aluno logado marca aqui. Só aparecem horários livres e a própria aula.
+function quando(t){return new Date(t).toLocaleString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+function carregarAulas(){var el=$("#hor");if(!el||!SES)return;el.innerHTML='<p class="mu sm" style="margin-top:12px">Buscando horários...</p>';
+  A.chamar("aluno.aulas",{token:SES.token}).then(function(r){el=$("#hor");if(!el)return;if(!r||!r.ok){el.innerHTML="";return}
+    if(r.minha){el.innerHTML='<p style="margin-top:12px"><b>📅 Sua aula:</b> '+esc(quando(r.minha.t))+' · '+r.minha.dur+' min</p><button class="btn sec" id="dsm">Desmarcar</button>';
+      $("#dsm").onclick=function(){if(!confirm("Desmarcar sua aula?"))return;A.chamar("aluno.aula.desmarcar",{token:SES.token,id:r.minha.id}).then(function(x){toast(x&&x.ok?"Aula desmarcada":(x&&x.erro==="tarde"?"Faltam menos de 2 h. Fale com o professor.":"Não deu agora. Tente de novo."));carregarAulas()}).catch(function(){toast("Sem internet agora")})};return}
+    if(!r.livres.length){el.innerHTML='<p class="mu sm" style="margin-top:12px">O professor ainda não abriu horários no app.</p>';return}
+    el.innerHTML='<p class="mu sm" style="margin-top:12px">Horários livres. Toque para marcar:</p>'+r.livres.slice(0,8).map(function(x){return '<button class="opt" data-au="'+esc(x.id)+'">'+esc(quando(x.t))+' · '+x.dur+' min</button>'}).join("");
+    [].forEach.call(el.querySelectorAll("[data-au]"),function(b){b.onclick=function(){b.disabled=true;A.chamar("aluno.aula.marcar",{token:SES.token,id:b.dataset.au}).then(function(x){toast(x&&x.ok?"✅ Aula marcada!":(x&&x.erro==="ja"?"Você já tem uma aula marcada.":"Esse horário acabou de sair. Escolha outro."));carregarAulas()}).catch(function(){b.disabled=false;toast("Sem internet agora")})}})
+  }).catch(function(){var e=$("#hor");if(e)e.innerHTML='<p class="mu sm" style="margin-top:12px">Sem internet agora.</p>'})}
 
 // ---------- relatório para o professor ----------
 function relatorio(){
@@ -525,10 +536,29 @@ var NIVQ=[
  ["Hardly ___ the office when the phone rang.",["I had left","had I left","I left"],1],
  ["It's high time we ___ the problem.",["address","will address","addressed"],2]];
 var NIVL=["A1","A2","A2","B1","B1","B2","B2","C1","C1","C1","C1"];
+// teste de nível com FALA (ideia do Dudu, 10/12: avaliar o que a pessoa consegue falar, na escala A1 a C2). Sem IA paga:
+// o reconhecimento de voz do próprio celular compara 3 frases. Fala fraca desce um degrau do nível da gramática; sem microfone, vale só a gramática.
+var NIVF=["I would like to practice my English every day.","When I was a child, I lived in a small town.","If I had more time, I would travel around the world."];
+var CEFR=["A1","A2","B1","B2","C1","C2"];
+function nivelFinal(ok,fala){var i=CEFR.indexOf(NIVL[Math.max(0,Math.min(NIVL.length-1,ok))]);if(fala!==null&&fala!==undefined&&fala<40)i=Math.max(0,i-1);return CEFR[i]}
+function nivelFala(ok,k,notas){
+  var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R||k>=NIVF.length){var media=notas.length?Math.round(notas.reduce(function(a,b){return a+b},0)/notas.length):null;return nivelResultado(ok,media)}
+  var fr=NIVF[k];app.innerHTML='<div class="stepn">Teste de nível · fala '+(k+1)+' de '+NIVF.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round((NIVQ.length+k)/(NIVQ.length+NIVF.length)*100)+'%"></i></div><h2>'+esc(fr)+'</h2><p class="mu sm">Ouça e depois fale a frase em voz alta.</p>'+
+    '<div class="two"><button class="btn sec" id="ou">🔊 Ouvir</button><button class="btn" id="mi">🎤 Falar</button></div><div id="res" class="mu" style="min-height:44px;margin:12px 0"></div><button class="btn sec" id="px">Pular esta frase</button>';
+  var feito=false,nota1=null;
+  $("#ou").onclick=function(){falar(fr,.85)};
+  $("#mi").onclick=function(){var r=new R();r.lang="en-US";r.interimResults=false;r.maxAlternatives=1;$("#mi").classList.add("rec");$("#res").textContent="Ouvindo...";
+    r.onresult=function(e){var n=nota(fr,e.results[0][0].transcript);nota1=n.pct;$("#res").innerHTML='<b>'+n.pct+'%</b> desta frase.';$("#px").textContent="Próxima"};
+    r.onerror=function(e){$("#res").textContent="Não deu para ouvir. Tente de novo ou pule."};r.onend=function(){var b=$("#mi");if(b)b.classList.remove("rec")};
+    try{r.start()}catch(e){$("#mi").classList.remove("rec")}};
+  $("#px").onclick=function(){if(feito)return;feito=true;nivelFala(ok,k+1,nota1===null?notas:notas.concat([nota1]))};
+}
+function nivelResultado(ok,fala){S.cefr=nivelFinal(ok,fala);S.cefrFala=fala;S.cefrData=today();save();
+    app.innerHTML='<div class="card done"><div class="big">🎯</div><h1>Seu nível estimado: '+S.cefr+'</h1><p>Leitura e gramática: '+ok+' de '+NIVQ.length+' certas</p><p>'+(fala===null?'Fala: não avaliada neste celular':'Fala: '+fala+'% das palavras entendidas')+'</p><p class="mu sm">É uma estimativa rápida. Na aula, o professor confirma ouvindo você conversar.</p></div><button class="btn" id="exp">Marcar aula experimental</button><button class="btn sec" id="vt" style="margin-top:10px">Voltar</button>';
+    $("#exp").onclick=aulaExp;$("#vt").onclick=function(){go("hoje")}}
 function nivelamento(i,ok){
-  if(i>=NIVQ.length){S.cefr=NIVL[ok];S.cefrData=today();save();
-    app.innerHTML='<div class="card done"><div class="big">🎯</div><h1>Seu nível estimado: '+S.cefr+'</h1><p>'+ok+' de '+NIVQ.length+' certas</p><p class="mu sm">É uma estimativa rápida de leitura e gramática. Na aula, o professor confirma ouvindo você falar.</p></div><button class="btn" id="exp">Marcar aula experimental</button><button class="btn sec" id="vt" style="margin-top:10px">Voltar</button>';
-    $("#exp").onclick=aulaExp;$("#vt").onclick=function(){go("hoje")};return}
+  if(i>=NIVQ.length)return nivelFala(ok,0,[]);
   var q=NIVQ[i],h='<div class="stepn">Teste de nível · '+(i+1)+' de '+NIVQ.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round(i/NIVQ.length*100)+'%"></i></div><h2>'+esc(q[0])+'</h2>';
   q[1].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'});
   h+='<button class="btn sec" id="nx" style="margin-top:10px">Não sei, pular</button>';app.innerHTML=h;

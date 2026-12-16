@@ -57,8 +57,29 @@ function carregar(){
 // ---------- navegação ----------
 function go(t){aba=t;nav.classList.remove("hide");
   [].forEach.call(nav.querySelectorAll("button"),function(b){var on=b.dataset.t===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  ({turma:turma,novo:novo,ajustes:ajustes})[t]();window.scrollTo(0,0)}
+  ({turma:turma,novo:novo,aulas:aulas,ajustes:ajustes})[t]();window.scrollTo(0,0)}
 [].forEach.call(nav.querySelectorAll("button"),function(b){b.onclick=function(){go(b.dataset.t)}});
+
+// ---------- aulas agendadas: o professor abre horários de 20 ou 30 min e vê quem marcou (ideia do Dudu, 10/12) ----------
+function quando(t){return new Date(t).toLocaleString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+function aulas(){
+  app.innerHTML='<h1>Aulas</h1><p class="mu sm">Abra horários de 20 ou 30 min. O aluno marca pelo app e aqui aparece quem marcou.</p><div class="card"><h3>Abrir horário</h3>'+
+  '<label for="ad">Dia</label><input type="date" id="ad"><label for="ah">Hora</label><input type="time" id="ah" step="300">'+
+  '<label for="du">Duração</label><select id="du"><option value="30">30 min</option><option value="20">20 min</option></select>'+
+  '<div class="msg" id="er" role="alert"></div><button class="btn" id="ab">Abrir horário</button></div><div id="la"><p class="mu" style="text-align:center">Carregando os horários...</p></div>';
+  var msgs={data:"Escolha um dia e hora de 15 min a 60 dias à frente.",choque:"Você já tem um horário que se cruza com esse.",muitas:"Já são 150 horários abertos. Apague alguns antes.",dur:"Escolha 20 ou 30 min."};
+  $("#ab").onclick=function(){var d=$("#ad").value,h=$("#ah").value;$("#er").textContent="";
+    if(!d||!h){$("#er").textContent="Escolha o dia e a hora.";return}
+    var t=new Date(d+"T"+h).getTime();$("#ab").disabled=true;
+    api("equipe.aula.criar",{t:t,dur:+$("#du").value}).then(function(r){$("#ab").disabled=false;if(r.ok){toast("Horário aberto");listaAulas()}else $("#er").textContent=msgs[r.erro]||"Não deu para abrir. Tente de novo."}).catch(function(){$("#ab").disabled=false;$("#er").textContent="Sem internet agora. Tente de novo."})};
+  listaAulas()}
+function listaAulas(){
+  api("equipe.aulas").then(function(r){var el=$("#la");if(!el)return;if(!r.ok){el.innerHTML='<p class="mu">Não deu para carregar os horários.</p>';return}
+    el.innerHTML=r.aulas.length?'<div class="card"><h3>Próximos horários</h3>'+r.aulas.map(function(x){return '<div class="row"><span><b>'+esc(quando(x.t))+'</b> · '+x.dur+' min<br><span class="mu sm">'+(x.aluno?'Marcada por '+esc(x.aluno):'Livre')+'</span></span><button class="btn sec" style="width:auto;min-height:44px;padding:8px 14px" data-ap="'+esc(x.id)+'" data-al="'+esc(x.aluno)+'">'+(x.aluno?'Cancelar':'Apagar')+'</button></div>'}).join("")+'</div>'
+      :'<div class="card"><p class="mu sm">Nenhum horário aberto ainda.</p></div>';
+    [].forEach.call(document.querySelectorAll("[data-ap]"),function(b){b.onclick=function(){
+      if(b.dataset.al&&!confirm("Cancelar a aula marcada por "+b.dataset.al+"? Avise o aluno."))return;
+      api("equipe.aula.apagar",{id:b.dataset.ap}).then(function(x){if(x.ok){toast(b.dataset.al?"Aula cancelada":"Horário apagado");listaAulas()}})}})}).catch(function(){var el=$("#la");if(el)el.innerHTML='<p class="mu">Sem internet agora.</p>'})}
 
 // ---------- turma ----------
 function sumiu(a){ // dias sem treinar (null = nunca treinou)
