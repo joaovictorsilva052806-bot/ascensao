@@ -9552,6 +9552,12 @@ setTimeout(()=>{try{lrUI();}catch(e){}},0);
 // gancho de teste (só leitura dos números; não muda nada)
 try{window.arQA={hero:()=>arHero(),foe:n=>arFoe(n),b:l=>arB(l),lv:()=>atLevels(),of:e=>atOfEntry(e,{}),battle:()=>arB_&&{hp:arB_.hp,max:arB_.h.hp,arc:arB_.arc,heal:arB_.heal}};}catch(e){}
 
+// Enter nos campos de link da aba Mais (planilha, Tarefas do Duet, Ponte): antes não fazia nada; agora salva como o botão ao lado.
+(function(){const MAP={syncUrl:"syncSave",dtUrl:"dtSave",ptKey:"ptSave"};
+document.addEventListener("keydown",ev=>{if(ev.key!=="Enter"||ev.isComposing||ev.shiftKey||ev.altKey||ev.ctrlKey||ev.metaKey)return;const t=ev.target;if(!t||t.tagName!=="INPUT")return;
+  if(t.id==="ptUrl"){const k=$("ptKey");if(k){ev.preventDefault();k.focus();}return;}
+  const b=MAP[t.id]&&$(MAP[t.id]);if(!b||b.disabled)return;ev.preventDefault();b.click();});})();
+
 // ---------- Textos da 1ª sessão (TDAH): frase curta, verbo de ação, vitória rápida, nada de culpa ----------
 // Só troca TEXTO na tela. Não mexe em dados, XP, fluxo, classes/atributos, consentimento nem Modo Sistema.
 // Tudo por id/função (não por posição), para conviver com os outros módulos. Antes/depois: qa/textos1.test.js.
