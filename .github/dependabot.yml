@@ -1,0 +1,15 @@
+# Robô de atualização: o Dependabot abre PR quando sai versão nova das ações usadas nos workflows
+# (checkout, setup-node, codeql...). Uma vez por semana, no máximo 3 PRs abertos. Grátis. Nada é aplicado sozinho:
+# cada PR passa pelos testes e só entra com o "pode publicar" do dono.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "America/Sao_Paulo"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "robô"
