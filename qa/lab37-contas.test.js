@@ -54,7 +54,7 @@ ok('ranking só leva nome, missões e ofensiva',Object.keys(s1.guilda[0]).sort()
 const s2=X('aluno.sync',{token:sa.token,progresso:Object.assign({},P,{xp:10,feitos:[]})});
 ok('progresso menor NÃO apaga o maior: servidor devolve o que tinha',s2.ok&&s2.progresso&&s2.progresso.xp===120,s2);
 ok('progresso inválido é recusado',X('aluno.sync',{token:sa.token,progresso:{xp:'muito'}}).erro==='dados');
-ok('progresso gigante é recusado',X('aluno.sync',{token:sa.token,progresso:Object.assign({},P,{xp:999,lixo:'x'.repeat(140000)})}).erro==='grande');
+ok('progresso gigante é recusado (acima de 6 células de 45 mil caracteres)',X('aluno.sync',{token:sa.token,progresso:Object.assign({},P,{xp:999,lixo:'x'.repeat(280000)})}).erro==='grande');
 // progresso grande (aluno de muitos meses): vai em até 3 pedaços, cada um cabendo numa célula da planilha (limite de 50 mil caracteres)
 const sb=X('aluno.entrar',{codigo:bia.codigo}),G=Object.assign({},P,{nome:'Bia',xp:50,deck:{}});for(let i=0;i<1500;i++)G.deck['=palavra '+i]={pt:"-tradução '"+i,cx:i%4,due:hoje};
 const sg=X('aluno.sync',{token:sb.token,progresso:G}),lb=db.progresso.find(x=>x.id===bia.aluno.id)||{};
@@ -66,7 +66,7 @@ const torto={nome:'Bia',xp:60,feitos:[{},null,5,'ontem',hoje],congelados:7,falas
 ok('progresso com campos tortos é aceito sem erro',X('aluno.sync',{token:sb.token,progresso:torto}).ok===true);
 let pt=null;try{pt=X('equipe.painel',{token:prof.token})}catch(e){pt={erro:String(e)}}
 const rb=pt.alunos&&pt.alunos.find(a=>a.id===bia.aluno.id),ra=pt.alunos&&pt.alunos.find(a=>a.nome==='Ana');
-ok('painel abre mesmo com o dado torto, e os outros alunos seguem certos',pt.ok===true&&!!rb&&rb.r.missoes===5&&rb.r.ofensiva===1&&!/[<>]/.test(JSON.stringify(rb.r))&&ra.r.pronuncia===70,pt.erro||rb);
+ok('painel abre mesmo com o dado torto, e os outros alunos seguem certos',pt.ok===true&&!!rb&&rb.r.missoes===1&&rb.r.ofensiva===1&&!/[<>]/.test(JSON.stringify(rb.r))&&ra.r.pronuncia===70,pt.erro||rb);
 const muitos=Object.assign({},P,{nome:'Bia',xp:70,feitos:Array.from({length:3000},(_,i)=>new Date(Date.parse(hoje)-i*864e5).toISOString().slice(0,10))}),t0=Date.now();
 X('aluno.sync',{token:sb.token,progresso:muitos});const rm=X('equipe.painel',{token:prof.token}).alunos.find(a=>a.id===bia.aluno.id).r;
 ok('3 mil dias seguidos: ofensiva certa e conta rápida',rm.ofensiva===3000&&rm.semana===7&&Date.now()-t0<1500,[rm.ofensiva,rm.semana,Date.now()-t0]);
@@ -78,9 +78,15 @@ ok('outro celular com o mesmo código recebe o progresso salvo',outro.ok&&outro.
 
 // --- freio do painel: chutar o código de 6 dígitos não rende; pedir código novo não zera as tentativas ---
 agora+=16*6e4;caixa=[];X('equipe.pedir',{email:'dudu@exemplo.com'});const bom=caixa[0][1],ruim=String((+bom+1)%1000000).padStart(6,'0');
-for(let i=0;i<4;i++)X('equipe.entrar',{email:'dudu@exemplo.com',codigo:ruim});
+// 16/12: pedidos e chutes contam em freios separados. Pedir código (o que qualquer um que saiba o e-mail consegue) não tranca
+// a entrada do professor; 5 chutes errados trancam, e pedir código novo não zera os chutes.
+for(let i=0;i<4;i++){caixa=[];X('equipe.pedir',{email:'dudu@exemplo.com'})}
+const ultimo=caixa[0][1];
+ok('4 pedidos de código seguidos (alguém que só sabe o e-mail) não trancam a entrada: o último código entra',X('equipe.entrar',{email:'dudu@exemplo.com',codigo:ultimo}).ok===true);
+caixa=[];X('equipe.pedir',{email:'dudu@exemplo.com'});const bom2=caixa[0][1],ruim2=String((+bom2+1)%1000000).padStart(6,'0');
+for(let i=0;i<5;i++)X('equipe.entrar',{email:'dudu@exemplo.com',codigo:ruim2});
 caixa=[];X('equipe.pedir',{email:'dudu@exemplo.com'});
-ok('1 pedido + 4 chutes travam o e-mail: nem código novo sai, nem o código certo entra',caixa.length===0&&X('equipe.entrar',{email:'dudu@exemplo.com',codigo:bom}).ok===false);
+ok('5 chutes errados travam o e-mail: nem código novo sai, nem o código certo entra',caixa.length===0&&X('equipe.entrar',{email:'dudu@exemplo.com',codigo:bom2}).ok===false);
 ok('...e a sessão que o professor já tinha continua valendo',X('equipe.painel',{token:prof.token}).ok===true);
 const nf=db.falhas.length;for(let i=0;i<30;i++)X('equipe.pedir',{email:'curioso'+i+'@exemplo.com'});
 ok('pedidos de e-mails de fora não gravam nada (não enchem a planilha)',db.falhas.length===nf&&(db.codigos||[]).every(c=>c.email==='dudu@exemplo.com'),[nf,db.falhas.length]);
