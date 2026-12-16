@@ -39,5 +39,5 @@ ok('com o teste de nível em A1, a unidade A1 abre',await n2.count()===1&&!(awai
 await n2.click();await al.waitForSelector('.stepn');
 ok('a missão criada pelo professor abre no app do aluno',/Passo 1/.test(await al.textContent('.stepn')));
 ok('nenhum erro de script nas duas telas',errs.length===0,errs.join(' | '));
-}catch(e){let t='';try{t=(await onde.locator('#app').innerText()).replace(/\s+/g,' ').slice(0,200)}catch(_){}R.push('FAIL roteiro parou: '+String(e.message).split('\n')[0]+' · tela['+t+']')}
-await b.close();R.forEach(x=>console.log(x));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log((R.length-f)+'/'+R.length+' PASS');process.exit(f?1:0)})();
+}catch(e){let t='';try{t=(await onde.locator('#app').innerText()).replace(/\s+/g,' ').slice(0,200)}catch(_){}R.push('FAIL roteiro parou: '+String(e.message).split('\n')[0]+' · tela['+t+']');}
+await b.close();R.forEach(x=>console.log(x));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log((R.length-f)+'/'+R.length+' PASS');process.exit(f?1:0);})();

@@ -2,7 +2,7 @@
 // Antes: a trilha era um caminho único com as missões do missoes.js. Agora: unidades em ordem, cada uma com nível (A1 a C2);
 // a unidade 1 são as missões de sempre; as outras o professor cria no painel. Uma unidade abre quando a anterior termina ou
 // quando o teste de nível já chega ao nível dela. Rode com: node qa/lab37-arvore.test.js
-const fs=require('fs'),vm=require('vm');
+const fs=require('fs');
 eval(fs.readFileSync(__dirname+'/../lab37/arvore.js','utf8'));eval(fs.readFileSync(__dirname+'/../lab37/nucleo.js','utf8'));
 const A=globalThis.LAB37_ARVORE,N=globalThis.LAB37_NUCLEO,db={};
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x!==undefined&&!c?' · '+JSON.stringify(x).slice(0,300):''));
