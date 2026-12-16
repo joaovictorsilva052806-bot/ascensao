@@ -34,7 +34,7 @@ await p.waitForSelector('#nav:not(.hide)');
 ok('sai e entra de novo só com e-mail e senha, sem código',await p.locator('#cs').count()===0&&/Olá/.test(await p.textContent('#app')));
 ok('sem erro de JS',!errs.length,errs.join(' | '));
 await ctx.close();
-}catch(e){let tela='';try{tela=(await onde.evaluate(()=>document.querySelector('#app').innerText)).replace(/\s+/g,' ').slice(0,200)}catch(x){}
-  ok('o teste chegou até o fim (parou depois de '+R.length+' checagens)',false,String(e.message).split('\n')[0]+' · tela: '+tela)}
+}catch(e){let tela='';try{tela=await onde.evaluate(()=>{const er=document.querySelector('#er');return 'msg['+(er?er.textContent:'-')+'] fim['+document.querySelector('#app').innerText.replace(/\s+/g,' ').slice(-90)+']'})}catch(x){}
+  ok('o teste chegou até o fim (parou depois de '+R.length+' checagens)',false,tela+' · '+String(e.message).split('\n')[0])}
 await b.close();
 console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`\n${R.length-f}/${R.length} PASS`);process.exit(f?1:0);})().catch(e=>{console.log('FAIL erro solto · '+e.message);process.exit(1);});
