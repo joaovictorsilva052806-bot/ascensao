@@ -82,7 +82,8 @@ $("rkLeave").addEventListener("click",leaveRank);
 $("rkNickSave").addEventListener("click",()=>{const n=cleanNick($("rkNick").value);prog.rank=Object.assign(prog.rank||{asked:true,on:false},{nick:n});save();if(prog.rank.on)sendRank("apelido",true);renderRankUI();toast(n?"Apelido salvo: "+n:"Apelido apagado.");});
 for(const b of document.querySelectorAll('#tabbar [data-go="prog"]'))b.addEventListener("click",loadRank);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)sendRank("uso");});
-setTimeout(()=>{sendRank("abriu");loadRank();},0);
+// menor de 14: nada sai do aparelho e nada é buscado sozinho ao abrir (a lista só carrega se ele tocar em Progresso)
+setTimeout(()=>{sendRank("abriu");if(ageNow()!=="kid")loadRank();},0);
 
 // ---------- Linguagem: simples x completo (só neste aparelho) ----------
 const LANG_SIMPLE_OCC=["casa","motorista","aposentado"];
