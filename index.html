@@ -2922,9 +2922,10 @@ button.go:active:not(:disabled),.tabbar button:active{transform:scale(.97)}
 :root:root:root .tbstrip{margin:0;padding:8px var(--ln-px);min-height:56px;border-radius:4px}
 :root:root:root .rzhoje{padding:12px var(--ln-px);border:1px solid rgba(53,212,154,.4);border-left-width:3px;border-radius:4px}
 
+/* 320 px: nada no cabeçalho abaixo de 11 px (.7rem); .66rem deixava "seg · qua · sex ✎" e o XP em 10,5 px (revisão 13/12) */
 @media (max-width:360px){:root{--ln-px:14px}
-  :root:root:root .panel.fold>.fhd>:not(h2),:root:root:root .panel.gd>.qhead>:not(h2){max-width:42%;font-size:.66rem}
-  :root:root:root .panel.fold>.fhd>h2,:root:root:root .panel.gd>.qhead>h2{letter-spacing:.02em;font-size:.68rem}
+  :root:root:root .panel.fold>.fhd>:not(h2),:root:root:root .panel.gd>.qhead>:not(h2){max-width:42%;font-size:.7rem}
+  :root:root:root .panel.fold>.fhd>h2,:root:root:root .panel.gd>.qhead>h2{letter-spacing:.02em;font-size:.7rem}
   :root:root:root .panel.fold>.fhd .v14ic,:root:root:root .panel.gd>.qhead .v14ic{width:18px;height:18px}
   :root:root:root .panel.fold>.fhd>h2::before{width:16px;margin-right:4px}}
 
