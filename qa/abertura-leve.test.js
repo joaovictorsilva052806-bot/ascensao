@@ -18,7 +18,7 @@ function abertura({t0,agora}){
   if(t0===undefined)delete s._t0;
   const ctx={document:{getElementById:id=>id==='v13Splash'?s:null,body:{classList:{add(){},remove(){}}}},
     performance:{now:()=>agora},setTimeout:(f,ms)=>{timers.push(ms);return timers.length;}};
-  vm.runInNewContext(fonte+';v13Splash();',ctx);return timers[0];}
+  vm.runInNewContext(fonte+'\n;v13Splash();',ctx);return timers[0];}
 if(fonte){
   const lento=abertura({t0:100,agora:4100});
   ok('celular lento (script acabou 4 s depois da abertura): a abertura sai na hora',lento!=null&&lento<=50,'timer de '+lento+' ms');
