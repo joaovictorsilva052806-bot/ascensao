@@ -8,6 +8,18 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 ### Corrigido
 - A abertura (a Torre) conta os 2 s a partir do 1º quadro. Antes contava do fim do carregamento e, no celular lento, o app pronto ficava coberto até 2 s a mais.
 - Logo depois de abrir, o app refazia a tela inteira (um 2º render) só para atualizar a linha do Sistema; agora refaz só essa linha e a régua dos painéis. A tela fica igual.
+## Hoje enxuta para quem está começando (16/12/2026)
+
+### Mudado
+- A 1ª tela (antes de perguntar a idade) e a prévia do link do `/comecar/` não prometem mais "tarefas que pagam (18+)": agora falam do jogo ("Suba de nível na vida real", "Missões, XP e chefões na sua rotina"). Imagem da prévia (`comecar/og.jpg`) nova, sem dinheiro. O que paga continua igual, só para 18+ atrás da trava de idade.
+- Até jogar em 3 dias diferentes, a aba Hoje mostra só o cartão do herói, a barra do Sistema (1ª vitória), Tarefas de hoje e Comece por aqui. Desafios relâmpago, chefão, Corpo de hoje, Treino do Sistema, Como você está e o resto ficam atrás da linha "Mais coisas de hoje (N)" no fim da aba (e continuam nas próprias abas). Do 3º dia jogado em diante, Hoje volta inteira. Nada salvo muda: abrir ou fechar a linha vale só para a sessão.
+## Planilha por mês e chave automática (16/12/2026)
+
+### Corrigido
+- O progresso não cabe mais numa célula só: o `Code.gs` grava o histórico na aba `log`, uma linha por mês, em pedaços de até 40.000 letras. Antes a célula A2 (limite de 50.000) estourava em uns 5 meses de uso e o salvamento parava. A planilha antiga continua sendo lida e passa para o formato novo no primeiro salvamento. O placar é gravado de uma vez (antes, uma escrita por dia).
+
+### Adicionado
+- Chave automática: ninguém digita segredo. O app cria uma chave aleatória e o servidor guarda a primeira que recebe. Outro aparelho entra pelo botão "Ligar outro aparelho" em Mais.
 
 ## Planilha com chave (16/12/2026)
 

@@ -83,6 +83,12 @@ function Nucleo(store,env){
   // guarda só o hash, com sal próprio de cada pessoa e o sal secreto do servidor, repetido muitas vezes (deixa o chute caro)
   function hashSenha(e,sal,senha){var h="p|"+e+"|"+sal+"|"+senha,n=env.rodadas||2000;for(var i=0;i<n;i++)h=env.hash(i+"|"+h);return h}
 
+  // ---- aulas agendadas: o professor abre horários, o aluno logado escolhe um (ideia do Dudu em 10/12) ----
+  // o aluno só vê horário livre e a própria aula; nome de colega nunca sai para outro aluno
+  function aulaPub(x){return{id:String(x.id),t:+x.t,dur:+x.dur}}
+  function alunoLogado(d){var s=quem(d.token,["aluno"]),a=s&&achar("alunos","id",s.uid);return a&&+a.ativo===1?a:null}
+  function minhaAula(id){return store.rows("aulas").filter(function(x){return String(x.aluno)===String(id)&&+x.t>env.now()})[0]||null}
+
   var acoes={
     // ---------- qualquer um ----------
     "config":function(){return{ok:true,config:config()}},
@@ -170,6 +176,40 @@ function Nucleo(store,env){
       if(!Array.isArray(d.planos)||d.planos.length>6)return erro("dados");
       var l=d.planos.map(function(p){p=p||{};return{nome:txt(p.nome,30),preco:txt(p.preco,30),inclui:txt(p.inclui,200)}}).filter(function(p){return p.nome});
       store.put("config","k",{k:"planos",v:JSON.stringify(l)});return{ok:true,config:config()}},
+
+    // ---------- AULAS AGENDADAS (20 ou 30 min) ----------
+    "equipe.aulas":function(d){
+      var s=quem(d.token,["professor","admin"]);if(!s||!membro(String(s.uid)))return erro("sessao");
+      var l=store.rows("aulas").filter(function(x){return +x.t>env.now()-DIA}).sort(function(a,b){return +a.t-+b.t}).slice(0,200)
+        .map(function(x){var o=aulaPub(x);o.aluno=x.aluno?String(x.nome||""):"";return o});
+      return{ok:true,aulas:l}},
+    "equipe.aula.criar":function(d){
+      var s=quem(d.token,["professor","admin"]),m=s&&membro(String(s.uid));if(!m)return erro("sessao");
+      var t=Math.round(+d.t),dur=+d.dur===20||+d.dur===30?+d.dur:0;
+      if(!dur)return erro("dur");
+      if(!(t>env.now()+15*MIN)||t>env.now()+60*DIA)return erro("data"); // de 15 min a 60 dias à frente
+      var prof=String(m.email),fut=store.rows("aulas").filter(function(x){return +x.t>env.now()});
+      if(fut.length>=150)return erro("muitas");
+      if(fut.some(function(x){return String(x.prof)===prof&&t<+x.t+x.dur*MIN&&+x.t<t+dur*MIN}))return erro("choque"); // o mesmo professor não fica em duas aulas ao mesmo tempo
+      var id;do{id=env.rand(6,ABC)}while(achar("aulas","id",id));
+      var a={id:id,t:t,dur:dur,prof:prof,aluno:"",nome:"",marcado:""};store.put("aulas","id",a);return{ok:true,aula:aulaPub(a)}},
+    "equipe.aula.apagar":function(d){ // apaga horário livre ou cancela aula marcada (o painel confirma antes)
+      var s=quem(d.token,["professor","admin"]);if(!s||!membro(String(s.uid)))return erro("sessao");
+      var x=achar("aulas","id",d.id);if(!x)return erro("aula");store.del("aulas","id",x.id);return{ok:true}},
+    "aluno.aulas":function(d){
+      var a=alunoLogado(d);if(!a)return erro("sessao");
+      var limite=env.now()+60*MIN,livres=store.rows("aulas").filter(function(x){return !x.aluno&&+x.t>limite}).sort(function(p,q){return +p.t-+q.t}).slice(0,40).map(aulaPub),m=minhaAula(a.id);
+      return{ok:true,minha:m?aulaPub(m):null,livres:livres}},
+    "aluno.aula.marcar":function(d){ // uma aula futura por aluno; até 1 h antes do horário
+      var a=alunoLogado(d);if(!a)return erro("sessao");
+      if(minhaAula(a.id))return erro("ja");
+      var x=achar("aulas","id",d.id);if(!x||x.aluno||+x.t<=env.now()+60*MIN)return erro("ocupada");
+      x.aluno=String(a.id);x.nome=String(a.nome);x.marcado=env.now();store.put("aulas","id",x);return{ok:true,minha:aulaPub(x)}},
+    "aluno.aula.desmarcar":function(d){ // desmarca a própria aula até 2 h antes; o horário volta a ficar livre
+      var a=alunoLogado(d);if(!a)return erro("sessao");
+      var x=achar("aulas","id",d.id);if(!x||String(x.aluno)!==String(a.id))return erro("aula");
+      if(+x.t-env.now()<2*60*MIN)return erro("tarde");
+      x.aluno="";x.nome="";x.marcado="";store.put("aulas","id",x);return{ok:true}},
 
     // ---------- só ADMIN ----------
     "admin.config":function(d){
