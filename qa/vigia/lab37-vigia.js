@@ -3,7 +3,7 @@
 // Só lê: abre as páginas públicas, pergunta "config" ao servidor (ação pública de leitura) e mede acessibilidade e nota.
 // Nunca entra com conta, nunca cria aluno, nunca pede código por e-mail.
 const {chromium}=require('playwright');const fs=require('fs');const {execFileSync}=require('child_process');
-const SITE=(process.argv[2]||'').replace(/\/$/,'');if(!/^https:\/\//.test(SITE)){console.log('FAIL endereço do site ausente');process.exit(1)}
+const SITE=(process.argv[2]||'').replace(/\/$/,'');if(!/^https:\/\//.test(SITE)){console.log('FAIL endereço do site ausente');process.exit(1);}
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const PISO={performance:0.7,accessibility:0.9,'best-practices':0.8};
 (async()=>{

@@ -131,7 +131,8 @@ function Nucleo(store,env){
       if(!nome)return erro("nome");
       if(d.autorizado!==true)return erro("autorizacao"); // regra 3: menor de 14 não tem conta; 14 a 17 só com o responsável autorizando
       var id;do{id=env.rand(3,ABC)}while(achar("alunos","id",id));
-      var a={id:id,nome:nome,turma:turma,ativo:1,autorizado:1,criado:env.hoje(),visto:""},cod=novoCodigo(a);
+      // quem confirmou a idade/autorização e quando fica registrado (prova para a LGPD, art. 14), sem guardar dado do responsável
+      var a={id:id,nome:nome,turma:turma,ativo:1,autorizado:1,autorizadoPor:String(s.uid),autorizadoEm:env.hoje(),criado:env.hoje(),visto:""},cod=novoCodigo(a);
       store.put("alunos","id",a);return{ok:true,codigo:cod,aluno:{id:id,nome:nome,turma:turma}}},
     "equipe.aluno.codigo":function(d){ // código novo: o antigo e os aparelhos já conectados deixam de valer
       var s=quem(d.token,["professor","admin"]),a=s&&membro(String(s.uid))&&achar("alunos","id",d.id);if(!a)return erro(s?"aluno":"sessao");
