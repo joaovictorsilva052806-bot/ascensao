@@ -35,7 +35,7 @@ ok('a senha não fica guardada no aparelho',!(await p.evaluate(()=>Object.keys(l
 await p.click('#sai');await p.waitForSelector('#sn');
 await p.fill('#em','prof@teste.lab');await p.fill('#sn','Nossa-turma-2027');await p.click('#es');
 await p.waitForSelector('#nav:not(.hide)');
-ok('sai e entra de novo só com e-mail e senha, sem código',await p.locator('#cs').count()===0&&/Olá/.test(await p.textContent('#app')));
+ok('sai e entra de novo só com e-mail e senha, sem código (painel abre na última aba usada)',await p.locator('#sn').count()===0&&await p.locator('#cd').count()===0&&/Trocar sua senha/.test(await p.textContent('#app')));
 ok('sem erro de JS',!errs.length,errs.join(' | '));
 await ctx.close();
 }catch(e){let tela='';try{tela=await onde.evaluate(()=>{const er=document.querySelector('#er');return 'msg['+(er?er.textContent:'-')+'] fim['+document.querySelector('#app').innerText.replace(/\s+/g,' ').slice(-90)+']'})}catch(x){}
