@@ -8,7 +8,9 @@ const {chromium}=require('playwright');const B=process.env.QA_URL||'http://local
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x!==undefined&&!c?' · '+JSON.stringify(x).slice(0,300):''));
 const TABS=['Hoje','Foco','Progresso','Amigos','Lendárias','Mais'];
 const CFG={version:3,name:'Lia',startDate:'2026-11-20',profile:{age:'adult',name:'Lia'},quests:[{id:'q1',title:'Ler 10 páginas',xp:15,stat:'mente',main:true},{id:'q2',title:'Caminhar',xp:10,stat:'corpo'}]};
-const PROG={log:{'2026-12-11':[{q:'q1',kind:'full',xp:15,stat:'mente',bonus:0,t:'x'},{q:'q2',kind:'full',xp:10,stat:'corpo',bonus:0,t:'x'}],'2026-12-12':[{q:'q1',kind:'full',xp:15,stat:'mente',bonus:0,t:'x'}]},
+// datas relativas a hoje: com datas fixas, cada dia sem abrir depois de 13/12 descontava XP e a barra deixava de estar em 60%
+const dia=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const PROG={log:{[dia(2)]:[{q:'q1',kind:'full',xp:15,stat:'mente',bonus:0,t:'x'},{q:'q2',kind:'full',xp:10,stat:'corpo',bonus:0,t:'x'}],[dia(1)]:[{q:'q1',kind:'full',xp:15,stat:'mente',bonus:0,t:'x'}]},
   rpg:{cls:{id:'mago',style:'fant',name:'Mago'},cg:1},simple:{off:'2026-12-01'},rank:{on:false,asked:true},avAsk:1};
 const FILL='.bar>i,.cpbar>i,.colmeter>i,.cqbar>i,.f30bar>i,.tpbar>i,.qbar>i,[role=progressbar]>i';
 async function abre(b,url,pre,fc){

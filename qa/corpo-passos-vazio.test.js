@@ -27,19 +27,19 @@ for(const [pre,url,nm] of [['ascensao','','raiz'],['asc-u','comecar/','/comecar/
   const vis=await p.locator('#cpPanel').isVisible().catch(()=>false);ok(nm+': card Corpo de hoje visível',vis);
   if(!vis){await ctx.close();continue;}
   ok(nm+': começa com 6.230 passos',(await passos())===6230&&(await p.textContent('#cpPanel')).includes('6.230'),String(await passos()));
-  await p.locator('#cpPanel button',{hasText:'✎'}).first().dispatchEvent('click');await p.waitForTimeout(250);
+  await p.locator('#cpPanel button',{hasText:'Passos de hoje'}).first().dispatchEvent('click');await p.waitForTimeout(250);
   ok(nm+': ✎ abre o campo já com 6230',(await p.inputValue('#cpPas'))==='6230');
   await p.fill('#cpPas','');await p.locator('#cpPanel form .go').dispatchEvent('click');await p.waitForTimeout(250);
   ok(nm+': Salvar com campo vazio NÃO apaga os passos',(await passos())===6230,String(await passos()));
   ok(nm+': avisa o que fazer',/Digite os passos/.test(await p.textContent('#cpPanel .cpnote')),await p.textContent('#cpPanel .cpnote'));
   ok(nm+': campo continua aberto e com foco',await p.locator('#cpPas').count()===1&&await p.evaluate(()=>document.activeElement&&document.activeElement.id==='cpPas'));
-  if(!await p.locator('#cpPas').count()){await p.locator('#cpPanel button',{hasText:'✎'}).first().dispatchEvent('click');await p.waitForTimeout(200);}
+  if(!await p.locator('#cpPas').count()){await p.locator('#cpPanel button',{hasText:'Passos de hoje'}).first().dispatchEvent('click');await p.waitForTimeout(200);}
   await p.fill('#cpPas','');await p.locator('#cpPas').focus();await p.keyboard.type('abc');await p.keyboard.press('Enter');await p.waitForTimeout(250);
   ok(nm+': letras (campo rejeita) + Enter também não apaga',(await passos())===6230,String(await passos()));
-  if(!await p.locator('#cpPas').count()){await p.locator('#cpPanel button',{hasText:'✎'}).first().dispatchEvent('click');await p.waitForTimeout(200);}
+  if(!await p.locator('#cpPas').count()){await p.locator('#cpPanel button',{hasText:'Passos de hoje'}).first().dispatchEvent('click');await p.waitForTimeout(200);}
   await p.fill('#cpPas','0');await p.locator('#cpPanel form .go').dispatchEvent('click');await p.waitForTimeout(250);
   ok(nm+': "0" digitado continua zerando de propósito',(await passos())===0,String(await passos()));
-  await p.locator('#cpPanel button',{hasText:'✎'}).first().dispatchEvent('click');await p.waitForTimeout(200);
+  await p.locator('#cpPanel button',{hasText:'Passos de hoje'}).first().dispatchEvent('click');await p.waitForTimeout(200);
   await p.fill('#cpPas','8100');await p.locator('#cpPas').press('Enter');await p.waitForTimeout(250);
   ok(nm+': número válido grava (8100) e fecha o campo',(await passos())===8100&&await p.locator('#cpPas').count()===0,String(await passos()));
   const st=await p.evaluate(k=>JSON.parse(localStorage.getItem(k)),pre+'-prog');

@@ -1,9 +1,11 @@
 // LAB 37: no cadastro, os campos nome/nível/Duolingo/objetivo tinham <label> solto, sem ligação com o campo:
 // o leitor de tela lia só "caixa de seleção" e tocar no texto não focava o campo. Agora cada <label> tem for=.
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/lab37-rotulos.test.js
-const {chromium}=require('playwright');const U=(process.env.QA_URL||'http://localhost:8000/')+'lab37/';
+const {chromium}=require('playwright');const BASE=process.env.QA_URL||'http://localhost:8000/';
+// lab37.exemplo = este servidor visto como endereço publicado: em localhost o LAB 37 liga o modo teste das contas (#552) e abre na tela de código
+const U='http://lab37.exemplo:'+(new URL(BASE).port||'80')+'/lab37/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
-(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'})).newPage();const errs=[];
+(async()=>{const b=await chromium.launch({args:['--host-resolver-rules=MAP lab37.exemplo 127.0.0.1']});const p=await (await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'})).newPage();const errs=[];
   p.on('pageerror',e=>errs.push(e.message));
   await p.goto(U);await p.evaluate(()=>{for(const k of Object.keys(localStorage))if(k.startsWith('lab37'))localStorage.removeItem(k);});await p.reload();await p.waitForTimeout(500);
   for(const [id,nome] of [['nome','Seu nome'],['niv','Seu nível hoje'],['duo','Duolingo'],['obj','Por que você quer inglês']]){

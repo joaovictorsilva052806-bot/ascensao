@@ -34,7 +34,8 @@ for(const [nome,url,pre] of [['raiz',U,'ascensao'],['/comecar/',U+'comecar/','as
   ok(nome+': Enter salva o endereço da planilha',(await ls(p,pre+'-sync'))===PU,String(await ls(p,pre+'-sync')));
   if(await p.evaluate(()=>!!document.getElementById('dtUrl'))){
     await digita(p,'dtUrl','https://docs.google.com/spreadsheets/d/e/TESTE/pub?output=csv');
-    ok(nome+': Enter salva o link das Tarefas do Duet',/TESTE/.test(String(await ls(p,'ascensao-duet-url'))),String(await ls(p,'ascensao-duet-url')));
+    // chave por app desde o #553: raiz ascensao-duet-url, /comecar/ asc-u-duet-url
+    ok(nome+': Enter salva o link das Tarefas do Duet',/TESTE/.test(String(await ls(p,pre+'-duet-url'))),String(await ls(p,pre+'-duet-url')));
   }
   if(pre==='ascensao'){
     await p.evaluate(()=>{const d=document.getElementById('ptBox');if(d)d.open=true;});
