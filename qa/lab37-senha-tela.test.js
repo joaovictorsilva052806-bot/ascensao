@@ -7,7 +7,11 @@ const {chromium}=require('playwright');const BASE=process.env.QA_URL||'http://lo
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x!==undefined&&!c?' · '+x:''));
 (async()=>{const b=await chromium.launch();
 try{
-const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),p=await ctx.newPage(),errs=[];
+const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+// modo teste local: o missoes.js publicado aponta para o servidor de verdade; aqui ele chega com api vazio, e nada sai deste navegador
+await ctx.route(/\/lab37\/missoes\.js(\?|$)/,async r=>{try{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace(/api:\s*"[^"]*"/,'api: ""')})}catch(e){}});
+await ctx.route(/^https:\/\/script\.google(usercontent)?\.com\//,r=>r.abort());
+const p=await ctx.newPage(),errs=[];
 var onde=p; // se o roteiro parar, o FAIL leva o texto da tela (diagnóstico no placar do CI)
 p.on('pageerror',e=>errs.push(e.message));
 await p.goto(BASE+'/lab37/prof/');await p.waitForSelector('#em');
