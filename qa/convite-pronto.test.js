@@ -8,8 +8,9 @@ const PROG=rank=>({log:{'2026-11-24':[{q:'q1',kind:'full',xp:40,stat:'mente',bon
 (async()=>{
 // 1) prévia do link
 const h=fs.readFileSync('comecar/index.html','utf8');const m=k=>{const r=new RegExp('<meta (?:property|name)="'+k+'" content="([^"]*)"').exec(h);return r?r[1]:'';};
-ok('og:title com dinheiro na frente e 18+',/pagam de verdade/.test(m('og:title'))&&/18\+/.test(m('og:title')),m('og:title'));
-ok('og:description diz que o app não guarda dinheiro',/nunca guarda/.test(m('og:description')),m('og:description'));
+// 16/12: a prévia é vista antes de saber a idade (público principal 14-17): o jogo na frente, sem promessa de dinheiro nem 18+
+ok('og:title com o jogo na frente, sem dinheiro nem 18+',/vida real/.test(m('og:title'))&&!/pagam|dinheiro|18\+/.test(m('og:title')),m('og:title'));
+ok('og:description diz que é grátis e fica no celular, sem dinheiro',/Grátis/.test(m('og:description'))&&/no seu celular/.test(m('og:description'))&&!/pagam|dinheiro|18\+/.test(m('og:description')),m('og:description'));
 ok('og:image absoluta no /comecar/',m('og:image')==='https://joaovictorsilva052806-bot.github.io/ascensao/comecar/og.jpg');
 const j=fs.readFileSync('comecar/og.jpg');let w=0,hh=0;for(let i=2;i<j.length;){if(j[i]!==0xFF)break;const t=j[i+1],L=j.readUInt16BE(i+2);if(t>=0xC0&&t<=0xC2){hh=j.readUInt16BE(i+5);w=j.readUInt16BE(i+7);break;}i+=2+L;}
 ok('og.jpg 1200x630 e menor que 300 KB',w===1200&&hh===630&&j.length<300e3,w+'x'+hh+' '+j.length);

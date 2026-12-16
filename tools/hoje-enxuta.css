@@ -1,0 +1,8 @@
+/* Hoje enxuta para quem está começando (tools/hoje-enxuta.js): até 3 dias jogados, só cartão, barra do Sistema, tarefas e
+   Comece por aqui; o resto espera atrás de "Mais coisas de hoje". Sem animação (nada a reduzir em reduce-motion). */
+body.hjnovo:not(.hjtudo) .wrap:not(.hjmede)>[data-tab=hoje]:not(.hjkeep):not(#gdPanel):not(#vtCard):not(#ntVolta):not(#adjCard),body.hjnovo:not(.hjtudo) .wrap:not(.hjmede)>#tbStrip{display:none!important}
+#hjMais{display:none}
+body.hjnovo[data-tab=hoje] #hjMais:not([hidden]){display:block;width:100%;min-height:48px;margin:4px 0 14px;padding:10px 14px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--fg);font-size:.95rem;text-align:center;cursor:pointer}
+body.hjnovo[data-tab=hoje] #hjMais[aria-expanded=false]::after{content:"▾"/"";margin-left:6px}
+body.hjnovo[data-tab=hoje] #hjMais[aria-expanded=true]::after{content:"▴"/"";margin-left:6px}
+body.onboarding #hjMais{display:none!important}

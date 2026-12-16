@@ -6,7 +6,9 @@ const CFG={version:3,name:'Teste',startDate:'2026-11-01',quests:[{id:'q1',title:
 const PROG={log:{'2026-11-24':[{q:'q1',kind:'full',xp:20,stat:'corpo',bonus:0,t:'x'}]},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{a_first:'2026-11-01'},
   rpg:{cls:{id:'mago',style:'fant',name:'Mago',stat:'mente'},seen:{foco:1,vendas:1,mente:1,corpo:1},cg:1},avatar:{ok:1},avAsk:1,simple:{off:'2026-11-01'}};
 async function abre(b,route,pre,vp,block){const ctx=await b.newContext({viewport:vp||{width:390,height:844}});
-  await ctx.addInitScript(()=>{Object.defineProperty(navigator,'webdriver',{get:()=>false});try{sessionStorage.setItem('asc-splash','1')}catch(e){}});
+  // 16/12: este perfil tem 1 dia jogado e roda sem marca de robô, então Hoje vem enxuta (tools/hoje-enxuta.js); o teste conta os
+  // ícones de TODOS os títulos de Hoje, então abre "Mais coisas de hoje" (asc-ui-hj=1, preferência da sessão), como a pessoa faria.
+  await ctx.addInitScript(()=>{Object.defineProperty(navigator,'webdriver',{get:()=>false});try{sessionStorage.setItem('asc-splash','1');sessionStorage.setItem('asc-ui-hj','1')}catch(e){}});
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|navigator.vibrate/.test(m.text()))errs.push(m.text())});
   await ctx.route(/fonts|docs\.google|script\.google/,r=>r.fulfill({status:200,body:''}));if(block)await ctx.route(/icones\.webp/,r=>r.fulfill({status:404,body:''}));
   await p.goto(U+'privacidade/');
