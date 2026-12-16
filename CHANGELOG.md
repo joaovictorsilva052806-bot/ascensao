@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Planilha junta em vez de trocar (16/12/2026)
+
+### Corrigido
+- Quando outro aparelho salvou na planilha depois, abrir o app não troca mais o progresso deste aparelho inteiro: as tarefas feitas offline aqui (dia inteiro ou tarefa a mais no mesmo dia) continuam e sobem para a planilha. Antes de juntar, o app guarda a cópia `ascensao-prog-antes-sync`.
+
 ## Backup checado (14/12/2026)
 
 ### Adicionado
