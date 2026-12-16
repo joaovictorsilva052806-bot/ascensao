@@ -2895,7 +2895,7 @@ button.go:active:not(:disabled),.tabbar button:active{transform:scale(.97)}
 :root:root #arPanel .twlvl small{font-size:.74rem;line-height:1.35}
 :root:root #arPanel .arGo{min-height:58px;font-size:1.1rem;border-radius:14px;margin-top:2px}
 @media (max-width:359px){:root:root #arPanel .arhd>.mono{font-size:.68rem;white-space:normal}:root:root #arPanel .arnext .arico{width:150px}:root:root #arPanel .arnext .artx b{font-size:.98rem}}
-</style></head><body><div id="v13Splash" aria-hidden="true"><i class="v13bg"></i><i class="v13vig"></i><i class="v13logo"></i><i class="v13glow"></i><div class="v13mark"><span class="v13t">ASCENSION</span><i class="v13line"></i><span class="v13s">O VÉU ESPERA</span></div></div><script>/* 1.5: a abertura nasce no 1º quadro, idêntica à tela de início do iPhone (sem piscar o app por baixo) */(function(){var s=document.getElementById("v13Splash");try{if(navigator.webdriver||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("asc-splash")){s.remove();return;}sessionStorage.setItem("asc-splash","1");var d=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/";s.querySelector(".v13bg").style.backgroundImage="url('"+d+"torre.webp')";s.querySelector(".v13logo").style.backgroundImage="url('"+d+"abertura-logo.webp')";s.className="v13go";}catch(e){if(s)s.remove();}})();</script>
+</style></head><body><div id="v13Splash" aria-hidden="true"><i class="v13bg"></i><i class="v13vig"></i><i class="v13logo"></i><i class="v13glow"></i><div class="v13mark"><span class="v13t">ASCENSION</span><i class="v13line"></i><span class="v13s">O VÉU ESPERA</span></div></div><script>/* 1.5: a abertura nasce no 1º quadro, idêntica à tela de início do iPhone (sem piscar o app por baixo) */(function(){var s=document.getElementById("v13Splash");try{if(navigator.webdriver||matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("asc-splash")){s.remove();return;}sessionStorage.setItem("asc-splash","1");var d=(location.pathname.indexOf("/comecar/")>=0?"../":"")+"arte/";s.querySelector(".v13bg").style.backgroundImage="url('"+d+"torre.webp')";s.querySelector(".v13logo").style.backgroundImage="url('"+d+"abertura-logo.webp')";s._t0=performance.now();s.className="v13go";}catch(e){if(s)s.remove();}})();</script>
 
 <div class="hudtop"><span>ASCENSION<i>//</i>SISTEMA ONLINE</span><span class="mono" id="clock">--:--</span></div>
 <div class="wrap">
@@ -5944,7 +5944,10 @@ if(typeof gdGo==="function"){const _gd=gdGo;gdGo=function(k){try{
 // embrulha depois de todos os módulos (qtidy também embrulha sysLine)
 setTimeout(()=>{if(typeof sysLine!=="function")return;const _sl=sysLine;sysLine=function(){const t=_sl.apply(this,arguments);
   try{if(/libera às \d+h/.test(t)&&!ntFreeMs()&&document.querySelector(".zapc:not(.done)"))return t+" Agora vale 1 desafio relâmpago ⚡ (+10 XP).";}catch(e){}return t;};
-  try{render();}catch(e){}},0);
+  // 16/12: aqui havia um 2º render() inteiro, a maior tarefa logo depois de abrir no celular. O que ele mudava na tela era só
+  // esta linha do Sistema e a régua dos painéis que os módulos remontaram nesse meio tempo: refaz só os dois (tela igual).
+  try{const sl=$("sysLine");if(sl&&typeof typeSys==="function")typeSys(sl,sysLine());}catch(e){}
+  try{if(typeof hxRegua==="function")hxRegua();}catch(e){}},0);
 // 3) Botão Voltar do Android (e gesto de voltar) com a missão ou o desafio relâmpago aberto: antes fechava o app inteiro
 //    (só havia 1 página no histórico). Agora o 1º Voltar só fecha a folha, como em diálogo de app nativo.
 //    Abrir a folha empilha 1 estado; fechar pelo botão desempilha. Nada é salvo.
@@ -8108,6 +8111,8 @@ document.addEventListener("pointerdown",e=>{if(HX_RM()||e.pointerType==="mouse"&
 })();
 
 // ---------- Holo fino: pedestal de projeção sob o avatar, régua de dados nos painéis e uma varredura de luz pela tela ----------
+// hxRegua: o tools/noite.js chama no passe logo depois de abrir, no lugar do 2º render() inteiro que só devolvia a régua
+let hxRegua=()=>{};
 (function(){
 const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}};
 function hxDeco(){try{
@@ -8117,6 +8122,7 @@ function hxDeco(){try{
 }catch(e){}}
 hxDeco();
 if(typeof render==="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);hxDeco();return x;};}
+hxRegua=hxDeco;
 })();
 // ---------- Runa: toque de RPG de mesa no HUD (dado d20 no baú, círculo rúnico no "Feito", crítico no bônus, anel de runas no Despertar). Só visual. ----------
 (function(){
@@ -11840,9 +11846,12 @@ try{window.imQA={fase:imFase,ceu:imCeu};}catch(e){}
 const V13_RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}};
 function v13Splash(){const s=document.getElementById("v13Splash");if(!s)return;
   // a abertura já está na tela desde o 1º quadro (tools/base.html); aqui só o fim: pela animação da Torre e, de reserva, pelo timer
+  // 16/12: o timer de reserva conta do 1º quadro (s._t0), não do fim do carregamento. Antes eram 2 s DEPOIS do script terminar:
+  // no celular lento a Torre já tinha acabado (o animationend passou antes de alguém ouvir) e o app pronto ficava coberto mais 2 s.
   let done=false;const fim=()=>{if(done)return;done=true;s.classList.add("v13out");document.body.classList.add("v13reveal");
     const tira=()=>{if(s.isConnected)s.remove();document.body.classList.remove("v13reveal");};s.addEventListener("animationend",e=>{if(e.target===s)tira();});setTimeout(tira,650);};
-  s.addEventListener("click",fim);const bg=s.querySelector(".v13bg");if(bg)bg.addEventListener("animationend",fim);setTimeout(fim,2000);}
+  s.addEventListener("click",fim);const bg=s.querySelector(".v13bg");if(bg)bg.addEventListener("animationend",fim);
+  setTimeout(fim,typeof s._t0==="number"?Math.max(0,2000-(performance.now()-s._t0)):2000);}
 // Transição de aba: reinicia a cascata a cada troca
 function v13Tab(){const b=document.body;b.classList.remove("v13tab");void b.offsetWidth;b.classList.add("v13tab");clearTimeout(v13Tab._t);v13Tab._t=setTimeout(()=>b.classList.remove("v13tab"),700);}
 try{document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#tabbar [data-go]");if(t&&t.dataset.go!==document.body.dataset.tab)setTimeout(v13Tab,0);},true);}catch(e){}

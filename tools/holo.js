@@ -50,6 +50,8 @@ document.addEventListener("pointerdown",e=>{if(HX_RM()||e.pointerType==="mouse"&
 })();
 
 // ---------- Holo fino: pedestal de projeção sob o avatar, régua de dados nos painéis e uma varredura de luz pela tela ----------
+// hxRegua: o tools/noite.js chama no passe logo depois de abrir, no lugar do 2º render() inteiro que só devolvia a régua
+let hxRegua=()=>{};
 (function(){
 const RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}};
 function hxDeco(){try{
@@ -59,4 +61,5 @@ function hxDeco(){try{
 }catch(e){}}
 hxDeco();
 if(typeof render==="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);hxDeco();return x;};}
+hxRegua=hxDeco;
 })();

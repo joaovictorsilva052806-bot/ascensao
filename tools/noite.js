@@ -18,7 +18,10 @@ if(typeof gdGo==="function"){const _gd=gdGo;gdGo=function(k){try{
 // embrulha depois de todos os módulos (qtidy também embrulha sysLine)
 setTimeout(()=>{if(typeof sysLine!=="function")return;const _sl=sysLine;sysLine=function(){const t=_sl.apply(this,arguments);
   try{if(/libera às \d+h/.test(t)&&!ntFreeMs()&&document.querySelector(".zapc:not(.done)"))return t+" Agora vale 1 desafio relâmpago ⚡ (+10 XP).";}catch(e){}return t;};
-  try{render();}catch(e){}},0);
+  // 16/12: aqui havia um 2º render() inteiro, a maior tarefa logo depois de abrir no celular. O que ele mudava na tela era só
+  // esta linha do Sistema e a régua dos painéis que os módulos remontaram nesse meio tempo: refaz só os dois (tela igual).
+  try{const sl=$("sysLine");if(sl&&typeof typeSys==="function")typeSys(sl,sysLine());}catch(e){}
+  try{if(typeof hxRegua==="function")hxRegua();}catch(e){}},0);
 // 3) Botão Voltar do Android (e gesto de voltar) com a missão ou o desafio relâmpago aberto: antes fechava o app inteiro
 //    (só havia 1 página no histórico). Agora o 1º Voltar só fecha a folha, como em diálogo de app nativo.
 //    Abrir a folha empilha 1 estado; fechar pelo botão desempilha. Nada é salvo.

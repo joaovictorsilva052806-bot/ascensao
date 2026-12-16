@@ -6,9 +6,12 @@
 const V13_RM=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}};
 function v13Splash(){const s=document.getElementById("v13Splash");if(!s)return;
   // a abertura já está na tela desde o 1º quadro (tools/base.html); aqui só o fim: pela animação da Torre e, de reserva, pelo timer
+  // 16/12: o timer de reserva conta do 1º quadro (s._t0), não do fim do carregamento. Antes eram 2 s DEPOIS do script terminar:
+  // no celular lento a Torre já tinha acabado (o animationend passou antes de alguém ouvir) e o app pronto ficava coberto mais 2 s.
   let done=false;const fim=()=>{if(done)return;done=true;s.classList.add("v13out");document.body.classList.add("v13reveal");
     const tira=()=>{if(s.isConnected)s.remove();document.body.classList.remove("v13reveal");};s.addEventListener("animationend",e=>{if(e.target===s)tira();});setTimeout(tira,650);};
-  s.addEventListener("click",fim);const bg=s.querySelector(".v13bg");if(bg)bg.addEventListener("animationend",fim);setTimeout(fim,2000);}
+  s.addEventListener("click",fim);const bg=s.querySelector(".v13bg");if(bg)bg.addEventListener("animationend",fim);
+  setTimeout(fim,typeof s._t0==="number"?Math.max(0,2000-(performance.now()-s._t0)):2000);}
 // Transição de aba: reinicia a cascata a cada troca
 function v13Tab(){const b=document.body;b.classList.remove("v13tab");void b.offsetWidth;b.classList.add("v13tab");clearTimeout(v13Tab._t);v13Tab._t=setTimeout(()=>b.classList.remove("v13tab"),700);}
 try{document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#tabbar [data-go]");if(t&&t.dataset.go!==document.body.dataset.tab)setTimeout(v13Tab,0);},true);}catch(e){}
