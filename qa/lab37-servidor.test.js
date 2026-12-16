@@ -44,7 +44,8 @@ function mundo(modo,linhasIniciais){
   }
   const ss={getSheetByName:n=>sheets[n]||null,insertSheet:n=>(sheets[n]=new Aba(n))};
   const g={console:{error(){},log(){}},JSON,Math,Date,String,Number,Array,Object,parseInt,
-    SpreadsheetApp:{getActiveSpreadsheet:()=>ss},
+    SpreadsheetApp:{getActiveSpreadsheet:()=>modo==='avulso'?null:ss, // projeto avulso: não há planilha "ativa"
+      openById:id=>{if(modo!=='avulso')throw new Error('openById no projeto da planilha');if(id!==props.PLANILHA)throw new Error('planilha errada: '+id);return ss}},
     PropertiesService:{getScriptProperties:()=>({getProperty:k=>k in props?props[k]:null,setProperty:(k,v)=>{props[k]=String(v)}})},
     LockService:{getScriptLock:()=>({waitLock(){trava.pega++},releaseLock(){trava.solta++}})},
     MailApp:{sendEmail:(para,assunto,corpo)=>caixa.push({para,assunto,corpo})},
@@ -54,15 +55,16 @@ function mundo(modo,linhasIniciais){
       base64EncodeWebSafe:b=>Buffer.from(b.map(x=>x&255)).toString('base64').replace(/\+/g,'-').replace(/\//g,'_'),
       formatDate:(d,tz,f)=>{if(f!=='yyyy-MM-dd')throw new Error('formato não imitado');return new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}}};
   vm.createContext(g); // no Apps Script todos os arquivos dividem o mesmo escopo global: nucleo.gs + Code.gs
-  vm.runInContext(fs.readFileSync(path.join(raiz,'nucleo.js'),'utf8'),g,{filename:'nucleo.gs'});
-  vm.runInContext(fs.readFileSync(path.join(raiz,'server','Code.gs'),'utf8'),g,{filename:'Code.gs'});
+  if(modo==='avulso')vm.runInContext(require(path.join(raiz,'server','juntar.js'))('avulso'),g,{filename:'avulso.gs'}); // o arquivo único que vai colado no projeto avulso
+  else{vm.runInContext(fs.readFileSync(path.join(raiz,'nucleo.js'),'utf8'),g,{filename:'nucleo.gs'});
+    vm.runInContext(fs.readFileSync(path.join(raiz,'server','Code.gs'),'utf8'),g,{filename:'Code.gs'})}
   const post=d=>JSON.parse(g.doPost({postData:{contents:typeof d==='string'?d:JSON.stringify(d)}}).getContent()); // cada pedido abre a planilha do zero, como no servidor
   return{post,g,sheets,props,caixa,trava};
 }
 
 function roteiro(modo){
   const T=n=>'['+modo+'] '+n,M=mundo(modo,6),{post,sheets,props,caixa}=M; // abas nascem com só 6 linhas: obriga o servidor a abrir espaço
-  props.ADMINS='Dono@Exemplo.com, dudu.admin@exemplo.com';
+  props.ADMINS='Dono@Exemplo.com, dudu.admin@exemplo.com';if(modo==='avulso')props.PLANILHA='id-da-planilha';
   const hoje=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const entrar=email=>{caixa.length=0;post({acao:'equipe.pedir',email});const m=caixa[0]&&caixa[0].corpo.match(/\b\d{6}\b/);return{r:post({acao:'equipe.entrar',email,codigo:m&&m[0]}),codigo:m&&m[0]}};
   const tudo=()=>JSON.stringify(Object.keys(sheets).map(n=>sheets[n].todas().map(x=>x.v)));
@@ -140,5 +142,17 @@ function roteiro(modo){
   ok(T('toda célula gravada é texto, em formato texto, sem fórmula'),cel.length>100&&ruins.length===0,ruins.slice(0,3));
   ok(T('as 7 abas existem com o cabeçalho certo'),['alunos','progresso','sessoes','equipe','codigos','falhas','config'].every(n=>sheets[n]&&sheets[n].linha(1).join()===M.g.ABAS[n].join()),Object.keys(sheets));
 }
-try{roteiro('texto-protege');roteiro('pessimista')}catch(e){ok('o teste chegou até o fim (parou depois de '+R.length+' checagens)',false,String(e&&e.stack||e).split('\n').slice(0,3).join(' | '))}
+// autorização mínima: no projeto da planilha o servidor só pede ESTA planilha e o envio de e-mail; o avulso pede as planilhas, mas só abre a da propriedade PLANILHA
+(function(){
+  const casca=fs.readFileSync(path.join(raiz,'server','Code.gs'),'utf8'),nuc=fs.readFileSync(path.join(raiz,'nucleo.js'),'utf8');
+  const largos=/openById|openByUrl|DriveApp|UrlFetchApp|GmailApp|DocumentApp|ScriptApp|SpreadsheetApp\.(create|open)/;
+  const reserva='SpreadsheetApp.getActiveSpreadsheet()||SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty("PLANILHA"))';
+  ok('Code.gs abre com @OnlyCurrentDoc e nada no servidor pede acesso além da planilha e do e-mail (openById só como reserva do projeto avulso)',casca.startsWith('/** @OnlyCurrentDoc */\n')&&casca.split(reserva).length===2&&!largos.test(casca.split(reserva).join(''))&&!largos.test(nuc));
+  const av=require(path.join(raiz,'server','juntar.js'))('avulso');
+  ok('arquivo do projeto avulso não cita OnlyCurrentDoc em lugar nenhum (o Apps Script lê a palavra até em comentário e corta a permissão)',!/OnlyCurrentDoc/.test(av)&&av.includes(reserva));
+  const junto=require(path.join(raiz,'server','juntar.js'))(),g2={console};vm.createContext(g2);
+  let sobe=false;try{vm.runInContext(junto,g2,{filename:'colado.gs'});sobe=typeof g2.doPost==='function'&&typeof g2.doGet==='function'&&typeof g2.ABAS==='object'}catch(e){sobe=String(e)}
+  ok('arquivo único de colar (server/juntar.js): abre com @OnlyCurrentDoc, traz núcleo e casca e carrega sem erro',junto.startsWith('/** @OnlyCurrentDoc */\n')&&junto.includes(nuc)&&sobe===true,sobe);
+})();
+try{roteiro('texto-protege');roteiro('pessimista');roteiro('avulso')}catch(e){ok('o teste chegou até o fim (parou depois de '+R.length+' checagens)',false,String(e&&e.stack||e).split('\n').slice(0,3).join(' | '))}
 console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`\n${R.length-f}/${R.length} PASS`);process.exit(f?1:0);
