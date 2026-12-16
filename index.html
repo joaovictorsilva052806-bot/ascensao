@@ -1015,6 +1015,7 @@ body[data-tab=amigos] #frPanel .frlist{display:none}
 .cdlink{display:flex;flex-direction:column;gap:6px;padding:12px;margin-bottom:10px;border:1px dashed var(--accent);border-radius:12px;background:rgba(0,212,255,.05)}
 .cdurl{font-family:var(--f-mono);font-size:.74rem;color:var(--glow);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;padding:8px;border-radius:8px;background:rgba(0,0,0,.25)}
 .cdlbtn{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cdlbtn button{min-height:44px}
+#cdInv button{min-height:44px}
 /* ---- Várias turmas + ranking em destaque (tools/grupos.js) ---- */
 .gtbar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .gtbar::-webkit-scrollbar{display:none}
@@ -7235,10 +7236,15 @@ async function cdInvite(){const {text,url}=cdInvText();
   try{await navigator.clipboard.writeText(text+" "+url);toast("Convite copiado. Cole no WhatsApp do seu amigo.");}catch(e){window.open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank","noopener");}}
 async function cdSig(tk,n){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(tk+"|"+tmN(n)));return "cv"+[...new Uint8Array(b)].slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join("");}
 // quem chegou por convite: guarda quem convidou até poder virar amigo
-(function(){try{const u=new URLSearchParams(location.search);const a=cleanNick(u.get("amigo")||"");if(a){localStorage.setItem("asc-amigo",a);localStorage.setItem("asc-amigo-c",String(u.get("c")||"").replace(/[^a-z0-9]/g,"").slice(0,12));u.delete("amigo");u.delete("c");history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:""));}}catch(e){}})();
+(function(){try{const u=new URLSearchParams(location.search);const a=cleanNick(u.get("amigo")||"");if(a){localStorage.removeItem("asc-amigo-ok");localStorage.setItem("asc-amigo",a);localStorage.setItem("asc-amigo-c",String(u.get("c")||"").replace(/[^a-z0-9]/g,"").slice(0,12));u.delete("amigo");u.delete("c");history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:""));}}catch(e){}})();
 function cdInvBy(){try{return localStorage.getItem("asc-amigo")||"";}catch(e){return "";}}
-let cdBusy=false;async function cdInvDo(){if(cdBusy)return;const a=cdInvBy();const me=rankName();if(!a||!tmOn()||!me||tmKid())return;if(tmN(a)===tmN(me)){try{localStorage.removeItem("asc-amigo");}catch(e){}return;}
-  const f=frSt();if(!frHas(a)){f.l.push(a);delete f.pend[a];}let tk="";try{tk=localStorage.getItem("asc-amigo-c")||"";}catch(e){}let sg="";cdBusy=true;try{sg=tk?await cdSig(tk,me):"";}catch(e){}cdBusy=false;sqiPost(["F",me,a,sg,sqiDk()]);save();try{localStorage.removeItem("asc-amigo");localStorage.removeItem("asc-amigo-c");}catch(e){}
+// Amizade só com o SIM de quem recebeu o convite (16/12): abrir um link não basta. O sim é o toque em "Aceitar" no cartão
+// (ou colar o convite em "Entrar numa Guilda"); os gatilhos automáticos (ranking, leitura da planilha) só completam um sim já dado.
+function cdInvOk(){try{return localStorage.getItem("asc-amigo-ok")==="1";}catch(e){return false;}}
+function cdInvSim(){try{localStorage.setItem("asc-amigo-ok","1");}catch(e){}}
+function cdInvNao(){try{["asc-amigo","asc-amigo-c","asc-amigo-t","asc-amigo-ok"].forEach(k=>localStorage.removeItem(k));}catch(e){}}
+let cdBusy=false;async function cdInvDo(){if(cdBusy)return;const a=cdInvBy();const me=rankName();if(!a||!tmOn()||!me||tmKid()||!cdInvOk())return;if(tmN(a)===tmN(me)){try{localStorage.removeItem("asc-amigo");}catch(e){}return;}
+  const f=frSt();if(!frHas(a)){f.l.push(a);f.pend=Object.fromEntries(Object.entries(f.pend||{}).filter(([k])=>k!==a));}/* sem "delete f.pend[nome do link]": nome vem de fora */let tk="";try{tk=localStorage.getItem("asc-amigo-c")||"";}catch(e){}let sg="";cdBusy=true;try{sg=tk?await cdSig(tk,me):"";}catch(e){}cdBusy=false;sqiPost(["F",me,a,sg,sqiDk()]);save();try{localStorage.removeItem("asc-amigo");localStorage.removeItem("asc-amigo-c");localStorage.removeItem("asc-amigo-ok");}catch(e){}
   tmFeedAdd("conv",a,"🤝 Você e "+a+" agora são amigos");toast("Pronto: você e "+a+" agora são amigos.");try{frUI();tmUI();}catch(e){}}
 // lado de quem convidou: aceita sozinho quem veio pelo link
 async function cdInbox(){const me=rankName();if(!me||typeof sqInvRows==="undefined")return;const f=frSt();let ch=false;
@@ -7248,13 +7254,15 @@ async function cdInbox(){const me=rankName();if(!me||typeof sqInvRows==="undefin
   if(ch){save();try{frUI();tmUI();}catch(e){}}}
 // cartão "Fulano te chamou" para quem chegou pelo link
 function cdInvCard(){const a=cdInvBy();let c=$("cdInv");const host=$("tmPanel");
-  if(!a||tmKid()||!cfg||cfg.blank||tmOn()&&(cdInvDo(),true)){if(c)c.remove();return;}
-  if(!host)return;if(!c){c=cdEl("div","cdinv");c.id="cdInv";}host.prepend(c);c.textContent="";
-  c.append(cdEl("b",null,"🤝 "+a+" te chamou para a guilda"),cdEl("span","sm muted","Entre no ranking e vocês viram amigos na hora: um vê o card do outro, a liga e a sequência."));
-  const b=cdEl("button","go","Entrar e virar amigo de "+a);b.type="button";b.addEventListener("click",()=>{try{joinRank("convite");}catch(e){}setTimeout(()=>{cdInvDo();cdInvCard();},400);});c.append(b);}
+  if(!a||tmKid()||!cfg||cfg.blank||tmOn()&&cdInvOk()&&(cdInvDo(),true)){if(c)c.remove();return;}
+  if(!host)return;if(!c){c=cdEl("div","cdinv");c.id="cdInv";}host.prepend(c);c.textContent="";const on=tmOn();
+  c.append(cdEl("b",null,"🤝 "+a+" te chamou para a guilda"),cdEl("span","sm muted",on?"Aceite só se você conhece "+a+". Amigos veem o card, a liga, a sequência e o mural um do outro.":"Entre no ranking e vocês viram amigos na hora: um vê o card do outro, a liga e a sequência."));
+  const b=cdEl("button","go",on?"Aceitar amizade de "+a:"Entrar e virar amigo de "+a);b.type="button";
+  b.addEventListener("click",()=>{cdInvSim();if(on){cdInvDo();cdInvCard();return;}try{joinRank("convite");}catch(e){}setTimeout(()=>{cdInvDo();cdInvCard();},400);});
+  const n=cdEl("button","ghost","Agora não");n.type="button";n.addEventListener("click",()=>{cdInvNao();cdInvCard();cdBadgeUI();});c.append(b,n);}
 // --- destaque da aba Amigos: bolinha com novidades ---
 function cdBadge(n){const s=tmSt();s.badge=(s.badge||0)+n;save();cdBadgeUI();}
-function cdBadgeUI(){const b=document.querySelector('#tabbar [data-go="amigos"]');if(!b)return;const s=tmSt();let d=b.querySelector(".cdbdg");const n=(s.badge||0)+(cdInvBy()&&!tmOn()?1:0);
+function cdBadgeUI(){const b=document.querySelector('#tabbar [data-go="amigos"]');if(!b)return;const s=tmSt();let d=b.querySelector(".cdbdg");const n=(s.badge||0)+(cdInvBy()?1:0);
   if(n>0&&document.body.dataset.tab!=="amigos"){if(!d){d=cdEl("span","cdbdg");b.append(d);}d.textContent=n>9?"9+":String(n);}else if(d)d.remove();b.classList.toggle("cdhot",n>0);}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#tabbar [data-go="amigos"]');if(!b)return;const s=tmSt();if(s.badge){s.badge=0;save();}setTimeout(cdBadgeUI,0);},true);
 // conta como novidade o que chega de fora (parabéns, cutucada, amigo novo, amigo que subiu de nível)
@@ -9507,7 +9515,7 @@ function clParse(txt){const s=String(txt||"");const m=/[?&]amigo=([^&\s#]+)/.exe
   const c=((/[?&]c=([a-z0-9]+)/i.exec(s)||[])[1]||"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,12);
   const t=dec((/[?&]t=([^&\s#]+)/.exec(s)||[])[1]||"");return {a,c,t};}
 function clLink(a,c,t){return (typeof CD_URL==="string"?CD_URL:location.origin+location.pathname)+"?amigo="+encodeURIComponent(a)+(c?"&c="+c:"")+(t?"&t="+encodeURIComponent(t):"");}
-function clApply(inv){if(!inv)return false;try{localStorage.setItem("asc-amigo",inv.a);localStorage.setItem("asc-amigo-c",inv.c||"");
+function clApply(inv){if(!inv)return false;try{localStorage.setItem("asc-amigo-ok","1");/* colar o convite é o sim */localStorage.setItem("asc-amigo",inv.a);localStorage.setItem("asc-amigo-c",inv.c||"");
   if(inv.t&&typeof gtClean==="function"){const t=gtClean(inv.t);if(t)localStorage.setItem("asc-amigo-t",JSON.stringify({a:inv.a,t}));}}catch(e){return false;}return true;}
 // quem já é amigo não passa pelo gtSync (ele só encaixa amigo sem turma): põe direto na turma do link.
 // sem go: só diz o nome da turma em que a pessoa vai ficar (a existente, a nova, ou nenhuma se já tem 12).
@@ -12760,14 +12768,25 @@ function syncCheckOld(){if(!SYNC)return;let t=0;try{t=+localStorage.getItem(SYNC
   toast("Faz "+dias+" dias que seu progresso não chega na planilha. Abra o app com internet para guardar a cópia.");}
 // Planilha com dias que este aparelho não tem e aparelho "mais novo" só por ter mexido antes de baixar: pergunta antes de subir.
 function syncStale(p){if(!p||!p.log||!prog.updatedAt||(p.updatedAt&&p.updatedAt>=prog.updatedAt))return 0;
-  const loc=prog.log||{};return Object.keys(p.log).filter(k=>Array.isArray(p.log[k])&&p.log[k].length&&!(Array.isArray(loc[k])&&loc[k].length)).length;}
+  const loc=prog.log||{};return Object.keys(p.log).filter(k=>{if(!Array.isArray(p.log[k])||!p.log[k].length)return false;const tem=new Set((Array.isArray(loc[k])?loc[k]:[]).map(syncKey));return p.log[k].some(e=>e&&!tem.has(syncKey(e)));}).length;}
 function syncResolve(p,n){const loc=prog;
-  if(confirm("A planilha tem "+n+" dia"+(n>1?"s":"")+" de progresso que este aparelho não tem (outro aparelho usou o app). Trazer o progresso da planilha? Os dias novos deste aparelho continuam. OK = trazer · Cancelar = manter só o deste aparelho")){
+  if(confirm("A planilha tem "+n+" dia"+(n>1?"s":"")+" de progresso que este aparelho não tem (outro aparelho usou o app). Trazer o progresso da planilha? Tudo o que este aparelho fez continua. OK = trazer · Cancelar = manter só o deste aparelho")){
     try{localStorage.setItem("ascensao-prog"+"-antes-sync",JSON.stringify(loc));}catch(e){}
-    prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},sanProg(p)||{});delete prog.totalXP;delete prog.level;
-    const L=loc.log||{};for(const k of Object.keys(L))if(Array.isArray(L[k])&&L[k].length&&!(Array.isArray(prog.log[k])&&prog.log[k].length))prog.log[k]=L[k];
-    if(!prog.rpg&&loc.rpg)prog.rpg=loc.rpg;save();}
+    prog=syncJoin(sanProg(p)||{},loc)[0];save();}
   else{try{localStorage.setItem("ascensao-prog"+"-planilha",JSON.stringify(p));}catch(e){}save();}}
+// Planilha mais nova (outro aparelho salvou depois): JUNTA em vez de trocar (16/12). Antes o progresso local era trocado inteiro
+// e as tarefas feitas offline neste aparelho sumiam. Agora: cópia "-antes-sync", a planilha vale, e cada tarefa que só este
+// aparelho tem (dia inteiro ou tarefa a mais no mesmo dia) volta; se voltou algo, sobe para a planilha.
+function syncKey(e){return e&&e.q?"q:"+e.q:"t:"+(e&&e.t);}
+// Junta dois progressos: "base" vale para tudo, e cada tarefa que só "outro" tem (dia inteiro ou tarefa a mais no mesmo dia) entra, sem duplicar.
+function syncJoin(base,outro){const r=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},base||{});const M=new Map(Object.entries(r.log||{}));let n=0;
+  const L=(outro&&outro.log)||{};for(const [k,v] of Object.entries(L)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(v)||!v.length)continue;/* só dias de verdade; sem escrever propriedade com nome vindo de fora */
+    const d=Array.isArray(M.get(k))?M.get(k).slice():[];const tem=new Set(d.map(syncKey));
+    for(const e of v)if(e&&!tem.has(syncKey(e))){d.push(e);tem.add(syncKey(e));n++;}M.set(k,d);}
+  r.log=Object.fromEntries(M);if(!r.rpg&&outro&&outro.rpg)r.rpg=outro.rpg;delete r.totalXP;delete r.level;return [r,n];}
+function syncMerge(p){const loc=prog;try{localStorage.setItem("ascensao-prog"+"-antes-sync",JSON.stringify(loc));}catch(e){}
+  const [r,n]=syncJoin(sanProg(p)||{},loc);prog=r;
+  if(n)save();else{try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));}catch(e){}}return n;}
 // 1ª ligação da planilha num aparelho: a planilha vence e o local vira backup, SALVO se o local for mais novo (ex.: restaurou backup e jogou dias sem link) — aí o local sobe.
 const SYNC_FIRST="ascensao-sync"+"-first";
 function syncFirst(){try{return localStorage.getItem(SYNC_FIRST)==="1";}catch(e){return false;}}
@@ -12788,7 +12807,7 @@ async function pull(force){
     const p=d.progress;const first=!syncPulled;syncPulled=true;
     if(syncFirst()){const locNew=prog&&prog.log&&Object.keys(prog.log).length&&prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt);if(locNew){try{if(p&&p.log)localStorage.setItem("ascensao-prog"+"-planilha",JSON.stringify(p));}catch(e){}try{localStorage.removeItem(SYNC_FIRST);}catch(e){}save();}else{if(p&&p.log&&Object.keys(p.log).length)adoptSheet(p);try{localStorage.removeItem(SYNC_FIRST);}catch(e){}if(!(p&&p.log&&Object.keys(p.log).length))save();}}
     else if(first&&syncStale(p))syncResolve(p,syncStale(p));
-    else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt))){prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},sanProg(p)||{});delete prog.totalXP;delete prog.level;try{localStorage.setItem("ascensao-prog",JSON.stringify(prog));}catch(e){}}
+    else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt)))syncMerge(p);
     else if(prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt))save();
     if(p&&p.updatedAt&&(!prog.updatedAt||p.updatedAt>=prog.updatedAt))syncMarkOk(); // planilha já tem tudo deste aparelho
     if(cfg&&cfg.name)$("titleName").textContent=cfg.name;
