@@ -8,7 +8,9 @@ const {chromium}=require('playwright');const BASE=process.env.QA_URL||'http://lo
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x!==undefined&&!c?' · '+x:''));
 (async()=>{const b=await chromium.launch({args:['--host-resolver-rules=MAP lab37.exemplo 127.0.0.1']}); // lab37.exemplo = este mesmo servidor, visto como endereço "publicado"
 try{
-const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+// os roteiros abaixo testam a tela sem servidor (modo teste e contas desligadas): o missoes.js chega com api vazio
+const semServidor=c=>c.route(/\/lab37\/missoes\.js(\?|$)/,async r=>{const res=await r.fetch();r.fulfill({response:res,body:(await res.text()).replace(/api:\s*"[^"]*"/,'api: ""')})});
+const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});await semServidor(ctx);
 const errs=[];const nova=async()=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});return p};
 
 // ---------- app do aluno: pede o código, não o cadastro solto ----------
@@ -99,7 +101,7 @@ ok('entrada do aluno em 320 px: cabe na tela e todo toque tem 44 px ou mais',ent
 // ---------- no endereço publicado, ANTES de ligar o servidor: contas desligadas, nada muda para o aluno ----------
 // Antes desta checagem: publicar com CONFIG.api vazio mostrava "Modo teste: use o código TST-ALUNO1" para aluno de verdade.
 try{
-const PUB='http://lab37.exemplo:'+(new URL(BASE).port||'80'),c2=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),e2=[];
+const PUB='http://lab37.exemplo:'+(new URL(BASE).port||'80'),c2=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),e2=[];await semServidor(c2);
 const p2=await c2.newPage();p2.on('pageerror',e=>e2.push(e.message));
 await p2.goto(PUB+'/lab37/');await p2.waitForSelector('#nome');
 ok('publicado sem servidor: aluno novo começa como sempre (sem tela de código, sem "modo teste")',await p2.locator('#cod').count()===0&&!/Modo teste/.test(await p2.locator('#app').textContent()));
@@ -118,6 +120,27 @@ ok('outra aba, sem ?teste=1, abre normal com o progresso de verdade',/Real/.test
 ok('sem erro de JS no endereço publicado',!e2.length,e2.join(' | '));
 await c2.close();
 }catch(e){ok('roteiro do endereço publicado chegou ao fim',false,String(e.message).split('\n')[0])}
+
+// ---------- no endereço publicado, COM o servidor ligado (missoes.js de verdade; a rede do Google é simulada) ----------
+// Antes: api vazio, contas desligadas. Agora o aluno novo entra pelo código, o painel pede e-mail, e quem já usava sem conta continua entrando.
+try{
+const PUB='http://lab37.exemplo:'+(new URL(BASE).port||'80'),c3=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),e3=[],ped=[];
+await c3.route(/^https:\/\/script\.google(usercontent)?\.com\//,async r=>{let d={};try{d=JSON.parse(r.request().postData()||'{}')}catch(e){}ped.push(d.acao||r.request().method());
+  r.fulfill({status:200,headers:{'access-control-allow-origin':'*','content-type':'application/json'},body:JSON.stringify(d.acao==='config'?{ok:true,config:{}}:d.acao==='equipe.pedir'?{ok:true}:{ok:false,erro:'codigo'})})});
+const p4=await c3.newPage();p4.on('pageerror',e=>e3.push(e.message));
+const api=await (await c3.request.get(PUB+'/lab37/missoes.js')).text();
+ok('missoes.js aponta para um App da Web do Apps Script',/api:\s*"https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec"/.test(api));
+await p4.goto(PUB+'/lab37/');await p4.waitForSelector('#cod');
+ok('servidor ligado: aluno novo cai na tela de código, sem "modo teste"',!/Modo teste|TST-ALUNO1/.test(await p4.locator('#app').textContent()));
+await p4.goto(PUB+'/lab37/prof/');await p4.waitForSelector('#em');
+ok('servidor ligado: painel pede o e-mail (não diz mais que não está ligado)',!/ainda não ligado/.test(await p4.locator('#app').textContent()));
+const p5=await c3.newPage();p5.on('pageerror',e=>e3.push(e.message));await p5.goto(PUB+'/lab37/');
+await p5.evaluate(()=>{localStorage.setItem('ge-v1',JSON.stringify({nome:'Antiga',nivel:1,obj:'Viagem',duo:0,inicio:'2026-12-01',xp:90,feitos:['2026-12-01'],acertos:2}))});
+await p5.goto(PUB+'/lab37/');await p5.waitForSelector('#nav:not(.hide)');
+ok('servidor ligado: quem já usava sem conta continua entrando direto, com o progresso',/Antiga/.test(await p5.locator('#app').innerText())&&await p5.locator('#cod').count()===0);
+ok('sem erro de JS com o servidor ligado',!e3.length,e3.join(' | '));
+await c3.close();
+}catch(e){ok('roteiro com o servidor ligado chegou ao fim',false,String(e.message).split('\n')[0])}
 
 const sw=await (await ctx.request.get(BASE+'/lab37/sw.js')).text();
 ok('cache do app do aluno não engole o app do professor',sw.includes('/lab37/prof/')&&sw.includes('"api.js"'));

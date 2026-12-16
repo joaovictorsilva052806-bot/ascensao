@@ -17,7 +17,7 @@ window.CONFIG = {
   whatsappGrupo: "",                      // link de convite do grupo (opcional)
   planilhaCSV: "",                        // link CSV publicado do placar (opcional)
   metaGuildaSemana: 30,                   // missões somadas da turma para vencer o chefe
-  api: "",                                // endereço do servidor (Apps Script publicado). Vazio = modo teste local
+  api: "https://script.google.com/macros/s/AKfycbxIorNfur3XknqLhjVe44FTvx5eHqcAVGC30fRYtTFDsELQRkhbRJ_2yN_xqWz5X6Kr/exec", // servidor (Apps Script do JV, 15/12/2026). Vazio = contas desligadas (modo teste só no localhost ou com ?teste=1)
   exigirLogin: false                      // true = só entra com código do professor (some o "continuar sem código")
 };
 
