@@ -292,6 +292,8 @@ rep('</style></head>',R('acabamento.css')+'</style></head>')  # 1.3: acabamento 
 rep('</style></head>',R('v14fx.css')+'</style></head>')  # 1.4: microinterações (depois do acabamento)
 # Ascension 1.8: acabamento das telas Hoje e Torre (só CSS; cada arquivo cuida de uma área, por último para vencer no empate)
 rep('</style></head>',R('v18-hoje.css')+R('v18-linhas.css')+R('v18-torre.css')+'</style></head>')
+# alto contraste do sistema (forced-colors): barras de progresso visíveis (tools/altocontraste.css)
+rep('</style></head>',R('altocontraste.css')+'</style></head>')
 if not ROOT: open('comecar/index.html','w').write(s)
 pass
 
