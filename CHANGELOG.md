@@ -121,6 +121,8 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 ## Metas de Saúde no jeito brasileiro (13/12/2026)
 - Mais > Saúde do iPhone: "10.000" passos virava meta de 10 passos (XP de passos sem andar) e "7,5" h de sono virava 75 h (missão impossível). Agora aceita "10.000" e "7,5", recusa valor fora da faixa sem mudar nada e diz qual campo corrigir. Meta absurda já salva volta ao padrão na tela.
 
+## Backup: "Abrir arquivo" pelo teclado (13/12/2026)
+- Mais > Backup do progresso: "Abrir arquivo" agora é alcançado pelo Tab e lido pelo leitor de tela (antes o campo ficava escondido e só abria com dedo ou mouse). Enter/Espaço abrem o seletor; anel de foco no botão. Cache `ascensao-v976` / `ascensao-u-v980`.
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado
