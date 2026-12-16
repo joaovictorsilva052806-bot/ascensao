@@ -756,6 +756,10 @@ body:has(.sysmodal:not([hidden]),#levelup:not([hidden])) #toast{visibility:hidde
 #ptBox input,#sdBox input,#spBox input:not([type=checkbox]){min-height:44px;box-sizing:border-box}
 #spBox>label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 #spAuto{width:22px;height:22px;flex:0 0 auto;margin:0}
+/* Backup > "Abrir arquivo": o campo de arquivo fica invisível mas alcançável por Tab e leitor de tela (hidden tirava do teclado) */
+label:has(>#bkOpen){position:relative}
+#bkOpen[hidden]{display:block!important;position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+label:has(>#bkOpen:focus-visible){outline:2px solid var(--glow);outline-offset:2px}
 /* ---- Quebrar correntes (tools/chain.*) ---- */
 .chc{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#0f1d38,#0a1222);margin-bottom:10px}
 .chc.done{border-color:var(--good)}
@@ -4055,7 +4059,10 @@ function remPlan(){const P=cfg&&cfg.profile;const W=[0,1,2,3,4];
   return out;}
 function nextDate(h,days){const d=new Date();const [hh,mm]=h.split(":").map(Number);for(let i=0;i<8;i++){const x=new Date(d);x.setDate(d.getDate()+i);x.setHours(hh,mm,0,0);if(days.includes((x.getDay()+6)%7)&&x>d)return x;}return d;}
 const icsDT=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0")+"T"+String(x.getHours()).padStart(2,"0")+String(x.getMinutes()).padStart(2,"0")+"00";
-const icsEsc=s=>String(s).replace(/[\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+// RFC 5545: \ ; , e quebra de linha escapados (antes a barra "\" de um título passava crua e virava escape inválido)
+const icsEsc=s=>String(s).replace(/[\\;,]/g,m=>"\\"+m).replace(/\r?\n/g,"\\n");
+// RFC 5545 3.1: linha com mais de 75 bytes é dobrada (CRLF + espaço) sem partir letra acentuada nem emoji; leitor rígido de agenda pode recusar ou cortar a linha longa
+function icsFold(t){return String(t).split("\r\n").map(l=>{let o="",n=0;for(const ch of l){const b=unescape(encodeURIComponent(ch)).length;if(n+b>75){o+="\r\n ";n=1;}o+=ch;n+=b;}return o;}).join("\r\n");}
 // fuso do aparelho: o horário do link vem do relógio local; com São Paulo fixo, quem mora em Manaus/Acre/Noronha (ou fora do Brasil) recebia o lembrete 1-2 h fora da hora
 function calTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Sao_Paulo";}catch(e){return "America/Sao_Paulo";}}
 function buildICS(){const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Ascensao//PT-BR","CALSCALE:GREGORIAN","METHOD:PUBLISH"];const st=icsDT(new Date());
@@ -8766,7 +8773,7 @@ setInterval(fdTick,5000);setTimeout(()=>{fdTick();fdBadge();},1500);
   // 06/12 (testador "Caio", teclado): folhas do Sistema (.smsheet "Missões") e do relâmpago/missão (.mssheet) já se diziam
   // aria-modal, mas o Tab escapava para a página escura atrás (22 de 25 Tabs). Entram na mesma regra das janelas.
   // 08/12: a galeria de Retratos do herói (.v15gal, 1.5) também: o Tab escapava para a ficha de trás.
-  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet,.v15gal";let n=0;const back=new WeakMap();
+  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet,.v15gal,.armodal";let n=0;const back=new WeakMap();
   const vis=m=>m.isConnected&&!m.hidden&&m.getClientRects().length>0;
   // a de cima é a de maior z-index (empate: a que vem depois na página). A luta da Arena/Torre (.armodal, z 85) fica por
   // cima da barra e das janelas comuns; sem ela no SEL, o Tab saía da luta e andava pela página escondida atrás (13/12).
@@ -11932,7 +11939,7 @@ function cpNoteUndo(n){if(!cpUndoAte||Date.now()>cpUndoAte)return;const b=cpBtn(
 function cpAdd(ml){cp=cpLoad();const d=cpDia(todayKey());d.agua.push([Date.now(),ml]);if(!cpSave())return;cpVib(10);
   cpMsg("+"+ml+" ml · "+cpL(cpMl(d))+" L hoje",1);cpRender();cpCheck();}
 function cpUndo(){cp=cpLoad();const d=cp.dias[todayKey()];if(!d||!Array.isArray(d.agua)||!d.agua.length)return;const x=d.agua.pop();cpSave();cpUndoAte=0;cpMsg("Desfeito: −"+(+x[1]||0)+" ml");cpRender();}
-function cpPassosMan(v){cp=cpLoad();const n=Math.round(+String(v).replace(/\D/g,""));if(!(n>=0&&n<=100000)){cpMsg("Passos entre 0 e 100.000.");return;}
+function cpPassosMan(v){cp=cpLoad();if(!String(v==null?"":v).trim()){cpMsg("Digite os passos de hoje (0 zera). Nada mudou.");const i=$("cpPas");if(i)i.focus();return;}const n=Math.round(+String(v).replace(/\D/g,""));if(!(n>=0&&n<=100000)){cpMsg("Passos entre 0 e 100.000.");return;}
   const d=cpDia(todayKey());d.passos=n;d.passosFonte="manual";cpSave();cpUI.ed=false;cpMsg("Passos de hoje: "+cpN(n)+".");cpRender();cpCheck();}
 // texto do Atalho → grava (ou recusa sem gravar nada)
 function cpImport(txt){cp=cpLoad();const m=CP_RE.exec(String(txt||"").trim());

@@ -1,4 +1,4 @@
-const C="ascensao-u-v854";const FILES=["./","manifest.webmanifest","../icon-192.png","../icon-512.png","../icon-180.png","../fonts/inter.woff2","../fonts/hud.woff2","../fonts/chakra-500.woff2","../fonts/chakra-600.woff2","../fonts/chakra-700.woff2","../fonts/jbmono.woff2","../arte/abertura-logo.webp","../arte/torre.webp"];
+const C="ascensao-u-v1056";const A="asc-arte";const FILES=["./","manifest.webmanifest","../icon-192.png","../icon-512.png","../icon-180.png","../fonts/inter.woff2","../fonts/hud.woff2","../fonts/chakra-500.woff2","../fonts/chakra-600.woff2","../fonts/chakra-700.woff2","../fonts/jbmono.woff2","../arte/abertura-logo.webp","../arte/torre.webp"];
 // a página entra só como "./": "index.html" era o MESMO arquivo baixado 2x a cada versão (offline: navegação para index.html cai no "./" abaixo)
 try{importScripts("../sw-push.js");}catch(e){} // aviso diário com o app fechado (Web Push)
 // arte do jogo (ícones, moldura, retrato do herói, Guardiões) num cache próprio que NÃO muda a cada versão:
