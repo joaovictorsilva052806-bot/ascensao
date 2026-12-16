@@ -108,6 +108,7 @@ input[type=time]{width:auto}
 </nav>
 <div class="toast" id="toast"></div>
 <script src="missoes.js"></script>
+<script src="arvore.js"></script>
 <script src="api.js"></script>
 <script>
 (function(){
@@ -174,7 +175,7 @@ function onboarding(){
 
 // ---------- conta do aluno: entra com o código pessoal que o professor manda (sem senha) ----------
 var ERROS={codigo:"Código não confere. Confira com o professor.",travado:"Muitas tentativas. Espere 15 minutos e tente de novo.",rede:"Sem internet agora. Tente de novo."};
-function aplicarConfig(c){if(!c)return;["professor","fraseProfessor","whatsappProfessor","whatsappGrupo","metaGuildaSemana"].forEach(function(k){if(c[k]!==undefined&&c[k]!=="")C[k]=c[k]});if(Array.isArray(c.planos))C.planos=c.planos}
+function aplicarConfig(c){if(!c)return;["professor","fraseProfessor","whatsappProfessor","whatsappGrupo","metaGuildaSemana"].forEach(function(k){if(c[k]!==undefined&&c[k]!=="")C[k]=c[k]});if(Array.isArray(c.planos))C.planos=c.planos;if(Array.isArray(c.unidades))C.unidades=c.unidades}
 function entrar(){
   $("#nav").classList.add("hide");
   app.innerHTML='<div style="text-align:center;padding:28px 0 8px"><img src="icon.svg" alt="" width="88" height="88" style="border-radius:20px"><h1>'+esc(C.appNome)+'</h1><p class="mu">Teu inglês, em modo falado. 5 minutos por dia com a turma do professor '+esc(C.professor)+'.</p></div>'+
@@ -345,6 +346,8 @@ function missao(m,i,st){
 
 function concluir(m,st){
   var primeira=!feitaHoje(),ganho=0,chefe=false;
+  var avancou=!!(st&&st.un&&ARV.avancar(S,st.un,st.idx,arvore())); // missão nova de unidade criada pelo professor
+  if(!primeira&&avancou){ganho=30;S.xp+=ganho;save()}
   if(primeira){
     var antes=semana();
     S.feitos.push(today());ganho=50+st.acertos*10;
@@ -354,7 +357,7 @@ function concluir(m,st){
   }
   var s=streak();
   app.innerHTML='<div class="card done"><div class="big">'+(chefe?'🏆':'🔥')+'</div><h1>Missão cumprida!</h1>'+
-  (primeira?'<p>+'+ganho+' XP'+(chefe?' · chefe da semana derrotado!':'')+'</p>':'<p class="mu">Você já tinha feito hoje. Revisão não soma XP.</p>')+
+  (primeira||avancou?'<p>+'+ganho+' XP'+(chefe?' · chefe da semana derrotado!':'')+(avancou?' · missão nova na trilha':'')+'</p>':'<p class="mu">Você já tinha feito hoje. Revisão não soma XP.</p>')+
   '<p class="mu">Ofensiva: <b style="color:#ffb35c">'+s+' dia'+(s===1?'':'s')+'</b>. Volte amanhã para manter.</p>'+(S._ganhouEscudo?'<p>🛡️ Você ganhou um escudo de ofensiva!</p>':'')+'</div>'+
   '<button class="btn" id="sh">Contar para a Guilda</button><button class="btn sec" id="vt">Voltar</button>';
   $("#sh").onclick=function(){compartilhar("⚔️ "+S.nome+" cumpriu a missão "+m.dia+" ("+m.titulo+") · ofensiva de "+s+" dia"+(s===1?"":"s")+" no "+C.appNome+"!")};
@@ -508,18 +511,27 @@ function perfil(){
 // ---------- aula experimental (20 a 30 min) ----------
 function aulaExp(){falarProf("Oi, "+C.professor+"! Sou "+S.nome+", da Guilda"+(S.cefr?" (teste de nível: "+S.cefr+")":"")+". Quero marcar a aula experimental de 20 a 30 min. Quais horários você tem?")}
 
-// ---------- trilha (árvore de missões) ----------
+// ---------- trilha: árvore de habilidades em unidades (estilo Duolingo) ----------
+// unidade 1 = missoes.js (uma por dia, como sempre); as outras o professor cria no painel. Uma unidade abre quando a anterior
+// termina ou quando o teste de nível já chega ao nível dela. A lógica fica em arvore.js (testada sem navegador).
 var RAMO={palavras:"📚",falar:"🎤",ouvir:"👂",quiz:"✅",mundo:"🌍",desafio:"🏁"};
+var ARV=window.LAB37_ARVORE;
+function arvore(){return ARV.montar(M,C.unidades)}
 function trilha(){
-  var n=S.feitos.length,h=topo()+'<div class="card"><h3>🗺️ Sua trilha'+(S.cefr?' · <span class="badge">'+S.cefr+'</span>':'')+'</h3><p class="mu sm">Missões curtas, de 5 minutos, em ordem. '+Math.min(n,M.length)+' de '+M.length+' concluídas.</p><div class="bar"><i style="width:'+Math.min(100,Math.round(n/M.length*100))+'%"></i></div></div>';
-  M.forEach(function(m,i){
-    var st=i<n?"done":(i===n?"cur":"lock"),ramos={};m.passos.forEach(function(p){ramos[p.tipo]=1});
-    h+='<button class="node '+st+'" data-i="'+i+'"'+(st==="lock"?' disabled':'')+'><span class="dot">'+(st==="done"?'✓':(i+1))+'</span><span class="grow"><b>'+esc(m.titulo)+'</b><br><span class="mu sm">'+Object.keys(ramos).map(function(t){return RAMO[t]||""}).join(" ")+' · '+m.passos.length+' passos</span></span></button>';
-  });
-  if(n>=M.length)h+='<p class="mu sm" style="text-align:center">Trilha completa! Novas missões chegam em breve.</p>';
-  if(!S.cefr)h+='<button class="btn sec" id="nv">Descobrir meu nível (A1 a C2)</button>';
+  var av=arvore(),es=ARV.estado(av,S),tot=0,fei=0;es.forEach(function(e){tot+=e.total;fei+=e.feitas});
+  var h=topo()+'<div class="card"><h3>🗺️ Sua trilha'+(S.cefr?' · <span class="badge">'+S.cefr+'</span>':'')+'</h3><p class="mu sm">Unidades em ordem, cada uma com missões curtas. '+fei+' de '+tot+' missões concluídas.</p><div class="bar"><i style="width:'+(tot?Math.min(100,Math.round(fei/tot*100)):0)+'%"></i></div></div>';
+  av.forEach(function(u,k){var e=es[k];
+    h+='<div class="un" data-u="'+esc(u.id)+'"><h2 style="margin:18px 0 8px">'+(e.completa?'✅ ':e.aberta?'':'🔒 ')+'Unidade '+(k+1)+' · '+esc(u.titulo)+' <span class="badge">'+esc(u.nivel)+'</span></h2>';
+    if(e.vazia){h+='<p class="mu sm">Missões novas chegam em breve.</p></div>';return}
+    if(!e.aberta){h+='<p class="mu sm">Abre quando você terminar a unidade anterior'+(k>0?'':'')+', ou se o teste de nível der '+esc(u.nivel)+' ou mais.</p></div>';return}
+    if(u.base)h+='<p class="mu sm">Uma missão por dia. '+e.feitas+' de '+e.total+'.</p>';else h+='<p class="mu sm">'+e.feitas+' de '+e.total+' missões. Pode fazer mais de uma por dia.</p>';
+    u.missoes.forEach(function(m,i){var st=i<e.feitas?"done":(i===e.feitas?"cur":"lock"),ramos={};m.passos.forEach(function(p){ramos[p.tipo]=1});
+      h+='<button class="node '+st+'" data-u="'+esc(u.id)+'" data-i="'+i+'"'+(st==="lock"?' disabled':'')+'><span class="dot">'+(st==="done"?'✓':(i+1))+'</span><span class="grow"><b>'+esc(m.titulo)+'</b><br><span class="mu sm">'+Object.keys(ramos).map(function(t){return RAMO[t]||""}).join(" ")+' · '+m.passos.length+' passos</span></span></button>'});
+    h+='</div>'});
+  if(!S.cefr)h+='<button class="btn sec" id="nv">Descobrir meu nível (A1 a C2) e pular unidades</button>';
   app.innerHTML=h;
-  [].forEach.call(document.querySelectorAll(".node:not(.lock)"),function(b){b.onclick=function(){missao(expandir(M[+b.dataset.i]),0,{acertos:0})}});
+  [].forEach.call(document.querySelectorAll(".node:not(.lock)"),function(b){b.onclick=function(){var u=av.filter(function(x){return x.id===b.dataset.u})[0],i=+b.dataset.i;if(!u||!u.missoes[i])return;
+    missao(expandir(u.missoes[i]),0,{acertos:0,un:u.id,idx:i})}});
   if($("#nv"))$("#nv").onclick=function(){nivelamento(0,0)};
 }
 

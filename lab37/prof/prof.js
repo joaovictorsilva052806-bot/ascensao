@@ -57,7 +57,7 @@ function carregar(){
 // ---------- navegação ----------
 function go(t){aba=t;nav.classList.remove("hide");
   [].forEach.call(nav.querySelectorAll("button"),function(b){var on=b.dataset.t===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  ({turma:turma,novo:novo,aulas:aulas,ajustes:ajustes})[t]();window.scrollTo(0,0)}
+  ({turma:turma,novo:novo,aulas:aulas,ajustes:ajustes,trilha:editorTrilha})[t]();window.scrollTo(0,0)}
 [].forEach.call(nav.querySelectorAll("button"),function(b){b.onclick=function(){go(b.dataset.t)}});
 
 // ---------- aulas agendadas: o professor abre horários de 20 ou 30 min e vê quem marcou (ideia do Dudu, 10/12) ----------
@@ -80,6 +80,67 @@ function listaAulas(){
     [].forEach.call(document.querySelectorAll("[data-ap]"),function(b){b.onclick=function(){
       if(b.dataset.al&&!confirm("Cancelar a aula marcada por "+b.dataset.al+"? Avise o aluno."))return;
       api("equipe.aula.apagar",{id:b.dataset.ap}).then(function(x){if(x.ok){toast(b.dataset.al?"Aula cancelada":"Horário apagado");listaAulas()}})}})}).catch(function(){var el=$("#la");if(el)el.innerHTML='<p class="mu">Sem internet agora.</p>'})}
+
+// ---------- trilha (árvore de habilidades): o professor cria unidades e missões; o app do aluno mostra na aba Trilha ----------
+var ARV=window.LAB37_ARVORE,EU=null; // EU = unidade em edição (cópia)
+function unidades(){return (D.config&&D.config.unidades)||[]}
+function salvarUnidade(u,depois){return api("equipe.unidade.salvar",{unidade:u}).then(function(r){if(r.ok){D.config=r.config;toast("Trilha salva");depois&&depois(r.id)}else toast(r.erro==="titulo"?"Dê um nome à unidade.":r.erro==="grande"?"Unidade grande demais. Divida em duas.":r.erro==="muitas"?"Já são 30 unidades.":"Não deu para salvar. Tente de novo.");return r}).catch(function(){toast("Sem internet agora")})}
+function editorTrilha(){
+  var l=unidades();
+  app.innerHTML='<h1>Trilha do app</h1><p class="mu sm">Cada unidade tem um nível (A1 a C2) e até 20 missões curtas. A próxima abre para o aluno quando ele termina a anterior, ou quando o teste de nível dele já chega ao nível dela.</p>'+
+  '<div class="row"><span><b>Unidade 1 · Primeiros passos</b> <span class="badge">A1</span><br><span class="mu sm">'+M.length+' missões do arquivo de missões (uma por dia)</span></span></div>'+
+  l.map(function(u,k){return '<div class="row"><span><b>Unidade '+(k+2)+' · '+esc(u.titulo)+'</b> <span class="badge">'+esc(u.nivel)+'</span><br><span class="mu sm">'+u.missoes.length+' missões</span></span><span style="display:flex;gap:6px;flex:none">'+
+    '<button class="btn sec" style="width:auto;min-height:44px;padding:8px 12px" data-mv="'+esc(u.id)+'" data-d="-1" aria-label="Subir">↑</button><button class="btn sec" style="width:auto;min-height:44px;padding:8px 12px" data-mv="'+esc(u.id)+'" data-d="1" aria-label="Descer">↓</button>'+
+    '<button class="btn" style="width:auto;min-height:44px;padding:8px 12px" data-ed="'+esc(u.id)+'">Editar</button></span></div>'}).join("")+
+  '<button class="btn" id="nu" style="margin-top:14px">Nova unidade</button><button class="btn sec" id="vt" style="margin-top:10px">Voltar aos ajustes</button>';
+  $("#nu").onclick=function(){EU={id:"",titulo:"",nivel:"A1",missoes:[]};editorUnidade()};
+  $("#vt").onclick=function(){go("ajustes")};
+  [].forEach.call(document.querySelectorAll("[data-ed]"),function(b){b.onclick=function(){EU=JSON.parse(JSON.stringify(l.filter(function(u){return u.id===b.dataset.ed})[0]));editorUnidade()}});
+  [].forEach.call(document.querySelectorAll("[data-mv]"),function(b){b.onclick=function(){api("equipe.unidade.mover",{id:b.dataset.mv,dir:+b.dataset.d}).then(function(r){if(r.ok){D.config=r.config;editorTrilha()}})}});
+}
+function editorUnidade(){
+  app.innerHTML='<h1>'+(EU.id?'Editar unidade':'Nova unidade')+'</h1><div class="card"><label for="ut">Nome da unidade</label><input id="ut" maxlength="40" value="'+esc(EU.titulo)+'">'+
+  '<label for="un">Nível</label><select id="un">'+ARV.CEFR.map(function(n){return '<option'+(n===EU.nivel?' selected':'')+'>'+n+'</option>'}).join("")+'</select></div>'+
+  '<h2>Missões</h2>'+(EU.missoes.length?EU.missoes.map(function(m,i){return '<div class="row"><span><b>'+(i+1)+'. '+esc(m.titulo)+'</b><br><span class="mu sm">'+m.passos.length+' passos</span></span><button class="btn sec" style="width:auto;min-height:44px;padding:8px 14px;flex:none" data-mi="'+i+'">Editar</button></div>'}).join(""):'<p class="mu sm">Nenhuma missão ainda.</p>')+
+  '<button class="btn sec" id="nm2" style="margin-top:10px">Nova missão</button><button class="btn" id="su" style="margin-top:14px">Salvar unidade</button>'+
+  (EU.id?'<button class="btn sec" id="au2" style="margin-top:10px">Apagar unidade</button>':'')+'<button class="btn sec" id="vt" style="margin-top:10px">Voltar à trilha</button>';
+  var pega=function(){EU.titulo=$("#ut").value.trim();EU.nivel=$("#un").value};
+  $("#nm2").onclick=function(){pega();editorMissao(-1)};
+  [].forEach.call(document.querySelectorAll("[data-mi]"),function(b){b.onclick=function(){pega();editorMissao(+b.dataset.mi)}});
+  $("#su").onclick=function(){pega();salvarUnidade(EU,function(id){EU.id=id;go("trilha")})};
+  if($("#au2"))$("#au2").onclick=function(){if(!confirm("Apagar a unidade "+EU.titulo+"? O progresso dos alunos nela fica guardado."))return;api("equipe.unidade.apagar",{id:EU.id}).then(function(r){if(r.ok){D.config=r.config;toast("Unidade apagada");go("trilha")}})};
+  $("#vt").onclick=function(){go("trilha")};
+}
+// uma missão vira um formulário simples: palavras, frases para falar, uma pergunta de 3 opções e um desafio (os mesmos passos do missoes.js)
+function editorMissao(i){
+  var m=i>=0?EU.missoes[i]:{titulo:"",passos:[]},p={};m.passos.forEach(function(x){p[x.tipo]=x});
+  var pal=p.palavras?p.palavras.itens.map(function(x){return x[0]+" = "+x[1]}).join("\n"):"",fr=p.falar?p.falar.frases.join("\n"):"",q=p.quiz||{opcoes:["","",""],certa:0};
+  var ta='style="width:100%;min-height:110px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:16px system-ui,sans-serif;margin:6px 0 14px"';
+  app.innerHTML='<h1>'+(i>=0?'Editar missão':'Nova missão')+'</h1><div class="card"><label for="mt">Título da missão</label><input id="mt" maxlength="60" value="'+esc(m.titulo)+'">'+
+  '<label for="mp">📚 Palavras: uma por linha, inglês = português</label><textarea id="mp" '+ta+' placeholder="nice to meet you = prazer em te conhecer">'+esc(pal)+'</textarea>'+
+  '<label for="mf">🎤 Frases para falar: uma por linha</label><textarea id="mf" '+ta+'>'+esc(fr)+'</textarea>'+
+  '<label for="mq">✅ Pergunta (opcional)</label><input id="mq" maxlength="200" value="'+esc(q.pergunta||"")+'">'+
+  [0,1,2].map(function(k){return '<label class="chk"><input type="radio" name="mc" value="'+k+'"'+((q.certa||0)===k?' checked':'')+'><input id="mo'+k+'" maxlength="100" style="margin:0" placeholder="Opção '+(k+1)+'" value="'+esc((q.opcoes||[])[k]||"")+'"></label>'}).join("")+
+  '<p class="mu sm">Marque a bolinha da opção certa.</p><label for="mw">Por que é a certa (opcional)</label><input id="mw" maxlength="200" value="'+esc(q.porque||"")+'">'+
+  '<label for="md">🏁 Desafio para gravar (opcional)</label><input id="md" maxlength="200" value="'+esc(p.desafio?p.desafio.pergunta:"")+'">'+
+  '<div class="msg" id="er" role="alert"></div><button class="btn" id="sm">Guardar missão</button>'+(i>=0?'<button class="btn sec" id="am" style="margin-top:10px">Tirar esta missão</button>':'')+'<button class="btn sec" id="vt" style="margin-top:10px">Voltar sem guardar</button></div>';
+  $("#sm").onclick=function(){
+    var nova={titulo:$("#mt").value.trim(),passos:[]};
+    var it=$("#mp").value.split("\n").map(function(l){var k=l.indexOf("=");return k>0?[l.slice(0,k).trim(),l.slice(k+1).trim()]:null}).filter(function(x){return x&&x[0]&&x[1]});
+    if(it.length)nova.passos.push({tipo:"palavras",itens:it});
+    var fs=$("#mf").value.split("\n").map(function(l){return l.trim()}).filter(String);if(fs.length)nova.passos.push({tipo:"falar",frases:fs});
+    var os=[0,1,2].map(function(k){return $("#mo"+k).value.trim()}),c=+((document.querySelector('input[name=mc]:checked')||{}).value||0);
+    if($("#mq").value.trim()){if(!os[c]||os.filter(String).length<2){$("#er").textContent="A pergunta precisa de pelo menos 2 opções, e a marcada como certa não pode ficar vazia.";return}
+      var ok=[],certa=0;os.forEach(function(o,k){if(o){if(k===c)certa=ok.length;ok.push(o)}});nova.passos.push({tipo:"quiz",pergunta:$("#mq").value.trim(),opcoes:ok,certa:certa,porque:$("#mw").value.trim()})}
+    if($("#md").value.trim())nova.passos.push({tipo:"desafio",pergunta:$("#md").value.trim()});
+    if(!nova.titulo){$("#er").textContent="Dê um título à missão.";return}
+    if(!nova.passos.length){$("#er").textContent="Preencha pelo menos palavras, frases, pergunta ou desafio.";return}
+    if(i>=0)EU.missoes[i]=nova;else EU.missoes.push(nova);
+    if(EU.missoes.length>20){EU.missoes.pop();$("#er").textContent="Cada unidade tem no máximo 20 missões.";return}
+    editorUnidade();toast("Missão guardada. Salve a unidade para o aluno ver.")};
+  if($("#am"))$("#am").onclick=function(){EU.missoes.splice(i,1);editorUnidade()};
+  $("#vt").onclick=function(){editorUnidade()};
+}
 
 // ---------- turma ----------
 function sumiu(a){ // dias sem treinar (null = nunca treinou)
@@ -155,6 +216,7 @@ function ajustes(){
   '<label for="ns2">Repita a senha nova</label><input id="ns2" type="password" autocomplete="new-password" minlength="8" maxlength="64">'+
   '<div class="msg" id="sme" role="alert"></div><button class="btn" id="ss">'+(D.eu.temSenha?"Trocar senha":"Criar senha")+'</button>'+
   '<button class="btn sec" id="sai">Sair deste aparelho</button></div>';
+  h+='<div class="card"><h3>🗺️ Trilha do app</h3><p class="mu sm">Unidades no estilo Duolingo. A unidade 1 são as missões de hoje; as próximas você cria aqui.</p><button class="btn" id="etr">Editar a trilha</button></div>';
   var planos=(c.planos||C.planos||[]).concat([{nome:"",preco:"",inclui:""}]);
   h+='<div class="card"><h3>Planos e preços</h3><p class="mu sm">É o que o aluno vê na aba Professor. Para tirar um plano, apague o nome dele. A última ficha, em branco, cria um plano novo.</p>'+
   planos.map(function(p,i){return '<div class="pl" style="border-top:1px solid var(--line);padding-top:12px;margin-top:4px"><label for="pn'+i+'">Nome do plano'+(p.nome?'':' (novo)')+'</label><input id="pn'+i+'" maxlength="30" value="'+esc(p.nome)+'">'+
@@ -183,6 +245,7 @@ function ajustes(){
     api("equipe.senha",{senha:a}).then(function(r){$("#ss").disabled=false;$("#ns").value=$("#ns2").value="";
       if(r.ok){D.eu=r.eu;SES.eu=r.eu;A.ls(SK,JSON.stringify(SES));toast("Senha salva. Da próxima vez, entre com e-mail e senha.");ajustes();return}
       me.textContent={curta:"A senha precisa de pelo menos 8 caracteres.",longa:"A senha pode ter no máximo 64 caracteres.",fraca:"Escolha uma senha mais difícil: sem o seu e-mail e sem repetir um caractere só."}[r.erro]||"Não deu para salvar agora. Tente de novo."})};
+  if($("#etr"))$("#etr").onclick=function(){go("trilha")};
   $("#sai").onclick=function(){var t=SES&&SES.token;SES=null;D=null;A.ls(SK,null);if(t)A.chamar("equipe.sair",{token:t}).catch(function(){});login()};
   $("#sp").onclick=function(){var l=[].map.call(app.querySelectorAll(".pl"),function(x,i){return{nome:$("#pn"+i).value,preco:$("#pp"+i).value,inclui:$("#pi"+i).value}});
     api("equipe.planos",{planos:l}).then(function(r){if(r.ok){D.config=r.config;ajustes();toast("Planos salvos. O aluno vê na próxima vez que abrir o app.")}else if(r.erro!=="sessao"&&r.erro!=="rede")toast("Não deu para salvar os planos.")})};

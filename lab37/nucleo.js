@@ -34,7 +34,11 @@ function Nucleo(store,env){
 
   // ---- configuração pública (o que o app do aluno pode ler) ----
   function config(){var o={};CFG.forEach(function(k){var c=achar("config","k",k);if(c&&String(c.v)!=="")o[k]=k==="metaGuildaSemana"?+c.v:String(c.v)});
-    var p=achar("config","k","planos");if(p){try{var l=JSON.parse(p.v);if(Array.isArray(l))o.planos=l}catch(e){}}return o}
+    var p=achar("config","k","planos");if(p){try{var l=JSON.parse(p.v);if(Array.isArray(l))o.planos=l}catch(e){}}
+    var un=ordemUnidades();if(un.length)o.unidades=un.map(function(id){var r=achar("config","k","un:"+id);try{return r?JSON.parse(r.v):null}catch(e){return null}}).filter(Boolean);
+    return o}
+  // árvore de habilidades: a ordem das unidades fica em config "unidades"; cada unidade numa linha própria "un:<id>" (cabe na célula)
+  function ordemUnidades(){var r=achar("config","k","unidades");try{var l=r?JSON.parse(r.v):[];return Array.isArray(l)?l.map(String):[]}catch(e){return []}}
 
   // ---- progresso do aluno (o mesmo objeto que o app guarda no aparelho) ----
   // a célula da planilha guarda no máximo 50 mil caracteres: o progresso vai em até 3 pedaços (json, json2, json3)
@@ -210,6 +214,26 @@ function Nucleo(store,env){
       var x=achar("aulas","id",d.id);if(!x||String(x.aluno)!==String(a.id))return erro("aula");
       if(+x.t-env.now()<2*60*MIN)return erro("tarde");
       x.aluno="";x.nome="";x.marcado="";store.put("aulas","id",x);return{ok:true}},
+
+    // ---------- ÁRVORE DE HABILIDADES: o professor cria e edita unidades e missões (a unidade 1 é o missoes.js) ----------
+    "equipe.unidade.salvar":function(d){
+      var s=quem(d.token,["professor","admin"]);if(!s||!membro(String(s.uid)))return erro("sessao");
+      var ARV=g.LAB37_ARVORE;if(!ARV)return erro("servidor");
+      var ordem=ordemUnidades(),id=String((d.unidade||{}).id||"").replace(/[^A-Za-z0-9]/g,""),nova=ordem.indexOf(id)<0;
+      if(nova){if(ordem.length>=30)return erro("muitas");do{id="u"+env.rand(6,ABC)}while(ordem.indexOf(id)>=0)}
+      var u=ARV.limparUnidade(d.unidade,id);if(!u)return erro("titulo");
+      var j=JSON.stringify(u);if(j.length>45000)return erro("grande");
+      store.put("config","k",{k:"un:"+id,v:j});if(nova){ordem.push(id);store.put("config","k",{k:"unidades",v:JSON.stringify(ordem)})}
+      return{ok:true,id:id,config:config()}},
+    "equipe.unidade.apagar":function(d){ // o progresso dos alunos nessa unidade fica guardado no aparelho/planilha (dado salvo é sagrado)
+      var s=quem(d.token,["professor","admin"]);if(!s||!membro(String(s.uid)))return erro("sessao");
+      var ordem=ordemUnidades(),id=String(d.id||"");if(ordem.indexOf(id)<0)return erro("unidade");
+      store.put("config","k",{k:"unidades",v:JSON.stringify(ordem.filter(function(x){return x!==id}))});store.del("config","k","un:"+id);return{ok:true,config:config()}},
+    "equipe.unidade.mover":function(d){
+      var s=quem(d.token,["professor","admin"]);if(!s||!membro(String(s.uid)))return erro("sessao");
+      var ordem=ordemUnidades(),i=ordem.indexOf(String(d.id||"")),j=i+(+d.dir<0?-1:1);if(i<0)return erro("unidade");
+      if(j>=0&&j<ordem.length){var t=ordem[i];ordem[i]=ordem[j];ordem[j]=t;store.put("config","k",{k:"unidades",v:JSON.stringify(ordem)})}
+      return{ok:true,config:config()}},
 
     // ---------- só ADMIN ----------
     "admin.config":function(d){
