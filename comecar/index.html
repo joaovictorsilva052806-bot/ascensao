@@ -12069,11 +12069,11 @@ function syncResolve(p,n){const loc=prog;
 // aparelho tem (dia inteiro ou tarefa a mais no mesmo dia) volta; se voltou algo, sobe para a planilha.
 function syncKey(e){return e&&e.q?"q:"+e.q:"t:"+(e&&e.t);}
 // Junta dois progressos: "base" vale para tudo, e cada tarefa que só "outro" tem (dia inteiro ou tarefa a mais no mesmo dia) entra, sem duplicar.
-function syncJoin(base,outro){const r=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},base||{});r.log=Object.assign({},r.log);let n=0;
-  const L=(outro&&outro.log)||{};for(const k of Object.keys(L)){if(!Array.isArray(L[k])||!L[k].length)continue;
-    const d=r.log[k]=Array.isArray(r.log[k])?r.log[k].slice():[];const tem=new Set(d.map(syncKey));
-    for(const e of L[k])if(e&&!tem.has(syncKey(e))){d.push(e);tem.add(syncKey(e));n++;}}
-  if(!r.rpg&&outro&&outro.rpg)r.rpg=outro.rpg;delete r.totalXP;delete r.level;return [r,n];}
+function syncJoin(base,outro){const r=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},base||{});const M=new Map(Object.entries(r.log||{}));let n=0;
+  const L=(outro&&outro.log)||{};for(const [k,v] of Object.entries(L)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(v)||!v.length)continue;/* só dias de verdade; sem escrever propriedade com nome vindo de fora */
+    const d=Array.isArray(M.get(k))?M.get(k).slice():[];const tem=new Set(d.map(syncKey));
+    for(const e of v)if(e&&!tem.has(syncKey(e))){d.push(e);tem.add(syncKey(e));n++;}M.set(k,d);}
+  r.log=Object.fromEntries(M);if(!r.rpg&&outro&&outro.rpg)r.rpg=outro.rpg;delete r.totalXP;delete r.level;return [r,n];}
 function syncMerge(p){const loc=prog;try{localStorage.setItem("asc-u-prog"+"-antes-sync",JSON.stringify(loc));}catch(e){}
   const [r,n]=syncJoin(sanProg(p)||{},loc);prog=r;
   if(n)save();else{try{localStorage.setItem("asc-u-prog",JSON.stringify(prog));}catch(e){}}return n;}
