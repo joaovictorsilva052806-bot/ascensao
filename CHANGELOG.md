@@ -30,6 +30,8 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 ## Luta da Torre pelo teclado sem sair da janela (13/12/2026)
 - Arena/Torre: com teclado ou leitor de tela, o Tab saía da luta depois do 2º botão e andava pela página escondida atrás (barra de abas, Foco, o próprio "Lutar"). Agora Tab e Shift+Tab ficam presos na luta até ela fechar, como nas outras janelas. Nada muda no save. Cache `ascensao-v1004` / `ascensao-u-v1008`.
 
+## Fé sobre o medo não perde o texto (13/12/2026)
+- Fé sobre o medo (aba Foco): o que você escreve fica guardado no aparelho enquanto digita e ao trocar de app, e volta ao abrir o app de novo no mesmo dia; o Enter no medo do dia leva aos agradecimentos. O +10 XP continua só no "Salvar o dia". Cache `ascensao-v1028`.
 ## Acabamento de Hoje e Torre (13/12/2026)
 
 ### Alterado
