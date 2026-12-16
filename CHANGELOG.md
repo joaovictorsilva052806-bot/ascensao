@@ -3,6 +3,13 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Planilha com chave (16/12/2026)
+
+### Adicionado
+- Chave opcional da planilha: com a propriedade `ASC_SYNC_CHAVE` no Apps Script (`Code.gs`), só quem manda a chave lê ou grava o progresso e a config. O app guarda a chave no aparelho (`ascensao-sync-k`, campo novo) quando o endereço colado termina em `?sk=...` ou o link traz `&sk=...`. Sem a propriedade, tudo funciona como antes.
+
+### Corrigido
+- Resposta `{ok:false}` da planilha não conta mais como "Salvo na planilha"; se a planilha pede a chave, o app avisa em vez de dizer "Sincronizado".
 ## Planilha junta em vez de trocar (16/12/2026)
 
 ### Corrigido
