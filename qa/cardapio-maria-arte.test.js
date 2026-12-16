@@ -4,6 +4,7 @@
 // É ilustração, não foto de IA fingindo ser o pão da casa; foto real enviada pela padaria continua mandando (📷 no Painel).
 // Rodada 2: fonte sem travar a tela, A+ na capa, abas com ícone de traço, Café Fiel e Encomendas com arte, "Acabou hoje" sem estourar.
 // Rodada 3: Café Fiel sem código de exemplo e com selos em gravura, carrinho com ícones, "0 na fila" com espaço.
+// 16/12: o 1º item da tela virou Café coado (destaques da casa); o teste mira o Pão com manteiga pelo data-id "pm" (antes clicava o 1º e falhava na main 7d07020).
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/cardapio-maria-arte.test.js
 const {chromium}=require('playwright');const fs=require('fs');const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 const U='http://localhost:'+(process.env.QA_PORT||8000)+'/cardapio/maria-maria/';const D='cardapio/maria-maria/';
@@ -52,7 +53,7 @@ ok('Café Fiel mostra o cartão vazio de 10 selos como convite',await p.locator(
 await p.evaluate(()=>localStorage.setItem('pad_cards',JSON.stringify({AB12CD:{s:7,last:Date.now()-864e5}})));await p.reload();await p.waitForTimeout(400);
 await p.fill('#fCode','AB12CD');await p.click('#fVer');await p.waitForTimeout(300);
 ok('selos ganhos viram xícara em gravura (7 de 10)',await p.locator('#fCard .cup.on.ic').count()===7);
-await p.goto(U);await p.waitForTimeout(400);await p.locator('#menu .add').first().click();await p.waitForTimeout(200);
+await p.goto(U);await p.waitForTimeout(400);await p.locator('#menu .item[data-id="pm"] .add').click();await p.waitForTimeout(200);
 ok('carrinho com o ícone do item',await p.locator('#sum .li .mini.ic').count()===1&&/1× Pão com manteiga/.test(await p.textContent('#sum')));
 await p.goto(U+'#dono');await p.waitForTimeout(400);
 ok('Painel: "0 na fila" com espaço',/\d\s+na fila/.test(await p.$eval('.kmini a',e=>e.innerText)),await p.$eval('.kmini a',e=>e.innerText));
