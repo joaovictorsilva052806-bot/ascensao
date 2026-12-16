@@ -4,7 +4,7 @@
 // Este arquivo é só a "casca": recebe o pedido, abre a planilha e chama o núcleo. As regras (login, papéis, o que cada
 // um pode ver) ficam em lab37/nucleo.js, que é colado neste mesmo projeto como nucleo.gs. Passo a passo: lab37/DIVISAO.md.
 // Segredos NÃO ficam no código (repo público): o sal e os e-mails dos donos ficam nas Propriedades do script.
-var ABAS={alunos:["id","nome","turma","ch","ativo","autorizado","criado","visto","autorizadoPor","autorizadoEm"],progresso:["id","json","atualizado","json2","json3","json4","json5","json6"],sessoes:["th","uid","papel","exp"],
+var ABAS={aulas:["id","t","dur","prof","aluno","nome","marcado"],alunos:["id","nome","turma","ch","ativo","autorizado","criado","visto","autorizadoPor","autorizadoEm"],progresso:["id","json","atualizado","json2","json3","json4","json5","json6"],sessoes:["th","uid","papel","exp"],
   equipe:["email","nome","papel","ativo"],codigos:["email","ch","exp","n"],senhas:["email","sal","sh","em"],falhas:["k","n","ate"],config:["k","v"]};
 
 function doPost(e){
