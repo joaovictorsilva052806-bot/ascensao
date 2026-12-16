@@ -114,6 +114,8 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 - Placar de dinheiro e meta do onboarding: "350.50" (teclado do iPhone em inglês) entrava como R$ 35.050; agora vira R$ 350,50. "R$ 350" também é aceito, e Enter no campo registra. Cache `ascensao-v952` / `ascensao-u-v964`.
 ## Mais: Ponte, Saúde e Spotify fáceis de tocar (12/12/2026)
 - "Abrir sozinho quando o foco começar" (Spotify) agora marca tocando a linha inteira (antes, caixa de 13 px), e os campos da Ponte, das metas de Saúde e do link do Spotify têm 44 px de altura. Cache `ascensao-v928` / `ascensao-u-v940`.
+## Desfazer restauração do backup (12/12/2026)
+- Mais > Backup do progresso: depois de "Restaurar backup" ou "Abrir arquivo", aparece "Desfazer restauração", que devolve o progresso e as tarefas de antes (antes só o progresso tinha cópia, sem botão). No /comecar/ a cópia do "Aplicar ajustes" agora fica na chave do próprio app. Cache `ascensao-v948` / `ascensao-u-v960`.
 
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
