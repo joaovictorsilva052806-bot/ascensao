@@ -13088,7 +13088,8 @@ async function pull(force){
   if(!force&&Date.now()-lastPull<20000)return;lastPull=Date.now();
   $("sync").textContent="Sincronizando…";
   try{const r=await fetch(SYNC+(SYNC.includes("?")?"&":"?")+"t="+Date.now());const d=await r.json();
-    if(d.config&&d.config.painel){try{localStorage.setItem("ascensao-painel",JSON.stringify(d.config.painel));}catch(e){}}
+    // painel do Criador: só na raiz (o /comecar/ não tem Criador) e SOMANDO ao que já está no aparelho, senão a chave do #k= some a cada sincronização
+    if(d.config&&d.config.painel&&typeof d.config.painel==="object"&&CFG_KEY.indexOf("ascensao")===0){try{let o={};try{o=JSON.parse(localStorage.getItem("ascensao-painel")||"{}")||{};}catch(e){}const n=Object.assign({},o,d.config.painel);if(!d.config.painel.k&&o.k)n.k=o.k;localStorage.setItem("ascensao-painel",JSON.stringify(n));}catch(e){}}
     if(sanCfg(d.config)&&d.config.quests.length&&(d.config.version||1)>=DEFAULT_CFG.version){cfg=d.config;try{localStorage.setItem("ascensao-cfg",JSON.stringify(cfg));}catch(e){}}
     const p=d.progress;const first=!syncPulled;syncPulled=true;
     if(syncFirst()){const locNew=prog&&prog.log&&Object.keys(prog.log).length&&prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt)&&(!p||!p.log||Object.keys(p.log).every(d=>prog.log[d]));if(locNew){try{if(p&&p.log)localStorage.setItem("ascensao-prog"+"-planilha",JSON.stringify(p));}catch(e){}try{localStorage.removeItem(SYNC_FIRST);}catch(e){}save();}else{if(p&&p.log&&Object.keys(p.log).length)adoptSheet(p);try{localStorage.removeItem(SYNC_FIRST);}catch(e){}if(!(p&&p.log&&Object.keys(p.log).length))save();}}
