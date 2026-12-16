@@ -8,7 +8,7 @@
 // Não grava nada no progresso: "aberto" é preferência de tela desta sessão (sessionStorage, como tools/simple.js).
 // Robôs de teste (navigator.webdriver) seguem a tela antiga, como o portão (tools/portao.js); "asc-hj-qa"=1 liga para eles.
 const HJ_DIAS=3,HJ_FICA=["smBar","gdPanel","vtCard","ntVolta","adjCard"],HJ_OPEN="asc-ui-hj";
-function hjDias(){try{const L=prog.log||{};return Object.keys(L).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&(typeof stAct==="function"?stAct(k):(L[k]||[]).length)).length;}catch(e){return HJ_DIAS;}}
+function hjDias(){try{const L=prog.log||{};return Object.keys(L).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&stAct(k)).length;}catch(e){return HJ_DIAS;}}
 function hjNovo(){try{if(navigator.webdriver&&localStorage.getItem("asc-hj-qa")!=="1")return false;}catch(e){}
   try{return !!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length)&&hjDias()<HJ_DIAS;}catch(e){return false;}}
 let hjN=0;
@@ -42,8 +42,8 @@ function hjUI(){const w=document.querySelector(".wrap");if(!w)return;const on=hj
 // voltar para a aba Hoje reconta (fora dela a conta não mede nada)
 {const _g=goTab;goTab=function(t){const r=_g.apply(this,arguments);if(t==="hoje")try{hjUI();}catch(e){}return r;};}
 // fechou um relâmpago aberto pelo "Comece por aqui": o cartão dele está guardado, então o foco volta para o passo da vez
-if(typeof zapClose==="function"){const _zc=zapClose;zapClose=function(){const r=_zc.apply(this,arguments);try{const a=document.activeElement;
-  if((!a||a===document.body)&&document.body.classList.contains("hjnovo")&&!document.body.classList.contains("hjtudo")){const f=document.querySelector("#gdPanel li.now button")||$("smBar");if(f)f.focus({preventScroll:true});}}catch(e){}return r;};}
+if(typeof zapClose==="function"){const _zc=zapClose;zapClose=function(){_zc.apply(this,arguments);try{const a=document.activeElement;
+  if((!a||a===document.body)&&document.body.classList.contains("hjnovo")&&!document.body.classList.contains("hjtudo")){const f=document.querySelector("#gdPanel li.now button")||$("smBar");if(f)f.focus({preventScroll:true});}}catch(e){}};}
 // "Mostrar o card Corpo de hoje" (em Mais) leva para Hoje: abre o que está guardado para o card aparecer
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#cpVolta")&&document.body.classList.contains("hjnovo")){try{sessionStorage.setItem(HJ_OPEN,"1");}catch(x){}try{hjUI();}catch(x){}}},true);
 setTimeout(()=>{try{hjUI();}catch(e){}},0);
