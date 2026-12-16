@@ -149,7 +149,8 @@ function streak(){
   var d=today(),c=0;if(!set[d])d=addDays(d,-1);
   while(set[d]){c++;d=addDays(d,-1)}return c;
 }
-function missaoHoje(){var n=S.feitos.length-(feitaHoje()?1:0);return M[n%M.length]}
+function missaoHoje(){var n=S.feitos.length-(feitaHoje()?1:0),av=arvore(),d=ARV.doDia(av,S,n),u=av.filter(function(x){return x.id===d.u})[0]||av[0],m=u.missoes[d.i]||M[n%M.length];
+  return{dia:m.dia,titulo:m.titulo,passos:m.passos,_un:d.u,_idx:d.i}} // terminou a unidade 1: a missão do dia vem da próxima unidade da árvore
 function feitaHoje(){return S.feitos.indexOf(today())>=0}
 var CAIXAS=[1,3,7,14,30];
 function addDeck(itens){S.deck=S.deck||{};itens.forEach(function(it){if(!S.deck[it[0]])S.deck[it[0]]={pt:it[1],cx:0,due:addDays(today(),1)}});save()}
@@ -249,7 +250,7 @@ function hoje(){
   '<div class="card"><span class="tag">Sem compromisso</span><h3>Aula experimental de 20 a 30 min</h3><p class="mu sm">Uma aula curta e agendada com o '+esc(C.professor)+' para ver o método funcionando com você.</p><button class="btn" id="exp">Marcar minha aula experimental</button></div>'+
   '<div class="card"><h3>Recado do '+esc(C.professor)+'</h3><p class="quote">"'+esc(C.fraseProfessor)+'"</p></div>';
   if(S._usouEscudo){toast("🛡️ Escudo usado: sua ofensiva foi salva!");S._usouEscudo=0}
-  var b=$("#start")||$("#rever");b.onclick=function(){missao(expandir(m),0,{acertos:0})};
+  var b=$("#start")||$("#rever");b.onclick=function(){missao(expandir(m),0,{acertos:0,un:m._un,idx:m._idx})};
   if($("#rv"))$("#rv").onclick=function(){revisar(rv,0,0)};
   $("#pd").onclick=ponteTemas;
   if($("#nv"))$("#nv").onclick=function(){nivelamento(0,0)};

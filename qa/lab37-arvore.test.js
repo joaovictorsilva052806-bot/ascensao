@@ -32,6 +32,13 @@ ok('progresso torto do aparelho não quebra',A.estado(av,{feitos:'x',arv:{u2:'ab
 const suja=A.limparUnidade({titulo:'<b>Oi</b>',nivel:'Z9',missoes:[{titulo:'M<script>',passos:[{tipo:'quiz',pergunta:'Q?',opcoes:['a','b'],certa:5},{tipo:'html',x:1},{tipo:'falar',frases:['ok']}]},{titulo:'',passos:[{tipo:'falar',frases:['x']}]}]},'u9');
 ok('o que vem de fora é limpo: sem HTML, nível inválido vira A1, quiz torto e tipo desconhecido saem',!/[<>]/.test(suja.titulo)&&/Oi/.test(suja.titulo),suja);
 ok('...e missão sem título ou sem passo some',suja.nivel==='A1'&&suja.missoes.length===1&&suja.missoes[0].passos.length===1&&!/[<>]/.test(JSON.stringify(suja)),suja);
+// ---- missão do dia na tela Hoje ----
+const d0=A.doDia(av,{feitos:[]},0),d2=A.doDia(av,{feitos:['a','b']},2),d3=A.doDia(av,{feitos:['a','b','c'],arv:{u2:1}},3),d9=A.doDia(av,{feitos:['a','b','c','d'],arv:{u2:2,u3:1}},4);
+ok('Hoje: enquanto a unidade 1 não acaba, a missão do dia segue a unidade 1',d0.u==='u1'&&d0.i===0);
+ok('Hoje: terminada a unidade 1, a missão do dia vem da unidade 2',d2.u==='u2'&&d2.i===0);
+ok('Hoje: segue a missão seguinte da unidade em andamento',d3.u==='u2'&&d3.i===1);
+ok('Hoje: com a árvore toda feita, volta a girar a unidade 1',d9.u==='u1'&&d9.i===0);
+ok('Hoje: sem unidade nova, gira a unidade 1 como antes',A.doDia(A.montar(M,[]),{feitos:['a','b','c']},3).i===1);
 // ---- servidor: o professor salva, ordena e apaga unidades; o aluno recebe na config ----
 const store={rows:x=>db[x]||(db[x]=[]),put:(x,k,o)=>{const r=store.rows(x),i=r.findIndex(y=>String(y[k])===String(o[k]));i<0?r.push(o):r[i]=o},del:(x,k,v)=>{db[x]=store.rows(x).filter(y=>String(y[k])!==String(v))}};
 const crypto=require('crypto');

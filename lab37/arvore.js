@@ -34,5 +34,10 @@ function estado(arvore,S){S=S||{};var arv=S.arv||{},cefr=CEFR.indexOf(S.cefr),pa
 function avancar(S,uid,idx,arvore){var u=null;arvore.forEach(function(x){if(x.id===uid)u=x});
   if(!u||u.base)return false;var f=Math.floor(+(S.arv||{})[uid]||0);
   if(idx!==f||idx>=u.missoes.length)return false;S.arv=S.arv||{};S.arv[uid]=f+1;return true}
-g.LAB37_ARVORE={CEFR:CEFR,limparPasso:limparPasso,limparUnidade:limparUnidade,montar:montar,estado:estado,avancar:avancar};
+// missão do dia (n = missões de dias anteriores): enquanto a unidade 1 não acaba, segue a unidade 1 como sempre;
+// depois, a próxima missão da primeira unidade aberta e não terminada. Sem unidade nova, volta a girar a unidade 1.
+function doDia(arvore,S,n){var M=arvore[0].missoes;n=Math.max(0,Math.floor(+n||0));if(n<M.length)return{u:"u1",i:n};
+  var es=estado(arvore,S);for(var k=1;k<arvore.length;k++){var e=es[k];if(e.aberta&&!e.completa&&!e.vazia)return{u:arvore[k].id,i:e.feitas}}
+  return{u:"u1",i:M.length?n%M.length:0}}
+g.LAB37_ARVORE={CEFR:CEFR,doDia:doDia,limparPasso:limparPasso,limparUnidade:limparUnidade,montar:montar,estado:estado,avancar:avancar};
 })(typeof globalThis!=="undefined"?globalThis:this);
