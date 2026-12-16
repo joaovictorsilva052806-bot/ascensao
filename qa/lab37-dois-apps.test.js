@@ -10,8 +10,8 @@ process.on('unhandledRejection',e=>R.push('FAIL erro solto no roteiro · '+Strin
 (async()=>{const b=await chromium.launch({args:['--host-resolver-rules=MAP lab37.exemplo 127.0.0.1']}); // lab37.exemplo = este mesmo servidor, visto como endereço "publicado"
 try{
 // os roteiros abaixo testam a tela sem servidor (modo teste e contas desligadas): o missoes.js chega com api vazio
-// (rota que falha porque a página/contexto já fechou não derruba o teste: vira só um pedido perdido)
-const semServidor=c=>c.route(/\/lab37\/missoes\.js(\?|$)/,async r=>{try{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace(/api:\s*"[^"]*"/,'api: ""')})}catch(e){}});
+// (o arquivo é buscado direto em BASE, porque o fetch do Playwright não enxerga o lab37.exemplo; rota que falha porque a página/contexto já fechou não derruba o teste: vira só um pedido perdido)
+const semServidor=c=>c.route(/\/lab37\/missoes\.js(\?|$)/,async r=>{try{const res=await r.fetch({url:BASE+new URL(r.request().url()).pathname});await r.fulfill({response:res,body:(await res.text()).replace(/api:\s*"[^"]*"/,'api: ""')})}catch(e){}});
 const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});await semServidor(ctx);
 const errs=[];const nova=async()=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});return p};
 
@@ -130,7 +130,7 @@ const PUB='http://lab37.exemplo:'+(new URL(BASE).port||'80'),c3=await b.newConte
 await c3.route(/^https:\/\/script\.google(usercontent)?\.com\//,async r=>{let d={};try{d=JSON.parse(r.request().postData()||'{}')}catch(e){}ped.push(d.acao||r.request().method());
   try{await r.fulfill({status:200,headers:{'access-control-allow-origin':'*','content-type':'application/json'},body:JSON.stringify(d.acao==='config'?{ok:true,config:{}}:d.acao==='equipe.pedir'?{ok:true}:{ok:false,erro:'codigo'})})}catch(e){}});
 const p4=await c3.newPage();p4.on('pageerror',e=>e3.push(e.message));
-const api=await (await c3.request.get(PUB+'/lab37/missoes.js')).text();
+const api=await (await c3.request.get(BASE+'/lab37/missoes.js')).text();
 ok('missoes.js aponta para um App da Web do Apps Script',/api:\s*"https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec"/.test(api));
 await p4.goto(PUB+'/lab37/');await p4.waitForSelector('#cod');
 ok('servidor ligado: aluno novo cai na tela de código, sem "modo teste"',!/Modo teste|TST-ALUNO1/.test(await p4.locator('#app').textContent()));
