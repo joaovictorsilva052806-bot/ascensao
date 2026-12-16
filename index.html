@@ -2884,6 +2884,14 @@ button.go:active:not(:disabled),.tabbar button:active{transform:scale(.97)}
 :root:root #arPanel .twlvl small{font-size:.74rem;line-height:1.35}
 :root:root #arPanel .arGo{min-height:58px;font-size:1.1rem;border-radius:14px;margin-top:2px}
 @media (max-width:359px){:root:root #arPanel .arhd>.mono{font-size:.68rem;white-space:normal}:root:root #arPanel .arnext .arico{width:150px}:root:root #arPanel .arnext .artx b{font-size:.98rem}}
+/* Hoje enxuta para quem está começando (tools/hoje-enxuta.js): até 3 dias jogados, só cartão, barra do Sistema, tarefas e
+   Comece por aqui; o resto espera atrás de "Mais coisas de hoje". Sem animação (nada a reduzir em reduce-motion). */
+body.hjnovo:not(.hjtudo) .wrap:not(.hjmede)>[data-tab=hoje]:not(.hjkeep):not(#gdPanel):not(#vtCard):not(#ntVolta):not(#adjCard),body.hjnovo:not(.hjtudo) .wrap:not(.hjmede)>#tbStrip{display:none!important}
+#hjMais{display:none}
+body.hjnovo[data-tab=hoje] #hjMais:not([hidden]){display:block;width:100%;min-height:48px;margin:4px 0 14px;padding:10px 14px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--fg);font-size:.95rem;text-align:center;cursor:pointer}
+body.hjnovo[data-tab=hoje] #hjMais[aria-expanded=false]::after{content:"▾"/"";margin-left:6px}
+body.hjnovo[data-tab=hoje] #hjMais[aria-expanded=true]::after{content:"▴"/"";margin-left:6px}
+body.onboarding #hjMais{display:none!important}
 .bpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:6px 0}
 .bptile{border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.15);color:var(--fg)}
 .bptile b{font-size:1.25rem;color:var(--glow);font-variant-numeric:tabular-nums}.bptile span{font-size:.7rem;line-height:1.2}
@@ -5269,7 +5277,8 @@ const Q_RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function qHead(){const n=qData.name?qData.name.split(" ")[0]:"";$("q_h1").textContent=n?n+", quantos anos você tem?":"Quantos anos você tem?";
   $("q_h2").textContent="O que você faz no dia a dia?";$("q_h3").textContent=n?"Onde você quer evoluir, "+n+"?":"No que você quer evoluir?";}
 // Despertar: a 1ª tela do app. Um toque aceita a única permissão que o app usa e já começa.
-function qAwake(){const box=$("qType"),L=["Suba de nível na vida real.","Desbloqueie tarefas que pagam (18+).","Pronto para despertar?"];box.textContent="";$("qWake").classList.remove("on");
+// Sem promessa de dinheiro aqui: a idade ainda não foi perguntada (o que paga fica atrás da trava 18+ de tools/idade.js).
+function qAwake(){const box=$("qType"),L=["Suba de nível na vida real.","Missões, XP e chefões na sua rotina.","Pronto para despertar?"];box.textContent="";$("qWake").classList.remove("on");
   if(Q_RM){box.innerHTML=L.map(x=>"<p>"+x+"</p>").join("");$("qWake").classList.add("on");return;}
   // o botão Despertar aparece logo depois da 1ª linha (quem veio pelo link não espera 4 s); a digitação segue
   let i=0;(function line(){if(i>=1)$("qWake").classList.add("on");if(i>=L.length||$("qPerm").hidden){$("qWake").classList.add("on");return;}const p=document.createElement("p");p.className="cur";box.append(p);let n=0;
@@ -5278,7 +5287,7 @@ function openQuick(){qData={};$("q_name").value="";$("q_goal").value="";$("quick
   if(qPermSeen()){$("qPerm").hidden=true;$("quick").classList.remove("waking");qGo(0);return;}
   for(const s of document.querySelectorAll("#quick .qstep"))s.hidden=s.id!=="qPerm";$("quick").classList.add("waking");$("q_full").hidden=true;qAwake();}
 // pular a digitação com um toque na tela
-$("qPerm").addEventListener("click",e=>{if(e.target.closest("button"))return;const b=$("qType");b.innerHTML="<p>Suba de nível na vida real.</p><p>Desbloqueie tarefas que pagam (18+).</p><p>Pronto para despertar?</p>";$("qWake").classList.add("on");});
+$("qPerm").addEventListener("click",e=>{if(e.target.closest("button"))return;const b=$("qType");b.innerHTML="<p>Suba de nível na vida real.</p><p>Missões, XP e chefões na sua rotina.</p><p>Pronto para despertar?</p>";$("qWake").classList.add("on");});
 $("q_perm").addEventListener("click",async()=>{let ok=false;try{if(navigator.storage&&navigator.storage.persist)ok=await navigator.storage.persist();}catch(e){}
   try{localStorage.setItem("ascensao-perm",ok?"granted":"asked");localStorage.setItem("ascensao-intro","1");}catch(e){}
   try{if(navigator.vibrate)navigator.vibrate([12,60,24]);}catch(e){}
@@ -12074,6 +12083,56 @@ function v15Open(){v15Sync();try{save();}catch(e){}if(v15Box)v15Box.remove();con
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(cfg&&!cfg.blank){const nv=v15Sync();if(nv.length){save();v15Last=nv.map(x=>x[0]);toast("🎭 Retrato novo liberado: "+nv[0][1]+" (linhagem "+V15_LIN[nv[0][2]]+"). Veja em Progresso > Retratos.");}}}catch(e){}return x;};}
 let v15Last=[];
 window.v15QA={last:()=>v15Last,list:V15_PT,open:v15Open,sync:v15Sync,has:v15Has,pick:v15Pick};
+
+// ---------- Hoje enxuta para quem está começando (16/12): TDAH primeiro, uma coisa principal por tela ----------
+// Antes: um perfil novo via ~10 blocos em Hoje de uma vez (cartão, 1ª vitória, tarefas, relâmpagos, Comece por aqui,
+// chefão, Corpo de hoje, Treino do Sistema, Como você está, Raízes...). Agora, até jogar em 3 dias diferentes, Hoje mostra
+// só: cartão do herói, barra do Sistema (1ª vitória / Próxima), Tarefas de hoje e Comece por aqui. O resto não some:
+// fica atrás de uma linha "Mais coisas de hoje (N)" no fim da aba, e continua nas próprias abas (Foco, Progresso, Mais).
+// Cartões que só aparecem numa situação de quem é novo ou voltou (Amanhã te espera, Que bom te ver de volta, Ajuste
+// sugerido) continuam na hora em que aparecem. Dia jogado = mesma régua da sequência (stAct: check-in e conquista não contam).
+// Não grava nada no progresso: "aberto" é preferência de tela desta sessão (sessionStorage, como tools/simple.js).
+// Robôs de teste (navigator.webdriver) seguem a tela antiga, como o portão (tools/portao.js); "asc-hj-qa"=1 liga para eles.
+const HJ_DIAS=3,HJ_FICA=["smBar","gdPanel","vtCard","ntVolta","adjCard"],HJ_OPEN="asc-ui-hj";
+function hjDias(){try{const L=prog.log||{};return Object.keys(L).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&(typeof stAct==="function"?stAct(k):(L[k]||[]).length)).length;}catch(e){return HJ_DIAS;}}
+function hjNovo(){try{if(navigator.webdriver&&localStorage.getItem("asc-hj-qa")!=="1")return false;}catch(e){}
+  try{return !!(cfg&&!cfg.blank&&cfg.quests&&cfg.quests.length)&&hjDias()<HJ_DIAS;}catch(e){return false;}}
+let hjN=0;
+function hjAberto(){try{return sessionStorage.getItem(HJ_OPEN)==="1";}catch(e){return false;}}
+// o que fica sempre: o cartão do herói e a seção das tarefas (estáticas, sem id) ganham a marca; o resto pela lista de ids
+function hjFica(e){return e.classList.contains("hjkeep")||HJ_FICA.includes(e.id);}
+function hjDaHoje(e){return e.id!=="hjMais"&&(e.dataset.tab==="hoje"||e.id==="tbStrip");}
+function hjUI(){const w=document.querySelector(".wrap");if(!w)return;const on=hjNovo(),B=document.body;
+  const st=w.querySelector(':scope>section[data-tab="hoje"] .status'),hero=st&&st.closest("section"),qs=$("quests"),qsec=qs&&qs.closest("section");
+  if(hero&&!hero.classList.contains("hjkeep"))hero.classList.add("hjkeep");if(qsec&&!qsec.classList.contains("hjkeep"))qsec.classList.add("hjkeep");
+  if(B.classList.contains("hjnovo")!==on)B.classList.toggle("hjnovo",on);
+  const tudo=on&&hjAberto();if(B.classList.contains("hjtudo")!==tudo)B.classList.toggle("hjtudo",tudo);
+  let t=$("hjMais");if(!on){if(t&&!t.hidden)t.hidden=true;return;}
+  // quantos blocos de verdade ficaram guardados: mede com tudo aberto por um instante (classe hjmede na .wrap, sem pintar), porque outros módulos
+  // também escondem por CSS (ex.: body.asc-fresh). Só mede com a aba Hoje na tela; fora dela guarda a última conta.
+  let last=null;const cand=[];for(const e of w.children){if(!hjDaHoje(e))continue;last=e;if(!hjFica(e)&&!e.hidden)cand.push(e);}
+  if(B.dataset.tab==="hoje"&&!B.classList.contains("onboarding")){w.classList.add("hjmede");hjN=cand.filter(e=>e.getClientRects().length).length;w.classList.remove("hjmede");}
+  const n=hjN;
+  if(!t){t=document.createElement("button");t.type="button";t.id="hjMais";t.className="ghost hjmais";
+    t.addEventListener("click",()=>{const o=!hjAberto();try{sessionStorage.setItem(HJ_OPEN,o?"1":"0");}catch(e){}hjUI();try{haptic([8]);}catch(e){}});}
+  // sempre no fim da aba Hoje: o que se abre aparece no lugar de sempre, e a linha não empurra as tarefas
+  if(last&&last.nextElementSibling!==t)last.after(t);
+  const h=!n;if(t.hidden!==h)t.hidden=h;
+  const txt=tudo?"Mostrar menos":"Mais coisas de hoje ("+n+")",ae=tudo?"true":"false";
+  if(t.textContent!==txt)t.textContent=txt;if(t.getAttribute("aria-expanded")!==ae)t.setAttribute("aria-expanded",ae);}
+{const _r=render;render=function(){_r.apply(this,arguments);try{hjUI();}catch(e){}};}
+// blocos chegam depois do render (relâmpagos, chefão, Raízes...) e alguns se mostram/escondem sozinhos: recontar 1x por rodada
+// (espera 150 ms juntando as mudanças: a conta mede a tela, então no máximo ~7x por segundo)
+{let q=0;const w=document.querySelector(".wrap");if(w&&window.MutationObserver)new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;try{hjUI();}catch(e){}},150);})
+  .observe(w,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});}
+// voltar para a aba Hoje reconta (fora dela a conta não mede nada)
+{const _g=goTab;goTab=function(t){const r=_g.apply(this,arguments);if(t==="hoje")try{hjUI();}catch(e){}return r;};}
+// fechou um relâmpago aberto pelo "Comece por aqui": o cartão dele está guardado, então o foco volta para o passo da vez
+if(typeof zapClose==="function"){const _zc=zapClose;zapClose=function(){const r=_zc.apply(this,arguments);try{const a=document.activeElement;
+  if((!a||a===document.body)&&document.body.classList.contains("hjnovo")&&!document.body.classList.contains("hjtudo")){const f=document.querySelector("#gdPanel li.now button")||$("smBar");if(f)f.focus({preventScroll:true});}}catch(e){}return r;};}
+// "Mostrar o card Corpo de hoje" (em Mais) leva para Hoje: abre o que está guardado para o card aparecer
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#cpVolta")&&document.body.classList.contains("hjnovo")){try{sessionStorage.setItem(HJ_OPEN,"1");}catch(x){}try{hjUI();}catch(x){}}},true);
+setTimeout(()=>{try{hjUI();}catch(e){}},0);
 
 // ---------- Ponte Google (só no app do JV): Saúde, Agenda, planilha e Pix por um Apps Script grátis na conta dele ----------
 // Endereço da ponte e chave ficam SÓ neste aparelho (ascensao-ponte). Nada no código, nada em planilha pública.

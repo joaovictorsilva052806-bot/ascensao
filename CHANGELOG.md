@@ -3,6 +3,12 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Hoje enxuta para quem está começando (16/12/2026)
+
+### Mudado
+- A 1ª tela (antes de perguntar a idade) e a prévia do link do `/comecar/` não prometem mais "tarefas que pagam (18+)": agora falam do jogo ("Suba de nível na vida real", "Missões, XP e chefões na sua rotina"). Imagem da prévia (`comecar/og.jpg`) nova, sem dinheiro. O que paga continua igual, só para 18+ atrás da trava de idade.
+- Até jogar em 3 dias diferentes, a aba Hoje mostra só o cartão do herói, a barra do Sistema (1ª vitória), Tarefas de hoje e Comece por aqui. Desafios relâmpago, chefão, Corpo de hoje, Treino do Sistema, Como você está e o resto ficam atrás da linha "Mais coisas de hoje (N)" no fim da aba (e continuam nas próprias abas). Do 3º dia jogado em diante, Hoje volta inteira. Nada salvo muda: abrir ou fechar a linha vale só para a sessão.
+
 ## Planilha com chave (16/12/2026)
 
 ### Adicionado
