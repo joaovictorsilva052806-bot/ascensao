@@ -8,10 +8,10 @@ const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
 // Pisos que abrem issue. Desempenho só vira NOTA: o app inteiro mora num HTML grande e a nota oscila no robô.
 const PISO={accessibility:0.85,'best-practices':0.75};
 const PAGINAS=[['app (raiz)','/'],['/comecar/','/comecar/'],['convite','/convite/'],['privacidade','/privacidade/']];
-const BLOQ=/script\.google(usercontent)?\.com|docs\.google\.com\/forms/;
+const BLOQ=u=>{try{const x=new URL(u);return x.hostname==='script.google.com'||x.hostname==='script.googleusercontent.com'||(x.hostname==='docs.google.com'&&x.pathname.startsWith('/forms'));}catch(e){return false;}};
 (async()=>{
   const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
-  await ctx.route(u=>BLOQ.test(String(u)),r=>r.abort());
+  await ctx.route(u=>BLOQ(String(u)),r=>r.abort());
   const axe=fs.readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
   try{
     for(const [nome,cam] of PAGINAS){

@@ -18,7 +18,7 @@ for(const [n,t] of Object.entries(wf)){
   ok(n+': não conflita com workflow existente (nome único)',fs.readdirSync(D+'.github/workflows').filter(f=>ler('.github/workflows/'+f).includes(t.match(/^name: (.+)$/m)[1])).length===1);
 }
 ok('vigia: só abre issue quando há achado, sem repetir',/assinatura:\$A/.test(wf.vigia)&&/outcome == 'failure'/.test(wf.vigia));
-ok('vigia: bloqueia planilha, Apps Script e Forms (nunca toca dado real)',/script\\\.google/.test(vjs)&&/forms/.test(vjs)&&/ctx\.route\(/.test(vjs));
+ok('vigia: bloqueia planilha, Apps Script e Forms (nunca toca dado real)',/hostname==='script\.google\.com'/.test(vjs)&&/hostname==='docs\.google\.com'&&x\.pathname\.startsWith\('\/forms'\)/.test(vjs)&&/ctx\.route\(u=>BLOQ\(/.test(vjs));
 ok('vigia: olha raiz e /comecar/ (os 2 apps gerados)',/\['app \(raiz\)','\/'\]/.test(vjs)&&/'\/comecar\/'/.test(vjs));
 ok('fila: só faz GET no GitHub',/'-X', 'GET'/.test(fjs)&&!/'(POST|PATCH|PUT|DELETE)'/.test(fjs));
 ok('fila: não faz merge, não fecha e não comenta em PR',!/merge'|\/merge|state: ?'closed'|\/comments/.test(fjs));
