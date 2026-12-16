@@ -1,0 +1,64 @@
+# Robô vigia do LAB 37: toda segunda de manhã (e quando o dono quiser, pela aba Actions) confere o LAB 37 inteiro:
+#  1) todos os testes do LAB 37 (qa/lab37-*.test.js: login do aluno e do professor, servidor com planilha simulada...);
+#  2) as páginas PUBLICADAS respondem (app do aluno, painel, convite), o missoes.js aponta para o servidor e o
+#     servidor responde à pergunta pública "config" (só leitura: não cria, não muda e não lê dado de aluno);
+#  3) acessibilidade das telas publicadas com o axe (padrão WCAG A/AA), no tamanho de um celular;
+#  4) nota do Lighthouse (desempenho, acessibilidade, boas práticas) do app do aluno no celular.
+# Só abre issue se algo falhar ou a nota cair abaixo do piso, e não repete o mesmo achado.
+# Repositório público: minutos do Actions gratuitos. Sem segredo além do GITHUB_TOKEN padrão. Não publica nada.
+name: "Robô: vigia do LAB 37"
+on:
+  schedule:
+    - cron: "23 10 * * 1"   # segunda 7h23 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: lab37-vigia
+  cancel-in-progress: false
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ferramentas (fora do repo)
+        run: |
+          npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright@1.63.0 axe-core@4.10.3 lighthouse@12.6.1
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/pw/node_modules/.bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Testes do LAB 37
+        id: testes
+        continue-on-error: true
+        run: bash qa/rodar.sh $(ls qa/lab37-*.test.js | sed 's#qa/##;s#\.test\.js##') | tee testes.txt   # todos os testes do LAB 37, inclusive os que vierem depois
+      - name: Páginas publicadas, acessibilidade e Lighthouse
+        id: vigia
+        continue-on-error: true
+        run: node qa/vigia/lab37-vigia.js "$SITE" | tee vigia.txt
+      - name: Resumo da rodada
+        if: always()
+        run: |
+          { echo "## Vigia do LAB 37"; echo; echo '```'; cat testes.txt vigia.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Abrir/atualizar issue só se houver achado
+        if: steps.testes.outcome == 'failure' || steps.vigia.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="Robô vigia do LAB 37: achados"
+          A=$(cat testes.txt vigia.txt 2>/dev/null | grep -E '^FAIL' | sed 's/ · .*//' | sort | sha1sum | cut -c1-12)
+          { echo "O vigia semanal do LAB 37 achou problema(s) em $(date -u +%F)."; echo; echo '```'; grep -E '^(FAIL|NOTA)' testes.txt vigia.txt 2>/dev/null | head -60; echo '```'; echo; echo "Rodada: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; echo; echo "<!-- assinatura:$A -->"; } > corpo.md
+          N=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq ".[] | select(.title==\"$T\") | .number" | head -1)
+          if [ -z "$N" ]; then
+            gh api "repos/${{ github.repository }}/issues" -f title="$T" -F body=@corpo.md --jq .html_url
+          elif { gh api "repos/${{ github.repository }}/issues/$N" --jq .body; gh api "repos/${{ github.repository }}/issues/$N/comments?per_page=100" --jq '.[].body'; } | grep -q "assinatura:$A"; then
+            echo "Achado já registrado na issue #$N: não repito."
+          else
+            gh api "repos/${{ github.repository }}/issues/$N/comments" -F body=@corpo.md --jq .html_url
+          fi
