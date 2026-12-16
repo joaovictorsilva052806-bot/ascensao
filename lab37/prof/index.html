@@ -46,7 +46,7 @@ label{font-size:14px;color:var(--mu)}
 .msg{min-height:22px;font-size:15px;margin:0 0 10px;color:var(--bad)}
 .demo{font-size:13px;color:var(--mu);text-align:center}
 nav{position:fixed;left:0;right:0;bottom:0;background:#0e1428;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
-nav button{min-height:48px;min-width:88px;background:none;border:0;color:var(--mu);font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;cursor:pointer}
+nav button{min-height:48px;min-width:72px;background:none;border:0;color:var(--mu);font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;cursor:pointer}
 nav button b{font-size:22px;line-height:1}nav button.on{color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#24305b;border:1px solid var(--gold);padding:12px 18px;border-radius:12px;z-index:9;font-weight:600;max-width:90vw;text-align:center}
 :focus-visible{outline:3px solid #5aa9ff;outline-offset:2px}
@@ -57,6 +57,7 @@ nav button b{font-size:22px;line-height:1}nav button.on{color:var(--gold)}
 <nav id="nav" class="hide" aria-label="Seções">
   <button data-t="turma" class="on"><b aria-hidden="true">👥</b>Turma</button>
   <button data-t="novo"><b aria-hidden="true">➕</b>Novo aluno</button>
+  <button data-t="aulas"><b aria-hidden="true">📅</b>Aulas</button>
   <button data-t="ajustes"><b aria-hidden="true">⚙️</b>Ajustes</button>
 </nav>
 <div class="toast hide" id="toast" role="status"></div>
