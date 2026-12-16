@@ -4065,7 +4065,7 @@ function renderCal(){const box=$("calList");if(!box)return;box.textContent="";co
   for(const r of remPlan()){const a=document.createElement("a");a.className="calrow";a.href=gcalLink(r);a.target="_blank";a.rel="noopener";
     const b=document.createElement("b");b.textContent=r.h.replace(":","h");const s=document.createElement("span");s.textContent=r.t.replace("Ascension: ","")+" · "+(r.d.length===7?"todo dia":r.d.length===5&&r.d[4]===4&&r.d[0]===0?"seg a sex":r.d.map(x=>DNs[x]).join(", "));
     const g=document.createElement("i");g.textContent="Google ↗";a.append(b,s,g);box.append(a);}}
-$("calIcs").addEventListener("click",()=>{const blob=new Blob([buildICS()],{type:"text/calendar;charset=utf-8"});const u=URL.createObjectURL(blob);
+$("calIcs").addEventListener("click",()=>{const blob=new Blob([icsFold(buildICS())],{type:"text/calendar;charset=utf-8"});const u=URL.createObjectURL(blob);
   const a=document.createElement("a");a.href=u;a.download="lembretes-ascensao.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   $("calMsg").textContent="Abriu a tela da agenda? Toque em \"Adicionar tudo\". Se nada abriu, use os botões do Google abaixo.";});
 
@@ -8210,7 +8210,7 @@ function apTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"Am
 function apGcal(q,hm){const s=apFirst(q,hm),e=new Date(s.getTime()+apMins(q)*60000),r=apRule(q);
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Ascension: "+q.title)+"&dates="+icsDT(s)+"/"+icsDT(e)+"&ctz="+encodeURIComponent(apTZ())+(r?"&recur="+encodeURIComponent(r):"")+"&details="+encodeURIComponent(apNote(q));}
 function apCal(q){const hm=apTime(q);if(!hm)return;try{prog.apCal=(prog.apCal||0)+1;save();}catch(e){}
-  if(AP_IOS){const u=URL.createObjectURL(new Blob([apICS(q,hm)],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="tarefa-ascension.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  if(AP_IOS){const u=URL.createObjectURL(new Blob([icsFold(apICS(q,hm))],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="tarefa-ascension.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
     toast("Abriu o Calendário? Toque em Adicionar. O aviso vem na hora da tarefa.");}
   else{window.open(apGcal(q,hm),"_blank","noopener");toast("No Google Agenda, toque em Salvar. O aviso vem na hora da tarefa.");}}
 // abrir o app: Android usa intent com o pacote (sem o app, cai na web); iPhone abre o link https, que o iOS entrega ao app instalado (sem o app, abre o site). Nada de esquema duolingo:// no iPhone: sem o app ele mostra "endereço inválido".
@@ -9167,7 +9167,7 @@ setTimeout(fjUI,0);
     add.addEventListener("click",()=>{if(!okH(pick)){inp.hidden=false;inp.focus();say("Escolha a hora do aviso.");return;}
       wr({h:pick,r:"sim",t:new Date().toISOString().slice(0,10)});
       if(ANDROID){window.open(gcal(pick),"_blank","noopener");say("Abriu o Google Agenda? Toque em Salvar. O Sistema te chama às "+pick.replace(":","h")+".");}
-      else{const u=URL.createObjectURL(new Blob([ics(pick)],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="aviso-diario-ascension.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+      else{const u=URL.createObjectURL(new Blob([typeof icsFold==="function"?icsFold(ics(pick)):ics(pick)],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="aviso-diario-ascension.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
         say("Abriu a agenda? Toque em Adicionar. O Sistema te chama às "+pick.replace(":","h")+".");}
       close(m,back);if(typeof from==="function")from(true);});
     no.addEventListener("click",()=>{wr({r:"nao",t:new Date().toISOString().slice(0,10)});close(m,back);if(typeof from==="function")from(false);});
