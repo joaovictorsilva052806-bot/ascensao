@@ -1,0 +1,32 @@
+# Robô de segurança: CodeQL (do próprio GitHub) lê o JavaScript do repositório procurando falhas de segurança
+# (injeção, XSS, dado sensível vazando, etc.). Roda em todo PR para a main, em push na main e toda segunda.
+# Os achados aparecem na aba Security do repositório. Grátis em repositório público. Sem segredo.
+name: "Robô: CodeQL (segurança do código)"
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 9 * * 1"   # segunda 6h41 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  analisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          queries: security-and-quality
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:javascript-typescript"
