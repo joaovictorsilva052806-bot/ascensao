@@ -12,7 +12,7 @@ const UA={Android:'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (
 process.on('unhandledRejection',e=>{console.log(R.join('\n'));console.log('ERRO',String(e.message).split('\n')[0]);process.exit(1);});
 async function drain(p){for(let i=0;i<12;i++){const m=p.locator('.sysmodal:visible:not(#lembOffer) button.go');if(!(await m.count()))return;await m.first().dispatchEvent('click');await p.waitForTimeout(250);}}
 async function abre(b,route,pre,dev,wake,w){
-  const ctx=await b.newContext({viewport:{width:w||390,height:844},reducedMotion:'reduce',userAgent:UA[dev],isMobile:true,hasTouch:true,acceptDownloads:true});
+  const ctx=await b.newContext({viewport:{width:w||390,height:844},reducedMotion:'reduce',userAgent:UA[dev],isMobile:true,hasTouch:true,acceptDownloads:true,timezoneId:'America/Sao_Paulo'});
   const p=await ctx.newPage();p.errs=[];
   p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|navigator.vibrate/.test(m.text()))p.errs.push(m.text())});
   await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort());
@@ -68,7 +68,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const r0=route|
     await p.locator('#lembAdd').click();await p.waitForTimeout(600);
     const u=(await p.evaluate(()=>window.__abriu))[0]||'';
     ok(tag+'abre o Google Agenda com recur DAILY',/^https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE/.test(u)&&decodeURIComponent((u.match(/recur=([^&]+)/)||[])[1]||'')==='RRULE:FREQ=DAILY',u.slice(0,200));
-    ok(tag+'fuso de Brasília e 19h',/ctz=America\/Sao_Paulo/.test(u)&&/dates=\d{8}T190000\//.test(u),u.slice(0,200));
+    ok(tag+'fuso de Brasília e 19h',/ctz=America(\/|%2F)Sao_Paulo/.test(u)&&/dates=\d{8}T190000\//.test(u),u.slice(0,200));
     ok(tag+'nada de .ics no Android',baixou===null,String(baixou));
     ok(tag+'console sem erro',!p.errs.length,p.errs.join(' | '));await ctx.close();}
   // 3) "Agora não" e Esc: fecham sem baixar nada e o cartão não insiste; 320 px sem rolagem lateral
