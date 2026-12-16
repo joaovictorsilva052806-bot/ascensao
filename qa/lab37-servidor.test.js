@@ -11,8 +11,9 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('cry
 const raiz=path.join(__dirname,'..','lab37');
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x!==undefined&&!c?' · '+JSON.stringify(x):''));
 
+const a_leituras={n:0}; // quantas vezes alguma aba foi lida INTEIRA (getDataRange)
 function mundo(modo,linhasIniciais){
-  const sheets={},props={},caixa=[],trava={pega:0,solta:0};
+  const sheets={},props={},caixa=[],trava={pega:0,solta:0},cache=new Map();a_leituras.n=0;
   class Aba{
     constructor(nome){this.nome=nome;this.max=linhasIniciais;this.cols=26;this.c=[];this.congeladas=0}
     cel(r,c){const l=this.c[r-1]||(this.c[r-1]=[]);return l[c-1]||(l[c-1]={v:'',f:''})}
@@ -33,8 +34,13 @@ function mundo(modo,linhasIniciais){
       return{setNumberFormat(f){for(let i=0;i<nr;i++)for(let j=0;j<nc;j++)a.cel(r+i,c+j).f=f;return this},
         setValues(m){if(m.length!==nr||m.some(l=>l.length!==nc))throw new Error('setValues com tamanho diferente do intervalo');
           for(let i=0;i<nr;i++)for(let j=0;j<nc;j++)a.grava(r+i,c+j,m[i][j]);return this},
-        getValues(){const o=[];for(let i=0;i<nr;i++){o.push([]);for(let j=0;j<nc;j++)o[i].push(a.cel(r+i,c+j).v)}return o}}}
-    getDataRange(){let lr=1,lc=1;this.c.forEach((l,i)=>(l||[]).forEach((x,j)=>{if(x&&x.v!==''){lr=Math.max(lr,i+1);lc=Math.max(lc,j+1)}}));return this.getRange(1,1,lr,lc)}
+        getValues(){const o=[];for(let i=0;i<nr;i++){o.push([]);for(let j=0;j<nc;j++)o[i].push(a.cel(r+i,c+j).v)}return o},
+        createTextFinder(txt){const q={inteira:false,caixa:false};a.buscas=(a.buscas||0)+1; // imita o TextFinder do Apps Script (conta quantas buscas a aba recebeu)
+          return{matchEntireCell(b){q.inteira=b;return this},matchCase(b){q.caixa=b;return this},
+            findNext(){for(let i=0;i<nr;i++)for(let j=0;j<nc;j++){let v=String(a.cel(r+i,c+j).v),t=String(txt);if(!q.caixa){v=v.toLowerCase();t=t.toLowerCase()}
+              if(q.inteira?v===t:v.includes(t))return{getRow:()=>r+i,getColumn:()=>c+j}}return null}}}}}
+    getLastRow(){let lr=0;this.c.forEach((l,i)=>(l||[]).forEach(x=>{if(x&&x.v!=='')lr=i+1}));return lr}
+    getDataRange(){a_leituras.n++;let lr=1,lc=1;this.c.forEach((l,i)=>(l||[]).forEach((x,j)=>{if(x&&x.v!==''){lr=Math.max(lr,i+1);lc=Math.max(lc,j+1)}}));return this.getRange(1,1,lr,lc)}
     deleteRow(r){if(r<1||r>this.max)throw new Error('linha fora dos limites');if(this.max-this.congeladas<=1)throw new Error('não dá para apagar todas as linhas não congeladas');
       while(this.c.length<r)this.c.push([]);this.c.splice(r-1,1);this.max--}
     insertRowsAfter(depois,n){if(depois<1||depois>this.max)throw new Error('linha fora dos limites');
@@ -48,6 +54,7 @@ function mundo(modo,linhasIniciais){
       openById:id=>{if(modo!=='avulso')throw new Error('openById no projeto da planilha');if(id!==props.PLANILHA)throw new Error('planilha errada: '+id);return ss}},
     PropertiesService:{getScriptProperties:()=>({getProperty:k=>k in props?props[k]:null,setProperty:(k,v)=>{props[k]=String(v)}})},
     LockService:{getScriptLock:()=>({waitLock(){trava.pega++},releaseLock(){trava.solta++}})},
+    CacheService:{getScriptCache:()=>({get:k=>cache.has(k)?cache.get(k):null,put:(k,v)=>{cache.set(k,String(v))},remove:k=>{cache.delete(k)}})},
     MailApp:{sendEmail:(para,assunto,corpo)=>caixa.push({para,assunto,corpo})},
     ContentService:{MimeType:{JSON:'json'},createTextOutput:t=>({t,setMimeType(){return this},getContent(){return this.t}})},
     Utilities:{DigestAlgorithm:{SHA_256:'sha256'},Charset:{UTF_8:'utf8'},getUuid:()=>crypto.randomUUID(),
@@ -59,7 +66,7 @@ function mundo(modo,linhasIniciais){
   else{vm.runInContext(fs.readFileSync(path.join(raiz,'nucleo.js'),'utf8'),g,{filename:'nucleo.gs'});
     vm.runInContext(fs.readFileSync(path.join(raiz,'server','Code.gs'),'utf8'),g,{filename:'Code.gs'})}
   const post=d=>JSON.parse(g.doPost({postData:{contents:typeof d==='string'?d:JSON.stringify(d)}}).getContent()); // cada pedido abre a planilha do zero, como no servidor
-  return{post,g,sheets,props,caixa,trava};
+  return{post,g,sheets,props,caixa,trava,cache};
 }
 
 function roteiro(modo){
@@ -122,13 +129,27 @@ function roteiro(modo){
   // planilha criada por uma versão mais antiga (aba progresso sem as colunas novas): o cabeçalho é completado, o dado fica
   const Pg=sheets.progresso;Pg.cel(1,4).v='';Pg.cel(1,5).v='';
   const dep=post({acao:'aluno.entrar',codigo:al[5].codigo});
-  ok(T('aba antiga sem as colunas novas: cabeçalho completado e progresso intacto'),Pg.linha(1).join()==='id,json,atualizado,json2,json3'&&JSON.stringify(dep.progresso)===JSON.stringify(G));
+  ok(T('aba antiga sem as colunas novas: cabeçalho completado e progresso intacto'),Pg.linha(1).join()===M.g.ABAS.progresso.join()&&JSON.stringify(dep.progresso)===JSON.stringify(G));
 
   // ajustes do admin e planos do professor passam pela planilha
   post({acao:'admin.config',token:dono.r.token,config:{professor:'Dudu',whatsappProfessor:'+55 (37) 99999-0000',metaGuildaSemana:'40'}});
   post({acao:'equipe.planos',token:prof.r.token,planos:[{nome:'Guilda',preco:'R$ 149/mês',inclui:'=tudo'}]});
   const cfg=post({acao:'config'}).config;
   ok(T('ajustes e planos gravados na planilha voltam certos (telefone com zeros, meta como número)'),cfg.professor==='Dudu'&&cfg.whatsappProfessor==='5537999990000'&&cfg.metaGuildaSemana===40&&cfg.planos[0].preco==='R$ 149/mês'&&cfg.planos[0].inclui==='tudo',cfg);
+
+  // turma grande (16/12): sincronizar não relê a planilha inteira; ranking vem do cache de 2 min; missão inventada não conta
+  const tk=post({acao:'aluno.entrar',codigo:al[7].codigo});post({acao:'aluno.sync',token:tk.token,progresso:G}); // 1ª sincronia monta o ranking
+  a_leituras.n=0;const bs=sheets.progresso.buscas||0;
+  const s2=post({acao:'aluno.sync',token:tk.token,progresso:G});
+  ok(T('sincronia com o ranking em cache: nenhuma aba lida inteira, só buscas de uma linha'),s2.ok===true&&a_leituras.n===0&&(sheets.progresso.buscas||0)>bs&&Array.isArray(s2.guilda)&&s2.guilda.length>0,[a_leituras.n,s2.erro]);
+  const fake=Object.assign({},G,{xp:G.xp+1,feitos:G.feitos.concat(['2099-01-01','2099-01-02','x','x',hoje,hoje,hoje])});
+  post({acao:'aluno.sync',token:tk.token,progresso:fake});M.cache.clear();
+  const pn=post({acao:'equipe.painel',token:dono.r.token}),eu7=pn.alunos.find(a=>a.id===al[7].aluno.id);
+  ok(T('missão no futuro, repetida ou sem data não conta no ranking nem no painel'),eu7&&eu7.r.missoes===new Set(G.feitos.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)&&d<=hoje).concat([hoje])).size,eu7&&eu7.r);
+  const grande=Object.assign({},G,{xp:G.xp+2,deck:{}});for(let i=0;i<1700;i++)grande.deck['palavra '+i+' '+'x'.repeat(20)]={pt:'tradução '+i+' '+'y'.repeat(20),cx:1,due:hoje};
+  const gj=JSON.stringify(grande).length,sgr=post({acao:'aluno.sync',token:tk.token,progresso:grande});
+  const volta=post({acao:'aluno.entrar',codigo:al[7].codigo});
+  ok(T('progresso grande (mais de 3 células) cabe: até 6 pedaços de 45 mil, e volta inteiro'),gj>3*45000&&gj<6*45000&&sgr.ok===true&&Object.keys(volta.progresso.deck).length===1700,[gj,sgr.erro]);
 
   // erros não deixam a trava presa nem derrubam o servidor
   ok(T('pedido que não é JSON: resposta de erro limpa'),post('isto não é json').erro==='servidor'&&post('null').erro==='servidor');
