@@ -8,6 +8,7 @@ const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x!==undefined&&!c?' �
 (async()=>{const b=await chromium.launch();
 try{
 const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),p=await ctx.newPage(),errs=[];
+var onde=p; // se o roteiro parar, o FAIL leva o texto da tela (diagnóstico no placar do CI)
 p.on('pageerror',e=>errs.push(e.message));
 await p.goto(BASE+'/lab37/prof/');await p.waitForSelector('#em');
 ok('tela de entrada tem e-mail, senha e o código como alternativa',await p.locator('#sn[type=password]').count()===1&&await p.locator('#es').count()===1&&await p.locator('#pe').count()===1);
@@ -33,6 +34,7 @@ await p.waitForSelector('#nav:not(.hide)');
 ok('sai e entra de novo só com e-mail e senha, sem código',await p.locator('#cs').count()===0&&/Olá/.test(await p.textContent('#app')));
 ok('sem erro de JS',!errs.length,errs.join(' | '));
 await ctx.close();
-}catch(e){ok('o teste chegou até o fim (parou depois de '+R.length+' checagens)',false,String(e.message).split('\n')[0])}
+}catch(e){let tela='';try{tela=(await onde.evaluate(()=>document.querySelector('#app').innerText)).replace(/\s+/g,' ').slice(0,200)}catch(x){}
+  ok('o teste chegou até o fim (parou depois de '+R.length+' checagens)',false,String(e.message).split('\n')[0]+' · tela: '+tela)}
 await b.close();
-console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`\n${R.length-f}/${R.length} PASS`);process.exit(f?1:0);})();
+console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`\n${R.length-f}/${R.length} PASS`);process.exit(f?1:0);})().catch(e=>{console.log('FAIL erro solto · '+e.message);process.exit(1);});

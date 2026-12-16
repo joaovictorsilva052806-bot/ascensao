@@ -4,10 +4,10 @@
 // para o 1º acesso e para "esqueci a senha". O servidor guarda só hash com sal (nunca a senha) e o freio de tentativas da senha
 // conta separado do freio do código: errar a senha não tranca quem entra pelo código.
 const fs=require('fs');eval(fs.readFileSync(__dirname+'/../lab37/nucleo.js','utf8'));
-const N=globalThis.LAB37_NUCLEO,db={};let t=0,agora=1e12;
+const N=globalThis.LAB37_NUCLEO,db={};let agora=1e12;
 const store={rows:x=>db[x]||(db[x]=[]),put:(x,k,o)=>{const r=store.rows(x),i=r.findIndex(y=>String(y[k])===String(o[k]));i<0?r.push(o):r[i]=o},del:(x,k,v)=>{db[x]=store.rows(x).filter(y=>String(y[k])!==String(v))}};
 const crypto=require('crypto');
-const env={now:()=>agora,hoje:()=>'2026-12-16',rand:(n,abc)=>{abc=abc||'ABCDEFGHJKMNPQRSTUVWXYZ23456789abcdefghijk';let s='';const b=crypto.randomBytes(n);for(let i=0;i<n;i++)s+=abc[b[i]%abc.length];return s},
+const env={now:()=>agora,hoje:()=>'2026-12-16',rand:(n,abc)=>{abc=abc||'ABCDEFGHJKMNPQRSTUVWXYZ23456789abcdefghijk';let s='';for(let i=0;i<n;i++)s+=abc[crypto.randomInt(abc.length)];return s},
   hash:s=>'h'+crypto.createHash('sha256').update('SAL|'+s).digest('base64url'),mail:()=>{},admins:['dono@exemplo.com'],teste:true,rodadas:50};
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x!==undefined&&!c?' · '+JSON.stringify(x):''));
 const n=N(store,env),SENHA='Ingles-da-turma-37';
