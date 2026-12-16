@@ -8,7 +8,7 @@ Pedido do JV em 13/12/2026: separar o LAB 37 em dois apps, cada um com login pr�
 |---|---|---|
 | Pasta | `lab37/` (o endereço de hoje não muda) | `lab37/prof/` (novo) |
 | Quem entra | aluno | professor e administrador |
-| Login | código pessoal que o professor gera (ex.: `K7Q-9XM4TZ`), digitado uma vez | e-mail + código de 6 dígitos que chega no e-mail, vale 10 min |
+| Login | código pessoal que o professor gera (ex.: `K7Q-9XM4TZ`), digitado uma vez | e-mail + senha que a própria pessoa cria (hash com sal no servidor); o código de 6 dígitos por e-mail, válido 10 min, serve para o 1º acesso e para "esqueci a senha" |
 | O que faz | treino de sempre + conta, progresso salvo e ranking real da turma | vê a turma e onde cada aluno trava, cria aluno, gera código, desativa. Admin também muda os ajustes do app e a equipe |
 | Guarda no aparelho | progresso (`ge-v1`, igual a antes) e a sessão (`lab37-sessao`) | só a sessão do professor (`lab37-prof-sessao`) |
 
