@@ -23,7 +23,7 @@
       "DTSTART:"+dt(s),"DTEND:"+dt(e),"RRULE:FREQ=DAILY","SUMMARY:"+esc(TIT),"DESCRIPTION:"+esc(TXT+"\n"+link()),
       "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc(TIT),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");}
   function gcal(h){const s=nextAt(h),e=new Date(s.getTime()+10*60000);
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(TIT)+"&dates="+dt(s)+"/"+dt(e)+"&ctz=America/Sao_Paulo&recur="+encodeURIComponent("RRULE:FREQ=DAILY")+"&details="+encodeURIComponent(TXT+"\n"+link());}
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(TIT)+"&dates="+dt(s)+"/"+dt(e)+"&ctz="+encodeURIComponent(typeof calTZ==="function"?calTZ():"America/Sao_Paulo")+"&recur="+encodeURIComponent("RRULE:FREQ=DAILY")+"&details="+encodeURIComponent(TXT+"\n"+link());}
   const say=t=>{if(typeof toast==="function")toast(t);};
   function close(m,back){m.remove();document.removeEventListener("keydown",m._k,true);if(back&&back.isConnected)try{back.focus({preventScroll:true});}catch(e){}}
   function open(from){if(document.getElementById("lembOffer"))return;const back=document.activeElement;let pick=pre();
@@ -45,7 +45,7 @@
     add.addEventListener("click",()=>{if(!okH(pick)){inp.hidden=false;inp.focus();say("Escolha a hora do aviso.");return;}
       wr({h:pick,r:"sim",t:new Date().toISOString().slice(0,10)});
       if(ANDROID){window.open(gcal(pick),"_blank","noopener");say("Abriu o Google Agenda? Toque em Salvar. O Sistema te chama às "+pick.replace(":","h")+".");}
-      else{const u=URL.createObjectURL(new Blob([ics(pick)],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="aviso-diario-ascension.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+      else{const u=URL.createObjectURL(new Blob([typeof icsFold==="function"?icsFold(ics(pick)):ics(pick)],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="aviso-diario-ascension.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
         say("Abriu a agenda? Toque em Adicionar. O Sistema te chama às "+pick.replace(":","h")+".");}
       close(m,back);if(typeof from==="function")from(true);});
     no.addEventListener("click",()=>{wr({r:"nao",t:new Date().toISOString().slice(0,10)});close(m,back);if(typeof from==="function")from(false);});

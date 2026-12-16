@@ -22,12 +22,119 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Adicionado
 - `tools/carimbo-cache.mjs`: o deploy minificado carimba o nome do cache dos service workers com o hash da página publicada (`ascensao-vNNN-<hash>`). Se uma release esquecer de subir o número manual, o celular recebe a versão nova mesmo assim; sem mudança na página, o carimbo fica igual e ninguém baixa nada à toa. O QA de hora em hora monta a cópia com a mesma receita. Nada muda no app nem no save.
+## Lembrete na hora certa em qualquer fuso (13/12/2026)
+### Corrigido
+- Mais > Lembretes na agenda e o Aviso diário do Sistema (Android): o link do Google Agenda usava o fuso de São Paulo fixo. Em Manaus, Rio Branco, Noronha ou fora do Brasil o aviso caía 1 a 2 h fora da hora escolhida. Agora vai o fuso do aparelho. Nada muda no save. Cache `ascensao-v996` / `ascensao-u-v1000`.
+## Agenda do celular aceita qualquer título (13/12/2026)
+- Arquivos de agenda (.ics) do iPhone/PC: "Adicionar todos à agenda", o 📅 da tarefa e o Aviso diário. A barra "\" num título passava crua (ex.: "C:\notas" virava quebra de linha na agenda) e as linhas longas (descrição com o link do app) passavam do limite de 75 bytes da norma, que uma agenda mais rígida pode recusar ou cortar. Agora a barra é escapada e as linhas são dobradas sem partir acento nem emoji. Nada muda no save. Cache `ascensao-v1000` / `ascensao-u-v1004`.
+## Luta da Torre pelo teclado sem sair da janela (13/12/2026)
+- Arena/Torre: com teclado ou leitor de tela, o Tab saía da luta depois do 2º botão e andava pela página escondida atrás (barra de abas, Foco, o próprio "Lutar"). Agora Tab e Shift+Tab ficam presos na luta até ela fechar, como nas outras janelas. Nada muda no save. Cache `ascensao-v1004` / `ascensao-u-v1008`.
 
+## Fé sobre o medo não perde o texto (13/12/2026)
+- Fé sobre o medo (aba Foco): o que você escreve fica guardado no aparelho enquanto digita e ao trocar de app, e volta ao abrir o app de novo no mesmo dia; o Enter no medo do dia leva aos agradecimentos. O +10 XP continua só no "Salvar o dia". Cache `ascensao-v1028`.
 ## Acabamento de Hoje e Torre (13/12/2026)
 
 ### Alterado
 - Hoje: as linhas dobráveis (Desafios relâmpago, Quadro de missões, Forja, Quebrar correntes...) agora têm ícone e título na mesma linha, a mesma altura e o mesmo recuo; topo da Hoje com pílulas, aviso e campo rápido alinhados.
 - Torre do Véu: o Guardião virou o destaque (retrato grande com moldura na cor do rank), cabeçalho numa linha e "Lutar" como ação principal. Só CSS (`tools/v18-*.css`), nada muda no save. Cache `ascensao-v850`.
+
+### Corrigido
+- Torre do Véu: o nome do Guardião e a linha de status não cortam mais com "…" em tela estreita (320 px) ou com fonte larga; quebram em 2 linhas só quando não cabem. Cache `ascensao-v980`.
+## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
+
+### Adicionado
+- Pix e caixinha: um atalho do iPhone registra "entrou um Pix" ou "a caixinha tem X" na Ponte Google; o app soma no placar de metas (+50 XP por Pix) e mostra a caixinha. Corrigido: o progresso subia para a planilha com os valores em reais; agora sobe só a % da meta (`moneyPct`), e os valores ficam no aparelho. Code.gs também descarta valores, por garantia. Cache `ascensao-v846`.
+## Spotify no modo Foco (11/12/2026)
+
+### Adicionado
+- Spotify no Foco: cole o link de uma playlist em Mais > Spotify no Foco; ela abre no app do Spotify quando o foco começa e pelo botão 🎵 da sala de foco. Sem conta de desenvolvedor e sem chave. Cache `ascensao-v842`.
+## Planilha Ascension Tarefas ida e volta (11/12/2026)
+
+### Adicionado
+- Planilha ida e volta: marcar no app uma tarefa que veio da aba "Tarefas" (Duet) grava "feito" e a hora nas colunas F e G da planilha, pela Ponte Google. Desmarcar limpa. Sem internet, fica na fila e vai depois. Cache `ascensao-v838`.
+## Google Agenda vira tarefas de hoje (11/12/2026)
+
+### Adicionado
+- Google Agenda: os compromissos de hoje da agenda "Ascension" chegam em Hoje pela Ponte Google (até 8, sem duplicar; treino vira Corpo 30 XP). `criarTreino()` na ponte cria o Treino seg/qua/sex às 19h. A agenda principal (com clientes) nunca é lida. Cache `ascensao-v834`.
+## Saúde do iPhone pelo app Atalhos (11/12/2026)
+
+### Adicionado
+- Saúde do iPhone: um atalho do app Atalhos lê passos, sono e treino do Apple Saúde e manda para a Ponte Google (Apps Script grátis na conta do JV). O app vira isso em missões de Corpo (passos 20 XP, sono 20 XP, treino 30 XP; metade da meta = meia missão) e não guarda os números. Metas em Mais > Saúde do iPhone. Cache `ascensao-v830`.
+
+## Levar o progresso em arquivo (11/12/2026)
+
+### Adicionado
+- Configurações > Backup: "Salvar em arquivo" baixa o progresso e as tarefas num .json; "Abrir arquivo" restaura em outro aparelho ou endereço, com a mesma confirmação e cópia de segurança do backup por texto. Caches `ascensao-v826` / `ascensao-u-v838`.
+
+## Tarefas do Duet por planilha (11/12/2026)
+
+### Adicionado
+- Configurações > Backup > "Tarefas do Duet": o app lê a aba "Tarefas" de uma planilha publicada em CSV (só docs.google.com, sem servidor nem chave) e põe até 3 tarefas de hoje em Hoje, sem duplicar. O link fica só no aparelho; "Desligar" apaga. Caches `ascensao-v822` / `ascensao-u-v834`.
+
+## Aplicar ajustes e acessibilidade (11/12/2026)
+
+### Adicionado
+- Configurações > Backup: "Aplicar ajustes" muda só tarefas, metas, prioridades, meta de dinheiro e Pix a partir de um texto curto, com pré-visualização, "Desfazer ajustes" e "Copiar modelo para IA". Não toca em XP nem progresso; Pix repetido não duplica.
+
+### Corrigido
+- Barra do Corpo anuncia no máximo 100; Esc fecha a janela do foco em dupla; barra da configuração rápida vira progressbar. Caches `ascensao-v818` / `ascensao-u-v830`.
+## Corpo de hoje v2: anel de água, ritmo e meta de passos Auto (07/12/2026)
+
+### Adicionado
+- Água vira um anel azul (dourado na meta) com os litros no centro; passos numa barra dourada. Borda dourada quando as duas metas saem. Ícones em SVG, sem emoji no card.
+- Ritmo do dia ao lado do anel: "No ritmo", "Atrasado N ml" (com "1 garrafa agora e você volta ao ritmo") ou "Meta batida", pelo horário de acordar e dormir do perfil (sem perfil: 7h a 21h).
+- Meta de água que se ajusta sozinha: treino da Forja feito hoje +500 ml, chip "Dia quente +500 ml" (só hoje), teto 4,5 L. A meta do dia é calculada, não gravada.
+- "Faltam 770 passos ≈ 8 min de caminhada"; faltando 1.500 ou mais, vira atalho para a caminhada de 20 min da Forja.
+- Faixa da semana (S T Q Q S S D) com um pontinho de água e um de passos por dia e "N de 7 com os dois · 5 de 7 = +20 XP".
+- Garrafa própria (300, 500, 600, 750 ou 1000 ml): segure o botão da garrafa ou toque no anel.
+- Nota "+250 ml · 1,5 L hoje" com Desfazer por 4 s; linha "Última leitura: Saúde, às 14h02".
+- Atalho v2 com a hora (`|h=HH:mm`); o v1 continua valendo.
+- Meta de passos "Auto": percentil 60 dos últimos 9 dias com dado (múltiplo de 250, entre 5 e 10 mil; com menos de 5 dias, 7.000), recalculada 1 vez por dia.
+- Dados: só adiciona `garrafa`, `passosAuto`, `autoMeta`, `dias[d].quente`, `dias[d].hSaude` e `dias[d].bateu` na chave do Corpo (fora da planilha). Spec do ARES (#22, v2 e adesão nº 2). Caches `ascensao-v808` / `ascensao-u-v820`. Teste: `node qa/corpo.test.js`.
+## Forja: temporadas de 4 semanas (07/12/2026)
+
+### Adicionado
+- A cada 4 segundas desde 07/12/2026 (04/01, 01/02, 01/03/2027...), na 1ª abertura da temporada nova, o card da Forja mostra "Nova temporada da Forja": treinos feitos x planejados nas últimas 4 semanas, níveis subidos e 1 quest nova de um rodízio (tela fora antes de deitar → caminhada pós-almoço → ombro em W na porta → alongar peitoral), já colocada em Hoje. 1 tela, 1 botão ("Bora"), 1x por temporada; nunca por cima de treino aberto.
+- Só adiciona `prog.forja.temp = {k, d, q, ok}`. Caches `ascensao-v812` / `ascensao-u-v824`. Teste: `node qa/forja-temporada.test.js`. Spec do ARES (#22, ajuste de adesão nº 3, parte 1).
+## Menor de 14: o app não busca o ranking sozinho ao abrir (07/12/2026)
+
+### Corrigido
+- Para quem tem até 13 anos, abrir o app (e o lembrete de fundo a cada 15 min) não baixa mais a lista do ranking da planilha do Google: o celular da criança não fala com nenhum servidor sem ela tocar em nada. A lista só carrega se ela mesma abrir Progresso. Adulto e 14-17 seguem iguais. Caches `ascensao-v828` / `ascensao-u-v840`. Teste: `node qa/menor14-sem-rede.test.js`.
+## Sem bronca depois do Feito (08/12/2026)
+
+### Corrigido
+- O cartão "🔧 Ajuste sugerido" ("ficou para trás N vezes") não aparece mais para a principal que você acabou de fazer hoje. Antes ele ficava no topo da aba Hoje logo depois do Feito, ao lado de "Missão diária completa". Se faltar de novo amanhã, ele volta. Nada salvo muda. Caches `ascensao-v840` / `ascensao-u-v852`. Teste: `node qa/ajuste-feito-hoje.test.js`.
+## Abas legíveis com rede lenta (07/12/2026)
+
+### Corrigido
+- Na 1ª visita com internet lenta, a fonte das abas chegava depois da medida e os rótulos ficavam em 9px (o certo é 11,5px) até trocar de aba. Agora a barra mede de novo quando a fonte termina de carregar. Nada salvo muda. Caches `ascensao-v844` / `ascensao-u-v856`. Teste: `node qa/abas-fonte-atrasada.test.js`.
+## Reduzir movimento na Torre (08/12/2026)
+
+### Corrigido
+- Com "reduzir movimento" ligado, o ícone do aviso "golpe pesado" na luta da Torre não pulsa mais (a regra parada perdia para a do pulso). Caches `ascensao-v860` / `ascensao-u-v872`. Teste: `node qa/reduce-torre-golpe.test.js`.
+## Céu vivo: estrelas só à noite (08/12/2026)
+
+### Corrigido
+- De dia e no entardecer as estrelas do céu vivo acendiam até 25% (a cintilação rodava em toda hora). Agora só aparecem na aurora e à noite, e de dia não sobra animação rodando à toa. Caches `ascensao-v888` / `ascensao-u-v900`. Teste: `node qa/ceu-dia-sem-estrelas.test.js`.
+## Entrada do Guardião pelo teclado (08/12/2026)
+
+### Corrigido
+- Durante a cena de entrada do Guardião, Enter, Espaço ou Esc só pulam a cena. Antes, a tecla atacava por baixo, sem o jogador ver o dado. Caches `ascensao-v904` / `ascensao-u-v916`. Teste: `node qa/guardiao-teclado.test.js`.
+## Valor do Pix digitado certo (12/12/2026)
+
+### Corrigido
+- Placar de dinheiro e meta do onboarding: "350.50" (teclado do iPhone em inglês) entrava como R$ 35.050; agora vira R$ 350,50. "R$ 350" também é aceito, e Enter no campo registra. Cache `ascensao-v952` / `ascensao-u-v964`.
+## Mais: Ponte, Saúde e Spotify fáceis de tocar (12/12/2026)
+- "Abrir sozinho quando o foco começar" (Spotify) agora marca tocando a linha inteira (antes, caixa de 13 px), e os campos da Ponte, das metas de Saúde e do link do Spotify têm 44 px de altura. Cache `ascensao-v928` / `ascensao-u-v940`.
+## Desfazer restauração do backup (12/12/2026)
+- Mais > Backup do progresso: depois de "Restaurar backup" ou "Abrir arquivo", aparece "Desfazer restauração", que devolve o progresso e as tarefas de antes (antes só o progresso tinha cópia, sem botão). No /comecar/ a cópia do "Aplicar ajustes" agora fica na chave do próprio app. Cache `ascensao-v948` / `ascensao-u-v960`.
+## Placar de dinheiro com centavos (12/12/2026)
+- Placar de dinheiro, aviso "Entrou R$ ..." e caixinha mostram os centavos: antes R$ 350,50 aparecia como "R$ 351". Valor inteiro segue sem ",00". Cache `ascensao-v964`.
+## Metas de Saúde no jeito brasileiro (13/12/2026)
+- Mais > Saúde do iPhone: "10.000" passos virava meta de 10 passos (XP de passos sem andar) e "7,5" h de sono virava 75 h (missão impossível). Agora aceita "10.000" e "7,5", recusa valor fora da faixa sem mudar nada e diz qual campo corrigir. Meta absurda já salva volta ao padrão na tela.
+
+## Backup: "Abrir arquivo" pelo teclado (13/12/2026)
+- Mais > Backup do progresso: "Abrir arquivo" agora é alcançado pelo Tab e lido pelo leitor de tela (antes o campo ficava escondido e só abria com dedo ou mouse). Enter/Espaço abrem o seletor; anel de foco no botão. Cache `ascensao-v976` / `ascensao-u-v980`.
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
 ### Adicionado

@@ -16,7 +16,9 @@ body:has(#toast:not([hidden]),.sysmodal:not([hidden]),#levelup:not([hidden])) #m
 body:has(.sysmodal:not([hidden]),#levelup:not([hidden])) #toast{visibility:hidden}
 /* aviso (toast) com left:50% só podia ocupar metade da tela (195px no celular): quebrava em 3-4 linhas e o "Desfazer" ficava espremido */
 .toast{width:max-content}
-.toast .ntrow{display:block;margin-top:2px;font-size:.92em;opacity:.95}
+.toast .ntrow{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:2px;font-size:.92em;opacity:.95}
+/* 12/12: fonte larga (DejaVu/Android) a 320px jogava o "Desfazer" para uma 3ª linha (104px); agora o nome quebra ao lado dele */
+.toast .ntrow>.ntundo{flex:none;margin-left:0}
 .toast .ntundo{min-height:44px;padding:0 6px;margin-left:4px;color:var(--glow,#6fb1ff);font:inherit;text-decoration:underline}
 .ntvolta{border-color:var(--glow,#6fb1ff)}
 .ntvolta h2{margin:0 0 4px}
@@ -41,3 +43,11 @@ body:has(.sysmodal:not([hidden]),#levelup:not([hidden])) #toast{visibility:hidde
 .savefull[hidden]{display:none}
 .savefull span{flex:1 1 200px}
 .savefull button{min-height:44px;flex:0 0 auto}
+/* Mais > Ponte, Saúde e Spotify (11/12): campos com 44px e "Abrir sozinho" do Spotify tocável na linha inteira */
+#ptBox input,#sdBox input,#spBox input:not([type=checkbox]){min-height:44px;box-sizing:border-box}
+#spBox>label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#spAuto{width:22px;height:22px;flex:0 0 auto;margin:0}
+/* Backup > "Abrir arquivo": o campo de arquivo fica invisível mas alcançável por Tab e leitor de tela (hidden tirava do teclado) */
+label:has(>#bkOpen){position:relative}
+#bkOpen[hidden]{display:block!important;position:absolute;left:0;top:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+label:has(>#bkOpen:focus-visible){outline:2px solid var(--glow);outline-offset:2px}

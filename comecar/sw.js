@@ -1,12 +1,15 @@
-const C="ascensao-u-v854";const FILES=["./","manifest.webmanifest","../icon-192.png","../icon-512.png","../icon-180.png","../fonts/inter.woff2","../fonts/hud.woff2","../fonts/chakra-500.woff2","../fonts/chakra-600.woff2","../fonts/chakra-700.woff2","../fonts/jbmono.woff2","../arte/abertura-logo.webp","../arte/torre.webp"];
+const C="ascensao-u-v1056";const A="asc-arte";const FILES=["./","manifest.webmanifest","../icon-192.png","../icon-512.png","../icon-180.png","../fonts/inter.woff2","../fonts/hud.woff2","../fonts/chakra-500.woff2","../fonts/chakra-600.woff2","../fonts/chakra-700.woff2","../fonts/jbmono.woff2","../arte/abertura-logo.webp","../arte/torre.webp"];
 // a página entra só como "./": "index.html" era o MESMO arquivo baixado 2x a cada versão (offline: navegação para index.html cai no "./" abaixo)
 try{importScripts("../sw-push.js");}catch(e){} // aviso diário com o app fechado (Web Push)
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting();});
+// arte do jogo (ícones, moldura, retrato do herói, Guardiões) num cache próprio que NÃO muda a cada versão:
+// antes ela só entrava no cache da versão quando já havia service worker, então a 1ª abertura offline (e a 1ª depois de cada versão nova) vinha sem ícones nem retrato.
+self.addEventListener("install",e=>{e.waitUntil(Promise.all([caches.open(C).then(c=>c.addAll(FILES)),caches.open(A).then(c=>c.addAll(["../arte/icones.webp","../arte/moldura.webp"])).catch(()=>{})]));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k.startsWith("ascensao-u-v")).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;
   // fontes do Google: cache primeiro e atualiza por trás (carrega instantâneo e funciona offline)
   if(u.host==="fonts.googleapis.com"||u.host==="fonts.gstatic.com"){e.respondWith(caches.open("asc-fonts").then(c=>c.match(e.request).then(hit=>{const net=fetch(e.request).then(r=>{if(r&&(r.ok||r.type==="opaque"))c.put(e.request,r.clone());return r;}).catch(()=>hit);return hit||net;})));return;}
   if(u.origin!==location.origin)return;
+  if(/\/arte\/[^/]+(\/[^/]+)?\.webp$/.test(u.pathname)){e.respondWith(caches.open(A).then(c=>c.match(e.request,{ignoreSearch:true}).then(h=>h||caches.match(e.request,{ignoreSearch:true})).then(hit=>{const net=fetch(e.request).then(r=>{if(r&&r.ok)c.put(e.request,r.clone());return r;}).catch(()=>hit||Response.error());return hit||net;})));return;} // arte: cache primeiro, atualiza por trás
   // rede primeiro, mas sem travar: se a rede não responder em 3,5 s, abre do cache (internet fraca)
   const fromCache=()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==="navigate"?caches.match("./",{ignoreSearch:true}):undefined));
   const rede=()=>{const net=fetch(e.request).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));}return r;});
