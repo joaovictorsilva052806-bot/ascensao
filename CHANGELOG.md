@@ -7,6 +7,7 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Corrigido
 - Quando outro aparelho salvou na planilha depois, abrir o app não troca mais o progresso deste aparelho inteiro: as tarefas feitas offline aqui (dia inteiro ou tarefa a mais no mesmo dia) continuam e sobem para a planilha. Antes de juntar, o app guarda a cópia `ascensao-prog-antes-sync`.
+- A pergunta "A planilha tem N dias de progresso que este aparelho não tem" agora também conta o dia em que os dois aparelhos fizeram tarefas diferentes (antes só dias inteiros, e a tarefa do outro aparelho sumia calada). Com OK, junta tudo.
 
 ## Backup checado (14/12/2026)
 
