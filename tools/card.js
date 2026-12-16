@@ -49,10 +49,15 @@ async function cdInvite(){const {text,url}=cdInvText();
   try{await navigator.clipboard.writeText(text+" "+url);toast("Convite copiado. Cole no WhatsApp do seu amigo.");}catch(e){window.open("https://wa.me/?text="+encodeURIComponent(text+" "+url),"_blank","noopener");}}
 async function cdSig(tk,n){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(tk+"|"+tmN(n)));return "cv"+[...new Uint8Array(b)].slice(0,6).map(x=>x.toString(16).padStart(2,"0")).join("");}
 // quem chegou por convite: guarda quem convidou até poder virar amigo
-(function(){try{const u=new URLSearchParams(location.search);const a=cleanNick(u.get("amigo")||"");if(a){localStorage.setItem("asc-amigo",a);localStorage.setItem("asc-amigo-c",String(u.get("c")||"").replace(/[^a-z0-9]/g,"").slice(0,12));u.delete("amigo");u.delete("c");history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:""));}}catch(e){}})();
+(function(){try{const u=new URLSearchParams(location.search);const a=cleanNick(u.get("amigo")||"");if(a){localStorage.removeItem("asc-amigo-ok");localStorage.setItem("asc-amigo",a);localStorage.setItem("asc-amigo-c",String(u.get("c")||"").replace(/[^a-z0-9]/g,"").slice(0,12));u.delete("amigo");u.delete("c");history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:""));}}catch(e){}})();
 function cdInvBy(){try{return localStorage.getItem("asc-amigo")||"";}catch(e){return "";}}
-let cdBusy=false;async function cdInvDo(){if(cdBusy)return;const a=cdInvBy();const me=rankName();if(!a||!tmOn()||!me||tmKid())return;if(tmN(a)===tmN(me)){try{localStorage.removeItem("asc-amigo");}catch(e){}return;}
-  const f=frSt();if(!frHas(a)){f.l.push(a);delete f.pend[a];}let tk="";try{tk=localStorage.getItem("asc-amigo-c")||"";}catch(e){}let sg="";cdBusy=true;try{sg=tk?await cdSig(tk,me):"";}catch(e){}cdBusy=false;sqiPost(["F",me,a,sg,sqiDk()]);save();try{localStorage.removeItem("asc-amigo");localStorage.removeItem("asc-amigo-c");}catch(e){}
+// Amizade só com o SIM de quem recebeu o convite (16/12): abrir um link não basta. O sim é o toque em "Aceitar" no cartão
+// (ou colar o convite em "Entrar numa Guilda"); os gatilhos automáticos (ranking, leitura da planilha) só completam um sim já dado.
+function cdInvOk(){try{return localStorage.getItem("asc-amigo-ok")==="1";}catch(e){return false;}}
+function cdInvSim(){try{localStorage.setItem("asc-amigo-ok","1");}catch(e){}}
+function cdInvNao(){try{["asc-amigo","asc-amigo-c","asc-amigo-t","asc-amigo-ok"].forEach(k=>localStorage.removeItem(k));}catch(e){}}
+let cdBusy=false;async function cdInvDo(){if(cdBusy)return;const a=cdInvBy();const me=rankName();if(!a||!tmOn()||!me||tmKid()||!cdInvOk())return;if(tmN(a)===tmN(me)){try{localStorage.removeItem("asc-amigo");}catch(e){}return;}
+  const f=frSt();if(!frHas(a)){f.l.push(a);delete f.pend[a];}let tk="";try{tk=localStorage.getItem("asc-amigo-c")||"";}catch(e){}let sg="";cdBusy=true;try{sg=tk?await cdSig(tk,me):"";}catch(e){}cdBusy=false;sqiPost(["F",me,a,sg,sqiDk()]);save();try{localStorage.removeItem("asc-amigo");localStorage.removeItem("asc-amigo-c");localStorage.removeItem("asc-amigo-ok");}catch(e){}
   tmFeedAdd("conv",a,"🤝 Você e "+a+" agora são amigos");toast("Pronto: você e "+a+" agora são amigos.");try{frUI();tmUI();}catch(e){}}
 // lado de quem convidou: aceita sozinho quem veio pelo link
 async function cdInbox(){const me=rankName();if(!me||typeof sqInvRows==="undefined")return;const f=frSt();let ch=false;
@@ -62,13 +67,15 @@ async function cdInbox(){const me=rankName();if(!me||typeof sqInvRows==="undefin
   if(ch){save();try{frUI();tmUI();}catch(e){}}}
 // cartão "Fulano te chamou" para quem chegou pelo link
 function cdInvCard(){const a=cdInvBy();let c=$("cdInv");const host=$("tmPanel");
-  if(!a||tmKid()||!cfg||cfg.blank||tmOn()&&(cdInvDo(),true)){if(c)c.remove();return;}
-  if(!host)return;if(!c){c=cdEl("div","cdinv");c.id="cdInv";}host.prepend(c);c.textContent="";
-  c.append(cdEl("b",null,"🤝 "+a+" te chamou para a guilda"),cdEl("span","sm muted","Entre no ranking e vocês viram amigos na hora: um vê o card do outro, a liga e a sequência."));
-  const b=cdEl("button","go","Entrar e virar amigo de "+a);b.type="button";b.addEventListener("click",()=>{try{joinRank("convite");}catch(e){}setTimeout(()=>{cdInvDo();cdInvCard();},400);});c.append(b);}
+  if(!a||tmKid()||!cfg||cfg.blank||tmOn()&&cdInvOk()&&(cdInvDo(),true)){if(c)c.remove();return;}
+  if(!host)return;if(!c){c=cdEl("div","cdinv");c.id="cdInv";}host.prepend(c);c.textContent="";const on=tmOn();
+  c.append(cdEl("b",null,"🤝 "+a+" te chamou para a guilda"),cdEl("span","sm muted",on?"Aceite só se você conhece "+a+". Amigos veem o card, a liga, a sequência e o mural um do outro.":"Entre no ranking e vocês viram amigos na hora: um vê o card do outro, a liga e a sequência."));
+  const b=cdEl("button","go",on?"Aceitar amizade de "+a:"Entrar e virar amigo de "+a);b.type="button";
+  b.addEventListener("click",()=>{cdInvSim();if(on){cdInvDo();cdInvCard();return;}try{joinRank("convite");}catch(e){}setTimeout(()=>{cdInvDo();cdInvCard();},400);});
+  const n=cdEl("button","ghost","Agora não");n.type="button";n.addEventListener("click",()=>{cdInvNao();cdInvCard();cdBadgeUI();});c.append(b,n);}
 // --- destaque da aba Amigos: bolinha com novidades ---
 function cdBadge(n){const s=tmSt();s.badge=(s.badge||0)+n;save();cdBadgeUI();}
-function cdBadgeUI(){const b=document.querySelector('#tabbar [data-go="amigos"]');if(!b)return;const s=tmSt();let d=b.querySelector(".cdbdg");const n=(s.badge||0)+(cdInvBy()&&!tmOn()?1:0);
+function cdBadgeUI(){const b=document.querySelector('#tabbar [data-go="amigos"]');if(!b)return;const s=tmSt();let d=b.querySelector(".cdbdg");const n=(s.badge||0)+(cdInvBy()?1:0);
   if(n>0&&document.body.dataset.tab!=="amigos"){if(!d){d=cdEl("span","cdbdg");b.append(d);}d.textContent=n>9?"9+":String(n);}else if(d)d.remove();b.classList.toggle("cdhot",n>0);}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#tabbar [data-go="amigos"]');if(!b)return;const s=tmSt();if(s.badge){s.badge=0;save();}setTimeout(cdBadgeUI,0);},true);
 // conta como novidade o que chega de fora (parabéns, cutucada, amigo novo, amigo que subiu de nível)
