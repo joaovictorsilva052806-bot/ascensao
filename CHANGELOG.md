@@ -8,6 +8,10 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 ### Corrigido
 - Quando outro aparelho salvou na planilha depois, abrir o app não troca mais o progresso deste aparelho inteiro: as tarefas feitas offline aqui (dia inteiro ou tarefa a mais no mesmo dia) continuam e sobem para a planilha. Antes de juntar, o app guarda a cópia `ascensao-prog-antes-sync`.
 - A pergunta "A planilha tem N dias de progresso que este aparelho não tem" agora também conta o dia em que os dois aparelhos fizeram tarefas diferentes (antes só dias inteiros, e a tarefa do outro aparelho sumia calada). Com OK, junta tudo.
+## Amizade só com o seu sim (16/12/2026)
+
+### Corrigido
+- Abrir um link de convite (`?amigo=`) já com o ranking ligado não vira mais amizade sozinho. O cartão "X te chamou" pede "Aceitar amizade de X" ou "Agora não"; sem o toque, nenhum pedido sai do aparelho. Colar o convite em "Entrar numa Guilda" continua valendo como sim. Campo novo no aparelho: `asc-amigo-ok` (nada antigo muda).
 
 ## Backup checado (14/12/2026)
 

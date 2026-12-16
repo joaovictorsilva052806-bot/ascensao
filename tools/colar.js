@@ -15,7 +15,7 @@ function clParse(txt){const s=String(txt||"");const m=/[?&]amigo=([^&\s#]+)/.exe
   const c=((/[?&]c=([a-z0-9]+)/i.exec(s)||[])[1]||"").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,12);
   const t=dec((/[?&]t=([^&\s#]+)/.exec(s)||[])[1]||"");return {a,c,t};}
 function clLink(a,c,t){return (typeof CD_URL==="string"?CD_URL:location.origin+location.pathname)+"?amigo="+encodeURIComponent(a)+(c?"&c="+c:"")+(t?"&t="+encodeURIComponent(t):"");}
-function clApply(inv){if(!inv)return false;try{localStorage.setItem("asc-amigo",inv.a);localStorage.setItem("asc-amigo-c",inv.c||"");
+function clApply(inv){if(!inv)return false;try{localStorage.setItem("asc-amigo-ok","1");/* colar o convite é o sim */localStorage.setItem("asc-amigo",inv.a);localStorage.setItem("asc-amigo-c",inv.c||"");
   if(inv.t&&typeof gtClean==="function"){const t=gtClean(inv.t);if(t)localStorage.setItem("asc-amigo-t",JSON.stringify({a:inv.a,t}));}}catch(e){return false;}return true;}
 // quem já é amigo não passa pelo gtSync (ele só encaixa amigo sem turma): põe direto na turma do link.
 // sem go: só diz o nome da turma em que a pessoa vai ficar (a existente, a nova, ou nenhuma se já tem 12).

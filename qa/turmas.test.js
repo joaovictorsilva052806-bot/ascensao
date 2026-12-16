@@ -76,7 +76,10 @@ for(const [route,pre,dev,vp] of [['comecar/','asc-u','iPhone',{width:390,height:
   ok(tag+' convite: console limpo',errs.length===0,errs.join(' | '));await ctx.close();
   // 8. quem chega pelo link: já cai na turma com o nome do link
   ({ctx,p,errs}=await open(route,pre,base({friends:{l:[],pend:{},seen:{}},turma:{},rank:{on:true,asked:true,uid:'nov12345',nick:'Novo'}}),{vp,query:'?amigo=Ana&c=legado01&t=Fam%C3%ADlia'}));
-  await p.waitForTimeout(800);st=await LS(p,pre);const fa=st.turmas&&st.turmas.l.find(t=>t.n==='Família');
+  await p.waitForTimeout(800);st=await LS(p,pre);
+  ok(tag+' chegou pelo link: só vira amiga depois do sim (16/12)',!st.friends.l.includes('Ana'),JSON.stringify(st.friends));
+  await tab(p,'amigos');await p.waitForTimeout(300);await p.locator('#cdInv button.go').click();await p.waitForTimeout(1500);
+  st=await LS(p,pre);const fa=st.turmas&&st.turmas.l.find(t=>t.n==='Família');
   ok(tag+' chegou pelo link: Ana na turma Família',st.friends.l.includes('Ana')&&fa&&fa.m.includes('Ana'),JSON.stringify(st.turmas));
   ok(tag+' chegou pelo link: endereço limpo',!(await p.evaluate(()=>location.search)));await ctx.close();
   // 9. 14-17 fora do ranking: destaque convida, entrar pede apelido + responsável
