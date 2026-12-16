@@ -1,0 +1,42 @@
+# Robô da fila de PRs: segunda e quinta de manhã (e pela aba Actions) lê todos os PRs abertos e mostra, numa issue só,
+# quais estão prontos para o Merge, quais têm conflito com a main, quais estão vermelhos e quais já vão dentro de um trem.
+# Serve para o dono saber em 1 minuto onde apertar Merge. A issue é REESCRITA a cada rodada (não acumula comentários).
+# Só lê o código e os PRs: nunca faz merge, nunca fecha PR, nunca comenta em PR.
+# Repositório público: minutos do Actions gratuitos. Sem segredo além do GITHUB_TOKEN padrão.
+name: "Robô: fila de PRs"
+on:
+  schedule:
+    - cron: "37 10 * * 1,4"   # segunda e quinta 7h37 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+  issues: write
+concurrency:
+  group: fila-prs
+  cancel-in-progress: true
+jobs:
+  fila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa/vigia
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ler a fila
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: node qa/vigia/fila-prs.mjs fila.md && cat fila.md >> "$GITHUB_STEP_SUMMARY"
+      - name: "Escrever a issue da fila de PRs"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="Robô: fila de PRs"
+          N=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq ".[] | select(.title==\"$T\") | .number" | head -1)
+          if [ -z "$N" ]; then gh api "repos/${{ github.repository }}/issues" -f title="$T" -F body=@fila.md --jq .html_url
+          else gh api -X PATCH "repos/${{ github.repository }}/issues/$N" -F body=@fila.md --jq .html_url; fi
