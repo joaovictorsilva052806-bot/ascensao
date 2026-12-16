@@ -31,7 +31,7 @@ h1{font-size:22px}h2{font-size:19px}h3{font-size:16px}
 input,select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:16px;margin:6px 0 14px}
 label{font-size:14px;color:var(--mu)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pills{display:flex;gap:8px}
+.pills{display:flex;gap:8px;align-items:center}
 .pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
 .pill.fire{color:#ffb35c}.pill.xp{color:var(--gold)}
 .bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
@@ -75,7 +75,7 @@ nav button.on{color:var(--gold)}
 .hide{display:none!important}
 .hint{color:var(--mu);font-size:14px;margin:10px 0 0}
 .miclb{text-align:center;font-size:13px;color:var(--mu);margin:0 0 4px}
-.qbtn{background:var(--card2);border:1px solid var(--line);color:var(--gold);border-radius:50%;width:32px;height:32px;font:700 16px system-ui,sans-serif;cursor:pointer;padding:0}
+.qbtn{background:var(--card2);border:1px solid var(--line);color:var(--gold);border-radius:50%;width:44px;height:44px;font:700 16px system-ui,sans-serif;cursor:pointer;padding:0}
 .ob{position:fixed;inset:0;background:rgba(5,8,18,.88);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
 .ob .card{max-width:420px;width:100%;margin:0}
 .ob .big{font-size:44px;text-align:center}
@@ -98,7 +98,7 @@ input[type=time]{width:auto}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<div class="wrap" id="app" role="main"></div>
 <nav id="nav" class="hide">
   <button data-t="hoje" class="on" aria-label="Treinar hoje"><b>⚔️</b>Treinar hoje</button>
   <button data-t="trilha"><b>🗺️</b>Trilha</button>
@@ -476,10 +476,10 @@ function perfil(){
   var dias="",ini=addDays(today(),-13);
   for(var i=0;i<14;i++){var d=addDays(ini,i);var cg=(S.congelados||[]).indexOf(d)>=0;dias+='<span class="'+(set[d]?"d":"")+(d===today()?" t":"")+'">'+(cg?'🛡️':(+d.slice(8)))+'</span>'}
   app.innerHTML=topo()+
-  '<div class="card"><h3>Seus números</h3><div class="row"><div class="grow">Nível de inglês</div><b>'+(S.cefr?'<span class="badge">'+S.cefr+'</span>':'<a href="#" id="nv2" style="color:var(--gold)">fazer teste</a>')+'</b></div><div class="row"><div class="grow">Nível no app</div><b>'+lv.n+'</b></div><div class="row"><div class="grow">XP total</div><b>'+S.xp+'</b></div><div class="row"><div class="grow">Missões feitas</div><b>'+S.feitos.length+'</b></div><div class="row"><div class="grow">Ofensiva atual</div><b>🔥 '+streak()+'</b></div><div class="row"><div class="grow">Acertos no quiz</div><b>'+S.acertos+'</b></div></div>'+
+  '<div class="card"><h3>Seus números</h3><div class="row"><div class="grow">Nível de inglês</div><b>'+(S.cefr?'<span class="badge">'+S.cefr+'</span>':'<a href="#" id="nv2" style="color:var(--gold);display:inline-flex;align-items:center;min-height:44px;padding:0 4px">fazer teste</a>')+'</b></div><div class="row"><div class="grow">Nível no app</div><b>'+lv.n+'</b></div><div class="row"><div class="grow">XP total</div><b>'+S.xp+'</b></div><div class="row"><div class="grow">Missões feitas</div><b>'+S.feitos.length+'</b></div><div class="row"><div class="grow">Ofensiva atual</div><b>🔥 '+streak()+'</b></div><div class="row"><div class="grow">Acertos no quiz</div><b>'+S.acertos+'</b></div></div>'+
   '<div class="card"><h3>Últimos 14 dias</h3><div class="days">'+dias+'</div></div>'+
   '<div class="card"><h3>🔊 Velocidade da voz</h3><p class="mu sm">Fala do americano rápida demais? Deixe a voz mais lenta para entender melhor. Vale para todas as missões.</p>'+velBar()+'</div>'+
-  '<div class="card"><h3>⏰ Lembrete diário</h3><p class="mu sm">Coloca a missão na agenda do celular, todo dia no mesmo horário. Mesmo horário todo dia vira hábito mais rápido.</p><label>Horário</label><br><input type="time" id="hr" value="'+(S.lembrete||"19:00")+'"><button class="btn sec" id="ics">Adicionar à agenda</button></div>'+
+  '<div class="card"><h3>⏰ Lembrete diário</h3><p class="mu sm">Coloca a missão na agenda do celular, todo dia no mesmo horário. Mesmo horário todo dia vira hábito mais rápido.</p><label for="hr">Horário</label><br><input type="time" id="hr" value="'+(S.lembrete||"19:00")+'"><button class="btn sec" id="ics">Adicionar à agenda</button></div>'+
   '<div class="card"><h3>Instalar no celular</h3><p class="mu sm">iPhone: Safari → Compartilhar → Adicionar à Tela de Início.<br>Android: Chrome → ⋮ → Instalar app.</p></div>'+
   '<div class="card"><h3>📋 Relatório para o '+esc(C.professor)+'</h3><p class="mu sm">Manda seu resumo da semana para o professor saber onde você trava e preparar a correção.</p><button class="btn" id="rel">Enviar relatório da semana</button></div>'+
   '<div class="card"><h3>💾 Levar meu progresso</h3><p class="mu sm">Trocou de celular ou de navegador? Gere seu link pessoal e abra no aparelho novo: ofensiva, XP e palavras vão junto.</p><button class="btn sec" id="bk">Gerar meu link de progresso</button>'+(gp?'<button class="btn sec" id="bkv">↶ Voltar ao progresso guardado ('+esc(gp.nome)+', '+gp.xp+' XP)</button>':'')+'</div>'+
@@ -533,15 +533,18 @@ var NIVQ=[
 var NIVL=["A1","A2","A2","B1","B1","B2","B2","C1","C1","C1","C1"];
 function nivelamento(i,ok){
   if(i>=NIVQ.length){S.cefr=NIVL[ok];S.cefrData=today();save();
-    app.innerHTML='<div class="card done"><div class="big">🎯</div><h1>Seu nível estimado: '+S.cefr+'</h1><p>'+ok+' de '+NIVQ.length+' certas</p><p class="mu sm">É uma estimativa rápida de leitura e gramática. Na aula, o professor confirma ouvindo você falar.</p></div><button class="btn" id="exp">Marcar aula experimental</button><button class="btn sec" id="vt" style="margin-top:10px">Voltar</button>';
-    $("#exp").onclick=aulaExp;$("#vt").onclick=function(){go("hoje")};return}
-  var q=NIVQ[i],h='<div class="stepn">Teste de nível · '+(i+1)+' de '+NIVQ.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round(i/NIVQ.length*100)+'%"></i></div><h2>'+esc(q[0])+'</h2>';
+    app.innerHTML='<div class="card done"><div class="big">🎯</div><h1 id="nvq" tabindex="-1">Seu nível estimado: '+S.cefr+'</h1><p>'+ok+' de '+NIVQ.length+' certas</p><p class="mu sm">É uma estimativa rápida de leitura e gramática. Na aula, o professor confirma ouvindo você falar.</p></div><button class="btn" id="exp">Marcar aula experimental</button><button class="btn sec" id="vt" style="margin-top:10px">Voltar</button>';
+    $("#exp").onclick=aulaExp;$("#vt").onclick=function(){go("hoje")};nvFoco();return}
+  var q=NIVQ[i],h='<div class="stepn">Teste de nível · '+(i+1)+' de '+NIVQ.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round(i/NIVQ.length*100)+'%"></i></div><h2 id="nvq" tabindex="-1">'+esc(q[0])+'</h2>';
   q[1].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'});
   h+='<button class="btn sec" id="nx" style="margin-top:10px">Não sei, pular</button>';app.innerHTML=h;
   var feito=false;
   [].forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){if(feito)return;feito=true;nivelamento(i+1,ok+(+b.dataset.k===q[2]?1:0))}});
   $("#nx").onclick=function(){if(!feito){feito=true;nivelamento(i+1,ok)}};
+  if(i>0)nvFoco();
 }
+// teclado e leitor de tela: depois de cada resposta a tela é trocada; o foco vai para a pergunta nova (ou o resultado), não cai no fim da página
+function nvFoco(){var h=$("#nvq");if(h)try{h.focus({preventScroll:true})}catch(e){h.focus()}}
 
 // ---------- prévia (só para prints) ----------
 if(Q.get("demo")==="1"&&!S){S={nome:"JV",nivel:2,obj:"Trabalho",inicio:addDays(today(),-4),xp:340,feitos:[addDays(today(),-4),addDays(today(),-3),addDays(today(),-2),addDays(today(),-1)],acertos:4,escudos:1,deck:{"nice to meet you":{pt:"prazer em te conhecer",cx:0,due:today()},"I'm from":{pt:"eu sou de",cx:1,due:today()},"actually":{pt:"na verdade",cx:0,due:today()}}};}
