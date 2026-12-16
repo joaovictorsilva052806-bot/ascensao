@@ -1,5 +1,6 @@
 // App manda a chave da planilha (sk) quando ela existe (16/12/2026, achado alto da revisão; servidor em qa/code-gs-chave.test.js).
 // Antes: o app nunca mandava chave e tratava qualquer resposta 200 como "salvo", até {ok:false}. No código antigo A2, A3, B1 e B2 falham.
+// 16/12 (tarde): o app cria a própria chave (C1) e mostra o botão Ligar outro aparelho (C2).
 // Rode com: python3 -m http.server 8000 --bind 127.0.0.1 & node qa/planilha-chave.test.js
 const {chromium}=require('playwright');const U=process.env.QA_URL||'http://localhost:8000/';
 const R=[];const ok=(n,c,x)=>R.push((c?'PASS ':'FAIL ')+n+(x&&!c?' · '+x:''));
@@ -22,7 +23,7 @@ async function abrir(b,{chave,exigir}){const ctx=await b.newContext({viewport:{w
     ok('A3: o envio leva a chave',posts.length&&posts.every(x=>x===K),JSON.stringify(posts));
     ok('A4: sem erro no console',!errs.length,errs.join(' | '));await ctx.close();}
   {const {ctx,p,errs}=await abrir(b,{chave:'',exigir:true});
-    ok('B1: planilha pede a chave: o app avisa em vez de dizer "Sincronizado"',/pede a chave/.test(await p.textContent('#sync')),await p.textContent('#sync'));
+    ok('B1: planilha ligada a outro aparelho: o app avisa em vez de dizer "Sincronizado"',/outro aparelho seu/.test(await p.textContent('#sync')),await p.textContent('#sync'));
     ok('B2: e não marca a planilha como em dia',await p.evaluate(()=>!localStorage.getItem('ascensao-sync-ok')));
     ok('B3: progresso do aparelho intacto',await p.evaluate(()=>!!JSON.parse(localStorage.getItem('ascensao-prog')).log['2026-12-01']));
     // colar o endereço com ?sk= guarda a chave
@@ -32,6 +33,8 @@ async function abrir(b,{chave,exigir}){const ctx=await b.newContext({viewport:{w
     ok('B4: colar o endereço com ?sk= guarda a chave no aparelho',await p.evaluate(k=>localStorage.getItem('ascensao-sync-k')===k,K));
     ok('B5: sem erro no console',!errs.length,errs.join(' | '));await ctx.close();}
   {const {ctx,p,gets,posts}=await abrir(b,{chave:'',exigir:false});
-    ok('C1: sem chave no aparelho e planilha sem chave: tudo como antes',/Sincronizado|Salvo na planilha/.test(await p.textContent('#sync'))&&gets.every(x=>x===''),await p.textContent('#sync'));await ctx.close();}
+    const k=await p.evaluate(()=>localStorage.getItem('ascensao-sync-k')||'');
+    ok('C1: sem chave no aparelho, o app cria uma aleatória e sincroniza',/Sincronizado|Salvo na planilha/.test(await p.textContent('#sync'))&&/^[0-9a-f]{48}$/.test(k)&&gets.length&&gets.every(x=>x===k),await p.textContent('#sync')+' · '+k.length);
+    ok('C2: botão Ligar outro aparelho aparece com a planilha ligada',await p.evaluate(()=>!document.getElementById('syncLink').hidden));await ctx.close();}
   await b.close();const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(R.join('\n'));console.log((R.length-f)+'/'+R.length+' PASS');process.exit(f?1:0);
 })().catch(e=>{console.error('FAIL',e);process.exit(1);});

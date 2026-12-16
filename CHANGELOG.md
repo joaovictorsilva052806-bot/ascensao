@@ -3,6 +3,14 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Planilha por mês e chave automática (16/12/2026)
+
+### Corrigido
+- O progresso não cabe mais numa célula só: o `Code.gs` grava o histórico na aba `log`, uma linha por mês, em pedaços de até 40.000 letras. Antes a célula A2 (limite de 50.000) estourava em uns 5 meses de uso e o salvamento parava. A planilha antiga continua sendo lida e passa para o formato novo no primeiro salvamento. O placar é gravado de uma vez (antes, uma escrita por dia).
+
+### Adicionado
+- Chave automática: ninguém digita segredo. O app cria uma chave aleatória e o servidor guarda a primeira que recebe. Outro aparelho entra pelo botão "Ligar outro aparelho" em Mais.
+
 ## Planilha com chave (16/12/2026)
 
 ### Adicionado
