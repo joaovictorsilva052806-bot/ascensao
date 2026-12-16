@@ -12066,14 +12066,25 @@ function syncCheckOld(){if(!SYNC)return;let t=0;try{t=+localStorage.getItem(SYNC
   toast("Faz "+dias+" dias que seu progresso não chega na planilha. Abra o app com internet para guardar a cópia.");}
 // Planilha com dias que este aparelho não tem e aparelho "mais novo" só por ter mexido antes de baixar: pergunta antes de subir.
 function syncStale(p){if(!p||!p.log||!prog.updatedAt||(p.updatedAt&&p.updatedAt>=prog.updatedAt))return 0;
-  const loc=prog.log||{};return Object.keys(p.log).filter(k=>Array.isArray(p.log[k])&&p.log[k].length&&!(Array.isArray(loc[k])&&loc[k].length)).length;}
+  const loc=prog.log||{};return Object.keys(p.log).filter(k=>{if(!Array.isArray(p.log[k])||!p.log[k].length)return false;const tem=new Set((Array.isArray(loc[k])?loc[k]:[]).map(syncKey));return p.log[k].some(e=>e&&!tem.has(syncKey(e)));}).length;}
 function syncResolve(p,n){const loc=prog;
-  if(confirm("A planilha tem "+n+" dia"+(n>1?"s":"")+" de progresso que este aparelho não tem (outro aparelho usou o app). Trazer o progresso da planilha? Os dias novos deste aparelho continuam. OK = trazer · Cancelar = manter só o deste aparelho")){
+  if(confirm("A planilha tem "+n+" dia"+(n>1?"s":"")+" de progresso que este aparelho não tem (outro aparelho usou o app). Trazer o progresso da planilha? Tudo o que este aparelho fez continua. OK = trazer · Cancelar = manter só o deste aparelho")){
     try{localStorage.setItem("asc-u-prog"+"-antes-sync",JSON.stringify(loc));}catch(e){}
-    prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},sanProg(p)||{});delete prog.totalXP;delete prog.level;
-    const L=loc.log||{};for(const k of Object.keys(L))if(Array.isArray(L[k])&&L[k].length&&!(Array.isArray(prog.log[k])&&prog.log[k].length))prog.log[k]=L[k];
-    if(!prog.rpg&&loc.rpg)prog.rpg=loc.rpg;save();}
+    prog=syncJoin(sanProg(p)||{},loc)[0];save();}
   else{try{localStorage.setItem("asc-u-prog"+"-planilha",JSON.stringify(p));}catch(e){}save();}}
+// Planilha mais nova (outro aparelho salvou depois): JUNTA em vez de trocar (16/12). Antes o progresso local era trocado inteiro
+// e as tarefas feitas offline neste aparelho sumiam. Agora: cópia "-antes-sync", a planilha vale, e cada tarefa que só este
+// aparelho tem (dia inteiro ou tarefa a mais no mesmo dia) volta; se voltou algo, sobe para a planilha.
+function syncKey(e){return e&&e.q?"q:"+e.q:"t:"+(e&&e.t);}
+// Junta dois progressos: "base" vale para tudo, e cada tarefa que só "outro" tem (dia inteiro ou tarefa a mais no mesmo dia) entra, sem duplicar.
+function syncJoin(base,outro){const r=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},base||{});const M=new Map(Object.entries(r.log||{}));let n=0;
+  const L=(outro&&outro.log)||{};for(const [k,v] of Object.entries(L)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(v)||!v.length)continue;/* só dias de verdade; sem escrever propriedade com nome vindo de fora */
+    const d=Array.isArray(M.get(k))?M.get(k).slice():[];const tem=new Set(d.map(syncKey));
+    for(const e of v)if(e&&!tem.has(syncKey(e))){d.push(e);tem.add(syncKey(e));n++;}M.set(k,d);}
+  r.log=Object.fromEntries(M);if(!r.rpg&&outro&&outro.rpg)r.rpg=outro.rpg;delete r.totalXP;delete r.level;return [r,n];}
+function syncMerge(p){const loc=prog;try{localStorage.setItem("asc-u-prog"+"-antes-sync",JSON.stringify(loc));}catch(e){}
+  const [r,n]=syncJoin(sanProg(p)||{},loc);prog=r;
+  if(n)save();else{try{localStorage.setItem("asc-u-prog",JSON.stringify(prog));}catch(e){}}return n;}
 // 1ª ligação da planilha num aparelho: a planilha vence e o local vira backup, SALVO se o local for mais novo (ex.: restaurou backup e jogou dias sem link) — aí o local sobe.
 const SYNC_FIRST="asc-u-sync"+"-first";
 function syncFirst(){try{return localStorage.getItem(SYNC_FIRST)==="1";}catch(e){return false;}}
@@ -12093,7 +12104,7 @@ async function pull(force){
     const p=d.progress;const first=!syncPulled;syncPulled=true;
     if(syncFirst()){const locNew=prog&&prog.log&&Object.keys(prog.log).length&&prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt);if(locNew){try{if(p&&p.log)localStorage.setItem("asc-u-prog"+"-planilha",JSON.stringify(p));}catch(e){}try{localStorage.removeItem(SYNC_FIRST);}catch(e){}save();}else{if(p&&p.log&&Object.keys(p.log).length)adoptSheet(p);try{localStorage.removeItem(SYNC_FIRST);}catch(e){}if(!(p&&p.log&&Object.keys(p.log).length))save();}}
     else if(first&&syncStale(p))syncResolve(p,syncStale(p));
-    else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt))){prog=Object.assign({log:{},extra:{},faith:{},energy:{},mit:{},reviews:{},money:[],rest:{},ach:{}},sanProg(p)||{});delete prog.totalXP;delete prog.level;try{localStorage.setItem("asc-u-prog",JSON.stringify(prog));}catch(e){}}
+    else if(p&&p.log&&(!prog.updatedAt||(p.updatedAt&&p.updatedAt>prog.updatedAt)))syncMerge(p);
     else if(prog.updatedAt&&(!p||!p.updatedAt||prog.updatedAt>p.updatedAt))save();
     if(p&&p.updatedAt&&(!prog.updatedAt||p.updatedAt>=prog.updatedAt))syncMarkOk(); // planilha já tem tudo deste aparelho
     if(cfg&&cfg.name)$("titleName").textContent=cfg.name;
