@@ -850,6 +850,7 @@ let saveTimer=null, SYNC="";
 try{SYNC=localStorage.getItem("ascensao-sync")||"";}catch(e){}
 // Chave da planilha (16/12): se o Apps Script tiver ASC_SYNC_CHAVE, só quem manda a chave (sk) lê ou grava. Fica só neste aparelho.
 let SYNCK="";try{SYNCK=localStorage.getItem("ascensao-sync-k")||"";}catch(e){}
+function syncOpt(o){if(SYNCK){try{const x=JSON.parse(o.body);x.sk=SYNCK;o.body=JSON.stringify(x);}catch(e){}}return o;}
 function setSyncK(k){SYNCK=k||"";try{if(SYNCK)localStorage.setItem("ascensao-sync-k",SYNCK);else localStorage.removeItem("ascensao-sync-k");}catch(e){}}
 // memória do aparelho cheia (fotos, listas): o save() falhava calado e o progresso sumia ao fechar o app.
 // Agora libera só cache que se baixa de novo (lista do ranking) e tenta de novo; se não der, avisa na hora e oferece o backup. Nunca apaga dado do jogador.
@@ -869,7 +870,7 @@ function save(){
   if(!syncPulled)return; // nada sobe antes do 1º pull desta sessão (aparelho velho não sobrescreve a planilha); o pull decide e sobe depois
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{const data=JSON.parse(JSON.stringify(prog));data.totalXP=totalXP();data.level=levelOf(data.totalXP);
-    writing=writing.then(()=>fetch(SYNC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(SYNCK?{progress:data,sk:SYNCK}:{progress:data})}))
+    writing=writing.then(()=>fetch(SYNC,syncOpt({method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({progress:data})})))
       .then(r=>{if(!r.ok)throw 0;return r.json().catch(()=>({}));}).then(j=>{if(j&&j.ok===false)throw 0;syncMarkOk();$("sync").textContent="Salvo na planilha · a Eva lê seu placar.";})
       .catch(()=>{$("sync").textContent="Sem internet ou planilha fora do ar. Salvo no aparelho; envio no próximo toque.";});},800);
 }

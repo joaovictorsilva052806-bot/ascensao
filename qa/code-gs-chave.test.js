@@ -24,6 +24,6 @@ const PROG={log:{'2026-12-02':[{q:'q1',xp:40}]},updatedAt:'2026-12-02T10:00:00Z'
   const w2=g.post({progress:PROG,sk:'errada-1234567890'});ok('B5: POST com sk errado não grava',w2.ok===false&&g.writes()===0);
   const w3=g.post({progress:PROG,sk:K});ok('B6: POST com sk certo grava',w3.ok===true&&/2026-12-02/.test(g.cells['dados!A2']));}
 {
-  ok('C1: código do app manda sk no GET e no POST quando há chave',/&sk="\+encodeURIComponent\(SYNCK\)/.test(fs.readFileSync(__dirname+'/../tools/base.html','utf8'))&&/\{progress:data,sk:SYNCK\}/.test(fs.readFileSync(__dirname+'/../tools/base.html','utf8')));
+  ok('C1: código do app manda sk no GET e no POST quando há chave',/&sk="\+encodeURIComponent\(SYNCK\)/.test(fs.readFileSync(__dirname+'/../tools/base.html','utf8'))&&/x\.sk=SYNCK/.test(fs.readFileSync(__dirname+'/../tools/base.html','utf8')));
   ok('C2: resposta {ok:false} da planilha não conta como "salvo"',/if\(j&&j\.ok===false\)throw 0;syncMarkOk\(\)/.test(fs.readFileSync(__dirname+'/../tools/base.html','utf8')));}
 console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`\n${R.length-f}/${R.length} PASS`);process.exit(f?1:0);
