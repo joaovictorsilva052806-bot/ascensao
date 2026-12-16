@@ -3,6 +3,11 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões: [SemVer](https://semver.org/lang/pt-BR/) (`MAIOR.MENOR.CORREÇÃO`).
 Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado nem renomeado.
 
+## Abertura mais leve no celular (16/12/2026)
+
+### Corrigido
+- A abertura (a Torre) conta os 2 s a partir do 1º quadro. Antes contava do fim do carregamento e, no celular lento, o app pronto ficava coberto até 2 s a mais.
+- Logo depois de abrir, o app refazia a tela inteira (um 2º render) só para atualizar a linha do Sistema; agora refaz só essa linha e a régua dos painéis. A tela fica igual.
 ## Hoje enxuta para quem está começando (16/12/2026)
 
 ### Mudado
