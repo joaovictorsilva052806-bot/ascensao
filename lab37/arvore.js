@@ -32,7 +32,7 @@ function estado(arvore,S){S=S||{};var arv=S.arv||{},cefr=CEFR.indexOf(S.cefr),pa
     return{id:u.id,titulo:u.titulo,nivel:u.nivel,total:total,feitas:feitas,aberta:aberta,completa:completa,vazia:total===0}})}
 // terminou a missão idx da unidade uid: avança só se era a próxima da fila (rever missão antiga não conta)
 function avancar(S,uid,idx,arvore){var u=null;arvore.forEach(function(x){if(x.id===uid)u=x});
-  if(!u||u.base)return false;S.arv=S.arv||{};var f=Math.floor(+S.arv[uid]||0);
-  if(idx!==f||idx>=u.missoes.length)return false;S.arv[uid]=f+1;return true}
+  if(!u||u.base)return false;var f=Math.floor(+(S.arv||{})[uid]||0);
+  if(idx!==f||idx>=u.missoes.length)return false;S.arv=S.arv||{};S.arv[uid]=f+1;return true}
 g.LAB37_ARVORE={CEFR:CEFR,limparPasso:limparPasso,limparUnidade:limparUnidade,montar:montar,estado:estado,avancar:avancar};
 })(typeof globalThis!=="undefined"?globalThis:this);
