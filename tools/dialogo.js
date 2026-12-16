@@ -6,9 +6,12 @@
   // 06/12 (testador "Caio", teclado): folhas do Sistema (.smsheet "Missões") e do relâmpago/missão (.mssheet) já se diziam
   // aria-modal, mas o Tab escapava para a página escura atrás (22 de 25 Tabs). Entram na mesma regra das janelas.
   // 08/12: a galeria de Retratos do herói (.v15gal, 1.5) também: o Tab escapava para a ficha de trás.
-  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet,.v15gal";let n=0;const back=new WeakMap();
+  const SEL=".sysmodal,.levelup,.froom,.smsheet,.mssheet,.v15gal,.armodal";let n=0;const back=new WeakMap();
   const vis=m=>m.isConnected&&!m.hidden&&m.getClientRects().length>0;
-  const open=()=>[...document.querySelectorAll(SEL)].filter(vis);
+  // a de cima é a de maior z-index (empate: a que vem depois na página). A luta da Arena/Torre (.armodal, z 85) fica por
+  // cima da barra e das janelas comuns; sem ela no SEL, o Tab saía da luta e andava pela página escondida atrás (13/12).
+  const zi=m=>parseInt(getComputedStyle(m).zIndex,10)||0;
+  const open=()=>[...document.querySelectorAll(SEL)].filter(vis).map((m,i)=>[m,i]).sort((a,b)=>zi(a[0])-zi(b[0])||a[1]-b[1]).map(x=>x[0]);
   const focaveis=m=>[...m.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);
   function arm(m){
     if(!vis(m)||m.dataset.dlg)return;m.dataset.dlg="1";
@@ -38,7 +41,7 @@
     if(go)scanSoon();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   // Tab dá a volta dentro da janela de cima
   document.addEventListener("keydown",e=>{if(e.key!=="Tab")return;const o=open();if(!o.length)return;const m=o[o.length-1];
-    const f=focaveis(m);if(!f.length)return;const i=f.indexOf(document.activeElement);
+    const f=focaveis(m);if(!f.length){e.preventDefault();return;}const i=f.indexOf(document.activeElement);
     if(i<0||(!e.shiftKey&&i===f.length-1)||(e.shiftKey&&i===0)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus();}},true);
   // Esc fecha a janela de cima quando ela marca a saída segura com data-esc (Fechar/Voltar/Escolher depois):
   // faz o mesmo que tocar no botão. Janelas com escolha (aceitar amigo, idade) não marcam e seguem como estão.

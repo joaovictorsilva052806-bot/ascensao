@@ -27,6 +27,8 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 - Mais > Lembretes na agenda e o Aviso diário do Sistema (Android): o link do Google Agenda usava o fuso de São Paulo fixo. Em Manaus, Rio Branco, Noronha ou fora do Brasil o aviso caía 1 a 2 h fora da hora escolhida. Agora vai o fuso do aparelho. Nada muda no save. Cache `ascensao-v996` / `ascensao-u-v1000`.
 ## Agenda do celular aceita qualquer título (13/12/2026)
 - Arquivos de agenda (.ics) do iPhone/PC: "Adicionar todos à agenda", o 📅 da tarefa e o Aviso diário. A barra "\" num título passava crua (ex.: "C:\notas" virava quebra de linha na agenda) e as linhas longas (descrição com o link do app) passavam do limite de 75 bytes da norma, que uma agenda mais rígida pode recusar ou cortar. Agora a barra é escapada e as linhas são dobradas sem partir acento nem emoji. Nada muda no save. Cache `ascensao-v1000` / `ascensao-u-v1004`.
+## Luta da Torre pelo teclado sem sair da janela (13/12/2026)
+- Arena/Torre: com teclado ou leitor de tela, o Tab saía da luta depois do 2º botão e andava pela página escondida atrás (barra de abas, Foco, o próprio "Lutar"). Agora Tab e Shift+Tab ficam presos na luta até ela fechar, como nas outras janelas. Nada muda no save. Cache `ascensao-v1004` / `ascensao-u-v1008`.
 
 ## Acabamento de Hoje e Torre (13/12/2026)
 
