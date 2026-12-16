@@ -10,7 +10,7 @@ var ABAS={alunos:["id","nome","turma","ch","ativo","autorizado","criado","visto"
 function doPost(e){
   var trava=LockService.getScriptLock();
   try{trava.waitLock(20000);
-    var c=(e&&e.postData&&e.postData.contents)||"{}";if(c.length>200000)return json_({ok:false,erro:"grande"});
+    var c=(e&&e.postData&&e.postData.contents)||"{}";if(c.length>300000)return json_({ok:false,erro:"grande"});
     var d=JSON.parse(c);
     return json_(LAB37_NUCLEO(planilha_(),ambiente_()).exec(String(d.acao||""),d));
   }catch(err){console.error(err);return json_({ok:false,erro:"servidor"})}
