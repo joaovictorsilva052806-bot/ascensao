@@ -153,7 +153,7 @@ function roteiro(modo){
 
   // erros não deixam a trava presa nem derrubam o servidor
   ok(T('pedido que não é JSON: resposta de erro limpa'),post('isto não é json').erro==='servidor'&&post('null').erro==='servidor');
-  ok(T('pedido gigante é recusado antes de abrir a planilha'),post(JSON.stringify({acao:'config',x:'y'.repeat(200001)})).erro==='grande');
+  ok(T('pedido gigante é recusado antes de abrir a planilha'),post(JSON.stringify({acao:'config',x:'y'.repeat(300001)})).erro==='grande');
   ok(T('ação desconhecida é recusada'),post({acao:'apagar.tudo'}).erro==='acao');
   ok(T('toda trava pega foi solta'),M.trava.pega>0&&M.trava.pega===M.trava.solta,M.trava);
 
