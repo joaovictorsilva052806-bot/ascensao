@@ -1,3 +1,8 @@
+// ---------- Placar de dinheiro com centavos (12/12) ----------
+// brl() do núcleo arredondava para o real inteiro: Pix de R$ 350,50 aparecia "R$ 351" no placar, no aviso e na caixinha.
+// Agora mostra os centavos quando existem (arredonda em 2 casas, sem lixo de ponto flutuante); valor inteiro segue sem ",00".
+brl=function(v){v=Math.round((+v||0)*100)/100;const c=Math.round(v*100)%100!==0;
+  return "R$ "+v.toLocaleString("pt-BR",c?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0});};
 // ---------- Revisão noturna (26/11): atritos do usuário novo ----------
 // 1) Madrugada (0h-5h): as principais têm cadeado e o passo 1 do guia ("Toque em ▶") tocava no ▶ trancado (nada acontecia).
 //    Agora abre a 1ª missão liberada (mesmo extra); se nenhuma estiver liberada, explica a hora e abre um desafio relâmpago.
