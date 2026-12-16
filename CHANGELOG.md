@@ -112,6 +112,8 @@ Regra de ouro de toda versão: o progresso salvo no aparelho nunca é apagado ne
 
 ### Corrigido
 - Placar de dinheiro e meta do onboarding: "350.50" (teclado do iPhone em inglês) entrava como R$ 35.050; agora vira R$ 350,50. "R$ 350" também é aceito, e Enter no campo registra. Cache `ascensao-v952` / `ascensao-u-v964`.
+## Mais: Ponte, Saúde e Spotify fáceis de tocar (12/12/2026)
+- "Abrir sozinho quando o foco começar" (Spotify) agora marca tocando a linha inteira (antes, caixa de 13 px), e os campos da Ponte, das metas de Saúde e do link do Spotify têm 44 px de altura. Cache `ascensao-v928` / `ascensao-u-v940`.
 
 ## Pix e caixinha no placar, sem valores na planilha (11/12/2026)
 
