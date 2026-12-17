@@ -1,5 +1,11 @@
 # Relatório de QA (ATENA)
 
+## 14/12/2026 3h07 · Teste noturno · main `b17b3e7` verde
+
+- Main andou desde 13/12: #552 (LAB 37 em dois apps com login), #556 (app abre na hora), #557 (deploy carimba o cache), #558 (QA agendado 4x/dia), #559 (backup checado). Cache v858/u-v854.
+- Passou: 46/46 arquivos (essenciais 18; convite, e2e, campo, colar, foco/olho, leitor, pronto, dia-completo, rotas = /convite/ e /x/; guia-idade, ia-menor14, funil, esquadrao-convocacao = 18+ segue, 14-17 só com responsável, menor de 14 sem envio; amigos-avatar, amigos-alvos, avatar-*, ranking-em-amigos; masmorra, checkin-primeiro, virada-ao-voltar, backup-ida-volta, onboarding, textos1, toque, varredura-toques, sw-caches-vizinhos; migracao com save de 25/11; reduce-entrada).
+- Falhou: nada. Corrigido: nada (sem achado novo). Pages: "pages build and deployment" e "Pages: publicar app minificado" verdes na b17b3e7.
+
 ## 13/12/2026 · LAB 37 dividido em dois apps com login próprio (aluno e professor/admin) · PR rascunho
 
 - Pedido do JV (voz, 13/12 19h19): app do professor e do admin (ele e o Dudu) separado do app dos alunos, cada um com login. Feito fora da rotina da ATENA, pelo chat coordenador.
