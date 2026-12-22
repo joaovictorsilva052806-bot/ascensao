@@ -1,3 +1,8 @@
+// ---------- Placar de dinheiro com centavos (12/12) ----------
+// brl() do núcleo arredondava para o real inteiro: Pix de R$ 350,50 aparecia "R$ 351" no placar, no aviso e na caixinha.
+// Agora mostra os centavos quando existem (arredonda em 2 casas, sem lixo de ponto flutuante); valor inteiro segue sem ",00".
+brl=function(v){v=Math.round((+v||0)*100)/100;const c=Math.round(v*100)%100!==0;
+  return "R$ "+v.toLocaleString("pt-BR",c?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0});};
 // ---------- Revisão noturna (26/11): atritos do usuário novo ----------
 // 1) Madrugada (0h-5h): as principais têm cadeado e o passo 1 do guia ("Toque em ▶") tocava no ▶ trancado (nada acontecia).
 //    Agora abre a 1ª missão liberada (mesmo extra); se nenhuma estiver liberada, explica a hora e abre um desafio relâmpago.
@@ -127,7 +132,9 @@ function ntTabFitSoon(){const bar=document.getElementById("tabbar");if(!bar)retu
 (function(){try{const bar=document.getElementById("tabbar");if(!bar)return;
   new MutationObserver(ntTabFitSoon).observe(bar,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
   new MutationObserver(ntTabFitSoon).observe(document.body,{attributes:true,attributeFilter:["class"]});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ntTabFitSoon);ntTabFitSoon();}catch(e){}})();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ntTabFitSoon);
+  // fonte que chega depois (rede lenta, 1ª visita): o fonts.ready já tinha resolvido e a barra ficava presa no tamanho medido com a fonte reserva (9px em vez de 11,5px)
+  if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",ntTabFitSoon);ntTabFitSoon();}catch(e){}})();
 // 6) Aviso em cima da barra [ SISTEMA ]: o "+XP · Desfazer" e o "⭐ Colar figurinha" ficam fixos no rodapé e caíam bem em cima de
 //    "Próxima: … ACEITAR" logo depois de concluir. O nome da próxima missão sumia e o toque na barra podia cair no "Desfazer"
 //    (desmarcava a tarefa recém-feita). Agora, enquanto um deles está na tela e encostaria na barra, os dois sobem para logo

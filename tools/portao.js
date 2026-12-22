@@ -29,7 +29,8 @@ function ptHold(key,fn){if(ptHeld.some(h=>h.key===key))return;ptHeld.push({key,f
     if(tag==="CHECK-IN DIÁRIO"&&cb){const tk=todayKey();if(ptCi===tk)return;ptCi=tk;cb();try{toast("Você voltou, e isso já conta. Check-in feito.");}catch(e){}return;}
     if(!ptAsked()){const a=arguments;ptHold("s:"+tag+"|"+title,()=>_sp.apply(this,a));return;}}
     // depois da 1ª ação: um toque traz no máximo 2 avisos na hora (a resposta e 1 comemoração); o resto entra na fila
-    else if(ptOn()&&!ptRel){if(ptBurst.t!==ptTouch){ptBurst.t=ptTouch;ptBurst.n=0;}
+    // aviso de evolução que entra numa janela já na fila não abre janela nova: não conta nos 2 do toque
+    else if(ptOn()&&!ptRel&&!(typeof sysFamAt==="function"&&sysFamAt(tag,cb,lbl)>=0)){if(ptBurst.t!==ptTouch){ptBurst.t=ptTouch;ptBurst.n=0;}
       if(++ptBurst.n>2&&!/^CHECK-IN/.test(tag)){const a=arguments;ptHold("s:"+tag+"|"+title,()=>_sp.apply(this,a));return;}}}catch(e){}
   return _sp.apply(this,arguments);};}
 // 3) galeria de classes e convite do avatar que abrem sozinhos

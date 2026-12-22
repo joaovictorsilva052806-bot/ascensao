@@ -77,12 +77,15 @@ function renderRankUI(){const on=!!(prog.rank&&prog.rank.on);const asked=!!(prog
     const n=document.createElement("span");n.textContent=r.n+" · nv "+r.lv;const x=document.createElement("i");x.textContent=r.xp+" XP";li.append(p,n,x);ol.append(li);});}
 $("pingYes").addEventListener("click",()=>{joinRank("entrou");$("pingCard").hidden=true;toast("Você está no ranking da semana!");});
 $("pingNo").addEventListener("click",()=>{prog.rank={on:false,asked:true};save();$("pingCard").hidden=true;});
+// Enter no apelido salva (antes não fazia nada: o campo fica fora de <form>)
+$("rkNick").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("rkNickSave").click();}});
 $("rkJoin").addEventListener("click",()=>{joinRank("entrou");toast("Você está no ranking da semana!");});
 $("rkLeave").addEventListener("click",leaveRank);
 $("rkNickSave").addEventListener("click",()=>{const n=cleanNick($("rkNick").value);prog.rank=Object.assign(prog.rank||{asked:true,on:false},{nick:n});save();if(prog.rank.on)sendRank("apelido",true);renderRankUI();toast(n?"Apelido salvo: "+n:"Apelido apagado.");});
 for(const b of document.querySelectorAll('#tabbar [data-go="prog"]'))b.addEventListener("click",loadRank);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)sendRank("uso");});
-setTimeout(()=>{sendRank("abriu");loadRank();},0);
+// menor de 14: nada sai do aparelho e nada é buscado sozinho ao abrir (a lista só carrega se ele tocar em Progresso)
+setTimeout(()=>{sendRank("abriu");if(ageNow()!=="kid")loadRank();},0);
 
 // ---------- Linguagem: simples x completo (só neste aparelho) ----------
 const LANG_SIMPLE_OCC=["casa","motorista","aposentado"];

@@ -12,7 +12,7 @@ const UA={Android:'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (
 process.on('unhandledRejection',e=>{console.log(R.join('\n'));console.log('ERRO',String(e.message).split('\n')[0]);process.exit(1);});
 async function drain(p){for(let i=0;i<12;i++){const m=p.locator('.sysmodal:visible:not(#lembOffer) button.go');if(!(await m.count()))return;await m.first().dispatchEvent('click');await p.waitForTimeout(250);}}
 async function abre(b,route,pre,dev,wake,w){
-  const ctx=await b.newContext({viewport:{width:w||390,height:844},reducedMotion:'reduce',userAgent:UA[dev],isMobile:true,hasTouch:true,acceptDownloads:true});
+  const ctx=await b.newContext({viewport:{width:w||390,height:844},reducedMotion:'reduce',userAgent:UA[dev],isMobile:true,hasTouch:true,acceptDownloads:true,timezoneId:'America/Sao_Paulo'});
   const p=await ctx.newPage();p.errs=[];
   p.on('pageerror',e=>p.errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|navigator.vibrate/.test(m.text()))p.errs.push(m.text())});
   await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/,r=>r.abort());
@@ -38,7 +38,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const r0=route|
     ok(tag+'reduce-motion: a janela não anima',await p.evaluate(()=>getComputedStyle(document.querySelector('#lembOffer .card')).animationName==='none'));
     await p.locator('#lembOffer .lembchip',{hasText:'21h'}).click();
     const dl=p.waitForEvent('download',{timeout:5000});await p.locator('#lembAdd').click();const d=await dl;
-    const ics=fs.readFileSync(await d.path(),'utf8');
+    const ics=fs.readFileSync(await d.path(),'utf8').replace(/\r\n[ \t]/g,''); // desdobra (RFC 5545 3.1), como a agenda faz
     ok(tag+'arquivo aviso-diario-ascension.ics',d.suggestedFilename()==='aviso-diario-ascension.ics',d.suggestedFilename());
     ok(tag+'.ics com 1 evento só',(ics.match(/BEGIN:VEVENT/g)||[]).length===1,ics.slice(0,200));
     ok(tag+'.ics repete todo dia (DAILY)',/\r\nRRULE:FREQ=DAILY\r\n/.test(ics));
@@ -57,7 +57,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const r0=route|
     await p.locator('#lembOffer .lembchip',{hasText:'outro'}).click();
     ok(tag+'"outro" mostra campo de hora',await p.locator('#lembOutro').isVisible());
     await p.locator('#lembOutro').fill('06:45');
-    const dl2=p.waitForEvent('download',{timeout:5000});await p.locator('#lembAdd').click();const d2=await dl2;const ics2=fs.readFileSync(await d2.path(),'utf8');
+    const dl2=p.waitForEvent('download',{timeout:5000});await p.locator('#lembAdd').click();const d2=await dl2;const ics2=fs.readFileSync(await d2.path(),'utf8').replace(/\r\n[ \t]/g,'');
     ok(tag+'"outro" 06:45 vai para o .ics com o mesmo UID',/DTSTART:\d{8}T064500/.test(ics2)&&/UID:asc-diario@ascensao/.test(ics2));
     ok(tag+'console sem erro',!p.errs.length,p.errs.join(' | '));await ctx.close();}
   // 2) Android, sem hora de acordar → 19h; Google Agenda DAILY, sem .ics
@@ -68,7 +68,7 @@ for(const [route,pre] of [['comecar/','asc-u'],['','ascensao']]){const r0=route|
     await p.locator('#lembAdd').click();await p.waitForTimeout(600);
     const u=(await p.evaluate(()=>window.__abriu))[0]||'';
     ok(tag+'abre o Google Agenda com recur DAILY',/^https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE/.test(u)&&decodeURIComponent((u.match(/recur=([^&]+)/)||[])[1]||'')==='RRULE:FREQ=DAILY',u.slice(0,200));
-    ok(tag+'fuso de Brasília e 19h',/ctz=America\/Sao_Paulo/.test(u)&&/dates=\d{8}T190000\//.test(u),u.slice(0,200));
+    ok(tag+'fuso de Brasília e 19h',/ctz=America(\/|%2F)Sao_Paulo/.test(u)&&/dates=\d{8}T190000\//.test(u),u.slice(0,200));
     ok(tag+'nada de .ics no Android',baixou===null,String(baixou));
     ok(tag+'console sem erro',!p.errs.length,p.errs.join(' | '));await ctx.close();}
   // 3) "Agora não" e Esc: fecham sem baixar nada e o cartão não insiste; 320 px sem rolagem lateral

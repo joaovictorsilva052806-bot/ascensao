@@ -91,6 +91,9 @@ volta-foco
 volta-um-cartao
 arte
 imersao
+barra-proxima-fonte
+torre-arte-contraste
 v13
 v14
 v15
+aviso-fonte-larga

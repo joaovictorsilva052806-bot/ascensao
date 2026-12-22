@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LAB 37</title>
 <meta name="theme-color" content="#0b1020">
@@ -21,6 +21,7 @@ body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:16px}
 h1,h2,h3{margin:0 0 8px;line-height:1.2}
 h1{font-size:22px}h2{font-size:19px}h3{font-size:16px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}h2.h1{font-size:22px}
 .mu{color:var(--mu)}.sm{font-size:13px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font:600 16px system-ui,sans-serif;cursor:pointer;background:var(--gold);color:#1a1300;text-align:center;text-decoration:none}
@@ -31,7 +32,7 @@ h1{font-size:22px}h2{font-size:19px}h3{font-size:16px}
 input,select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:16px;margin:6px 0 14px}
 label{font-size:14px;color:var(--mu)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pills{display:flex;gap:8px}
+.pills{display:flex;gap:8px;align-items:center}
 .pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
 .pill.fire{color:#ffb35c}.pill.xp{color:var(--gold)}
 .bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
@@ -75,7 +76,7 @@ nav button.on{color:var(--gold)}
 .hide{display:none!important}
 .hint{color:var(--mu);font-size:14px;margin:10px 0 0}
 .miclb{text-align:center;font-size:13px;color:var(--mu);margin:0 0 4px}
-.qbtn{background:var(--card2);border:1px solid var(--line);color:var(--gold);border-radius:50%;width:32px;height:32px;font:700 16px system-ui,sans-serif;cursor:pointer;padding:0}
+.qbtn{background:var(--card2);border:1px solid var(--line);color:var(--gold);border-radius:50%;width:44px;height:44px;font:700 16px system-ui,sans-serif;cursor:pointer;padding:0}
 .ob{position:fixed;inset:0;background:rgba(5,8,18,.88);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
 .ob .card{max-width:420px;width:100%;margin:0}
 .ob .big{font-size:44px;text-align:center}
@@ -98,7 +99,7 @@ input[type=time]{width:auto}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<div class="wrap" id="app" role="main"></div>
 <nav id="nav" class="hide">
   <button data-t="hoje" class="on" aria-label="Treinar hoje"><b>⚔️</b>Treinar hoje</button>
   <button data-t="trilha"><b>🗺️</b>Trilha</button>
@@ -126,6 +127,9 @@ var Q=new URLSearchParams(location.search);
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function load(){try{return JSON.parse(localStorage.getItem(K))||null}catch(e){return null}}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(SES){clearTimeout(syncT);syncT=setTimeout(sync,2500)}}
+// cópia guardada antes de um link de progresso trocar o deste celular (caminho de volta)
+function guardar(o){try{localStorage.setItem(K+"-pre-link",JSON.stringify(o))}catch(e){}}
+function guardado(){try{var o=JSON.parse(localStorage.getItem(K+"-pre-link"));return o&&typeof o.nome==="string"&&typeof o.xp==="number"?o:null}catch(e){return null}}
 function today(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function addDays(iso,n){var p=iso.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);return today(d)}
 function diffDays(a,b){var pa=a.split("-"),pb=b.split("-");return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2])-new Date(+pa[0],+pa[1]-1,+pa[2]))/864e5)}
@@ -160,10 +164,10 @@ function semana(){var t=today(),n=0;S.feitos.forEach(function(d){var x=diffDays(
 function onboarding(){
   $("#nav").classList.add("hide");
   app.innerHTML='<div style="text-align:center;padding:28px 0 8px"><img src="icon.svg" alt="" width="88" height="88" style="border-radius:20px"><h1>'+esc(C.appNome)+'</h1><p class="mu">Teu inglês, em modo falado. 5 minutos por dia com a turma do professor '+esc(C.professor)+'.</p></div>'+
-  '<div class="card"><label>Seu nome (como a turma te chama)</label><input id="nome" autocomplete="given-name" maxlength="20" placeholder="Ex.: Ana">'+
-  '<label>Seu nível hoje</label><select id="niv"><option value="1">Travo pra falar</option><option value="2" selected>Entendo, mas falo pouco</option><option value="3">Converso, quero soltar</option></select>'+
-  '<label>Você já usa o Duolingo ou outro app?</label><select id="duo"><option value="1">Sim, quase todo dia</option><option value="0">Às vezes / não uso</option></select>'+
-  '<label>Por que você quer inglês?</label><select id="obj"><option>Trabalho</option><option>Viagem</option><option>Faculdade / prova</option><option>Séries e jogos</option><option>Outro</option></select>'+
+  '<div class="card"><label for="nome">Seu nome (como a turma te chama)</label><input id="nome" autocomplete="given-name" maxlength="20" placeholder="Ex.: Ana">'+
+  '<label for="niv">Seu nível hoje</label><select id="niv"><option value="1">Travo pra falar</option><option value="2" selected>Entendo, mas falo pouco</option><option value="3">Converso, quero soltar</option></select>'+
+  '<label for="duo">Você já usa o Duolingo ou outro app?</label><select id="duo"><option value="1">Sim, quase todo dia</option><option value="0">Às vezes / não uso</option></select>'+
+  '<label for="obj">Por que você quer inglês?</label><select id="obj"><option>Trabalho</option><option>Viagem</option><option>Faculdade / prova</option><option>Séries e jogos</option><option>Outro</option></select>'+
   '<button class="btn" id="go">Entrar na Guilda</button></div>'+
   '<p class="mu sm" style="text-align:center">'+(SES?'Seu progresso fica salvo na sua conta do LAB 37.':'Seus dados ficam só neste celular.')+'</p>';
   if(SES)$("#nome").value=SES.nome;
@@ -228,9 +232,10 @@ function go(t){aba=t;$("#nav").classList.remove("hide");
   ({hoje:hoje,trilha:trilha,guilda:guilda,prof:prof,perfil:perfil})[t]();window.scrollTo(0,0);if(!obVisto()&&!$("#ob"))ajuda(0)}
 [].forEach.call(document.querySelectorAll("nav button"),function(b){b.onclick=function(){go(b.dataset.t)}});
 
+var ABA_NOME={hoje:"Treinar hoje",trilha:"Trilha",guilda:"Guilda",prof:"Professor",perfil:"Perfil"};
 var DICAS={trilha:"Cada bolinha é uma missão curta. Siga o caminho: uma por dia.",hoje:"Toque em “Começar missão” e siga os passos, 5 minutos por dia.",guilda:"Veja o ranking da turma. Toque em “Chamar alguém” para convidar um amigo.",prof:"Toque em “Treinar conversa agora” para treinar, ou fale com o professor.",perfil:"Veja seu progresso e toque nos botões para enviar o relatório ou salvar.",};
 function topo(){var lv=nivel(S.xp);
-  return '<div class="top"><div><div class="mu sm">Olá,</div><h2 style="margin:0">'+esc(S.nome)+'</h2></div><div class="pills"><span class="pill fire">🔥 '+streak()+'</span><span class="pill xp">⭐ Nv '+lv.n+'</span><button class="qbtn" id="qb" aria-label="Ajuda: como usar o app" title="Como usar">?</button></div></div>'+
+  return '<h1 class="sr">'+ABA_NOME[aba]+'</h1><div class="top"><div><div class="mu sm">Olá,</div><h2 style="margin:0">'+esc(S.nome)+'</h2></div><div class="pills"><span class="pill fire">🔥 '+streak()+'</span><span class="pill xp">⭐ Nv '+lv.n+'</span><button class="qbtn" id="qb" aria-label="Ajuda: como usar o app" title="Como usar">?</button></div></div>'+
   '<p class="hint">'+DICAS[aba]+'</p>'+
   '<div style="margin-top:10px" class="bar"><i style="width:'+Math.round(lv.de/lv.para*100)+'%"></i></div><div class="mu sm" style="margin-top:4px">'+lv.de+' / '+lv.para+' XP para o nível '+(lv.n+1)+'</div>';
 }
@@ -238,7 +243,7 @@ function topo(){var lv=nivel(S.xp);
 function hoje(){
   var m=missaoHoje(),f=feitaHoje(),sem=semana(),rv=revisaoHoje();
   app.innerHTML=topo()+
-  '<div class="card hero"><span class="tag">Missão do dia '+m.dia+' · 5 min</span><h1>'+esc(m.titulo)+'</h1>'+
+  '<div class="card hero"><span class="tag">Missão do dia '+m.dia+' · 5 min</span><h2 class="h1">'+esc(m.titulo)+'</h2>'+
   '<p class="mu sm">'+m.passos.length+' passos · +50 XP · mantém sua ofensiva</p>'+
   (f?'<button class="btn ok" id="rever">✓ Feita hoje · rever</button>':'<button class="btn" id="start">Começar missão</button>')+'</div>'+
   '<div class="card"><h3>Chefe da semana</h3><p class="mu sm">Faça 5 missões em 7 dias para derrotar o chefe e ganhar +100 XP.</p><div class="bar"><i style="width:'+Math.min(100,sem/5*100)+'%"></i></div><div class="mu sm" style="margin-top:6px">'+Math.min(sem,5)+' de 5'+(sem>=5?' · derrotado! 🏆':'')+'</div></div>'+
@@ -412,8 +417,9 @@ function promptIA(){var nv=["iniciante, que trava para falar","intermediário, q
 function abrirIA(){var t=promptIA();
   var ok=function(){toast("Instrução copiada! Cole no ChatGPT.");setTimeout(function(){window.open("https://chatgpt.com/","_blank","noopener")},700)};
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt("Copie e cole no ChatGPT:",t)});else prompt("Copie e cole no ChatGPT:",t);}
-function velBar(){return '<div class="two" id="velb" style="margin:10px 0"><span class="mu sm" style="align-self:center;flex:none">🔊 Velocidade</span>'+[[.5,'0,5×'],[.75,'0,75×'],[1,'1×']].map(function(v){return '<button class="btn sec" data-v="'+v[0]+'" style="padding:8px 4px;font-size:14px'+((S.vel||0)===v[0]?';border-color:var(--gold);color:var(--gold)':'')+'">'+v[1]+'</button>'}).join('')+'</div>'}
-function velLigar(){[].forEach.call(document.querySelectorAll('#velb [data-v]'),function(b){b.onclick=function(){S.vel=+b.dataset.v;save();toast('Voz em '+b.textContent);[].forEach.call(document.querySelectorAll('#velb [data-v]'),function(x){var on=x===b;x.style.borderColor=on?'var(--gold)':'';x.style.color=on?'var(--gold)':''});falar('Nice to meet you.')}})}
+// botões de velocidade: grupo com nome, aria-pressed no escolhido (não só a cor) e 44 px de toque
+function velBar(){return '<div class="two" id="velb" role="group" aria-labelledby="velbl" style="margin:10px 0"><span class="mu sm" id="velbl" style="align-self:center;flex:none">🔊 Velocidade</span>'+[[.5,'0,5×'],[.75,'0,75×'],[1,'1×']].map(function(v){var on=(S.vel||0)===v[0];return '<button class="btn sec" data-v="'+v[0]+'" aria-pressed="'+on+'" style="padding:8px 4px;min-height:44px;font-size:14px'+(on?';border-color:var(--gold);color:var(--gold)':'')+'">'+v[1]+'</button>'}).join('')+'</div>'}
+function velLigar(){[].forEach.call(document.querySelectorAll('#velb [data-v]'),function(b){b.onclick=function(){S.vel=+b.dataset.v;save();toast('Voz em '+b.textContent);[].forEach.call(document.querySelectorAll('#velb [data-v]'),function(x){var on=x===b;x.style.borderColor=on?'var(--gold)':'';x.style.color=on?'var(--gold)':'';x.setAttribute('aria-pressed',on)});falar('Nice to meet you.')}})}
 function falarProf(t){if(C.whatsappProfessor){window.open("https://wa.me/"+C.whatsappProfessor+"?text="+encodeURIComponent(t),"_blank","noopener")}else compartilhar(t)}
 function compartilhar(t){if(navigator.share){navigator.share({text:t}).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")}}
 
@@ -481,17 +487,18 @@ function relatorio(){
 }
 // ---------- perfil ----------
 function perfil(){
+  var gp=guardado();
   var lv=nivel(S.xp),set={};S.feitos.forEach(function(d){set[d]=1});
   var dias="",ini=addDays(today(),-13);
   for(var i=0;i<14;i++){var d=addDays(ini,i);var cg=(S.congelados||[]).indexOf(d)>=0;dias+='<span class="'+(set[d]?"d":"")+(d===today()?" t":"")+'">'+(cg?'🛡️':(+d.slice(8)))+'</span>'}
   app.innerHTML=topo()+
-  '<div class="card"><h3>Seus números</h3><div class="row"><div class="grow">Nível de inglês</div><b>'+(S.cefr?'<span class="badge">'+S.cefr+'</span>':'<a href="#" id="nv2" style="color:var(--gold)">fazer teste</a>')+'</b></div><div class="row"><div class="grow">Nível no app</div><b>'+lv.n+'</b></div><div class="row"><div class="grow">XP total</div><b>'+S.xp+'</b></div><div class="row"><div class="grow">Missões feitas</div><b>'+S.feitos.length+'</b></div><div class="row"><div class="grow">Ofensiva atual</div><b>🔥 '+streak()+'</b></div><div class="row"><div class="grow">Acertos no quiz</div><b>'+S.acertos+'</b></div></div>'+
+  '<div class="card"><h3>Seus números</h3><div class="row"><div class="grow">Nível de inglês</div><b>'+(S.cefr?'<span class="badge">'+S.cefr+'</span>':'<a href="#" id="nv2" style="color:var(--gold);display:inline-flex;align-items:center;min-height:44px;padding:0 4px">fazer teste</a>')+'</b></div><div class="row"><div class="grow">Nível no app</div><b>'+lv.n+'</b></div><div class="row"><div class="grow">XP total</div><b>'+S.xp+'</b></div><div class="row"><div class="grow">Missões feitas</div><b>'+S.feitos.length+'</b></div><div class="row"><div class="grow">Ofensiva atual</div><b>🔥 '+streak()+'</b></div><div class="row"><div class="grow">Acertos no quiz</div><b>'+S.acertos+'</b></div></div>'+
   '<div class="card"><h3>Últimos 14 dias</h3><div class="days">'+dias+'</div></div>'+
   '<div class="card"><h3>🔊 Velocidade da voz</h3><p class="mu sm">Fala do americano rápida demais? Deixe a voz mais lenta para entender melhor. Vale para todas as missões.</p>'+velBar()+'</div>'+
-  '<div class="card"><h3>⏰ Lembrete diário</h3><p class="mu sm">Coloca a missão na agenda do celular, todo dia no mesmo horário. Mesmo horário todo dia vira hábito mais rápido.</p><label>Horário</label><br><input type="time" id="hr" value="'+(S.lembrete||"19:00")+'"><button class="btn sec" id="ics">Adicionar à agenda</button></div>'+
+  '<div class="card"><h3>⏰ Lembrete diário</h3><p class="mu sm">Coloca a missão na agenda do celular, todo dia no mesmo horário. Mesmo horário todo dia vira hábito mais rápido.</p><label for="hr">Horário</label><br><input type="time" id="hr" value="'+(S.lembrete||"19:00")+'"><button class="btn sec" id="ics">Adicionar à agenda</button></div>'+
   '<div class="card"><h3>Instalar no celular</h3><p class="mu sm">iPhone: Safari → Compartilhar → Adicionar à Tela de Início.<br>Android: Chrome → ⋮ → Instalar app.</p></div>'+
   '<div class="card"><h3>📋 Relatório para o '+esc(C.professor)+'</h3><p class="mu sm">Manda seu resumo da semana para o professor saber onde você trava e preparar a correção.</p><button class="btn" id="rel">Enviar relatório da semana</button></div>'+
-  '<div class="card"><h3>💾 Levar meu progresso</h3><p class="mu sm">Trocou de celular ou de navegador? Gere seu link pessoal e abra no aparelho novo: ofensiva, XP e palavras vão junto.</p><button class="btn sec" id="bk">Gerar meu link de progresso</button></div>'+
+  '<div class="card"><h3>💾 Levar meu progresso</h3><p class="mu sm">Trocou de celular ou de navegador? Gere seu link pessoal e abra no aparelho novo: ofensiva, XP e palavras vão junto.</p><button class="btn sec" id="bk">Gerar meu link de progresso</button>'+(gp?'<button class="btn sec" id="bkv">↶ Voltar ao progresso guardado ('+esc(gp.nome)+', '+gp.xp+' XP)</button>':'')+'</div>'+
   (!A.ligado?'':'<div class="card"><h3>🔑 Minha conta</h3>'+(SES?'<p class="mu sm">Conectado como <b>'+esc(SES.nome)+'</b> · '+esc(SES.turma)+'. Seu progresso fica salvo na conta e entra no ranking da turma.</p><button class="btn sec" id="sai">Sair da conta neste celular</button>':'<p class="mu sm">Você está sem conta: o progresso existe só neste celular. Com o código do professor ele fica salvo e entra no ranking da turma.</p><button class="btn" id="con">Conectar meu código</button>')+'</div>')+
   '<button class="btn sec" id="rs">Apagar meus dados deste celular</button>';
   velLigar();
@@ -501,6 +508,7 @@ function perfil(){
   $("#rel").onclick=function(){compartilhar(relatorio())};
   $("#bk").onclick=function(){var d=JSON.stringify(S),b=btoa(unescape(encodeURIComponent(d))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
     compartilhar("Meu progresso no "+C.appNome+" (abra no celular novo): "+location.href.split(/[?#]/)[0]+"#p="+b)};
+  if(gp)$("#bkv").onclick=function(){var atual=S;S=gp;save();guardar(atual);aplicarEscudos();toast("↶ Progresso de "+S.nome+" de volta");perfil()};
   $("#ics").onclick=function(){var h=$("#hr").value||"19:00";S.lembrete=h;save();
     var d=today().replace(/-/g,""),hm=h.replace(":","")+"00";
     var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Guilda//PT","BEGIN:VEVENT","UID:guilda-"+Date.now()+"@guilda","DTSTAMP:"+d+"T000000","DTSTART:"+d+"T"+hm,"DURATION:PT5M","RRULE:FREQ=DAILY","SUMMARY:⚔️ Missão de inglês da Guilda (5 min)","DESCRIPTION:"+location.href.split("?")[0],"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Missão da Guilda","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
@@ -556,9 +564,9 @@ function nivelFinal(ok,fala){var i=CEFR.indexOf(NIVL[Math.max(0,Math.min(NIVL.le
 function nivelFala(ok,k,notas){
   var R=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!R||k>=NIVF.length){var media=notas.length?Math.round(notas.reduce(function(a,b){return a+b},0)/notas.length):null;return nivelResultado(ok,media)}
-  var fr=NIVF[k];app.innerHTML='<div class="stepn">Teste de nível · fala '+(k+1)+' de '+NIVF.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round((NIVQ.length+k)/(NIVQ.length+NIVF.length)*100)+'%"></i></div><h2>'+esc(fr)+'</h2><p class="mu sm">Ouça e depois fale a frase em voz alta.</p>'+
+  var fr=NIVF[k];app.innerHTML='<div class="stepn">Teste de nível · fala '+(k+1)+' de '+NIVF.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round((NIVQ.length+k)/(NIVQ.length+NIVF.length)*100)+'%"></i></div><h2 id="nvq" tabindex="-1">'+esc(fr)+'</h2><p class="mu sm">Ouça e depois fale a frase em voz alta.</p>'+
     '<div class="two"><button class="btn sec" id="ou">🔊 Ouvir</button><button class="btn" id="mi">🎤 Falar</button></div><div id="res" class="mu" style="min-height:44px;margin:12px 0"></div><button class="btn sec" id="px">Pular esta frase</button>';
-  var feito=false,nota1=null;
+  var feito=false,nota1=null;nvFoco();
   $("#ou").onclick=function(){falar(fr,.85)};
   $("#mi").onclick=function(){var r=new R();r.lang="en-US";r.interimResults=false;r.maxAlternatives=1;$("#mi").classList.add("rec");$("#res").textContent="Ouvindo...";
     r.onresult=function(e){var n=nota(fr,e.results[0][0].transcript);nota1=n.pct;$("#res").innerHTML='<b>'+n.pct+'%</b> desta frase.';$("#px").textContent="Próxima"};
@@ -567,17 +575,20 @@ function nivelFala(ok,k,notas){
   $("#px").onclick=function(){if(feito)return;feito=true;nivelFala(ok,k+1,nota1===null?notas:notas.concat([nota1]))};
 }
 function nivelResultado(ok,fala){S.cefr=nivelFinal(ok,fala);S.cefrFala=fala;S.cefrData=today();save();
-    app.innerHTML='<div class="card done"><div class="big">🎯</div><h1>Seu nível estimado: '+S.cefr+'</h1><p>Leitura e gramática: '+ok+' de '+NIVQ.length+' certas</p><p>'+(fala===null?'Fala: não avaliada neste celular':'Fala: '+fala+'% das palavras entendidas')+'</p><p class="mu sm">É uma estimativa rápida. Na aula, o professor confirma ouvindo você conversar.</p></div><button class="btn" id="exp">Marcar aula experimental</button><button class="btn sec" id="vt" style="margin-top:10px">Voltar</button>';
-    $("#exp").onclick=aulaExp;$("#vt").onclick=function(){go("hoje")}}
+    app.innerHTML='<div class="card done"><div class="big">🎯</div><h1 id="nvq" tabindex="-1">Seu nível estimado: '+S.cefr+'</h1><p>Leitura e gramática: '+ok+' de '+NIVQ.length+' certas</p><p>'+(fala===null?'Fala: não avaliada neste celular':'Fala: '+fala+'% das palavras entendidas')+'</p><p class="mu sm">É uma estimativa rápida. Na aula, o professor confirma ouvindo você conversar.</p></div><button class="btn" id="exp">Marcar aula experimental</button><button class="btn sec" id="vt" style="margin-top:10px">Voltar</button>';
+    $("#exp").onclick=aulaExp;$("#vt").onclick=function(){go("hoje")};nvFoco()}
 function nivelamento(i,ok){
   if(i>=NIVQ.length)return nivelFala(ok,0,[]);
-  var q=NIVQ[i],h='<div class="stepn">Teste de nível · '+(i+1)+' de '+NIVQ.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round(i/NIVQ.length*100)+'%"></i></div><h2>'+esc(q[0])+'</h2>';
+  var q=NIVQ[i],h='<div class="stepn">Teste de nível · '+(i+1)+' de '+NIVQ.length+'</div><div class="bar" style="margin-bottom:14px"><i style="width:'+Math.round(i/NIVQ.length*100)+'%"></i></div><h2 id="nvq" tabindex="-1">'+esc(q[0])+'</h2>';
   q[1].forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'});
   h+='<button class="btn sec" id="nx" style="margin-top:10px">Não sei, pular</button>';app.innerHTML=h;
   var feito=false;
   [].forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){if(feito)return;feito=true;nivelamento(i+1,ok+(+b.dataset.k===q[2]?1:0))}});
   $("#nx").onclick=function(){if(!feito){feito=true;nivelamento(i+1,ok)}};
+  if(i>0)nvFoco();
 }
+// teclado e leitor de tela: depois de cada resposta a tela é trocada; o foco vai para a pergunta nova (ou o resultado), não cai no fim da página
+function nvFoco(){var h=$("#nvq");if(h)try{h.focus({preventScroll:true})}catch(e){h.focus()}}
 
 // ---------- prévia (só para prints) ----------
 if(Q.get("demo")==="1"&&!S){S={nome:"JV",nivel:2,obj:"Trabalho",inicio:addDays(today(),-4),xp:340,feitos:[addDays(today(),-4),addDays(today(),-3),addDays(today(),-2),addDays(today(),-1)],acertos:4,escudos:1,deck:{"nice to meet you":{pt:"prazer em te conhecer",cx:0,due:today()},"I'm from":{pt:"eu sou de",cx:1,due:today()},"actually":{pt:"na verdade",cx:0,due:today()}}};}
@@ -586,8 +597,10 @@ if(Q.get("demo")==="1"&&!S){S={nome:"JV",nivel:2,obj:"Trabalho",inicio:addDays(t
 (function(){var m=location.hash.match(/[#&]p=([A-Za-z0-9_-]+)/);if(!m)return;
   try{var j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));
     if(j&&typeof j.nome==="string"&&Array.isArray(j.feitos)&&typeof j.xp==="number"){
-      var ok=!S||(S.xp<=j.xp)||confirm("Trocar o progresso deste celular ("+S.xp+" XP) pelo do link ("+j.xp+" XP)?");
-      if(ok){S=j;save();setTimeout(function(){toast("💾 Progresso de "+j.nome+" carregado!")},300)}}}catch(e){}
+      // mesmo aluno com mais XP no link: troca direto; outro nome ou menos XP: pergunta. Nos dois casos o atual fica guardado (dá para voltar no Perfil)
+      var igual=S&&JSON.stringify(S)===JSON.stringify(j);
+      var ok=!S||igual||(S.nome===j.nome&&S.xp<=j.xp)||confirm("Este celular já tem o progresso de "+S.nome+" ("+S.xp+" XP). Trocar pelo de "+j.nome+" ("+j.xp+" XP)? O atual fica guardado e volta pelo Perfil.");
+      if(ok){if(S&&!igual)guardar(S);S=j;save();setTimeout(function(){toast("💾 Progresso de "+j.nome+" carregado!")},300)}}}catch(e){}
   history.replaceState(null,"",location.pathname+location.search)})();
 // entrada: com conta, busca primeiro o que está salvo nela (no máximo 4 s; sem internet abre com o que há no celular)
 var abrir=function(){aplicarEscudos();go(Q.get("t")||"hoje")};

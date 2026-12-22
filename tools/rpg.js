@@ -54,10 +54,15 @@ function rpgTip(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYea
 // (revisão 02/12 13h23: no dia de subir de nível vinham LEVEL UP + HABILIDADE + ATRIBUTO). Junta no último da fila se ele
 // ainda não abriu, ou se abriu há menos de 1,5 s (ninguém leu ainda). Máximo de 4 avisos por janela.
 const SYS_FAM=/^(ATRIBUTO|HABILIDADE DESBLOQUEADA)$/;
+// Procura a janela de evolução da fila em que o aviso entra (08/12: antes só olhava a ÚLTIMA da fila; com CHEFÃO DERROTADO
+// no meio, HABILIDADE + CHEFÃO + ATRIBUTO viravam 3 janelas, o Portão segurava a 3ª na memória e ela sumia ao fechar o app).
+function sysFamAt(tag,cb,lbl){if(!SYS_FAM.test(tag)||cb||lbl)return -1;
+  for(let i=sysQ.length-1;i>=0;i--){const q=sysQ[i];if(!SYS_FAM.test(q[0])||q[3]||q[4]||(q[5]||[]).length>=3)continue;
+    const shown=i===0&&sysShown&&sysShown.isConnected;if(!shown||Date.now()-(sysShown._at||0)<1500)return i;}
+  return -1;}
 let sysQ=[];function sysPop(tag,title,text,cb,lbl){
-  if(SYS_FAM.test(tag)&&!cb&&!lbl&&sysQ.length){const q=sysQ[sysQ.length-1];const shown=sysQ.length===1&&sysShown&&sysShown.isConnected;
-    if(SYS_FAM.test(q[0])&&!q[3]&&!q[4]&&(q[5]||[]).length<3&&(!shown||Date.now()-(sysShown._at||0)<1500)){
-      (q[5]=q[5]||[]).push([tag,title,text]);if(shown)sysExtra(sysShown,[tag,title,text]);return;}}
+  const i=sysFamAt(tag,cb,lbl);if(i>=0){const q=sysQ[i];(q[5]=q[5]||[]).push([tag,title,text]);
+    if(i===0&&sysShown&&sysShown.isConnected)sysExtra(sysShown,[tag,title,text]);return;}
   sysQ.push([tag,title,text,cb,lbl]);if(sysQ.length===1)sysNext();}
 function sysExtra(m,x){const c=m.querySelector(".card"),b=c&&c.querySelector("button.go");if(!b)return;const d=document.createElement("div");d.className="sysx";
   const t=document.createElement("div");t.className="tag";t.textContent=x[0];const h=document.createElement("strong");h.textContent=x[1];const p=document.createElement("p");p.className="sm";p.textContent=x[2];p.id="sysP"+(sysNext._n=(sysNext._n||0)+1);
