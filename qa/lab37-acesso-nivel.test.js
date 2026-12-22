@@ -29,6 +29,10 @@ for(const vp of [{width:390,height:844},{width:320,height:568}]){const tag=vp.wi
     foco.push(await p.evaluate(()=>{const a=document.activeElement;return a&&a!==document.body&&document.getElementById('app').contains(a)?a.tagName+':'+a.textContent.slice(0,30):'BODY'}));}
   const perg=foco.slice(0,9);
   ok(`${tag}: depois de cada resposta o foco vai para a pergunta nova (9/9)`,perg.every(x=>x.startsWith('H2')),perg.filter(x=>!x.startsWith('H2')).length+' no body: '+perg[0]);
+  // desde o #579 vêm 3 frases de fala antes do resultado: o foco acompanha cada uma; aqui pula as 3 (sem microfone no teste)
+  const quem=()=>p.evaluate(()=>{const a=document.activeElement;return a.tagName+':'+a.textContent.slice(0,30)});
+  const fala=[foco[9]];for(let i=0;i<3&&await p.$('#px');i++){await p.focus('#px');await p.keyboard.press('Enter');await p.waitForTimeout(60);fala.push(await quem());}
+  ok(`${tag}: foco vai para cada frase de fala (3/3)`,fala.length===4&&fala.slice(0,3).every(x=>x.startsWith('H2:')),fala.join(' | '));foco[9]=fala[fala.length-1];
   ok(`${tag}: no fim o foco vai para o resultado do nível`,/^H1:Seu nível estimado/.test(foco[9]),foco[9]);
   ok(`${tag}: nível salvo no progresso (campo cefr)`,await p.evaluate(()=>!!JSON.parse(localStorage.getItem('ge-v1')).cefr));
   ok(`${tag}: progresso antigo intacto (nome e XP)`,await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('ge-v1'));return s.nome==='Ana'&&s.xp===40}));
