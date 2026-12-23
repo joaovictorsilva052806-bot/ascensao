@@ -11,7 +11,10 @@ const M2="Pedido #H-CD34\n• 1x Bolo da Ceia Chocolate com brigadeiro · R$ 110
 (async()=>{const b=await chromium.launch();
 const ctx=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 await ctx.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
-const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|navigator.vibrate/.test(m.text()))errs.push(m.text())});
+const p=await ctx.newPage();
+// data fixa antes do prazo (CONFIG.prazo = 20/12/2026): depois dele o site fecha as encomendas de propósito e este teste ficava vermelho pela data
+await p.clock.setFixedTime(new Date('2026-12-15T10:00:00-03:00'));
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|navigator.vibrate/.test(m.text()))errs.push(m.text())});
 await p.goto(U);await p.waitForTimeout(300);
 ok('rodapé tem "Área da Helê"',await p.isVisible('#linkPainel'));
 await p.click('#linkPainel');await p.waitForTimeout(200);
