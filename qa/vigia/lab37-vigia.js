@@ -22,7 +22,7 @@ const PISO={performance:0.7,accessibility:0.9,'best-practices':0.8};
       const achou=await p.waitForSelector(sel,{timeout:15000}).then(()=>true).catch(()=>false);
       ok(nome+' mostra a tela de entrada',achou);
       ok(nome+' sem erro de JavaScript',!errs.length,errs.join(' | ').slice(0,160));
-      await p.addScriptTag({content:axe});
+      await p.evaluate(axe);   // evaluate, e não addScriptTag: a CSP do painel (script-src 'self') barra script embutido
       const v=await p.evaluate(async()=>(await axe.run(document,{runOnly:['wcag2a','wcag2aa']})).violations.map(x=>x.impact+':'+x.id+'('+x.nodes.length+')'));
       const graves=v.filter(x=>/^(critical|serious)/.test(x));
       ok(nome+' sem falha grave de acessibilidade (axe, WCAG A/AA)',!graves.length,graves.join(', '));

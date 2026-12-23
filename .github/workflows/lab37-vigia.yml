@@ -37,10 +37,12 @@ jobs:
       - name: Testes do LAB 37
         id: testes
         continue-on-error: true
+        shell: bash   # liga o pipefail: sem ele o "| tee" engole a falha e a issue nunca abre
         run: bash qa/rodar.sh $(ls qa/lab37-*.test.js | sed 's#qa/##;s#\.test\.js##') | tee testes.txt   # todos os testes do LAB 37, inclusive os que vierem depois
       - name: Páginas publicadas, acessibilidade e Lighthouse
         id: vigia
         continue-on-error: true
+        shell: bash   # pipefail (ver acima)
         run: node qa/vigia/lab37-vigia.js "$SITE" | tee vigia.txt
       - name: Resumo da rodada
         if: always()

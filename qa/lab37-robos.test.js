@@ -15,6 +15,10 @@ for(const [n,t] of Object.entries(wf)){
 ok('codeql: analisa JavaScript',/languages: javascript-typescript/.test(wf.codeql));
 ok('vigia: só abre issue quando há achado, sem repetir',/assinatura:\$A/.test(wf.vigia)&&/outcome == 'failure'/.test(wf.vigia));
 ok('vigia: roda todos os testes do LAB 37 (qa/lab37-*.test.js)',/ls qa\/lab37-\*\.test\.js/.test(wf.vigia)&&fs.readdirSync(D+'qa').filter(f=>/^lab37-.*\.test\.js$/.test(f)).length>=3);
+// 23/12/2026: a rodada de 21/12 registrou FAIL e terminou verde, porque "comando | tee" devolve o código do tee.
+{const passos=t=>t.split(/\n(?=      - )/).filter(x=>/\| tee /.test(x));const ps=passos(wf.vigia);
+ok('vigia: passo com "| tee" usa shell: bash (pipefail), senão a falha some',ps.length>0&&ps.every(x=>/^        shell: bash\b/m.test(x)),ps.length+' passo(s)');}
+ok('vigia: axe entra por evaluate (a CSP do painel barra addScriptTag)',!/addScriptTag\(/.test(js)&&/p\.evaluate\(axe\)/.test(js));
 const acoes=[...js.matchAll(/acao:'([^']+)'/g)].map(m=>m[1]);
 ok('vigia: a única ação no servidor é a pública "config" (só leitura)',acoes.length===1&&acoes[0]==='config',acoes.join(','));
 ok('vigia: não guarda e-mail nem dado de aluno no código',!/[\w.+-]+@[a-z][\w-]*\.[a-z]{2,}/i.test(js+wf.vigia));
