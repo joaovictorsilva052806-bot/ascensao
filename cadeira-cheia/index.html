@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Cadeira cheia</title>
+<meta name="description" content="Demonstração: o cliente volta na data certa e ocupa os horários vazios da barbearia.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Cadeira cheia">
+<meta property="og:description" content="Demonstração: o cliente volta na data certa e ocupa os horários vazios da barbearia.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170d0f);--ink:light-dark(#231417,#f6ecec);--soft:light-dark(#edf1f3,#291a1d);--mut:light-dark(#5d4b4e,#c3afb1);--line:light-dark(#c3ccd1,#543b3f);--red:#7a1626;--redtx:light-dark(#7a1626,#ff9aa5);--blue:light-dark(#0f6aa8,#6fc0f2);--onblue:light-dark(#fff,#0b1a24);--chat:light-dark(#d9f3dc,#173a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,12vw,72px)}h2{font-size:clamp(33px,8.6vw,46px)}h3{font-size:24px}
+p{margin:0}a{color:var(--blue)}
+.w{max-width:720px;margin:auto;padding-inline:20px}
+.hero,.end{background:var(--red);color:#fff}
+.hero{overflow:hidden}.hero .w{padding-top:22px;position:relative}
+.for{font-size:15px;color:#f7d3d8}
+.hero h1{margin:16px 0 12px}
+.hero .say{font-size:19px;line-height:1.4;max-width:30em}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;gap:4px}
+.gain{padding:24px 0 30px}.gain i{font-style:normal;color:#fbdfe2}.gain b{display:block;font:700 clamp(48px,14.5vw,84px)/.95 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}
+.gain span{display:block;font-size:16px;line-height:1.35;color:#fbdfe2;margin-top:8px}
+.duo svg{width:100%;display:block;margin-bottom:-12px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:10px;background:#fff;color:#7a1626;font-weight:600;font-size:18px;text-decoration:none;margin-top:20px}
+section{padding:44px 0;scroll-margin-top:0}section>.w,.card{grid-template-columns:minmax(0,1fr)}section>.w{display:grid;gap:22px}
+.alt{background:var(--soft)}
+.lead{font-size:18px;color:var(--mut);margin-top:9px}
+.card{background:var(--bg);border-radius:16px;padding:20px 18px;display:grid;gap:18px;border:1px solid var(--line)}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:9px}
+.chips{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
+button,.chips label{font:600 17px/1.2 Barlow,system-ui,sans-serif;min-height:50px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:8px 5px}button{width:100%}
+.chips label{display:grid;place-items:center;text-align:center;position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0}
+.chips label:has(:checked){background:var(--red);border-color:var(--red);color:#fff}
+.chips label:has(:focus-visible),button:focus-visible,a:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.go{background:var(--blue);border-color:var(--blue);color:var(--onblue);width:100%;min-height:54px;font-size:18px}
+.big{font-size:clamp(42px,12vw,60px);color:var(--redtx)}
+.when{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:8px}
+.offer{border-left:0;background:var(--soft);border-radius:12px;padding:14px 15px}
+.msg{background:var(--chat);border-radius:14px 14px 3px 14px;padding:13px 15px;margin-left:22px}
+.ans{background:var(--soft);border-radius:14px 14px 14px 3px;padding:13px 15px;margin-right:60px;justify-self:start}
+.note{font-size:15px;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.day b{display:block;font-size:17px}.sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0 5px}
+.sl svg{width:100%;display:block;fill:none;stroke:var(--line);stroke-width:1.6}.sl .f{fill:var(--redtx);stroke:none}.sl .n{fill:var(--blue);stroke:none}
+.day span{font-size:15px;color:var(--mut)}
+.sum{position:sticky;top:8px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:12px;padding:12px 16px;font-weight:600}.sum b{font:700 32px/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap;flex:none}
+.cl{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.top span{font-weight:600;color:var(--redtx);text-align:right}.top .y{color:var(--blue)}.top .no{color:var(--mut)}
+.rg{display:grid;gap:3px}.rg div{display:flex;justify-content:space-between;gap:12px}.rg b{white-space:nowrap;flex:none}
+input[type=range]{width:100%;height:36px;accent-color:var(--blue);margin:0}
+.eq{display:grid;gap:10px}.eq div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:10px}.eq b{white-space:nowrap;flex:none}
+.ok{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;cursor:pointer}.ok input{width:26px;height:26px;margin:0;accent-color:var(--blue)}.ok input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+dl{margin:0;display:grid}dl div{border-top:1px solid var(--line);padding:14px 0}dt{font-weight:600;font-size:18px}dd{margin:3px 0 0}
+ul{margin:0;padding-left:20px;display:grid;gap:9px}
+.fact{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}.fact b{font:700 42px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--redtx)}
+.end{padding:44px 0 36px}.end p{color:#fbdfe2;font-size:18px}.end .by{font-size:15px;border-top:1px solid #a4495a;padding-top:16px}
+@media(prefers-reduced-motion:no-preference){.sl svg{transition:fill .4s}.ans{animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="w"><p class="for">Demonstração para a Leal Barber Club, feita pela Bellardi Projetos. Não é página oficial da barbearia.</p>
+<h1>Cadeira cheia</h1><p class="say">Um jeito de trazer o cliente de volta na data certa e ocupar os horários vazios. Você continua com o aplicativo e o clube de hoje.</p>
+<a class="cta" href="#cliente">Ver funcionando</a>
+<div class="duo"><p class="gain"><i>Cerca de</i><b>R$ 1.000</b><span>a mais de faturamento por mês, uns R$ 600 depois da comissão. É estimativa, e você ajusta com os seus números.</span></p>
+<svg viewBox="0 0 300 300" role="img" aria-label="Cadeira de barbeiro"><defs><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#8fa0a8"/><stop offset=".4" stop-color="#f3f7f9"/><stop offset="1" stop-color="#7d8f98"/></linearGradient><linearGradient id="c" x1="0" x2="1" y2=".4"><stop offset="0" stop-color="#2c1216"/><stop offset="1" stop-color="#160709"/></linearGradient></defs>
+<ellipse cx="150" cy="285" rx="118" ry="13" fill="#560c18"/>
+<path d="M84 278q66-24 132 0v8H84z" fill="url(#m)"/><rect x="134" y="206" width="32" height="62" fill="url(#m)"/>
+<path d="M66 214l-42 34 8 9 52-32z" fill="url(#m)"/><rect x="12" y="246" width="44" height="11" rx="5" fill="url(#m)"/>
+<path d="M196 20q24-6 34 14l8 30q2 14-12 16l-34 5q-14 0-15-13l-2-30q0-18 21-22z" fill="url(#c)"/><path d="M186 40q18-10 36-3" stroke="#6d3941" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="203" y="78" width="13" height="22" fill="url(#m)"/>
+<path d="M176 100q42-12 60 4 8 40-8 98h-60q-6-60 8-102z" fill="url(#c)"/><path d="M186 122q22-9 42 0M182 146q23-9 46 0M180 170q22-9 44 0" stroke="#6d3941" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M62 184q0-12 14-12h146q14 0 14 14v14q0 14-14 14H78q-16 0-16-16z" fill="url(#c)"/><path d="M76 182h92" stroke="#6d3941" stroke-width="4" stroke-linecap="round"/>
+<path d="M92 136h92q10 0 10 9t-10 9h-10v24h-13v-24H92q-10 0-10-9t10-9z" fill="url(#m)"/><path d="M92 134h84q8 0 8 7H84q0-7 8-7z" fill="#2c1216"/></svg></div></div></header>
+<main>
+<section id="cliente"><div class="w"><div><h2>O cliente escolhe a volta ainda na cadeira</h2><p class="lead">Ele aponta a câmera para um código no espelho e abre esta tela. São três perguntas, sem baixar nada. Experimente.</p></div>
+<div class="card"><fieldset><legend>De quanto em quanto tempo você gosta de cortar?</legend><div class="chips" style="--n:4" id="q-r"></div></fieldset>
+<fieldset><legend>O que você faz?</legend><div class="chips" id="q-b"></div></fieldset>
+<fieldset><legend>Que dias são melhores?</legend><div class="chips" id="q-d"></div></fieldset>
+<div class="when" aria-live="polite"><p>Sua volta</p><p class="big" id="date"></p><p class="offer" id="tip"></p></div>
+<label class="ok" for="lem"><input type="checkbox" id="lem"><span>Pode me lembrar pelo WhatsApp quando chegar a data</span></label><button class="go" id="want" type="button">Pedir meu horário</button><div id="cm" hidden><p style="margin-bottom:9px">Chega assim no WhatsApp da barbearia, que confirma a hora:</p><p class="msg" id="cmt"></p></div></div></div></section>
+<section class="alt" id="dono"><div class="w"><div><h2>Quem passou da data, você chama</h2><p class="lead">São cinco nomes por dia, com a mensagem pronta. Toque em Chamar e veja as cadeiras.</p></div>
+<div class="card"><div class="week" id="week"></div></div><div class="sum" aria-live="polite"><span id="cnt"></span><b id="val"></b></div>
+<div class="card" id="list"></div><button type="button" id="undo">Começar de novo</button>
+<p class="note">Clientes, respostas e agenda fictícios. Nada é enviado daqui. Aqui três de cinco aceitam, só para mostrar a tela. A conta abaixo usa um em cada dez.</p></div></section>
+<section id="como"><div class="w"><h2>Como seria no dia a dia</h2>
+<dl><div><dt>Seu aplicativo continua</dt><dd>Agenda, clube e avisos seguem nele. Quando o cliente aceita, você marca o horário lá, como já faz. Nada passa de um para o outro sozinho.</dd></div>
+<div><dt>De onde saem os nomes</dt><dd>Da data que o cliente escolheu na cadeira e da lista de sumidos do seu aplicativo, que o site do BestBarbers diz mostrar. O aviso de lá chega a quem tem o aplicativo com a notificação ligada. Aqui é conversa, uma pessoa por vez.</dd></div>
+<div><dt>Quem envia é você</dt><dd>A mensagem sai do WhatsApp da barbearia, e você lê antes. São poucas por dia, porque disparo em massa pode bloquear o número.</dd></div>
+<div><dt>Só para quem autorizou</dt><dd>O cliente marca na tela que aceita o lembrete e sai quando pedir. Quem vier da lista do aplicativo também precisa ter aceitado antes. Para menor de idade, quem autoriza é o responsável.</dd></div>
+<div><dt>O que ainda falta</dt><dd>Esta página é só a demonstração, e a versão de uso ainda não existe. Ela seria montada com vocês e testada com poucos clientes primeiro.</dd></div></dl></div></section>
+<section class="alt" id="ganho"><div class="w"><div><h2>Quanto isso pode render</h2><p class="lead">Mexa nos valores e veja o resultado da sua barbearia.</p></div>
+<div><p>Faturamento a mais por mês, estimado</p><p class="big" id="tot"></p><p class="note" id="net"></p></div>
+<div class="eq" id="eq"></div><div id="rg" style="display:grid;grid-template-columns:minmax(0,1fr);gap:18px"></div><button type="button" id="reset">Voltar aos valores iniciais</button>
+<div class="card"><h3>De onde vêm os valores</h3><ul><li>R$ 80 é o corte com barba em dezembro de 2026. R$ 189,99 é o clube anunciado no Instagram da barbearia em 17/12/2026.</li><li>R$ 65 por visita é exemplo: metade só corte, a R$ 50 supostos, e metade corte com barba.</li><li>Um em cada dez voltar também é suposição. Conte só quem não voltaria sozinho.</li><li>Cinco mensagens por dia pedem 110 clientes atrasados no mês. Se a sua lista for menor, baixe esse número.</li><li>O clube só é oferecido a quem gasta menos que ele. Quem entra pode vir mais vezes, e isso muda a conta se o barbeiro ganha por atendimento.</li><li>Taxas do cartão e do aplicativo não estão descontadas.</li></ul></div></div></section>
+<section><div class="w"><h2>O que dizem os números de fora</h2>
+<div class="fact"><b>48%</b><p>dos clientes marcam uma vez e não voltam, em texto de 2026 da <a href="https://getsquire.com/business-edge/barbershop-client-retention/why-barbershop-clients-dont-come-back">Squire</a>, sistema americano para barbearias. Ela vende esse serviço e não explica como contou.</p></div>
+<div class="fact"><b>+20%</b><p>em venda de assinaturas, enquanto cliente novo caiu 17%. Barbearias da América do Norte em 2025, dados da <a href="https://www.zenoti.com/thecheckin/barbershop/barbershop-trends-2026">Zenoti</a>, que também vende sistema.</p></div>
+<div class="fact"><b>79%</b><p>compareceram quando receberam lembrete por mensagem, contra 68% sem lembrete. <a href="https://pubmed.ncbi.nlm.nih.gov/24310741/">Revisão de sete estudos</a>, de 2013, em consultas de saúde. Não é barbearia.</p></div></div></section>
+</main>
+<footer class="end"><div class="w" style="display:grid;gap:16px"><h2>Quer ver com os números da sua barbearia?</h2><p>Me responde na conversa em que você recebeu este link.</p><p class="by">João Victor Silva, fundador da Bellardi Projetos, Divinópolis. A lista de clientes fica só com a barbearia, e quem pedir para não receber mensagem sai dela.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),R0=n=>(n<0?'− ':'')+'R$ '+Math.abs(Math.round(n)).toLocaleString('pt-BR');
+const DEF={tk:65,msg:5,volta:10,ass:10,com:40},CLUBE=189.99,COMBO=80,CORTE=50;
+let S={r:15,b:1,d:'semana',lem:false,sent:false,called:[],g:{...DEF}};
+const DW=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],D3=['segunda','terça','quarta'];
+const Q={r:[[7,'7 dias'],[15,'15 dias'],[21,'21 dias'],[30,'30 dias']],b:[[0,'Só corte'],[1,'Corte e barba']],d:[['semana','Segunda a quarta'],['fim','Quinta a sábado']]};
+function chips(){for(const k in Q)$('q-'+k).innerHTML=Q[k].map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}" ${S[k]==v?'checked':''}>${t}</label>`).join('')}
+const FX=['1-1','4-21','5-1','9-7','10-12','11-2','11-15','11-20','12-25'];
+function off(d){if(FX.includes(d.getMonth()+1+'-'+d.getDate()))return true;const y=d.getFullYear(),a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,q=h+l-7*m+114,e=new Date(y,(q/31|0)-1,q%31+1,12);return[-47,-2,60].includes(Math.round((d-e)/864e5))}
+function next(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+S.r);const ok=S.d=='semana'?[1,2,3]:[4,5,6];
+ while(!ok.includes(d.getDay())||off(d))d.setDate(d.getDate()+1);return DW[d.getDay()]+', '+d.getDate()+'/'+(d.getMonth()+1)}
+function client(){const d=next(),n=Math.floor(30/S.r),av=n*(S.b?COMBO:CORTE);let t='';
+ if(n>=2&&av<CLUBE&&CLUBE-av<40)t=`No seu ritmo são ${n} visitas por mês, R$ ${av}. No clube, por R$ 29,99 a mais, você vem quantas vezes quiser.`;
+ $('date').textContent=d;$('tip').textContent=t;$('tip').hidden=!t;
+ $('cmt').textContent=`Oi! Quero deixar ${S.b?'meu corte e barba marcados':'meu corte marcado'} para ${d}.${t?' Me fala do clube também?':''}${S.lem?' Pode me lembrar por aqui quando chegar a data.':''}`;
+ $('lem').checked=S.lem;$('cm').hidden=!S.sent;$('want').hidden=S.sent}
+const C=[['Rafael',21,47,80,1,'15h','Bora! Pode marcar.'],['Diego',30,52,80,2,'16h','Fechado, tô aí.'],['Marcos',15,33,50,0,'10h',''],['Thiago',21,36,50,0,'11h','Opa, reserva pra mim!'],['Lucas',30,41,80,2,'14h','Essa semana não consigo.']],YES=[0,1,3],FULL=[4,5,6];
+let typing=-1,tm;
+function owner(){const add=[0,0,0];let v=0,y=0;S.called.forEach(i=>{if(YES.includes(i)&&i!=typing){add[C[i][4]]++;v+=C[i][3];y++}});
+ $('week').innerHTML=D3.map((n,k)=>`<div class="day"><b>${n[0].toUpperCase()+n.slice(1)}</b><div class="sl" aria-hidden="true">${Array.from({length:9},(_,j)=>`<svg viewBox="0 0 24 24" class="${j<FULL[k]?'f':j<FULL[k]+add[k]?'n':''}"><path d="M15.5 2.5h4l1 5h-4.5zM15.5 9h5l-.6 7.5H4.5v-4h10zM10.5 17.5h3V20H17v1.800H7V20h3.5z"/></svg>`).join('')}</div><span>${9-FULL[k]-add[k]} vazias</span></div>`).join('');
+ $('cnt').textContent=y?`${y} ${y>1?'cadeiras ocupadas':'cadeira ocupada'} por você`:'Nenhuma ocupada ainda';$('val').textContent=R0(v);
+ $('list').innerHTML=C.map((c,i)=>{const on=S.called.includes(i),w=i==typing,yes=YES.includes(i),ser=c[3]==80?'corte e barba':'corte';
+ const lab=!on?`${c[2]-c[1]} dias atrasado`:w?'Chamando':yes?`Volta ${D3[c[4]]}, ${c[5]}`:c[6]?'Fica para depois':'Sem resposta';
+ return`<div class="cl"${i?'':' style="border:0;padding:0"'}><div class="top"><h3>${c[0]}</h3><span class="${on&&!w?yes?'y':'no':''}">${lab}</span></div>${on?`<p class="msg">Fala, ${c[0]}! Já deu a hora do seu ${ser}. Tenho ${D3[c[4]]} às ${c[5]}. Reservo pra você?</p>${!w&&c[6]?`<p class="ans">${c[6]}</p>`:''}`:`<p class="note">Vem a cada ${c[1]} dias, para ${ser}. Faz ${c[2]} dias que não aparece.</p><button type="button" class="go" data-i="${i}">Chamar ${c[0]}</button>`}</div>`}).join('');
+ $('undo').hidden=!S.called.length}
+const G=[['tk','Valor médio por visita',30,120,5,v=>'R$ '+v],['msg','Mensagens por dia',0,15,1,v=>v],['volta','De cada 100 chamados, voltam',0,40,1,v=>v],['ass','Clientes de duas visitas que entram no clube',0,50,1,v=>v],['com','Comissão do barbeiro',0,60,5,v=>v+'%']];
+function ranges(){$('rg').innerHTML=G.map(g=>`<div class="rg"><div><label for="g-${g[0]}">${g[1]}</label><b id="v-${g[0]}"></b></div><input type="range" id="g-${g[0]}" data-k="${g[0]}" min="${g[2]}" max="${g[3]}" step="${g[4]}" value="${S.g[g[0]]}"></div>`).join('')}
+function gain(){const g=S.g,m=g.msg*22,n=Math.round(m*g.volta/100),b=n*g.tk,a=g.ass*(CLUBE-2*COMBO),t=a+b;
+ G.forEach(x=>$('v-'+x[0]).textContent=x[5](g[x[0]]));$('tot').textContent=R0(t);
+ $('net').textContent=`Tirando ${g.com}% de comissão, ficam ${R0(t*(1-g.com/100))} para a casa.`;
+ $('eq').innerHTML=[[`${n} clientes que voltam, em ${m} mensagens no mês`,b],[`${g.ass} clientes que trocam duas visitas de R$ 80 pelo clube`,a]].map(x=>`<div><span>${x[0]}</span><b>${R0(x[1])}</b></div>`).join('')}
+function start(d){if(d&&d.called)S={...S,...d,g:{...DEF,...d.g}};chips();client();owner();ranges();gain()}
+$('lem').onchange=e=>{S.lem=e.target.checked;client()};
+document.addEventListener('change',e=>{const k=e.target.name;if(!Q[k])return;S[k]=k=='d'?e.target.value:+e.target.value;S.sent=false;client()});
+$('want').onclick=()=>{S.sent=true;client()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(tm);const i=+b.dataset.i;S.called.push(i);typing=i;owner();tm=setTimeout(()=>{typing=-1;owner()},900)};
+$('undo').onclick=()=>{clearTimeout(tm);typing=-1;S.called=[];owner()};
+$('rg').oninput=e=>{S.g[e.target.dataset.k]=+e.target.value;gain()};
+$('reset').onclick=()=>{S.g={...DEF};ranges();gain()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
