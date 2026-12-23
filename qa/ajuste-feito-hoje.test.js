@@ -20,7 +20,9 @@ async function run(b,tag,url,pre){
   await p.clock.install({time:new Date('2026-12-07T19:00:00-03:00')});
   await p.goto(B+'/privacidade/');
   await p.evaluate(([pre,c,o])=>{localStorage.clear();const s=(k,v)=>localStorage.setItem(pre+k,typeof v==='string'?v:JSON.stringify(v));
-    s('cfg',c);s('prog',o);s('season','2');s('perm','1');s('intro','1');s('tele',{asked:1});},[pre,cfg,PROG]);
+    s('cfg',c);s('prog',o);s('season','2');s('perm','1');s('intro','1');s('tele',{asked:1});
+    s('news','5');// Novidades antigas já vistas: Hoje mostra 1 dica por vez e esse cartão vem antes do Ajuste (23/12: escondia o que este teste mede)
+  },[pre,cfg,PROG]);
   await p.goto(B+url);await p.clock.runFor(1500);await calm(p);
   // o portão do dia esconde os cartões até a 1ª ação: a 1ª ação é a própria principal atrasada (o caso real)
   let c=await card(p);
