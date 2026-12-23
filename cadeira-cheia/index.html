@@ -137,11 +137,11 @@ function gain(){const g=S.g,m=g.msg*22,n=Math.round(m*g.volta/100),b=n*g.tk,a=g.
  $('eq').innerHTML=[[`${n} clientes que voltam, em ${m} mensagens no mês`,b],[`${g.ass} clientes que trocam duas visitas de R$ 80 pelo clube`,a]].map(x=>`<div><span>${x[0]}</span><b>${R0(x[1])}</b></div>`).join('')}
 function start(d){if(d&&d.called)S={...S,...d,g:{...DEF,...d.g}};chips();client();owner();ranges();gain()}
 $('lem').onchange=e=>{S.lem=e.target.checked;client()};
-document.addEventListener('change',e=>{const k=e.target.name;if(!Q[k])return;S[k]=k=='d'?e.target.value:+e.target.value;S.sent=false;client()});
+document.addEventListener('change',e=>{const k=['r','b','d'].find(x=>x==e.target.name),o=k&&Q[k].find(x=>String(x[0])==e.target.value);if(!o)return;S[k]=o[0];S.sent=false;client()});
 $('want').onclick=()=>{S.sent=true;client()};
-$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(tm);const i=+b.dataset.i;S.called.push(i);typing=i;owner();tm=setTimeout(()=>{typing=-1;owner()},900)};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(tm);const i=C.findIndex((_,n)=>String(n)==b.dataset.i);if(i<0)return;S.called.push(i);typing=i;owner();tm=setTimeout(()=>{typing=-1;owner()},900)};
 $('undo').onclick=()=>{clearTimeout(tm);typing=-1;S.called=[];owner()};
-$('rg').oninput=e=>{S.g[e.target.dataset.k]=+e.target.value;gain()};
+$('rg').oninput=e=>{const x=G.find(g=>g[0]==e.target.dataset.k),v=Number(e.target.value);if(!x||!Number.isFinite(v))return;S.g[x[0]]=Math.min(x[3],Math.max(x[2],v));gain()};
 $('reset').onclick=()=>{S.g={...DEF};ranges();gain()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }</script></body></html>
