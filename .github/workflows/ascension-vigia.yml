@@ -39,6 +39,7 @@ jobs:
       - name: Páginas publicadas, acessibilidade e Lighthouse
         id: vigia
         continue-on-error: true
+        shell: bash   # liga o pipefail: sem ele o "| tee" engole a falha e a issue nunca abre
         run: node qa/vigia/ascension-vigia.js "$SITE" | tee vigia.txt
       - name: Resumo da rodada
         if: always()
