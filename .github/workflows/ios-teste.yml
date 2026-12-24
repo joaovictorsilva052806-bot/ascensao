@@ -28,7 +28,7 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
           test -d build/Build/Products/Debug-iphonesimulator/App.app
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Ascension-simulador
           path: nativo/build/Build/Products/Debug-iphonesimulator/App.app
