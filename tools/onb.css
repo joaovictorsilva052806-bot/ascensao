@@ -44,3 +44,5 @@
 .edform input:not([type=checkbox]),.edform select{font:inherit;background:rgba(0,212,255,.04);border:1px solid var(--line);color:var(--fg);border-radius:3px;padding:8px 10px;min-width:0}
 .edform .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.edform .row{flex-wrap:wrap}.edform .row>*{flex:1 1 auto;min-width:min-content}.link.danger{color:#ff7a7a}
 .panel.tip:not([hidden])~.panel.tip{display:none!important}
+/* 08/12: com reduce-motion, o ponto ativo dos passos troca de largura sem deslizar */
+@media (prefers-reduced-motion:reduce){.dots i{transition:none}}

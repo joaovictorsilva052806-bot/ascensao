@@ -12,12 +12,15 @@ Abra o app **Atalhos** → **+** → dê o nome `Ascension · Saúde` e adicione
 
 1. **Buscar amostras de saúde** · tipo **Passos** · data **é hoje** → **Calcular estatísticas**: **Soma**.
 2. **Buscar amostras de saúde** · tipo **Água** · data **é hoje** → **Soma** · unidade **mL**.
-3. **Data atual** → **Formatar data** · formato personalizado `yyyy-MM-dd`.
-4. **Texto**: `ASC1|[data]|p=[passos]|a=[água]` (troque os colchetes pelas variáveis dos passos 3, 1 e 2; números inteiros, sem ponto de milhar).
-5. **Copiar para a área de transferência**.
-6. **Mostrar notificação**: `Copiado. Abra o Ascension e toque em 📲.`
+3. **Se** a Soma de passos **não tem valor** → **Mostrar alerta** `Permita Passos e Água em Ajustes → Saúde → Acesso a dados → Atalhos` → **Parar este atalho** (assim nada é copiado sem permissão).
+4. **Data atual** → **Formatar data** · formato personalizado `yyyy-MM-dd`. Depois **Data atual** de novo → **Formatar data** · `HH:mm` (a hora da leitura).
+5. **Texto**: `ASC1|[data]|p=[passos]|a=[água]|h=[hora]` (troque os colchetes pelas variáveis; números inteiros, sem ponto de milhar).
+6. **Copiar para a área de transferência**.
+7. **Mostrar notificação**: `Copiado. Abra o Ascension e toque em 📲.`
 
-Exemplo do texto final: `ASC1|2026-12-07|p=6230|a=1800`
+Exemplo do texto final: `ASC1|2026-12-07|p=6230|a=1800|h=14:02`
+
+O Atalho antigo, sem `|h=`, continua valendo. Com a hora, o card mostra "Última leitura: Saúde, às 14h02".
 
 Na primeira vez o iPhone pede para o Atalho ler Passos e Água no Saúde. Toque em **Permitir**.
 

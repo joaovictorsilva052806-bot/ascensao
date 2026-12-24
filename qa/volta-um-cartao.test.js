@@ -28,11 +28,12 @@ for(const [route,pre,tag] of [['comecar/','asc-u','/comecar/'],['','ascensao','r
   if(vt==='390'){const y=await p.evaluate(()=>{const h=document.getElementById('titleName');return h?h.getBoundingClientRect().top:9999;});
     ok(T+'nome do jogador volta à 1ª tela',y>0&&y<844-60,'y='+y);
     ok(T+'sem rolagem lateral',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
-  // 1ª tarefa feita: o cartão de volta some e o Ajuste aparece
-  await p.evaluate(()=>{const c=document.querySelector('#quests .quest[data-q="q1"]');const bt=c&&[...c.querySelectorAll('button')].find(x=>/^Feito/.test(x.textContent.trim())&&x.getClientRects().length);if(bt)bt.click();});
+  // 1ª tarefa feita: o cartão de volta some e o Ajuste aparece. Desde 08/12 (qa/ajuste-feito-hoje) a 1ª tarefa aqui é a extra q2:
+  // a principal atrasada FEITA HOJE não vira mais cartão "ficou para trás" (seria bronca na hora da vitória).
+  await p.evaluate(()=>{const c=document.querySelector('#quests .quest[data-q="q2"]');const bt=c&&[...c.querySelectorAll('button')].find(x=>/^Feito/.test(x.textContent.trim())&&x.getClientRects().length);if(bt)bt.click();});
   await p.clock.runFor(1500);
   for(let i=0;i<8;i++){const n=await p.evaluate(()=>{const m=[...document.querySelectorAll('.sysmodal:not([hidden]):not(#clsModal) button.go, #levelup:not([hidden]) #luClose')].find(x=>x.getClientRects().length);if(m){m.click();return 1;}return 0;});if(!n)break;await p.clock.runFor(300);}
-  let s=await st(p,pre);ok(T+'tarefa marcada',(s.log['2026-11-30']||[]).some(e=>e.q==='q1'),JSON.stringify(s.log['2026-11-30']));
+  let s=await st(p,pre);ok(T+'tarefa marcada',(s.log['2026-11-30']||[]).some(e=>e.q==='q2'),JSON.stringify(s.log['2026-11-30']));
   ok(T+'cartão de volta some depois da 1ª tarefa',!(await vis(p,'#ntVolta')));
   ok(T+'Ajuste sugerido volta depois da 1ª tarefa',await vis(p,'#adjCard'));
   ok(T+'nada novo gravado (sem prog.adj, campo antigo fica)',!s.adj&&s.velho==='fica'&&s.log['2026-11-24'].length===1,JSON.stringify({adj:s.adj,v:s.velho}));

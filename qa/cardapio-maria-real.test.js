@@ -50,6 +50,6 @@ for(const [w,h] of [[390,844],[320,640]]){const tag=w+'px';
   ok('save antigo: número antigo do JV vira o da padaria',JSON.parse(await p.evaluate(()=>localStorage.getItem('pad_cfg'))).wpp==='553733314970');
   await p.reload();await p.waitForTimeout(400);
   await p.evaluate(()=>{const m=JSON.parse(localStorage.getItem('pad_menu'));m[0].itens[0][3]=4.5;localStorage.setItem('pad_menu',JSON.stringify(m))});await p.reload();await p.waitForTimeout(400);
-  ok('virada roda 1 vez só (preço editado depois fica)',/R\$ 4,50/.test(await p.textContent('#menu .item')));
+  ok('virada roda 1 vez só (preço editado depois fica)',/R\$ 4,50/.test(await p.textContent('#menu .item[data-id="pm"]')));
   ok('save antigo: console limpo',errs.length===0,errs.join(' | '));await ctx.close();}
 await b.close();console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`${R.length-f}/${R.length} PASS`);process.exit(f?1:0);})();

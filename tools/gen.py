@@ -155,6 +155,8 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+open(SP+'guide.js').read()+'\nlet save
 # revisão noturna 26/11: madrugada sem toque morto e campos de 44px (tools/noite.*)
 rep('</style></head>',R('noite.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('noite.js')+'\nlet saveTimer=null, SYNC="";')
+# Missão nº 1: grava enquanto digita/ao sair do app; Enter anota e avisa (tools/mit.js)
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('mit.js')+'\nlet saveTimer=null, SYNC="";')
 # esquadrão por convite + quebrar correntes (tools/sqinv.js, tools/chain.*)
 rep('</style></head>',open(SP+'chain.css').read()+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+open(SP+'sqinv.js').read()+open(SP+'chain.js').read()+'\nlet saveTimer=null, SYNC="";')
@@ -164,6 +166,8 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+open(SP+'avatar.js').read()+open(SP+'f
 # miniaturas no criador de avatar (tools/avthumb.*): só visual, não grava nada
 rep('</style></head>',open(SP+'avthumb.css').read()+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+open(SP+'avthumb.js').read()+'\nlet saveTimer=null, SYNC="";')
+# Fé sobre o medo: rascunho no aparelho enquanto digita/ao sair do app; Enter passa ao agradecimento (tools/fe.js)
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('fe.js')+'\nlet saveTimer=null, SYNC="";')
 # tarefas limpas + horário certo (tools/qtidy.*)
 rep('</style></head>',open(SP+'qtidy.css').read()+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+open(SP+'qtidy.js').read()+'\nlet saveTimer=null, SYNC="";')
@@ -201,6 +205,7 @@ rep('\nlet saveTimer=null, SYNC="";','\n'+R('heroi.js')+'\nlet saveTimer=null, S
 # Arena do Sistema + meta de leitura (tools/arena.*, tools/leitura.js)
 rep('</style></head>',R('arena.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('arena.js')+R('leitura.js')+'\nlet saveTimer=null, SYNC="";')
+rep('\nlet saveTimer=null, SYNC="";','\n'+R('enter.js')+'\nlet saveTimer=null, SYNC="";')  # Enter salva nos campos de link da aba Mais
 # textos da 1ª sessão mais curtos e com gancho (tools/textos1.js): só texto, nada de dados ou fluxo
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('textos1.js')+'\nlet saveTimer=null, SYNC="";')
 # convite que não se perde: aviso no link aberto fora do app + "Recebeu um convite? Cole aqui" em Amigos (tools/colar.*)
@@ -295,6 +300,8 @@ rep('</style></head>',R('v18-hoje.css')+R('v18-linhas.css')+R('v18-torre.css')+'
 # Hoje enxuta para quem está começando (tools/hoje-enxuta.*): até 3 dias jogados, só cartão, barra do Sistema, tarefas e Comece por aqui; o resto atrás de "Mais coisas de hoje"; não grava nada
 rep('</style></head>',R('hoje-enxuta.css')+'</style></head>')
 rep('\nlet saveTimer=null, SYNC="";','\n'+R('hoje-enxuta.js')+'\nlet saveTimer=null, SYNC="";')
+# alto contraste do sistema (forced-colors): barras de progresso visíveis (tools/altocontraste.css)
+rep('</style></head>',R('altocontraste.css')+'</style></head>')
 if not ROOT: open('comecar/index.html','w').write(s)
 pass
 
